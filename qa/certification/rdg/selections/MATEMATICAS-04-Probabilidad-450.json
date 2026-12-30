@@ -1,0 +1,3214 @@
+{
+  "schema_version": "7.8",
+  "block_id": "MATEMATICAS-04",
+  "subtopic_scope": {
+    "area": "matematicas",
+    "topic": "Estadística y probabilidad",
+    "subtopic": "Probabilidad"
+  },
+  "rdg_contract": {
+    "schema_version": "7.8",
+    "block_id": "MATEMATICAS-04",
+    "subtopic_scope": {
+      "area": "matematicas",
+      "topic": "Estadística y probabilidad",
+      "subtopic": "Probabilidad"
+    },
+    "revision": 1,
+    "status": "RDG_READY",
+    "route_path": "src/routes/index.tsx",
+    "route_sha256": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+    "plan_path": "qa/certification/rdg/plans/MATEMATICAS-04-Probabilidad.json",
+    "plan_sha256": "55992a6988f8bb39bad4765c9b8fab700c0f21d4465e61c6d2385c7cc8ab2fe8",
+    "data_path": "src/lib/rdg/probability-candidate.ts",
+    "data_sha256": "c32ed9c5e9ea11ddf20e3ff574c01647784d2a6a907dfa98adc822c3077d5fe8",
+    "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+    "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+    "dependency_hashes": {
+      "src/routes/index.tsx": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+      "qa/certification/rdg/plans/MATEMATICAS-04-Probabilidad.json": "55992a6988f8bb39bad4765c9b8fab700c0f21d4465e61c6d2385c7cc8ab2fe8",
+      "src/lib/rdg/probability-candidate.ts": "c32ed9c5e9ea11ddf20e3ff574c01647784d2a6a907dfa98adc822c3077d5fe8",
+      "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+      "src/components/review/ReviewEntry.tsx": "1c8551f78b264e4239684d10f02a92e9e46d4a79e9e29a411d0930acdb3adba4",
+      "src/components/review/SharedReview.tsx": "cf9948e30e10a36742364fc74462cd6a46a0e5550fa25828acd1d96116dba8c2",
+      "src/pages-client.tsx": "eefd5fe623f82ed71e438c4a8caec80417f5410b7d40b8655a92a27e91de06ae",
+      "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1"
+    },
+    "objective_ids": [
+      "PB-01",
+      "PB-02",
+      "PB-03"
+    ],
+    "evidence_ref": "qa/certification/rdg/evidence/MATEMATICAS-04-Probabilidad-R1-pages.json",
+    "readiness_limit": "Tres objetivos y transferencias. PF limitada por formato. Pendientes observaciones docente y empírica.",
+    "teacher_status": "PENDING",
+    "empirical_status": "NOT_RUN",
+    "gate_evidence": {
+      "ci_run": 52768634767,
+      "ci": "SUCCESS",
+      "tested_sha": "0649e7a6059d3e2303346eb47fae34146deeac9a",
+      "head_sha": "0649e7a6059d3e2303346eb47fae34146deeac9a",
+      "event": "push",
+      "browser_artifact": 18249795516,
+      "browser_artifact_sha256": "4e39e9e5bffe634fe1d322519c1ad33e27bd798c56315675295ccc059d82fbc7",
+      "pages_run": 52770293745,
+      "pages_deploy_job": 163334469110,
+      "pages": "LIVE_WHEN_OBSERVED",
+      "pages_sha": "0649e7a6059d3e2303346eb47fae34146deeac9a",
+      "observed_browser_evidence_sha256": "57a129db9c207e46a1e0b9861954c7448a78b8e36762faf5662ffa676f993f70"
+    }
+  },
+  "items": [
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-clasificar-principiante-0",
+      "content_sha256": "f3166fc9d6bb017731fa4fecc37b8270a6f78921cec7e6a6289eea42eaa9e666",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-clasificar-principiante-1",
+      "content_sha256": "eaa356b420a30af8e7ed4bdf223020995b606bdab67d9f880dce1712b5b009a3",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-clasificar-principiante-2",
+      "content_sha256": "2d46edab6b1f6091272c2ab15fe0f7dec010b187b9628aa7792e7abb45fd7999",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-clasificar-principiante-3",
+      "content_sha256": "3b20e78c23c016ee352da4608be370bfad78a98ce7157e75ca0d7b3d13e07fc1",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-clasificar-principiante-4",
+      "content_sha256": "fe24c365ebadf0e0ac199defb87458411c312ce490cfd71069ef6571ca75f39b",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-clasificar-principiante-5",
+      "content_sha256": "2c9989c6045c25fd4f2cb95bb2cdc97d97689bec4f168c54451eeabd724b8d75",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-clasificar-principiante-6",
+      "content_sha256": "f9cc96560121e1e2c40a0e4c5fd34153487bc5dfa8507b7e73f4f3abfc48cac4",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-clasificar-principiante-7",
+      "content_sha256": "b3566d5d709604060e442ad29b99a5ccc545b5edd3a6b26a572d21b2c27875f8",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-clasificar-principiante-8",
+      "content_sha256": "e263456afd115a0ffceb6d30e5c46c7c30c40d6bb07ed51b77c67a299f1e0d7b",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-clasificar-principiante-9",
+      "content_sha256": "c72c89902f6a32c2cb0280732fe83d5c45b05308495f0ec42c10cfedb4ac8b1f",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-principiante-0",
+      "content_sha256": "e4d58b428509638da41dfd2e66f113c62f9c75b49789d4fbf5ae92f8ff9f9dfa",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-principiante-1",
+      "content_sha256": "e01f261275af955f8179801d81ee3eaeb2408d2463dd8cf9247b750244495b6d",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-principiante-2",
+      "content_sha256": "3dc1c73462c1a055393c9f024ca7f02ed21577978c1f4e88895b946af68e385e",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-principiante-3",
+      "content_sha256": "04637e78f253eeb323cb68400ea1011c6a421455851bdea1225af57934de601e",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-principiante-4",
+      "content_sha256": "d9532d3c27f93e876ab131a216b5663984fd77414b8a759a5ff4dfbae23b51fa",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-principiante-5",
+      "content_sha256": "497b4415443329f7e992c936d95cd7bc2f6ce7a900bbe962dec9fd6a9eb447c5",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-principiante-6",
+      "content_sha256": "3471daa6e129528ff5ee7dce9456d8f81db8f816728a0b156b1b3f7fd225d9e6",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-principiante-7",
+      "content_sha256": "ee6c3a73024727d31c22da217285dccbd0fd3d052f4007c32c1063932819837b",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-principiante-8",
+      "content_sha256": "b2f2818b52f6d4bd7ffbd27900b61da17e9af0994a9a2d73879daa0252052004",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-principiante-9",
+      "content_sha256": "868ec8940c4290f36c7940ce30fa412c67c4dd06bfceeeefd053389fac77638c",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-clasificar-principiante-0",
+      "content_sha256": "093e700977085983cb918ba6f07be73776257d540043b76d33dda06792ef207f",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-clasificar-principiante-1",
+      "content_sha256": "0fce3821b24d63c16f73d9abe775645161ef960c7effcbd9702cded5c1faae4c",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-clasificar-principiante-2",
+      "content_sha256": "370d9a9c79c5e672896beaff20a0d6aed3f428bb4ef38ffb9be6bf975d539bce",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-clasificar-principiante-3",
+      "content_sha256": "a97069b5d8f855c18fb51119f499317e536511a809ad4540be72ad9bf24ec36c",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-clasificar-principiante-4",
+      "content_sha256": "0094e6823af37b65e20911dad65f89d99175f3088429d7d48de920fbd571f691",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-clasificar-principiante-5",
+      "content_sha256": "b1ca007a534bfc75d5ebda3eb881fc169c8048014d055661f4a2cdcb2f27edc2",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-clasificar-principiante-6",
+      "content_sha256": "0fa94080504059a1dc9fb8640b5f3ee5f0db7260b4fb6e75d90048bf44745298",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-clasificar-principiante-7",
+      "content_sha256": "8646d74edbcd0b2740c63d6cf2c0c398233624a039f159ff5157bafdb51f0f52",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-clasificar-principiante-8",
+      "content_sha256": "32ee3956b66e408af3baae74fc0f7a8132cacbed2c1c72a3737a5d3d789a0d70",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-clasificar-principiante-9",
+      "content_sha256": "69e0dc42a9d10d1de724d6ca106bbf34bc5b6eb98c30bbc5f0f61ab1afa6659b",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-quiz-principiante-0",
+      "content_sha256": "7b4071bdf602b97b85fc0d16185784718ccacc7f1b0f62baa9b9855dd580d1b0",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-quiz-principiante-1",
+      "content_sha256": "c52cd779c5cfc36868fa798d912681a16ee7655b90394ef1efd293ead5ec44e2",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-quiz-principiante-2",
+      "content_sha256": "5a6f19426a85c0a182421a4c2efdafe43fc49ee2f849b6bdc746f6dd112a125a",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-quiz-principiante-3",
+      "content_sha256": "4bfa45c54eabcb9d341501dfcd2d078fc952d4d125da36d37565689b34953543",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-quiz-principiante-4",
+      "content_sha256": "2b3493f6739beb12cf8cb28c3d6f5ec34d03c20d797f432b324a09ad709e1d22",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-quiz-principiante-5",
+      "content_sha256": "632af7455da30450c5fc39aad0d22b9f422cf00bdba55d8f4b441edbb11c38e4",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-quiz-principiante-6",
+      "content_sha256": "655d0417e54492c2a4ab3c0d73dd836ee9fe8149493de7db1f4826723906ed28",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-quiz-principiante-7",
+      "content_sha256": "b06bd7e980d5d9a7e8e1c22634fed4325561506d60dd3f8009ba65f1a0e30b28",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-quiz-principiante-8",
+      "content_sha256": "937f355626324b013716ef1224db83b5c5c819e2aec5ee94997b9b814ef8dfe8",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-quiz-principiante-9",
+      "content_sha256": "c603dcd977897178a187ed735049a2d3cc723b4187d5a23ec5cea215d4d1a1e1",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-principiante-0",
+      "content_sha256": "4ed1f85f4f0a4594ee212ce80e91f1f039301cac91281d9b5877fcc3f5979c0b",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-principiante-1",
+      "content_sha256": "cbe42f94da3bc217671f4950b1d475b6b89b25788a3ee425698f51e414d29822",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-principiante-2",
+      "content_sha256": "175df27f3c2f68e3d8b61185226bd7959764f5c9df3aa8161958324d1fb09d65",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-principiante-3",
+      "content_sha256": "c4c8402852fd9c307ca2bdfab409b89a57f13ffcf8c83d84e2c3a0ffce846d67",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-principiante-4",
+      "content_sha256": "86c891cec7489808b7ecd08c4c522166634642e23c621a0eb662046bb9200185",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-principiante-5",
+      "content_sha256": "b882ce7f823ba71cb4f2b9881ce3d1778bb3f7435f0a39ee4d40f5c7a8b783c8",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-principiante-6",
+      "content_sha256": "cf27fd98e89f03721ea194dde12beb7a836de30744d4d84a27e60e20c378295b",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-principiante-7",
+      "content_sha256": "593205cef979f4b7131a091db0757d490dfa49c200e2cdd7be8c3b7ac2f2f743",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-principiante-8",
+      "content_sha256": "aa2a118f726ec3dbb97897f602b32975a5c2d2800068ba7b3badb6b018236ec3",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-principiante-9",
+      "content_sha256": "366dfec0f12ce1834fdccce74589725b036feec08d1d7e23dbe6548e5478be94",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-quiz-principiante-0",
+      "content_sha256": "87ee826def3c95f4954aa46b6a23047d23d09e29ea4cc307b42a065acd4684ed",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-quiz-principiante-1",
+      "content_sha256": "94ced352c1fac1a7faf2b8cb7b4927cdd7ff175025dfc2190a946f7d290a9dfa",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-quiz-principiante-2",
+      "content_sha256": "7252e63164174efa2b3f22cac83d8c05b832c292d0aeef7208a9db53ce9edc9a",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-quiz-principiante-3",
+      "content_sha256": "16e78574ef263e1f89010f464326082ebf998a9d30528b8f76b7ff6f8221c2d6",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-quiz-principiante-4",
+      "content_sha256": "e4081fc3ba05bf7b599efc29fca8359dd1eef26ab2d6b08e5d12b514abcaa795",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-quiz-principiante-5",
+      "content_sha256": "fc29a3f0a0521bf44d0bc3fedac027e3aeec4ae794ce206686ef4e5e115ddcab",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-quiz-principiante-6",
+      "content_sha256": "88ccdda219468b9c34adb95cc6276e703327282bc4e808e7d8cb65d54854d096",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-quiz-principiante-7",
+      "content_sha256": "959f063e35a4fac26c958af102414079714999c400b19dba79e28c576d53b726",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-quiz-principiante-8",
+      "content_sha256": "9dbbeb8a85bd12c6a40ce3547a5a864da2e1f9e44ea72900b2b7c8d034370d7d",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-quiz-principiante-9",
+      "content_sha256": "1c02465b9c0154ee1bf9e4381787e4edf435a3e6506b54370abb4ba1e31493e6",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-construir-principiante-0",
+      "content_sha256": "b670da7a095e768c69555dc7ac219c5b51949a28b94089884703919e95193228",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-construir-principiante-1",
+      "content_sha256": "65cf9b7e07b86b1437412daae3f478c6557b1e055afd8c772dd5f0ef8e78abec",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-construir-principiante-2",
+      "content_sha256": "df77ca31ef7b11553bd54e487ae3cec1e5343eb2d23ddc55f2c0f6c709fa705b",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-construir-principiante-3",
+      "content_sha256": "7b608c1e93f099a29207a89f342e88df447a0615c3f77edc77d73f6bb8330066",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-construir-principiante-4",
+      "content_sha256": "e2955e5b52a4aef0ac63444530706bb68dcf25dd78bf25ebd747894e614972d9",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-construir-principiante-5",
+      "content_sha256": "23204e50f11990d12fb12c3f28fba42d971fb9dbb5345e3bc0f2e1e251ba9efe",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-construir-principiante-6",
+      "content_sha256": "afa549e3956279a11dfdcb703e6cd5377e0057f03b5be7b6657ffcdc998250bd",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-construir-principiante-7",
+      "content_sha256": "ac9cf5d2c75a1bdc686697498b860af719f361d2bf89dad16d976b50c8e9ab79",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-construir-principiante-8",
+      "content_sha256": "274787718bffd9a608c6711766eb19dcaa9741bdcca3b203b37760f75432e892",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-construir-principiante-9",
+      "content_sha256": "c486677a1d118a5d1e686fe5471b3b807208c3aa14f2113c27557cd0b90d136e",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-principiante-0",
+      "content_sha256": "e4e5a6464c0d04522c1e837aee2356b9b64bff4c887c6972b1e122a70ed23c7a",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-principiante-1",
+      "content_sha256": "bc6f8eda4dc3291b5f2d18e06acbd001ed2c805fc323eabed69765f824472b13",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-principiante-2",
+      "content_sha256": "a88d1f2adca71a306f1c05d9f5b56b342fcff1f9562a9beeeb7201544b5e817f",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-principiante-3",
+      "content_sha256": "aa4fb3f5e3ea975012954bad098a77f5f341fb4a1f2240e0b2ac3575af77df90",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-principiante-4",
+      "content_sha256": "e83e8c210f21ad3f66452d6155bc1cfe7e7cc677a5c791cb6d13c4fa277c9458",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-principiante-5",
+      "content_sha256": "d660ca04d4ce03506ed7972ea1da5af34ddb38674b14adae8463a34ce840c76f",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-principiante-6",
+      "content_sha256": "37a502affbf05f51ea8b3fbc73efd38b75f5ca3d9c51fa273a182ff2b8f4c5cf",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-principiante-7",
+      "content_sha256": "32bd6cff1969a4b4bf46697f49d2a83c0a5c0fe1d19ec27341804585decbe067",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-principiante-8",
+      "content_sha256": "12918a8acacd8fee7f3140f1425f55dc8e96af9dbe341c021cd082fa029eed26",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-principiante-9",
+      "content_sha256": "9b8901b54957b1afa80f69d5a1699fa922fbebe6b871dc9807e76dc71280378b",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-construir-principiante-0",
+      "content_sha256": "07a63565eb74efed497bd7755a794043e5b5e29c892e569b7060df349f704f9e",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-construir-principiante-1",
+      "content_sha256": "37f740ae318c0edda197080b186f50b61230cd5d916184bcfa38780b799808a2",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-construir-principiante-2",
+      "content_sha256": "d51d73a5eabc72edc08c189b1eceeffd29adace679239b969324109748add83e",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-construir-principiante-3",
+      "content_sha256": "19de1813ff1dd9f583bd2e35a6e59c71592cfedb7b3ea9ef1370f52cf319ee3e",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-construir-principiante-4",
+      "content_sha256": "94c01c65ea02e02d0c86fb1be5770cbdba27824881e74100c889923190885080",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-construir-principiante-5",
+      "content_sha256": "6fae1141f1288d43b0e0197102b47505298f91e8ab7de9b6d3040a3fcacd05e1",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-construir-principiante-6",
+      "content_sha256": "4cae970c72df929451f65775cf4f2b55cdd6cc95ebb13e6d4306727540fa5c5b",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-construir-principiante-7",
+      "content_sha256": "14a02c492314cd9aae6b1ef0dde4a0808f0d4eb02c6cffa53d026c29eea74204",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-construir-principiante-8",
+      "content_sha256": "99e0ec71ddf44e4a02dfbe68cab4b56c8fb809dcdf1ebcb15c556db4395ff7d0",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-construir-principiante-9",
+      "content_sha256": "3b4925f80c9050457a076125d4db069c8712c4e0c79c9c05ab71c840cf5e4f6b",
+      "objective_ids": [
+        "PB-01"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-clasificar-intermedio-0",
+      "content_sha256": "f53e966e4823c88e636047e65e46e2146d7110f1d0cee830c33a2986adcf0644",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-clasificar-intermedio-1",
+      "content_sha256": "a730bd2ab223549460f8396ac4a80d994f2ee8d1fa4c8e335425e6edd47834da",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-clasificar-intermedio-2",
+      "content_sha256": "4c8591cd37a9c107daa02cf040d350c8ce62e9d989a1e7e5cbc67783f60732e1",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-clasificar-intermedio-3",
+      "content_sha256": "519bd62cb7e3fc5611f1f8d734451c9afac1c4e312a286cb89a290958a578258",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-clasificar-intermedio-4",
+      "content_sha256": "634342db6f50a853348686c67803020eff4658890c77403d18136e0615e61e36",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-clasificar-intermedio-5",
+      "content_sha256": "ffb96ad1f0cc8cf4d1cf11f57d45bce11b750b9cf0cd202f7356aa79807e1b4a",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-clasificar-intermedio-6",
+      "content_sha256": "98eb42ef8cdc41fbed8e25bd088999ea3f3037af0416d96716de41e530b9b866",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-clasificar-intermedio-7",
+      "content_sha256": "fb0fec9b569fe7b774d3de2e9e1f06379727bc73d3b919113573a1a63b766060",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-clasificar-intermedio-8",
+      "content_sha256": "df49267550a984202f29eda21beab443ed1dd6e0ec20424a281f1228facead11",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-clasificar-intermedio-9",
+      "content_sha256": "8ac4ddf3d02284f1debc1f37151039de9fefcf39e3697350576e40d6d732d63e",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-clasificar-intermedio-10",
+      "content_sha256": "97418f043dcc374c0cfc6dedc66408cc818b1f4acc00187dfee683e4ac0a1fe5",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-clasificar-intermedio-11",
+      "content_sha256": "ca8890365e11f23164bc79ada7f99a5587ee2818b9754d91420c7b0fb6f4cc99",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-clasificar-intermedio-12",
+      "content_sha256": "453c4048ce76d1933ad515094d4268093cc217f9cf42bff3586696701b5be975",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-clasificar-intermedio-13",
+      "content_sha256": "b1b98d2a14a8bde094f2a012e952edf107a88fdba7aeed62e4213285a50162dc",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-clasificar-intermedio-14",
+      "content_sha256": "660763445500796d3787f780051e36f3762b54dedc04869383c3231328b9bdce",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-intermedio-0",
+      "content_sha256": "4d5a81fd69099309509fa2023536557c22a615c24031446791686f614d51e7da",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-intermedio-1",
+      "content_sha256": "baea480e22fa0670546243c6c6b91e8aee4912b824432562240cc4ef2552a56d",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-intermedio-2",
+      "content_sha256": "e910f9d550f9b76657f735dc512be4561c19a05937e9e0f829d5e84c38d42fd0",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-intermedio-3",
+      "content_sha256": "d39f4a8a8830225061a53f26b7b0085b6667d473f99ad07fb7d2ed0d344a85a3",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-intermedio-4",
+      "content_sha256": "281fc4b0b7f0f3d65d994c1ad656e3a2dfd29cffbe1cd25e9b04c5b7ca3936dc",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-intermedio-5",
+      "content_sha256": "9634c0702efd8dfe72ad9a802cf4f477da08d93720f4c400ffe8f6c6e27f861f",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-intermedio-6",
+      "content_sha256": "e5e92d2cc843502f34e8fe69b00ef57be679a6b02b4b112223e398d167826189",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-intermedio-7",
+      "content_sha256": "95f43c5a49e7c91bec74d5f7e76eb81c5dd334049a3d18928018b144ed90a1f6",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-intermedio-8",
+      "content_sha256": "e4039442942090482b8df4c68f766e00db583d89d22dfefeb3f539b408c469bf",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-intermedio-9",
+      "content_sha256": "f170b00ad9cc7e286eb804d6293b7f97ccceb672f87c837edf9b56ed21ec2a1e",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-intermedio-10",
+      "content_sha256": "d9ef37e5369faa1350ae4b3c7a8eacb1db16564051b672323f45fa07a5b59e58",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-intermedio-11",
+      "content_sha256": "c9f9a4b411ecddc7ec57b371071370fd2af7542cdbbd5640317c375a68846440",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-intermedio-12",
+      "content_sha256": "52fc86e48278fb031890c0d161d623a127ee057edd9ac89663505d2b008cc13e",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-intermedio-13",
+      "content_sha256": "6d3527bbc4c3c6208bc384ae904253b1401a51ee2f428b3bdfe89ff72e6c0a9d",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-intermedio-14",
+      "content_sha256": "d9eb179f31b111f04e018b80ddffcea3aee70cb80e03ad17c62f6386f4e543f6",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-intermedio-15",
+      "content_sha256": "26432a17f55df0a10e4becd108d14b28175781842f46ceb6d8bbb592cf114225",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-intermedio-16",
+      "content_sha256": "44c3f2319e60fc8dd0d98dd3a5ba0659a19ec92713c73fa7ab203711a41c81b9",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-intermedio-17",
+      "content_sha256": "5aedde79e456b59c8b3382aa895ffb9b0b0e00ec334b21f68c3ee0071b4198b4",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-intermedio-18",
+      "content_sha256": "28509dff5730a34e9e2e14ae979aed93d255b97ea345809310190debb1bfba0a",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-intermedio-19",
+      "content_sha256": "d56ff954529e95bc4aed4d28534f3bea31670aaf25f2dd02c8826c863a39b66b",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-clasificar-intermedio-0",
+      "content_sha256": "34a399eca6d2375c6319f5bdfbd12ce8a0681c44eb58688837ba3fa1a1431927",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-clasificar-intermedio-1",
+      "content_sha256": "dd7f1108ab8091f084edeb41c016d4cf78d9c3518a8cb791ac63447f9bf14fa8",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-clasificar-intermedio-2",
+      "content_sha256": "a6aad6cb54f30af91c60be3d026b2f6fcb24167e3fa63f736e302d1bb04ab366",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-clasificar-intermedio-3",
+      "content_sha256": "f34d3d3366efaeb311904313a96074c5ea664dfe4e6718b974e14e6f89c616dc",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-clasificar-intermedio-4",
+      "content_sha256": "91623f540fa61cedb52b6153058b0f12ee1c6bafabf5120106e74f1243e9cc61",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-clasificar-intermedio-5",
+      "content_sha256": "37e88aaf4d189904fe63e80ab09e7384a33ad949bad3ae4160ec2a5f1232097e",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-clasificar-intermedio-6",
+      "content_sha256": "284d815c45936c0e9a73df7173b808a0474d5caabbd597ededfdde8af51cb944",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-clasificar-intermedio-7",
+      "content_sha256": "8f0af9cc47012feb142146835cfa945bc8993ad72b1a57ea134aa6ec494d2a50",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-clasificar-intermedio-8",
+      "content_sha256": "acd5b50ee1d154901fb455c78a230aa31579229c445463bb98d9f959ac19df1d",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-clasificar-intermedio-9",
+      "content_sha256": "27e9dd1e04cb555f8a834fd278b69c4fbe12984c0fc0eb1b6700c40cd2126764",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-clasificar-intermedio-10",
+      "content_sha256": "0608928e4c43ff24aadf28a74cbb1d901c38b7b3b8512d4969777472a1884c18",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-clasificar-intermedio-11",
+      "content_sha256": "2ac2cfd79d9f277a3ece6646f4519ecbc77cc090905270f7c7229958b121513f",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-clasificar-intermedio-12",
+      "content_sha256": "29a6a572e44bb23970e1ddbdee9a26a27b7bd7f511fb463efa952f5f012df2d5",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-clasificar-intermedio-13",
+      "content_sha256": "f9ddd8ac7a1464f24caa45974be0e83441bd9c30b97faa22d340d6ccdff341dc",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-clasificar-intermedio-14",
+      "content_sha256": "1a8854924949e2a28d32adf437019bcc6eea78626e7359edc1660d92d8b6f717",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-quiz-intermedio-0",
+      "content_sha256": "efbe2110b4b14d0e1f42a527c094f27352a110ba959947817fa105b888f2adf9",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-quiz-intermedio-1",
+      "content_sha256": "0838ae76d3ea3aa4aab4dad4275b6a68a0faadd78622163a6097e3357f3e7e1d",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-quiz-intermedio-2",
+      "content_sha256": "c42aa8733380bfe78f2e9b2e9fd20de1ba4d0df65fdb0131fde4fbce463ca024",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-quiz-intermedio-3",
+      "content_sha256": "30e48df1ee535d5ae074edc93a06b97573526c121e447f6c7619d344e18fbaa4",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-quiz-intermedio-4",
+      "content_sha256": "bdcc1a825e29d8573189b02e0cb9e0b2795227276283f062084e867f6d990c1b",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-quiz-intermedio-5",
+      "content_sha256": "3302a9e364791498eaf2e9cb6a8f9d4f5e51435a17f5d236877656bbe1a762ca",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-quiz-intermedio-6",
+      "content_sha256": "720087878d0a7caa512f39c3e03d7175cf8aa80ffa61362e057ea870c9f84dcd",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-quiz-intermedio-7",
+      "content_sha256": "68ff27c16d1f2ec83ad20f7a3bb2a264730f4336bd0a51b57e3706c5d1476928",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-quiz-intermedio-8",
+      "content_sha256": "6e5591c273b108dd703abe9e637194bcdfa27f08120917550e24c754b31c319e",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-quiz-intermedio-9",
+      "content_sha256": "84a995fffbef0255968b75960cab51df7ebedd34291d1709717f72acc86299c1",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-quiz-intermedio-10",
+      "content_sha256": "516ddc18c143ee4b9d3d4034e5cc616c6643e619ceae54f430ab0d3bd7810225",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-quiz-intermedio-11",
+      "content_sha256": "2004ec98519d15a33a1470ff68ba610188668cbe0efc09adabcc5ca1b88d3527",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-quiz-intermedio-12",
+      "content_sha256": "23b03204a131e68ed536ee4b781f0edcb86325f07891bb3298695ad64e84a8b2",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-quiz-intermedio-13",
+      "content_sha256": "0f14055763818da513b30fe9a22c22cf264db9033054aa1ce6ccc0d54e738ada",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-quiz-intermedio-14",
+      "content_sha256": "880984d754867651d090c3bdefc0142c01be8e26f59bc7e44cfeeef7cf30bd57",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-intermedio-0",
+      "content_sha256": "9f5f26b45e5d10d7a4b82a1e05302571f33b170d5025b786ee9a18032b664da8",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-intermedio-1",
+      "content_sha256": "08c090fdabb8ad94cdaf88cbd817988703451661b2fab45e996cab134d158785",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-intermedio-2",
+      "content_sha256": "88e42c799d4f0d16897795c7f3b4d022c46754510a5dab8aa7d858ef5798c00c",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-intermedio-3",
+      "content_sha256": "2f012a7c28fad5a766b0a90161d3e217d8a5f743813efcf8ac736a406a608a07",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-intermedio-4",
+      "content_sha256": "8a6ec8ba2de0b90f3d7b9db0a8d414e56695ae6aefedb69c133b22de50b84bcf",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-intermedio-5",
+      "content_sha256": "7b1d75523af09109d0d71a427485fa5a3158bd58edaf2c697e58ae2aec52b345",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-intermedio-6",
+      "content_sha256": "530c4aff0829deab2f65c5190cc17604bde55104a7d2301c181b4f9368233a00",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-intermedio-7",
+      "content_sha256": "a361c8f906aedcf2a35eb579fd9b491c27753e1dcbcd3fa477af85561e539faf",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-intermedio-8",
+      "content_sha256": "773e20cf5f0de3d7cb41c72b8d42bb1ca4ec4efa32dcc0282dd9e08c50e3b650",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-intermedio-9",
+      "content_sha256": "fea4535e46510a21aca4c14b5ca27fc1934605240911668395ce88045b296a40",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-intermedio-10",
+      "content_sha256": "faf06b2a904c31ded319526056287a72d46ea77f35f82f174286fd9aed4c2e3d",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-intermedio-11",
+      "content_sha256": "f7484319c658f36a45bab4680dabb10b867e0aaebbdaebcdb15cb633d9a10cc7",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-intermedio-12",
+      "content_sha256": "3447721597e9c5c0fbe865a79f6e35f18da856083a0f0f674a6935c1ed25ec96",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-intermedio-13",
+      "content_sha256": "61c35eecdb1b0cbdf45339c95de67f6b67322618e2b41a9085739c533d3f79f5",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-intermedio-14",
+      "content_sha256": "d2da4131d5c474dbfe1501ed4ad2c0eec59be0f07fddbaca7558d9729bf86ce0",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-intermedio-15",
+      "content_sha256": "260f0c4ebb1b6ab537a7827e12718db86a7348e8ac7e8b6574f90d16577fe591",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-intermedio-16",
+      "content_sha256": "ddef0975b7553d38efd71ae8fe11b0b2a88274be4ac90fe9d875152271a793cb",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-intermedio-17",
+      "content_sha256": "bc1a17c53d662f214c6910e666ea0f2fb15d212432ebdab1bf237c6d33680e8e",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-intermedio-18",
+      "content_sha256": "67f000ba0970ee3beaca1fae215aab7fe2250bd7961fe3c86007d36c4f7f3ef3",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-intermedio-19",
+      "content_sha256": "1548ee0df749e145be2e9f885918fc8272c332ef282114f2de87cb6841bd22b4",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-quiz-intermedio-0",
+      "content_sha256": "ca597f4ab0c57054bea9915e24a0ba03ac808ce2bb4d8633988eb825556df12d",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-quiz-intermedio-1",
+      "content_sha256": "a0466d69af0e09926d41386d20e88274f064b1be5d3ab12688952eda1156933b",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-quiz-intermedio-2",
+      "content_sha256": "910de15ad94d944a2361d2f2fc33d832899a287971114cab56b7340b75966271",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-quiz-intermedio-3",
+      "content_sha256": "41eebd67c0cb9c5472a38a868e9f8d79cea0fa904d8eac94ca2d98259619c8bc",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-quiz-intermedio-4",
+      "content_sha256": "66dc2b5e04dd8e5eaa201e3be40c5dc5e35915ffe36006a16880622e01144217",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-quiz-intermedio-5",
+      "content_sha256": "82db0f294a0a40f2d794df59f3f81ab8cb5d522d3b883c0db58c839c3fb4f594",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-quiz-intermedio-6",
+      "content_sha256": "143871137fa1a58ad37d2bd34046ce29925caafdb8d365d27bc3e00a569634c0",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-quiz-intermedio-7",
+      "content_sha256": "cca98a0e0b0c01cb620237487cd0f34840b6b5c15658b1c725b251f9d25d872f",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-quiz-intermedio-8",
+      "content_sha256": "bc2ca05fb5153bd7bb73d0a43fd686ffc7da6f693229a2a10ea6236aab9e6426",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-quiz-intermedio-9",
+      "content_sha256": "b677eec419725847b0a490640789dbc25e0be43553b457cb2e0b228174e05e08",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-quiz-intermedio-10",
+      "content_sha256": "4a90d48fdf20db7c79db95590edf155f54b1cea4556225a8cf927eff47f0be63",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-quiz-intermedio-11",
+      "content_sha256": "8746ef7dc7777756496846fe0c4c4674b3ee9d3e87c9ae13369e3f54dfdfdbd0",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-quiz-intermedio-12",
+      "content_sha256": "e2ff1b0ffc5ddbb2b5a2e592bdaa42de1c65257ffcd9c92186f21e39faf2593e",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-quiz-intermedio-13",
+      "content_sha256": "47595a29b63af2547c5a0f47a796671e4a9065a9c4a94a928bda877d53c90098",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-quiz-intermedio-14",
+      "content_sha256": "2780e026ce26731d5ea16dbd3c0cc5646a4679d6d785a6ce215256fe16853dce",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-construir-intermedio-0",
+      "content_sha256": "803471353b99bd89ded985ce51e78dcfdcde23c3cc5f44af00ee9921f6f9eca6",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-construir-intermedio-1",
+      "content_sha256": "75ef3ce0715274d945317e832943a51b65ff1240447a5db46ee01081c642b49f",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-construir-intermedio-2",
+      "content_sha256": "a5ab4e219a1889bab82159d7121144cf9c940e4147771ce45f1a51be334cbc98",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-construir-intermedio-3",
+      "content_sha256": "05490d73144807aa9f79e5fa3755337d038d8536a7102a8d9a455d50a9955ede",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-construir-intermedio-4",
+      "content_sha256": "d1ee6e791541bdf0bebd2e470ce4dc3a5d5d40d29bb25f6face7b8063a0055e9",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-construir-intermedio-5",
+      "content_sha256": "2a318b6e9c8c3af59966a97371293851ded0df51568f620dbf3d37735a55ce7d",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-construir-intermedio-6",
+      "content_sha256": "024e5a1c88bd4937b1f729229650bdd462b9415f9f4b28639c89da8abfc52191",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-construir-intermedio-7",
+      "content_sha256": "158ae420d6cef816de95d2cfbf939fe600beecf12a49c34029ff8566f1152451",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-construir-intermedio-8",
+      "content_sha256": "22db908ea701aaccdfbd945550163bcac9f2afda431ae10416192d235906570d",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-construir-intermedio-9",
+      "content_sha256": "69529ae7795797038e0903f55f58316107c8c042e1c930f7facb8a1c7b2603a5",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-construir-intermedio-10",
+      "content_sha256": "1ab81fbfa983e9428e792210c731d54aeb7ae2a1eea9eefd66ff81781aabb865",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-construir-intermedio-11",
+      "content_sha256": "eaf981ab532e6ce4ce9b5246fafc0c2d4c05d6384ba002129dc62d8f5f579378",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-construir-intermedio-12",
+      "content_sha256": "29b7dcd25fdd6096be1822dfe0dd87a2879900b83c5735d9d62149c614bb0fb4",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-construir-intermedio-13",
+      "content_sha256": "b750ebf6a92c0652793208b593fc2cb952302974fd923f86083fb0960a2b9318",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-construir-intermedio-14",
+      "content_sha256": "07c0c6dac1d02a4d52333fee1fbb91fc58911538b11511f449cf9104aa5a3ac9",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-intermedio-0",
+      "content_sha256": "ebf51d61f045dd15d3574b339c7f4f10d97279a522b4ff38b933e751066881d6",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-intermedio-1",
+      "content_sha256": "84bdf4d2c8caf715ad56bd9e95d955745c2b111b68325baf4e598989559b342c",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-intermedio-2",
+      "content_sha256": "e5aedaa642f48025ea13f627de35dab14f4a7e5881cc603277af8443e7e5df7e",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-intermedio-3",
+      "content_sha256": "6b95ccfa11a757a968e72caad1bd1b8c6b45a5db1908481a38e32bc8b5a14a5c",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-intermedio-4",
+      "content_sha256": "71b0a018e7dad624712e9642baf79cdb0522490469da1d8c374bd3206e47e48a",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-intermedio-5",
+      "content_sha256": "9edbabb835c1aec75d4276759c341a27f0e1f52ee892306580d3598399ec4e4f",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-intermedio-6",
+      "content_sha256": "b618ace92d363296299e3784283e4b44d3a11ff0cb372ae9a7e808267e5068e7",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-intermedio-7",
+      "content_sha256": "e8bb19a174a978fdcb39dbc572c0671500a924041f62a0d1a1489b786425708c",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-intermedio-8",
+      "content_sha256": "b0a2d7619ac88d20bdce5acb4de0877908708d1b19d555d90b8e64d5daef8f30",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-intermedio-9",
+      "content_sha256": "eda8ffb980c0cb211f2406ed9962c7135c6152d98ae13bb1382957c73efede69",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-intermedio-10",
+      "content_sha256": "2f43c3a8085be55f86a458541bb640462b7e7d63e608c2b7cbe06f787353a474",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-intermedio-11",
+      "content_sha256": "de21a859aaee4bcf7a9c482a06dff3367d4552986c5fcd886705d49ee0a26851",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-intermedio-12",
+      "content_sha256": "8cfba47810a4e3181c1379935a1851c27a5b685ca6468f34a8fc117bbac28f4e",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-intermedio-13",
+      "content_sha256": "30464b28f9ab55bdf405f1dfc76958bccdea32ff4b098e62fd94df9c60edb1f8",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-intermedio-14",
+      "content_sha256": "5ae411ad040f664405e2223792a32db64893724b829e161b419f860794939a50",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-intermedio-15",
+      "content_sha256": "f2cccb4604d2da515551d579529d576f8ad1de81dd15f11acbcc5b91c1cbe253",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-intermedio-16",
+      "content_sha256": "4c38efc79b57eab7e97b639b23fb01ebe0de120689533788c35d0ff99d4112f2",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-intermedio-17",
+      "content_sha256": "b86325c84b430a6ea0b96dd542b8c9b64fc8e604aee85e24aad1bc86d7571653",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-intermedio-18",
+      "content_sha256": "8ebd1ca6e9256251d522f495aad40020518d4636cfcb96b4f21c5af3ec8980ad",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-intermedio-19",
+      "content_sha256": "87b62172586da8eb2f6ba1cf35c202ca7873b6ba4e365fdc23556176fc453f7e",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-construir-intermedio-0",
+      "content_sha256": "813c8d8c80c6d1ac794e43ff4f6c912d4145427bdf8cd843008163f1c56559af",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-construir-intermedio-1",
+      "content_sha256": "a9084ad8a48a89f3041f869bef30aafe9fbf8eff7a503b4bbac79f3baa0da0aa",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-construir-intermedio-2",
+      "content_sha256": "bd3ca6e4fcdc8ff88d09f5eb43fd9a61c014f6019716e4dfd7b114a91f3f48e9",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-construir-intermedio-3",
+      "content_sha256": "5f281a20fb37bbb6d345c2f163207d58da23429bf5076bb86f7b6d874c24ab08",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-construir-intermedio-4",
+      "content_sha256": "2e1de2a84d1ea6159280abd68c946559c9baaa182085dd35f603ad6a976abcc4",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-construir-intermedio-5",
+      "content_sha256": "b3ac43a3e28e1451d841f7de9d92ca994dbf2cfd42f88183877ad1459b20ffb6",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-construir-intermedio-6",
+      "content_sha256": "51b1dd1b8f6c91d22337728207a2761a4c1139cc433ef539a7957d4ca604d751",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-construir-intermedio-7",
+      "content_sha256": "bee2e9df49ab81cdb549e450e90a6e082d527ce5a370a7b784c903c4965bd662",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-construir-intermedio-8",
+      "content_sha256": "517a4a936dc3e6bfd7cac696e45cef1893e3675de8ce3817065f97f4e16a89c3",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-construir-intermedio-9",
+      "content_sha256": "74c123b7899aa4d8c9f98032bc4da6875799ec66e38dcd44da09d5cca27ee076",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-construir-intermedio-10",
+      "content_sha256": "a02ca657c1b6a4f480f1a9f05ca02f893eb8be16b50c9ca574cf29250a26e4ab",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-construir-intermedio-11",
+      "content_sha256": "b2688319e9c348defb979ecf6169610557de7289d9c1b0a999e123ab79e6d0e0",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-construir-intermedio-12",
+      "content_sha256": "0c69b82e1f2106901469358e1ad8e97936af3de9e5ed3a8e039d1d9a00b00e23",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-construir-intermedio-13",
+      "content_sha256": "e233b6b9b101a2d415492b538ddca195d09a15aa585e9f5a9e91919135e07229",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-construir-intermedio-14",
+      "content_sha256": "466cc05620031a5f1b4957d0fb426a7b87c44ec86dcd07d9b0f524e8fabd9bb9",
+      "objective_ids": [
+        "PB-02"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-0",
+      "content_sha256": "85769eb648bebd577cd849ed37bb1baa317dc4dbf6b91bafd3dfb79e85d4d0ea",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-1",
+      "content_sha256": "ca13474ad100eebfa40f748ca70a58df740720dbf9f1c46b66b8215d212fcce7",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-2",
+      "content_sha256": "d162f7c3a915a94191516c053c38b38613b39138ac66d71795b63322d81a8d83",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-3",
+      "content_sha256": "05eb423c1fda1d2c77819286d5ce52d1b95217cb52b423c820b49cb946804a90",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-4",
+      "content_sha256": "5597486614a07279b9c23efac236031413723f03e81668965ebd666b6e916086",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-5",
+      "content_sha256": "7d4a65377443aaa2313df8fda1e305914fa64f465c31ff7f20afbb4b52f371c3",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-6",
+      "content_sha256": "561ed102a81d0a03bdd01669dc66328a7b8b8da81daa2049a7da8234965be2e3",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-7",
+      "content_sha256": "1c4a455fe90a5bd93a642715749eb740313835716489f2b96cd5278a81dc1b6c",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-8",
+      "content_sha256": "2bd8babc59c6f52953f6279935d5a65c06c555c548e1c29802211c6da195d489",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-9",
+      "content_sha256": "e400fa8df465365c873ae8fe5478445ba6d93f4648e32efa5f9d1b2364389826",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-10",
+      "content_sha256": "840dc9e19dbf0510435a65fd27ca0f66a095162ff0b6c6b551f9970d972b4b4b",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-11",
+      "content_sha256": "8d504f20a9a44494e1db3653e8b0bbaf908c1f66086c292c11e8136aedbd2d03",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-12",
+      "content_sha256": "a80d2415f425a6dcb30f931525e84c358705bc34882c0b6bc797c3be71910dc7",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-13",
+      "content_sha256": "35694632a49877cb515ad38f6c392eea3a78c6f6e0e3bd05fb961d356aa76eaa",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-14",
+      "content_sha256": "96c91f118f39c8b9eff22ad991f03fc7b2c42a7febcbd1d93e08209caff814aa",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-15",
+      "content_sha256": "206e1046b354b75cbfd7197c6680225e9ae158f560d1a12e77448e6bfa7aa765",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-16",
+      "content_sha256": "bc80da2911a328f9da0a938fedcfd606232aa2e234d612f7f991e7029a3484c6",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-17",
+      "content_sha256": "7d9587359c02795fa193bcb89bbf43a0e9ea6c9a6ce8596b11ded8ab969991da",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-18",
+      "content_sha256": "0d6aae324329e0b309a3e1ba936a0a17d242d06c561334321801221312af39be",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-19",
+      "content_sha256": "a88f3ef476b545af56f5670ea34eb7bab67f711913d08839807377c2902f9ec8",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-0",
+      "content_sha256": "1142e0c726dd941c2730f9c0b283d5c2811452251a37c20e96b3b46f2ba65814",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-1",
+      "content_sha256": "721b626808493dc66a4744ba59fbb424e25cda36320e4533abd43d0bfe530d32",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-2",
+      "content_sha256": "d71c88575ed19281ffde3e6029b8bf6fa0e20f605532617c8055a905425857c4",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-3",
+      "content_sha256": "fc5c5ed2f94810fcb2fce23705cffa4a31c2d0b34e02186db854109b633eb320",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-4",
+      "content_sha256": "1a6e2adefe202ecabcf2229082f6bbee707cf81a1c65115a3114204bbf842d85",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-5",
+      "content_sha256": "0bddbf3b759ae209c428201b6693111256ba36b5c33c7c7769409f21abec8653",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-6",
+      "content_sha256": "ac376f60e9936ef675d4932f327bbfdfef10e37b0487f58c07f09a6263fd350f",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-7",
+      "content_sha256": "65dbf69642294913847af33e1d97865c852a211dd56b84b81ed063b3df711016",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-8",
+      "content_sha256": "5db0f4b12e4aee2b446f381b3c7ccf3377f08ff0ba6eb4f321c952b33f8380d7",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-9",
+      "content_sha256": "c5e4bdc617188eb7cc17db8e62f311ea463e0fddaf5a28eefd69920e2d26a1c3",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-10",
+      "content_sha256": "a0b35d21c4ebce79b4785c60f17725f3b0267351b2457d9a0e5b3fadd5edb83b",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-11",
+      "content_sha256": "e0727028bf3c2cfcdc8a2bb0e22075fd31ada7df91dd05099cb763c6c3ed28be",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-12",
+      "content_sha256": "af642648abf4df4f43bf0ca86ddc30f09b9e4a8197380951323724eabd4dd2ee",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-13",
+      "content_sha256": "087a78dc7e384781a99683785e415d26f8964064326bc24462788cd7943ff15b",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-14",
+      "content_sha256": "9f6c847bfa46c03d372309c591c07fdf2a6303b1bb08bd5c58fa5d1e28a87571",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-15",
+      "content_sha256": "820393ce93f340bc7bbb61cc003fce146f44355a1127cc4ecf283f1acde5d0ae",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-16",
+      "content_sha256": "bc9d7bb455d4dbef80c2d95c8db8e8c6edf488be8198b8b0a43ef3702c46a25f",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-17",
+      "content_sha256": "1e39cfa5f59b50d1478112a7db7d34db55a3819bed4f8507d4cf744eb051184d",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-18",
+      "content_sha256": "935bc759f75149e9d0ce623dfc5aff7429ce781743eec05752ca03348c310490",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-19",
+      "content_sha256": "233799521a65e46151b8058f2abfa49ad3d36f1cdad287f9607c77f396593bfd",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-20",
+      "content_sha256": "9593792d19353f0506539cfcee6bddb21c0d66ca2973af23761f432b04ac1eb5",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-21",
+      "content_sha256": "86ecae2436d694555fe1277be522cf5480177795a414ad0e22056cfcaaebc9d7",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-22",
+      "content_sha256": "4786abe25b816f0d3be5ec7a3898d9677e33a7f31fb7e77ccdf97c7d12c6b6bf",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-23",
+      "content_sha256": "5c3f9684c1a5280cac1a733c7796140cd49185015855c0e6d5a1640750511824",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-24",
+      "content_sha256": "c6df1c0b494cfdf427e2c330fc26ac6cf4df1faae2dde7e57f643f45618c8ebe",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-0",
+      "content_sha256": "ab0d2b567252b5b1b3e938caa646dcc5aceb56e6d87cddac8716ea215d2e0efd",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-1",
+      "content_sha256": "1184ec7a2db60e8892ad69e462a8e90d254d8cc6e89cfaf01598485657de17df",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-2",
+      "content_sha256": "d94e162ade6c791b75d3ae4c037ef8da32ca501896d2175cf34d0ed8adb7572c",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-3",
+      "content_sha256": "bfdd7f126dcb0f178cd4dc3ef2548747ba77f342b79199144c89877d83e27893",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-4",
+      "content_sha256": "966904632cc09e2766ab32d0834e9df5117e975d1291b0903de6682e5629c9df",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-5",
+      "content_sha256": "8b5d2e931bac16afb25a5a0520c0f156653ff0137edbc3a4398f2f1dae0abeb1",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-6",
+      "content_sha256": "3bfbe6a2ebdfba6e2df800b48fbf24a625866693099710158dda08bb90e42e51",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-7",
+      "content_sha256": "e2b7bbb7fc952cc6f1a097921e6cc5687d0e59c2f84fa1803406047bd4f723b6",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-8",
+      "content_sha256": "b71b5a95286dda1c36bd0ddf697d09edb71e98320b267c882146686447187f5b",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-9",
+      "content_sha256": "5f3f2150cd73f961aa9125594193c6848244a362b433ac2ae637a9ce44ca9f34",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-10",
+      "content_sha256": "1ebae134f5a5320aad6016b9adf5bac3383b07f2b10e066fe0e44bdeff18443c",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-11",
+      "content_sha256": "26f2b7045eaa687ac88d576bc6495fafe7fdd8136092fc709c2d686c79fdf84a",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-12",
+      "content_sha256": "8b0654187b4edca9bca5f5b11698da72af53b6859f21d6d1934b5ee5d3a4578c",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-13",
+      "content_sha256": "3f2f8b0b95b6eaf5fea6e0b67db1164b40b596b400517d1a73b91c193290f550",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-14",
+      "content_sha256": "b59a804a368829b6dd2e075dd8bf3de1ac12b7a8cb61df96ef44c2102698ab50",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-15",
+      "content_sha256": "86de4174b67c004fabaedbcb9de71917505c455409db3fda5c33278e591bb8eb",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-16",
+      "content_sha256": "35e1dc3f630b4f6b62284aa6500f32c5469f3e22741da8b54a14df946e904cc8",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-17",
+      "content_sha256": "abb662d9abd73c4f0685cfea8cf11ec268c90aea722660fffaf1385efda28cb8",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-18",
+      "content_sha256": "1cc4747c8f3ec7d132e76ec4ee64ea08edc7aa6cc0183835fef9390d68eb4d73",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-19",
+      "content_sha256": "3a37b4c638cd7c1674942792063aaa6dabb87d5690a75a7b996e351335ec9efe",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-20",
+      "content_sha256": "686fcc6bfc7da05426c5008212442208239617a84acd7c806a4b827924552645",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-21",
+      "content_sha256": "86f221aaf73f5db5b43aae2d070a3ca6f422aaa4e24fb0ddc648e133b5d2891f",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-22",
+      "content_sha256": "eec6829be1978465e6f385e878a1df86eb5e10a66cb8fc4d757200bd908c21d0",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-23",
+      "content_sha256": "9af11aa090e2839b4df2f38579c729345b6e3431cf4b88434028bb711595e217",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-clasificar-avanzado-24",
+      "content_sha256": "f49c40d6202bbff898e792f2c00a7c8a02c64920f1e9b416b5e79d06d612d93f",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-quiz-avanzado-0",
+      "content_sha256": "e5d0c3ca53dcd8f82344dd7db156959d0dd560c80aeb17a7e078a3c980f50172",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-quiz-avanzado-1",
+      "content_sha256": "221032a1cfd9e37d6795912c585c82413a3b3e1890b746d1bad44c6a3c4284cc",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-quiz-avanzado-2",
+      "content_sha256": "50d095087a8a0e4dcc2f1c86f56ece13849a8308bbb482b6c89963117c5c2d8a",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-quiz-avanzado-3",
+      "content_sha256": "e0e9b1e231d5e4141e6a4329dbc7cc0065c3e3a2702500e9dc1ee71667ab94bc",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-quiz-avanzado-4",
+      "content_sha256": "ddcb9b10055d779a18608ee70019ff2850c5f0fb0fae5d6212f2da336f35c168",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-quiz-avanzado-5",
+      "content_sha256": "7f331ab067cc3c322eecf1de6e2db11219be6d3267144feccf45de5ce3dedc84",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-quiz-avanzado-6",
+      "content_sha256": "b3c79f08a8ef36b2a0e4d6d525c79eee58e5d9bd4fb5db5e27eee7ddbdc56460",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-quiz-avanzado-7",
+      "content_sha256": "3b0402d646cd264638832be598a159e8ca9f65a4609a020d9f8da2f5b092f66a",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-quiz-avanzado-8",
+      "content_sha256": "01ee3e4a689f3dc7d234a080941fc0b0d340515594e331c77f210849ab4b26e6",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-quiz-avanzado-9",
+      "content_sha256": "bfaf6ec64f064c8dbb2d5b59ee39a3ade24db988504285f259b07d6975e3a972",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-quiz-avanzado-10",
+      "content_sha256": "09542120a211d0a70aecf9943f102a3558efb6fe7bccf2902f58e7af62c9358f",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-quiz-avanzado-11",
+      "content_sha256": "c0e874eb2ad27c14048701eedf610004bc4d788430a8a41e62f83e0845d8937c",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-quiz-avanzado-12",
+      "content_sha256": "d4072bc8dfbf36e23ebe9e54e07f923cb15894c210ead29408caed58d77202d1",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-quiz-avanzado-13",
+      "content_sha256": "96030560a22a53696172c7cd3a6418a2b1a98234645ac1f849e9c28f4afb4b7c",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-quiz-avanzado-14",
+      "content_sha256": "55c57f193a861ab237af27adb815ae552c747a11e7483953115abe086eec4d5e",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-quiz-avanzado-15",
+      "content_sha256": "667aae5c0acae1281f739997ca1e2e49e3835b9486b3a230bea5feb8d15b5b1c",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-quiz-avanzado-16",
+      "content_sha256": "715499f591bb6ae6c3910f1869368576489013253496e5770605e69f751140b3",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-quiz-avanzado-17",
+      "content_sha256": "23dbf9919c929fbac7e2559231530383ea7a55ea696354fea1086593ab3d4365",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-quiz-avanzado-18",
+      "content_sha256": "f8947d5bbae5ce9010c370e6a6c043b5dd52ce0372a3da21b492c51f8a369565",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-quiz-avanzado-19",
+      "content_sha256": "2a18c910ce2ca8970a3af805aa46e96e52c89219f80c8c9cefe55d3f6822c55d",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-avanzado-0",
+      "content_sha256": "d79beac681a46ae20b96e5d9ea5311e6bd155e562b28d2e53da52c8294c5164a",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-avanzado-1",
+      "content_sha256": "e5c1b998dde0d0b7ea8ca12c8a6819871c26fe59a3c41fc2ebd2f666d1be3d0a",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-avanzado-2",
+      "content_sha256": "d11203c508813bcfdc2bcd4d60e05aafb000db74d41abe494db270b4d12f9600",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-avanzado-3",
+      "content_sha256": "f2d4588f14f66bff8d12315d10d0611ff4954bfd695564991927c414e5685807",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-avanzado-4",
+      "content_sha256": "5452a76dd36cb1618c2b6406319d3735dc1763bbdb89ccb7e863132b5cc56a64",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-avanzado-5",
+      "content_sha256": "291744661182cd111a50dcc9b483ba0190d0037b1caecefa472915f44ed4a1b0",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-avanzado-6",
+      "content_sha256": "f2c1a0405220809c041fd12a5220cdf5920be0fb35bfc04ec619b355edd1b87c",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-avanzado-7",
+      "content_sha256": "065a845a8007f01e96fd8cd7cf4bd460343c7c075e7b07357ff724ad7692c6a6",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-avanzado-8",
+      "content_sha256": "6382f750413a2a823977ab374070e298a0611e8d948a971920cec2cce8e014d5",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-avanzado-9",
+      "content_sha256": "e7ce567188c06a785c3395ff901b706180e99b703f4148a6d5a875fceb685be3",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-avanzado-10",
+      "content_sha256": "02d2fd178abe925052a364e07c44c73a94f879f0929a4907968121ae1af62654",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-avanzado-11",
+      "content_sha256": "684509e09ddbab294e9e23e1287e2a16ae851076200b8575020fbe95c3c46b6f",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-avanzado-12",
+      "content_sha256": "a7b587d6f00684a1a1d371c783bfae672814a4b502b0daced217bb067ebaf41b",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-avanzado-13",
+      "content_sha256": "db78e527daeb365d834ef786546fe8afaf89748c8fcae77883b7bed1b0948187",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-avanzado-14",
+      "content_sha256": "1a43f76fae889cf0484591d41819eb6ee7de0da2567c7e0118aea9c4ebe64144",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-avanzado-15",
+      "content_sha256": "907fb131be4741d65c9b28c473c200836b87fa047a5c103d14f652816a5c7173",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-avanzado-16",
+      "content_sha256": "175f29d419f56664c63390dc8d755c52405b3fbf3e140c7a4f76e37b67e52266",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-avanzado-17",
+      "content_sha256": "37f6c52934d28d38739276fb2c6295f450f4666f2665fea5dfef6b2b098d88f5",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-avanzado-18",
+      "content_sha256": "433ddea26fa9a96ae6365d9869dcf6522441dc95e8c97f6f8854fe69c6ba29c8",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-avanzado-19",
+      "content_sha256": "edf541422d43a936a4663476504741ef459a46d597be67a75b5524de119b8548",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-avanzado-20",
+      "content_sha256": "345322077f854746149fada0c94dd77b37904b8b771308dc7b1987eb3310eae8",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-avanzado-21",
+      "content_sha256": "2d2f9e3ae8b38e519f7850791cdca5d7fec9c5319026c98fa791e7592a2598cc",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-avanzado-22",
+      "content_sha256": "24c31a80449f3f0d184700785d603c84541f363086c6c6c640a1e457d8ac45c5",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-avanzado-23",
+      "content_sha256": "c936294a39b6020dda2b565ee4f858d91c94480aac32ecabc74bbb1252abdfd8",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-quiz-avanzado-24",
+      "content_sha256": "952c326e4caa21f27e16258360b7971c526f119aff2e727c2a8e1816f5fea3a9",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-quiz-avanzado-0",
+      "content_sha256": "00e0f2c7c1d9424e41d22fe6139dc2d87320f8a1ef69187c643b1f74d5bc4196",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-quiz-avanzado-1",
+      "content_sha256": "a726a557b7c7144b6991d48f48b3f7cc6163a1298261bd0aa4f8ddd722b2c12e",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-quiz-avanzado-2",
+      "content_sha256": "4e03e6de513244aff8d89c697dae990f4fb94f982996016a6daf36353ea146cc",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-quiz-avanzado-3",
+      "content_sha256": "36a22160cd5489fc901a20eba8f2628c8b45ec2cd4bc281dda5571c022320d31",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-quiz-avanzado-4",
+      "content_sha256": "c4c791f01c6d6a934053f869e396998384f7efa4c88b108da5a8762b784ce604",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-quiz-avanzado-5",
+      "content_sha256": "0ee69e4be3d583b84ae0f3f6d17a1fdc6daa147bfab47eb9a21c89e291c95684",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-quiz-avanzado-6",
+      "content_sha256": "0f1b832f23bc1f60cbbc5da0b09c7d68621831fd6893b5045feaebfceff4a873",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-quiz-avanzado-7",
+      "content_sha256": "f36279ac41f84692845593dbe5a2a311c8403d390f69d09dcb995e972bc30290",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-quiz-avanzado-8",
+      "content_sha256": "2b79306313e900307fb23308c174154e6198af2fe80a90c123ac5d894bf5592d",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-quiz-avanzado-9",
+      "content_sha256": "a62d10a615af2e911ab4b22393307626728fb46cdae8229bc56b33446a41e51d",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-quiz-avanzado-10",
+      "content_sha256": "de272ff2baa53c5100adc3edebb9f4ddba16d587ac7a9bd610330aeb2daf420c",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-quiz-avanzado-11",
+      "content_sha256": "0cdfe2762e271b9df356575cb386094989d345222da4feae8420e46e9197ae66",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-quiz-avanzado-12",
+      "content_sha256": "579026d0cfe16e8a7b00ef57900b209487bc17eff3966107aaff31bfce98eccc",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-quiz-avanzado-13",
+      "content_sha256": "6c7226686620eaf2f71feaa5feb4a203c01c2711cb247d52759e515365c35a20",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-quiz-avanzado-14",
+      "content_sha256": "94ddf6ee32f64941d25264e4cf216e036811b1f9dc255cf84494f0695711f860",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-quiz-avanzado-15",
+      "content_sha256": "1a59b26ea2b37f5e0859a7acfa3f20e2d428d4b6f4944a9aa0b45ee9dd79385b",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-quiz-avanzado-16",
+      "content_sha256": "6a6b6067cb6e38cf22c90494a26eed127ce387a271d4cf468a36eb2580b2e138",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-quiz-avanzado-17",
+      "content_sha256": "b5472d12268cc5e26d49a18e814a4f167864bffc3856c01994d7b5fd58debf25",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-quiz-avanzado-18",
+      "content_sha256": "5e3a3305a81d69b14790e85507b07dad12654b44749dd8f5b70bf2e20c15791c",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-quiz-avanzado-19",
+      "content_sha256": "5ed6515e65972f0449ee2f8400f12f7052bf7c541672b7fb7c611f135419412e",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-quiz-avanzado-20",
+      "content_sha256": "0878caec1513e2cfe89af3ae99b2d112b6d5291e5ed9832a30d6914c8f2c7ece",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-quiz-avanzado-21",
+      "content_sha256": "c14bbf35bbd4bec2b617e98cff10c54839b3e96f42250c9beaf7b736c25d1a0d",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-quiz-avanzado-22",
+      "content_sha256": "76998a9aee1ec623cb6c775b45ab889a0deb6338ed41e9e4abbb7aac58e29301",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-quiz-avanzado-23",
+      "content_sha256": "1bcd593219ca62150ac466ea1152c29d682b0cfd87fc82744fb8d74ef5e39ce7",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-quiz-avanzado-24",
+      "content_sha256": "f44dc8ad9a075f878a56987f86152fe8cd2d7abc7dbbb05b20e3c01290edb1ec",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-construir-avanzado-0",
+      "content_sha256": "0e4ca03341b615d3cf4b398fac18a281996eda8d4a811a8218a068fa47793564",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-construir-avanzado-1",
+      "content_sha256": "c15149bddcb3719a96fef869d0635f15449d2f5459c044039e651f5c4fc669c4",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-construir-avanzado-2",
+      "content_sha256": "748149cbf67b8507d1ed7bd937fad8c35fcbc506c78cfe2b903732765d4adb15",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-construir-avanzado-3",
+      "content_sha256": "9ae6590c8169a23c2b5a774c6f44ebe518370e27c0fbc2594dc5a8f36cc206c2",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-construir-avanzado-4",
+      "content_sha256": "f3890d4010f7fec047e4091e694af5a902a89df29994688d9b9ebb1b5979ff40",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-construir-avanzado-5",
+      "content_sha256": "8eacc2670afc05b10a3066904a5d76aec9632032d9757e79ceb55f9e878ef37e",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-construir-avanzado-6",
+      "content_sha256": "56d3feed7072cd41333b631ae669ed18725bb9249e75ef2c35b05b815a825fa1",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-construir-avanzado-7",
+      "content_sha256": "20aa5a11f54ef42ed434b8c1ef9cfc1253d9172e2ca0da8bd3c99aa4a8c1926a",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-construir-avanzado-8",
+      "content_sha256": "242f65cd3463c52deb707bf59b04f0bd3c46da207abf9defc2b8de4ee425db99",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-construir-avanzado-9",
+      "content_sha256": "70caef1acecd110032b2ff4f03e2a324ed29aea9f4821a2cc9fb21334f855fb3",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-construir-avanzado-10",
+      "content_sha256": "ee70e436384950b1665c0f6624fe0decd8fabb66d5cd4cf33df2f73701f85ddc",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-construir-avanzado-11",
+      "content_sha256": "5d4d91e11540307332d0323cfd5352f0456d46dfb012942a834b3b8290fd8208",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-construir-avanzado-12",
+      "content_sha256": "edeceef657a81b88f3fe2802a03ba53ef4964a754e47461442ba20aaa1f815ae",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-construir-avanzado-13",
+      "content_sha256": "b229882f9e0819111018f56b74816a7637651c1371c443b55bcab40e98cd37c0",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-construir-avanzado-14",
+      "content_sha256": "32fd1020289e353932366ea882798340d7511c6a9187cec47eff1b3518e011c0",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-construir-avanzado-15",
+      "content_sha256": "fdcba9214cc4f72310d5f35075bd78b68ee66a6f9a9cf2d9e64db2164eaccb2b",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-construir-avanzado-16",
+      "content_sha256": "d378a0ce55050b9f910468c95306d6fc9236795f786cee48ec9d278fdbf99cec",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-construir-avanzado-17",
+      "content_sha256": "369489154077e189daabce03a37fc82b0f51393d721c72d41526ba48de2c4c1b",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-construir-avanzado-18",
+      "content_sha256": "46b85e1d8a18337425266818f6d552be86e8ad4c10b905e719d6b8a18c7279bf",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m1-estadistica-y-probabilidad-probabilidad-construir-avanzado-19",
+      "content_sha256": "28d72c5e24a46dd3a3556c664df974a95d2275fbaff1de84eacad58026df2fb3",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-avanzado-0",
+      "content_sha256": "93f7f4cfe25446bbc7213bd137f01a8d5d0e506db79d08f67b3360efcd9446f0",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-avanzado-1",
+      "content_sha256": "91eb591c461f0ee5759c66b57f52a9753042c3046d7740cea21992b909a27b9a",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-avanzado-2",
+      "content_sha256": "a904fd7f633d03bb0aa9dc0887e1a298e182c67d8f5affe40f2435e1ac5c1ffa",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-avanzado-3",
+      "content_sha256": "ba4430a4887e4517b9440a5d3f86a5519d94d07d4ae650c80c35628c0e566016",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-avanzado-4",
+      "content_sha256": "f625e1df61932285f28a143657af1e1207fce6762d2a502a516b7ccbf679ae43",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-avanzado-5",
+      "content_sha256": "96f85500c8f5c21bdff268fd5fc448991e3b48880a8b32618403d2e6c7ab898b",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-avanzado-6",
+      "content_sha256": "021f2dccb0034e5f334505fa93fbff8ba2da50478724629bd9fea3c958b4aee1",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-avanzado-7",
+      "content_sha256": "617b9fc4d2175c5c78f00e388425ee68b002728c8f7c4d9c3de2a8d672df4421",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-avanzado-8",
+      "content_sha256": "2a5badbf06ebbba45b8cf7ae245c7777ac4b9dcbf4c35da5f44c7a12e507ae44",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-avanzado-9",
+      "content_sha256": "0f8d3b741590dce6752fe870b66fdffbab5ea7d633611442a69bea860ede4c12",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-avanzado-10",
+      "content_sha256": "3be0dd43875350324e06582841a26e27b6fa05a5e61a49c4db2dab5feb5c13b2",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-avanzado-11",
+      "content_sha256": "a6747460039283963f081a3bb38d7d9c4a93a10a8c161e7edf8da66a29c93f5f",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-avanzado-12",
+      "content_sha256": "abcf049f04af2a66eeee65bb98384fd26889b5a02a4643940124decd45b99a00",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-avanzado-13",
+      "content_sha256": "82ec6ae8524c5db159132587c4dc0c8671e61970a952fdc5efe3c9935e3a06f5",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-avanzado-14",
+      "content_sha256": "6aab487cbc1df3f62ed160e984d0609dac7e142aaa399e859ea9c45f6bec4f73",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-avanzado-15",
+      "content_sha256": "36d48d78902eaf7a37fca50c3d2b72f06f1911d5b15552d771fabc68b87f55d5",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-avanzado-16",
+      "content_sha256": "3fcccfdbe1e442adb0e40fe0ac898ec9c4a64389f5d2ba87cc166e617d9921fb",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-avanzado-17",
+      "content_sha256": "1cedbaf6b80c2743fe1fb80667571349560f62556560ee3add342b0c177d8064",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-avanzado-18",
+      "content_sha256": "0e5fd7145727e38fd974416b9680c30eea039e4372e021efeafab12c427f7e2a",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-avanzado-19",
+      "content_sha256": "30661bf019a3ef5e9571bc2e1a3c1552ec1327fc65e9f50081157daf51b5bb01",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-avanzado-20",
+      "content_sha256": "f736b1eb1c60531c028ef2e7ca9636d9f2f1a6e83bfd35c09b2d0050058b465b",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-avanzado-21",
+      "content_sha256": "d84c14fc4ca25dc16856422bc741d5265d58d70e920fe4fc105bf2b0b8a5a6a6",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-avanzado-22",
+      "content_sha256": "e8442b8a89141aae69ed4b8ed8373e65253d320ba0de6f0af05733a243d3b3f8",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-avanzado-23",
+      "content_sha256": "9d30cf7dde93ccad61987a7d8ffaa2e0e16330215ecf26722e395250ca6ecce9",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m2-estadistica-y-probabilidad-probabilidad-construir-avanzado-24",
+      "content_sha256": "7d2e26fed82c4e110c8d459f386003015a1cb0f455a91fcf33b6be7dd42a09ef",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-construir-avanzado-0",
+      "content_sha256": "0c045660389e02598761f3f3f97cf9a0f74275edcf1d7311ddeb259d7b867a2d",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-construir-avanzado-1",
+      "content_sha256": "b331ed1327490895ca64d0bc097af02b70a72de019933714f1b20a5d7cabc5dd",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-construir-avanzado-2",
+      "content_sha256": "7c72f098428ef67da5abc3ffcef10f4a9a303306c90c31862f525db4b8c64c21",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-construir-avanzado-3",
+      "content_sha256": "10bb8e423f67392a99d61015320d3b756e31b5188a42b384b4bbe9318e69800c",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-construir-avanzado-4",
+      "content_sha256": "4ad9133b805990db3390a01777c9f87fcd6662a5036818aa9275ba90bac2e649",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-construir-avanzado-5",
+      "content_sha256": "e98844bd6b17416c7f21704d8d3f74ce8c00930d612bf84274e10108deee57a9",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-construir-avanzado-6",
+      "content_sha256": "5c0a26cc7ea6ce83fddf3d323b4f50d63155e0dc99db647e1eb5f7bc2e6bd528",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-construir-avanzado-7",
+      "content_sha256": "bde4786bd54a4412a0bdbf82bc19528fac5f7e51e8842e1fde7908db2d975cd0",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-construir-avanzado-8",
+      "content_sha256": "63844a5621966d9e0b5d0474a085f9bacb2e8695b669861607c672ae22fb6253",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-construir-avanzado-9",
+      "content_sha256": "be66af4df8dd23bbae2c278174f45fe3aeeed0e59752db05f33f99266d66580a",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-construir-avanzado-10",
+      "content_sha256": "bb70a3c09488f65aa468f6d61c6be204f074a46fb880c56a8c2e5bf66fced812",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-construir-avanzado-11",
+      "content_sha256": "9a9679ac1b85141ca27cebdccad946b620a7debcabb62c6234ca25ffe8457894",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-construir-avanzado-12",
+      "content_sha256": "7098feb507a067b8882d290cf373e621a4d6d2d22950f172592da43ee7bf9442",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-construir-avanzado-13",
+      "content_sha256": "1d48dc7934e7b26d2d06ca55ca70586d9244b21362a5777aab32ebcdc4b1f55b",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-construir-avanzado-14",
+      "content_sha256": "b6796df1071e6589388239394355447fc76bc7e537573d22e41ba9166cc1ee09",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-construir-avanzado-15",
+      "content_sha256": "a0841e3fef5966355ca59ad3ae6419a75179758a7cfcbad40dfb3f4ef4a85cc4",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-construir-avanzado-16",
+      "content_sha256": "9be8f4fd932933d5b6ff5957e3fc7b34d8d1a2d2b49500af9280917ef0230cfb",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-construir-avanzado-17",
+      "content_sha256": "dee761fa5430a102d247c6caca8016a2a545942b14ace53becbdeae60c926f4c",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-construir-avanzado-18",
+      "content_sha256": "605afdaf66f6ec3ada794e8e7678f9d49062981e6f016dfedba2fb9b2fa8dfaf",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-construir-avanzado-19",
+      "content_sha256": "5f846b742babf034ebd13e37f22648c9f7cf571839e83a907d2cdf5b05f18d2b",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-construir-avanzado-20",
+      "content_sha256": "7be9507268c33d5da1b25f05da83e414f38222bd454a81bf46c9fa431142f82e",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-construir-avanzado-21",
+      "content_sha256": "ed50d7e00e4f56671a594cece73c794888e6471585f08ed7a62162da38821f42",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-construir-avanzado-22",
+      "content_sha256": "aef12370a7078a1be8c1759aab0317df642e1dde8ece2e603e867eeb1dfc8a85",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-construir-avanzado-23",
+      "content_sha256": "dc934fa6622ffe32409938f1816117155abde3874e111cebf7979b5f656fe503",
+      "objective_ids": [
+        "PB-03"
+      ]
+    },
+    {
+      "id": "math-m3-estadistica-y-probabilidad-probabilidad-construir-avanzado-24",
+      "content_sha256": "59144fc273577407ae4ea2bfeeb768cd8235ccf250cf34a88c607ffe35531b60",
+      "objective_ids": [
+        "PB-03"
+      ]
+    }
+  ],
+  "batch_id": "MATEMATICAS-04-Probabilidad-450"
+}

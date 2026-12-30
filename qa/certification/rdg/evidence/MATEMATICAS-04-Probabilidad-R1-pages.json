@@ -1,0 +1,79 @@
+{
+  "scope": {
+    "area": "matematicas",
+    "topic": "Estadística y probabilidad",
+    "subtopic": "Probabilidad"
+  },
+  "checkout": "0649e7a6059d3e2303346eb47fae34146deeac9a",
+  "native_ci": {
+    "run": 52768634767,
+    "checkout": "0649e7a6059d3e2303346eb47fae34146deeac9a",
+    "status": "SUCCESS",
+    "job": 163327834348,
+    "artifact": 18249795516,
+    "digest": "4e39e9e5bffe634fe1d322519c1ad33e27bd798c56315675295ccc059d82fbc7",
+    "report_sha256": "e805b58c76b28b25d99d4348dd081757aef13480308d71e65e61d7dcb71cbec6"
+  },
+  "native_pages": {
+    "run": 52770293745,
+    "marker": "0649e7a6059d3e2303346eb47fae34146deeac9a",
+    "deploy_job": 163334469110,
+    "build_job": 163333071492,
+    "artifact": 18247819193,
+    "digest": "d82c8bd58e6d889c1ee613bd2fee581528657a9fff7decd02ec1468f6b23b787"
+  },
+  "records": [
+    {
+      "scope": "probability",
+      "engine": "chromium",
+      "profile": "desktop",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "probability",
+      "engine": "chromium",
+      "profile": "mobile",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "probability",
+      "engine": "firefox",
+      "profile": "desktop",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "probability",
+      "engine": "firefox",
+      "profile": "mobile",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    }
+  ],
+  "teacher_status": "PENDING",
+  "empirical_status": "NOT_RUN",
+  "physical_device": false,
+  "screen_reader": false
+}
