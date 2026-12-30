@@ -15,6 +15,22 @@ class Native(unittest.TestCase):
         self.assertEqual(sync.latest_receipt(fetch)['artifact'],a)
         with self.assertRaises(ValueError):sync.latest_receipt(lambda _:b'{"artifacts":[]}')
 
+    def test_discovery_picks_newest_created(self):
+        old=dict(name='stem-implementation-audit',expired=False,created_at='2026-12-30T16:05:56Z',
+                 workflow_run=dict(head_branch='main',id=4))
+        new=dict(name='stem-implementation-audit',expired=False,created_at='2026-12-30T16:15:00Z',
+                 workflow_run=dict(head_branch='main',id=5))
+        r=dict(event='push',status='completed',conclusion='success',path='.github/workflows/academia-play-contracts.yml')
+        def fetch(path):
+            if path.endswith('page=1'):return json.dumps(dict(artifacts=[old,new]))
+            return json.dumps(dict(r,id=int(path.split('/')[-1])))
+        self.assertEqual(sync.latest_receipt(fetch)['artifact'],new)
+        for wrong in ([dict(new,expired=True),old],[old,dict(new,expired=True)]):
+            def one(path):
+                if path.endswith('page=1'):return json.dumps(dict(artifacts=wrong))
+                return json.dumps(dict(r,id=int(path.split('/')[-1])))
+            self.assertEqual(sync.latest_receipt(one)['artifact'],old)
+
     def test_projection(self):
         doc=sync.read(Path(__file__).with_name(Path(sync.INDEX).name))
         before=json.loads(doc.split('const latestReceipt=')[1].split(';\n')[0])

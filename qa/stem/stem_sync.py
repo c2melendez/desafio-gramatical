@@ -103,11 +103,11 @@ def preserve_external(prior,projected,old,new):
             if k!='fingerprint'), 'otro consumidor requiere sincronización completa')
 
 def latest_receipt(fetch):
-    """GitHub lists artifacts newest first. Never downgrade on corrupt input."""
+    """Select the newest eligible artifact by creation time. Never downgrade on corrupt input."""
     page=1
     while True:
         batch=json.loads(fetch(f'artifacts?name=stem-implementation-audit&per_page=100&page={page}'))['artifacts']
-        for a in batch:
+        for a in sorted(batch,key=lambda a:a.get('created_at') or '',reverse=True):
             w=a['workflow_run']
             if a['expired'] or w['head_branch']!='main' or a['name']!='stem-implementation-audit':
                 continue
