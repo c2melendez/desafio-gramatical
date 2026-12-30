@@ -1,0 +1,81 @@
+{
+  "scope": {
+    "area": "matematicas",
+    "topic": "Estadística y probabilidad",
+    "subtopic": "Tablas y gráficas"
+  },
+  "checkout": "98bde531c07e8c442829b3036890a3d7ea9d8ab1",
+  "native_ci": {
+    "run": 52823985663,
+    "checkout": "98bde531c07e8c442829b3036890a3d7ea9d8ab1",
+    "status": "SUCCESS",
+    "job": 163516984689,
+    "artifact": 18271667089,
+    "digest": "af3ff2da8a64926dca2c56b4a6479c8f027c9e6b8b176f8f3cb1700f4d8384a8",
+    "report_sha256": "8dcfde5addcc11a9943ef34a4bddd70506a7a011daf83c59dfe5d21d25a05fbf"
+  },
+  "native_pages": {
+    "run": 52825787387,
+    "checkout": "98bde531c07e8c442829b3036890a3d7ea9d8ab1",
+    "marker": "98bde531c07e8c442829b3036890a3d7ea9d8ab1",
+    "status": "SUCCESS",
+    "build_job": 163522685399,
+    "deploy_job": 163524089838,
+    "artifact": 18272127575,
+    "digest": "55ef45793787df7f483b026b99a2a4b9f9c8ac95a9ee7b1e1eb6e788b16e1fc9"
+  },
+  "records": [
+    {
+      "scope": "tables",
+      "engine": "chromium",
+      "profile": "desktop",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "tables",
+      "engine": "chromium",
+      "profile": "mobile",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "tables",
+      "engine": "firefox",
+      "profile": "desktop",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "tables",
+      "engine": "firefox",
+      "profile": "mobile",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    }
+  ],
+  "teacher_status": "PENDING",
+  "empirical_status": "NOT_RUN",
+  "physical_device": "NOT_RUN",
+  "screen_reader": "NOT_RUN"
+}
