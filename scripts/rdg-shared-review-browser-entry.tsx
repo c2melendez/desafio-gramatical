@@ -18,10 +18,11 @@ import {CORRECTION_REVIEW} from "../src/lib/rdg/correction-candidate";
 import {CONNECTORS_REVIEW} from "../src/lib/rdg/connectors-candidate";
 import {GENETICS_TRANSFER_CANDIDATE} from "../src/lib/rdg/genetics-transfer-candidate";
 import {BIOMOLECULES_REVIEW} from "../src/lib/rdg/biomolecules-candidate";
+import {TABLES_REVIEW} from "../src/lib/rdg/tables-candidate";
 import {DISPERSION_REVIEW} from "../src/lib/rdg/dispersion-candidate";
 import {PROBABILITY_REVIEW} from "../src/lib/rdg/probability-candidate";
 import {AVERAGES_REVIEW} from "../src/lib/rdg/averages-candidate";
-const routes={dispersion:DISPERSION_REVIEW,probability:PROBABILITY_REVIEW,averages:AVERAGES_REVIEW,biomolecules:BIOMOLECULES_REVIEW,geneticsNext:GENETICS_TRANSFER_CANDIDATE,independence:INDEPENDENCE_REVIEW,correction:CORRECTION_REVIEW,connectors:CONNECTORS_REVIEW,proportions:PROPORTIONS_REVIEW,inference:INFERENCE_REVIEW,critical:CRITICAL_REVIEW,genetics:GENETICS_REVIEW,vocabulary:VOCABULARY_REVIEW} as const;
+const routes={tables:TABLES_REVIEW,dispersion:DISPERSION_REVIEW,probability:PROBABILITY_REVIEW,averages:AVERAGES_REVIEW,biomolecules:BIOMOLECULES_REVIEW,geneticsNext:GENETICS_TRANSFER_CANDIDATE,independence:INDEPENDENCE_REVIEW,correction:CORRECTION_REVIEW,connectors:CONNECTORS_REVIEW,proportions:PROPORTIONS_REVIEW,inference:INFERENCE_REVIEW,critical:CRITICAL_REVIEW,genetics:GENETICS_REVIEW,vocabulary:VOCABULARY_REVIEW} as const;
 const q=new URLSearchParams(location.search),scope=q.get("route")??"";
 const app=createRoot(document.getElementById("app")!);
 

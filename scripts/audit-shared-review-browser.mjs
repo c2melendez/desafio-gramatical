@@ -31,7 +31,7 @@ const bmItems=JSON.parse(execFileSync('bun',['-e',`
  import {reviewBM} from './qa/certification/rdg/bm-review.mjs';
  process.stdout.write(JSON.stringify(reviewBM()));
 `],{encoding:'utf8',maxBuffer:8*1024*1024}));
-const priceRecords=[],averageRecords=[],pbRecords=[],ddRecords=[];
+const priceRecords=[],averageRecords=[],pbRecords=[],ddRecords=[],tgRecords=[];
 const records=[],gameRecords=[],cardRecords=[],pairRecords=[],successorRecords=[];
 const checkout=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 const {pairs,ideaTriples}=JSON.parse(execFileSync('bun',['-e',`
@@ -300,6 +300,7 @@ const specs=[
 ];
 const genetics=specs.find(s=>s.scope==='genetics');
 assert.equal(genetics.transfer.length,8);
+specs.push({scope:'tables',title:'Tablas y gráficas',prefix:'TG',guided:['19','-3','-1'],transfer:['40','-3','-3']});
 specs.push({scope:'dispersion',title:'Dispersión de datos',prefix:'DD',guided:['9','6','2'],transfer:['11','8','2']});
 specs.push({scope:'probability',title:'Probabilidad',prefix:'PB',guided:['3/8','7/12','3/10'],transfer:['2/5','3/5','2/7']});
 specs.push({"scope": "averages", "title": "Promedios", "prefix": "AV", "guided": ["4", "8", "10"], "transfer": ["5", "11", "12"]});
@@ -376,7 +377,14 @@ try{
   for(const q of rows)assert.throws(()=>inspectDispersion({...q,answerIndex:(q.answerIndex+1)%4}),assert.AssertionError);
   process.stdout.write(JSON.stringify(rows));
  `],{encoding:'utf8',maxBuffer:8*1024*1024})).map(model=>({id:model.id,candidate_hash:sha(JSON.stringify(model)),model}));
- const mathRows=prices.concat(averages,probability,dispersion);
+ const tables=JSON.parse(execFileSync(process.execPath,['--import','./scripts/ts-resolve.mjs','--input-type=module','-e',`
+  import {tablesGames,inspectTables} from './qa/certification/rdg/tables-games.mjs';
+  import assert from 'node:assert/strict';
+  const rows=tablesGames();
+  for(const q of rows)assert.throws(()=>inspectTables({...q,answerIndex:(q.answerIndex+1)%4}),assert.AssertionError);
+  process.stdout.write(JSON.stringify(rows));
+ `],{encoding:'utf8',maxBuffer:8*1024*1024})).map(model=>({id:model.id,candidate_hash:sha(JSON.stringify(model)),model}));
+ const mathRows=prices.concat(averages,probability,dispersion,tables);
  const gameModels=JSON.stringify(cardModels);
  assert.equal(spawnSync('bun',['build',entry,'--target=browser','--outfile='+bundle],{stdio:'inherit'}).status,0);
  writeFileSync(bundle,'globalThis.ADM_PROPORTIONS_GAME_MODELS='+gameModels+';\n'+readFileSync(bundle,'utf8'));
@@ -799,7 +807,7 @@ try{
       assert.deepEqual(observed,group.map(r=>r.id));
       for(const {model,...row} of group){
        assert.equal(sha(JSON.stringify(model)),row.candidate_hash);
-       (start<prices.length?priceRecords:start<prices.length+averages.length?averageRecords:start<prices.length+averages.length+probability.length?pbRecords:ddRecords).push({...row,profile,engine,paths:2,mode:model.mode,level:model.level,new_pass:0});
+       (start<prices.length?priceRecords:start<prices.length+averages.length?averageRecords:start<prices.length+averages.length+probability.length?pbRecords:start<mathRows.length-tables.length?ddRecords:tgRecords).push({...row,profile,engine,paths:2,mode:model.mode,level:model.level,new_pass:0});
       }
      }
     }
@@ -813,6 +821,9 @@ try{
  assert.equal(ddRecords.length,900);
  for(const r of dispersion)assert.deepEqual(ddRecords.filter(x=>x.id===r.id).map(x=>x.profile).sort(),['desktop','mobile']);
  writeFileSync(join(out,'dispersion-450.json'),JSON.stringify({checkout,records:ddRecords,new_pass:0}));
+ assert.equal(tgRecords.length,900);
+ for(const r of tables)assert.deepEqual(tgRecords.filter(x=>x.id===r.id).map(x=>x.profile).sort(),['desktop','mobile']);
+ writeFileSync(join(out,'tables-450.json'),JSON.stringify({checkout,records:tgRecords,new_pass:0}));
  assert.equal(pbRecords.length,900);
  for(const r of probability)assert.deepEqual(pbRecords.filter(x=>x.id===r.id).map(x=>x.profile).sort(),['desktop','mobile']);
  writeFileSync(join(out,'probabilidad-450.json'),JSON.stringify({checkout,records:pbRecords,new_pass:0}));
@@ -925,7 +936,7 @@ try{
  console.log('ADM_VOCABULARY_BASES '+JSON.stringify({checkout,ids:7,paths:56,new_pass:0}));
  console.log('ADM_READING_SUCCESSORS '+JSON.stringify({checkout,ids:51,paths:408,new_pass:0}));
  console.log('ADM_IP03_M2_BROWSER '+JSON.stringify({checkout,ids:55,paths:440,new_pass:0}));
- const paths=['src/lib/rdg/dispersion-candidate.ts','src/lib/dispersion.ts','qa/certification/rdg/plans/MATEMATICAS-04-Dispersion.json',
+ const paths=['src/lib/rdg/tables-candidate.ts','src/lib/tables.ts','qa/certification/rdg/plans/MATEMATICAS-04-Tables.json','qa/certification/rdg/tables-games.mjs','src/lib/rdg/dispersion-candidate.ts','src/lib/dispersion.ts','qa/certification/rdg/plans/MATEMATICAS-04-Dispersion.json',
  'qa/certification/rdg/dispersion-games.mjs','qa/certification/rdg/vocabulary-r252.mjs','qa/certification/rdg/vocabulary-r252-review.mjs','qa/certification/rdg/main-idea-r244.mjs','src/lib/main-idea-r244.ts','src/lib/main-idea-r188-causal.ts','src/lib/main-idea-r214-reconstruction.ts','src/components/games/ReadingGames.tsx',priceSource,dossierPath,contractPath,...Object.keys(contract.dependency_hashes),
  'qa/certification/rdg/main-idea-r243-remaining.mjs','qa/certification/rdg/main-idea-r243-impact.mjs','src/lib/vocabulary-source-check.ts',
  'qa/certification/rdg/selections/ESPANOL-01-Idea-principal-R205-quiz.json','qa/certification/rdg/selections/ESPANOL-01-Idea-principal-R243-quiz.json',

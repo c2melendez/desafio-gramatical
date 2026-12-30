@@ -1,0 +1,845 @@
+{
+  "schema_version": "7.8",
+  "block_id": "MATEMATICAS-04",
+  "architecture_sha256": "eb1aa817e7ea491d7014f9666947315b84111c14d3843170977cd052eb37912e",
+  "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+  "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+  "route_scope": {
+    "area": "matematicas",
+    "topic": "Estadística y probabilidad",
+    "subtopic": "Tablas y gráficas"
+  },
+  "route_specs": [
+    {
+      "scope": {
+        "area": "matematicas",
+        "topic": "Estadística y probabilidad",
+        "subtopic": "Tablas y gráficas"
+      },
+      "sources": [
+        {
+          "source_id": "PHUMA-UNAH-2026",
+          "sha256": "cd248afe2a90605b1037f3b2fa6d32f070a6a457a6c4830d24b6c6784eaeabf0",
+          "pages": [
+            7,
+            55,
+            56,
+            59
+          ],
+          "finding": "La guía incluye interpretar tablas, gráficas y figuras. Los ejercicios 29, 30 y 44 ilustran lectura gráfica y tabular. El saldo con signo y el ajuste son extensiones didácticas propias."
+        }
+      ],
+      "didactic_evidence": [
+        {
+          "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+          "accessed_at": "2026-12-03",
+          "finding": "Reutiliza decisión registrada para ejemplos resueltos y representaciones; no nueva investigación.",
+          "limitations": "No se leyó PDF completo ni se validó la interfaz con estudiantes."
+        }
+      ],
+      "objectives": [
+        {
+          "id": "TG-01",
+          "statement": "Interpretar registros de una tabla y de una gráfica. Leer filas y barras",
+          "operation": "Lee el encabezado y la unidad. En una tabla, cruza la fila y la columna. En una gráfica, lee la altura de cada barra según la escala. Suma solo las categorías pedidas.",
+          "depth": "Leer filas y barras",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        },
+        {
+          "id": "TG-02",
+          "statement": "Interpretar registros de una tabla y de una gráfica. Conservar el orden de la resta",
+          "operation": "Agrupa las barras o los turnos de cada registro antes de restar. Un saldo negativo indica que el primer total es menor.",
+          "depth": "Conservar el orden de la resta",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        },
+        {
+          "id": "TG-03",
+          "statement": "Interpretar registros de una tabla y de una gráfica. Corregir el registro antes de comparar",
+          "operation": "Asocia cada cambio a su categoría. Actualiza solo las celdas afectadas y vuelve a calcular los totales en el orden pedido.",
+          "depth": "Corregir el registro antes de comparar",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        }
+      ],
+      "foundations": [
+        "Lee el encabezado y la unidad. En una tabla, cruza la fila y la columna. En una gráfica, lee la altura de cada barra según la escala. Suma solo las categorías pedidas.",
+        "Agrupa las barras o los turnos de cada registro antes de restar. Un saldo negativo indica que el primer total es menor.",
+        "Asocia cada cambio a su categoría. Actualiza solo las celdas afectadas y vuelve a calcular los totales en el orden pedido."
+      ],
+      "bridges": [
+        "Tres barras de 2, 3 y 4 divisiones, a 5 personas por división, representan 10, 15 y 20 personas. Juntas suman 45.",
+        "Tabla de envíos por turno. A (8, 4) y B (5, 9). A suma 12 y B suma 14. El saldo A menos B es −2.",
+        "Si A suma 18 y B suma 15, retirar 2 de A y agregar 3 a B deja 16 frente a 18. El nuevo saldo es −2."
+      ],
+      "common_errors": [
+        "Solo contaste el turno de la mañana.",
+        "Sumaste las mañanas de dos rutas.",
+        "Incluiste también los dos turnos de B.",
+        "Invertiste la comparación y perdiste el signo.",
+        "Sumaste las tres barras en vez de comparar.",
+        "Falta descontar las ventas del miércoles.",
+        "Usaste las alturas iniciales sin corregir.",
+        "Olvidaste añadir cuatro pedidos al miércoles.",
+        "Cambiaste el orden de la resta final."
+      ],
+      "activities": [
+        {
+          "id": "TG-A1",
+          "objective_ids": [
+            "TG-01"
+          ],
+          "function": "Aprendizaje guiado con recuperación",
+          "interaction": "Elegir un resultado y comprobar qué mide en las unidades indicadas.",
+          "representation": "Tabla de dos columnas o alturas de barras en unidades explícitas. Leer filas y barras",
+          "prompt": "Tabla de pasajeros por turno (mañana, tarde). Ruta A (12, 7). Ruta B (9, 6). ¿Cuántos viajaron en la ruta A?",
+          "expected_reasoning": "Busca la fila A. Los dos turnos de esa ruta suman 12 + 7 = 19 pasajeros.",
+          "feedback": "Solo contaste el turno de la mañana. Sumaste las mañanas de dos rutas. Incluiste también los dos turnos de B.",
+          "help": "Conserva la ruta y cambia de turno.",
+          "acceptance": "Reconstruir la opción válida desde la evidencia visible y verificar las causas de descarte por separado."
+        },
+        {
+          "id": "TG-A2",
+          "objective_ids": [
+            "TG-02"
+          ],
+          "function": "Aprendizaje guiado con recuperación",
+          "interaction": "Elegir un resultado y comprobar qué mide en las unidades indicadas.",
+          "representation": "Tabla de dos columnas o alturas de barras en unidades explícitas. Conservar el orden de la resta",
+          "prompt": "Las barras de ventas de lunes a miércoles indican 6, 8 y 17 libros. ¿Cuál es el saldo de los dos primeros días menos el tercero?",
+          "expected_reasoning": "El lunes y martes suman 6 + 8 = 14 libros. Al restar 17 se obtiene −3. El signo indica que faltan tres para igualar al miércoles.",
+          "feedback": "Invertiste la comparación y perdiste el signo. Sumaste las tres barras en vez de comparar. Falta descontar las ventas del miércoles.",
+          "help": "Compara primero el subtotal con el valor de referencia.",
+          "acceptance": "Reconstruir la opción válida desde la evidencia visible y verificar las causas de descarte por separado."
+        },
+        {
+          "id": "TG-A3",
+          "objective_ids": [
+            "TG-03"
+          ],
+          "function": "Aprendizaje guiado con recuperación",
+          "interaction": "Elegir un resultado y comprobar qué mide en las unidades indicadas.",
+          "representation": "Tabla de dos columnas o alturas de barras en unidades explícitas. Corregir el registro antes de comparar",
+          "prompt": "Un gráfico muestra 9, 5 y 12 pedidos de lunes a miércoles. Se quitan 2 del lunes y se agregan 3 al martes y 4 al miércoles. ¿Qué saldo queda al restar el miércoles del total de los dos primeros días?",
+          "expected_reasoning": "Las cantidades corregidas son 7, 8 y 16. Al comparar, 7 + 8 − 16 = −1 pedido. El incremento de la referencia reduce el saldo.",
+          "feedback": "Usaste las alturas iniciales sin corregir. Olvidaste añadir cuatro pedidos al miércoles. Cambiaste el orden de la resta final.",
+          "help": "Escribe una fila nueva con cada corrección antes de calcular el saldo.",
+          "acceptance": "Reconstruir la opción válida desde la evidencia visible y verificar las causas de descarte por separado."
+        }
+      ],
+      "worked_examples": [
+        "Tres barras de 2, 3 y 4 divisiones, a 5 personas por división, representan 10, 15 y 20 personas. Juntas suman 45.",
+        "Tabla de envíos por turno. A (8, 4) y B (5, 9). A suma 12 y B suma 14. El saldo A menos B es −2.",
+        "Si A suma 18 y B suma 15, retirar 2 de A y agregar 3 a B deja 16 frente a 18. El nuevo saldo es −2."
+      ],
+      "transfer_tasks": [
+        {
+          "prompt": "En una gráfica de entradas, cada división equivale a 4 visitantes. Las barras de tres salas alcanzan 2, 5 y 3 divisiones. ¿Cuántos visitantes hay en total?",
+          "solution": "40 en las unidades indicadas.",
+          "oracle": "Las alturas representan 8, 20 y 12 visitantes. Juntas dan 40.",
+          "objective_ids": [
+            "TG-01"
+          ]
+        },
+        {
+          "prompt": "Tabla de cajas (pequeñas, grandes). Bodega norte (7, 11). Bodega sur (12, 9). ¿Qué saldo resulta del total norte menos el total sur?",
+          "solution": "-3 en las unidades indicadas.",
+          "oracle": "Norte reúne 18 cajas y sur reúne 21. El saldo norte menos sur es 18 − 21 = −3 cajas.",
+          "objective_ids": [
+            "TG-02"
+          ]
+        },
+        {
+          "prompt": "Tabla de viajes (mañana, tarde). Línea A (15, 6). Línea B (8, 10). Se descuentan 2 viajes de la tarde de A y se añaden 4 a la mañana de B. ¿Cuánto da A menos B tras la revisión?",
+          "solution": "-3 en las unidades indicadas.",
+          "oracle": "A pasa de 21 a 19 viajes y B de 18 a 22. Al restar 19 − 22, el saldo es −3 viajes.",
+          "objective_ids": [
+            "TG-03"
+          ]
+        }
+      ],
+      "games": [
+        {
+          "mode": "clasificar",
+          "level": "principiante",
+          "objective_ids": [
+            "TG-01"
+          ],
+          "operation": "Evaluar tres afirmaciones. Lee el encabezado y la unidad. En una tabla, cruza la fila y la columna. En una gráfica, lee la altura de cada barra según la escala. Suma solo las categorías pedidas."
+        },
+        {
+          "mode": "quiz",
+          "level": "principiante",
+          "objective_ids": [
+            "TG-01"
+          ],
+          "operation": "Elegir la respuesta y verificar la medida. Lee el encabezado y la unidad. En una tabla, cruza la fila y la columna. En una gráfica, lee la altura de cada barra según la escala. Suma solo las categorías pedidas."
+        },
+        {
+          "mode": "construir",
+          "level": "principiante",
+          "objective_ids": [
+            "TG-01"
+          ],
+          "operation": "Calcular el paso intermedio y completar la medida. Lee el encabezado y la unidad. En una tabla, cruza la fila y la columna. En una gráfica, lee la altura de cada barra según la escala. Suma solo las categorías pedidas."
+        },
+        {
+          "mode": "clasificar",
+          "level": "intermedio",
+          "objective_ids": [
+            "TG-02"
+          ],
+          "operation": "Evaluar tres afirmaciones. Agrupa las barras o los turnos de cada registro antes de restar. Un saldo negativo indica que el primer total es menor."
+        },
+        {
+          "mode": "quiz",
+          "level": "intermedio",
+          "objective_ids": [
+            "TG-02"
+          ],
+          "operation": "Elegir la respuesta y verificar la medida. Agrupa las barras o los turnos de cada registro antes de restar. Un saldo negativo indica que el primer total es menor."
+        },
+        {
+          "mode": "construir",
+          "level": "intermedio",
+          "objective_ids": [
+            "TG-02"
+          ],
+          "operation": "Calcular el paso intermedio y completar la medida. Agrupa las barras o los turnos de cada registro antes de restar. Un saldo negativo indica que el primer total es menor."
+        },
+        {
+          "mode": "clasificar",
+          "level": "avanzado",
+          "objective_ids": [
+            "TG-03"
+          ],
+          "operation": "Evaluar tres afirmaciones. Asocia cada cambio a su categoría. Actualiza solo las celdas afectadas y vuelve a calcular los totales en el orden pedido."
+        },
+        {
+          "mode": "quiz",
+          "level": "avanzado",
+          "objective_ids": [
+            "TG-03"
+          ],
+          "operation": "Elegir la respuesta y verificar la medida. Asocia cada cambio a su categoría. Actualiza solo las celdas afectadas y vuelve a calcular los totales en el orden pedido."
+        },
+        {
+          "mode": "construir",
+          "level": "avanzado",
+          "objective_ids": [
+            "TG-03"
+          ],
+          "operation": "Calcular el paso intermedio y completar la medida. Asocia cada cambio a su categoría. Actualiza solo las celdas afectadas y vuelve a calcular los totales en el orden pedido."
+        }
+      ],
+      "acceptance": [
+        "Diseño candidato para revisión; comprobar en P1 teclado, móvil, feedback causal, apoyo voluntario, transferencia sin pistas y regreso con avance persistente.",
+        "La forma específica y la correspondencia por ID en Estudio y Simulacro siguen en REVIEW. C09 requiere comparar los bancos observables y las plazas exclusivas."
+      ],
+      "external_research": {
+        "status": "LIMITADA",
+        "searches": [
+          {
+            "query": "https://www.mathsisfun.com/data/bar-graphs.html",
+            "date": "2026-12-30",
+            "channel": "Lectura web parcial directa",
+            "results_reviewed": 1,
+            "finding": "Las categorías de una tabla se representan por barras. Cada altura se interpreta según la escala y la unidad."
+          }
+        ],
+        "resources": [
+          {
+            "id": "tg-base",
+            "url": "https://www.mathsisfun.com/data/bar-graphs.html",
+            "title": "Bar Graphs",
+            "producer": "Math is Fun",
+            "lineage": "math-is-fun",
+            "kind": "APUNTES",
+            "scope": "DISCIPLINAR",
+            "access": "PARCIAL",
+            "locator": "Tabla de preferencias y su representación por barras",
+            "finding": "Las categorías de una tabla se representan por barras. Cada altura se interpreta según la escala y la unidad.",
+            "quality": "Referencia escolar de acceso público para contrastar el razonamiento.",
+            "limitations": "Consulta parcial. No establece cupos, nivel oficial ni aprobación de PHUMA.",
+            "decision": "REFUERZA"
+          }
+        ],
+        "coverage_note": "Guía UNAH y contraste conceptual externo. Sin equiparar demanda exacta ni dificultad empírica.",
+        "stop_reason": "Se conservan tres operaciones distintas y verificables con datos completos. No se atribuye calibración empírica.",
+        "limitations": "No hay inferencia sobre frecuencia, equivalencia de niveles ni eficacia. La fuente secundaria se usa solo para corroborar fundamentos.",
+        "profiles": [
+          {
+            "level": "principiante",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "tg-base"
+            ],
+            "operation": "Interpretar registros de una tabla y de una gráfica. Leer filas y barras",
+            "reasoning_steps": "Lee el encabezado y la unidad. En una tabla, cruza la fila y la columna. En una gráfica, lee la altura de cada barra según la escala. Suma solo las categorías pedidas.",
+            "prerequisites": "Leer categorías y unidades y operar números enteros.",
+            "representations": "Tabla de dos columnas o alturas de barras en unidades explícitas. Leer filas y barras",
+            "reading_load": "Breve; mayor cuando hay dos observaciones y se debe acotar la conclusión.",
+            "distractors": "Solo contaste el turno de la mañana. Sumaste las mañanas de dos rutas. Incluiste también los dos turnos de B.",
+            "format": "Cuatro alternativas y una clave en la prueba de un contexto breve. Juegos conservan sus mecánicas.",
+            "autonomy": "Ayuda voluntaria al practicar y retirada completa antes de transferir.",
+            "time_basis": "Cualitativo sin medida.",
+            "phuma_relation": "COMPARABLE",
+            "original_example": "Tres barras de 2, 3 y 4 divisiones, a 5 personas por división, representan 10, 15 y 20 personas. Juntas suman 45.",
+            "decision": "Identificar la unidad antes de operar y comprobar la dirección de la comparación."
+          },
+          {
+            "level": "intermedio",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "tg-base"
+            ],
+            "operation": "Interpretar registros de una tabla y de una gráfica. Conservar el orden de la resta",
+            "reasoning_steps": "Agrupa las barras o los turnos de cada registro antes de restar. Un saldo negativo indica que el primer total es menor.",
+            "prerequisites": "Leer categorías y unidades y operar números enteros.",
+            "representations": "Tabla de dos columnas o alturas de barras en unidades explícitas. Conservar el orden de la resta",
+            "reading_load": "Breve; mayor cuando hay dos observaciones y se debe acotar la conclusión.",
+            "distractors": "Invertiste la comparación y perdiste el signo. Sumaste las tres barras en vez de comparar. Falta descontar las ventas del miércoles.",
+            "format": "Cuatro alternativas y una clave en la prueba de un contexto breve. Juegos conservan sus mecánicas.",
+            "autonomy": "Ayuda voluntaria al practicar y retirada completa antes de transferir.",
+            "time_basis": "Cualitativo sin medida.",
+            "phuma_relation": "PREPARATORIO",
+            "original_example": "Tabla de envíos por turno. A (8, 4) y B (5, 9). A suma 12 y B suma 14. El saldo A menos B es −2.",
+            "decision": "Identificar la unidad antes de operar y comprobar la dirección de la comparación."
+          },
+          {
+            "level": "avanzado",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "tg-base"
+            ],
+            "operation": "Interpretar registros de una tabla y de una gráfica. Corregir el registro antes de comparar",
+            "reasoning_steps": "Asocia cada cambio a su categoría. Actualiza solo las celdas afectadas y vuelve a calcular los totales en el orden pedido.",
+            "prerequisites": "Leer categorías y unidades y operar números enteros.",
+            "representations": "Tabla de dos columnas o alturas de barras en unidades explícitas. Corregir el registro antes de comparar",
+            "reading_load": "Breve; mayor cuando hay dos observaciones y se debe acotar la conclusión.",
+            "distractors": "Usaste las alturas iniciales sin corregir. Olvidaste añadir cuatro pedidos al miércoles. Cambiaste el orden de la resta final.",
+            "format": "Cuatro alternativas y una clave en la prueba de un contexto breve. Juegos conservan sus mecánicas.",
+            "autonomy": "Ayuda voluntaria al practicar y retirada completa antes de transferir.",
+            "time_basis": "Cualitativo sin medida.",
+            "phuma_relation": "PREPARATORIO",
+            "original_example": "Si A suma 18 y B suma 15, retirar 2 de A y agregar 3 a B deja 16 frente a 18. El nuevo saldo es −2.",
+            "decision": "Identificar la unidad antes de operar y comprobar la dirección de la comparación."
+          }
+        ],
+        "decisions": [
+          {
+            "objective_ids": [
+              "TG-01"
+            ],
+            "resource_ids": [
+              "tg-base"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Lee el encabezado y la unidad. En una tabla, cruza la fila y la columna. En una gráfica, lee la altura de cada barra según la escala. Suma solo las categorías pedidas. Verificar correspondencia entre encabezados y barras."
+          },
+          {
+            "objective_ids": [
+              "TG-02"
+            ],
+            "resource_ids": [
+              "tg-base"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Agrupa las barras o los turnos de cada registro antes de restar. Un saldo negativo indica que el primer total es menor. Verificar correspondencia entre encabezados y barras."
+          },
+          {
+            "objective_ids": [
+              "TG-03"
+            ],
+            "resource_ids": [
+              "tg-base"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Asocia cada cambio a su categoría. Actualiza solo las celdas afectadas y vuelve a calcular los totales en el orden pedido. Verificar correspondencia entre encabezados y barras."
+          }
+        ]
+      },
+      "uni_review": {
+        "policy": "REPASO-UNI-1.0",
+        "source": {
+          "repository": "c2melendez/Academia_Play",
+          "path": "sistema-maestro/PROMPT_MAESTRO.md",
+          "blob": "af0da7c8785b991053ddbd81dc1025bc33d7107b"
+        },
+        "research": [
+          {
+            "id": "wwc-2007",
+            "status": "CONSULTED",
+            "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+            "date": "2026-12-03",
+            "study_type": "Guía práctica WWC; página de recomendaciones consultada.",
+            "population": "K–12 y postsecundaria; tamaños individuales no verificados.",
+            "context": "Ciencias y otras áreas de alto contenido.",
+            "findings": "Evidencia moderada para ejemplos alternados y gráficos con explicaciones; mínima para preguntas previas; fuerte para recuperación y preguntas explicativas.",
+            "contradictions": "No se verificaron estudios individuales ni contradicciones; recomendaciones de fuerza distinta.",
+            "confidence": "Moderada para decisión general, no eficacia ADM.",
+            "topic": "Ejemplos y representaciones.",
+            "decision": "Reutilizar la evidencia consultada el 2026-12-03 para ejemplos, representaciones y retirada de ayudas; no inferir eficacia de Operaciones.",
+            "limitations": "No se leyó PDF completo ni se validó la interfaz con estudiantes."
+          }
+        ],
+        "profiles": [
+          {
+            "id": "TG-01-familia",
+            "objective_ids": [
+              "TG-01"
+            ],
+            "observable": "Interpretar registros de una tabla y de una gráfica. Leer filas y barras",
+            "depth": "Lee el encabezado y la unidad. En una tabla, cruza la fila y la columna. En una gráfica, lee la altura de cada barra según la escala. Suma solo las categorías pedidas.",
+            "diagnosis": "Dejar responder primero y usar la opción elegida como señal del fundamento que conviene recuperar.",
+            "recovery": "Lee el encabezado y la unidad. En una tabla, cruza la fila y la columna. En una gráfica, lee la altura de cada barra según la escala. Suma solo las categorías pedidas.",
+            "return_path": "Permitir volver a la síntesis o al fundamento sin borrar la posición.",
+            "clarity": "Identificar con palabras los registros y sus roles; ninguna marca visual decide por sí sola.",
+            "feedback": "Solo contaste el turno de la mañana. Sumaste las mañanas de dos rutas. Incluiste también los dos turnos de B.",
+            "worked_example": "Tres barras de 2, 3 y 4 divisiones, a 5 personas por división, representan 10, 15 y 20 personas. Juntas suman 45.",
+            "fading": "Mostrar fundamento y ayudas optativas en práctica; retirar matriz, pista y reintento para la transferencia.",
+            "independent_oracle": "Las alturas representan 8, 20 y 12 visitantes. Juntas dan 40.",
+            "transfer": "TG-T1",
+            "review": "Conserva la ruta y cambia de turno.",
+            "progress": "Conservar únicamente posición por revisión; comprobar que la carga no restaura la respuesta.",
+            "hypothesis": "Reconstruir los valores antes de operar ayuda a distinguir una altura de una cantidad y a conservar el signo del saldo.",
+            "indicator": "Resolver el nuevo escenario sin ayudas y justificar las unidades.",
+            "representation": "Tabla de dos columnas o alturas de barras en unidades explícitas. Leer filas y barras",
+            "representation_limit": "La relación completa debe quedar en texto para que la decisión no dependa del tamaño de pantalla.",
+            "sequence_rationale": "Comparar evidencia, modelar la justificación, practicar y probar en otro contexto sin apoyos.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Leer etiquetas y operar cantidades en la misma unidad.",
+                "depth": "Reconocimiento",
+                "provenance": "TG-A1",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "fundamento",
+                "type": "FUNDAMENTO",
+                "description": "Lee el encabezado y la unidad. En una tabla, cruza la fila y la columna. En una gráfica, lee la altura de cada barra según la escala. Suma solo las categorías pedidas.",
+                "depth": "Comprensión",
+                "provenance": "TG-A1"
+              },
+              {
+                "id": "puente",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Tres barras de 2, 3 y 4 divisiones, a 5 personas por división, representan 10, 15 y 20 personas. Juntas suman 45.",
+                "depth": "Contraste",
+                "provenance": "TG-A1"
+              },
+              {
+                "id": "competencia",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Tabla de pasajeros por turno (mañana, tarde). Ruta A (12, 7). Ruta B (9, 6). ¿Cuántos viajaron en la ruta A?",
+                "depth": "Aplicación",
+                "provenance": "TG-A1"
+              },
+              {
+                "id": "transferencia",
+                "type": "TRANSFERENCIA",
+                "description": "En una gráfica de entradas, cada división equivale a 4 visitantes. Las barras de tres salas alcanzan 2, 5 y 3 divisiones. ¿Cuántos visitantes hay en total?",
+                "depth": "Transferencia",
+                "provenance": "TG-A1"
+              }
+            ],
+            "links": [
+              {
+                "to": "fundamento",
+                "reason": "Distinguir lo que está registrado antes de aplicar la relación.",
+                "provenance": "TG-A1",
+                "from": "pre"
+              },
+              {
+                "to": "puente",
+                "reason": "Ver el mismo principio en un contexto distinto.",
+                "provenance": "TG-A1",
+                "from": "fundamento"
+              },
+              {
+                "to": "competencia",
+                "reason": "Usar la operación con retroalimentación guiada.",
+                "provenance": "TG-A1",
+                "from": "puente"
+              },
+              {
+                "to": "transferencia",
+                "reason": "Resolver sin organizador ni indicación de pasos.",
+                "provenance": "TG-A1",
+                "from": "competencia"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "texto",
+                "simulation": false,
+                "design": "Dos bloques de texto con evidencia y decisión; ejemplo opcional y feedback tras comprobar.",
+                "learning": "Leer filas y barras y justificar la lectura de las categorías.",
+                "cognitive_load": "Presenta una relación por bloque y no acumula etiquetas decorativas.",
+                "evidence": "Usa la práctica con recuperación y el contraste de representaciones del patrón de las rutas compartidas.",
+                "accessibility": "Texto lineal y botones nativos.",
+                "cost": "Reutiliza SharedReview y su feedback.",
+                "verifiability": "Se puede leer de principio a fin y recuperar cada respuesta desde el estímulo."
+              },
+              {
+                "id": "matriz",
+                "simulation": false,
+                "design": "Dos pasos de texto opcionales, primero el criterio y luego un ejemplo resuelto. Se retiran en transferencia.",
+                "learning": "Leer filas y barras y justificar la lectura de las categorías.",
+                "cognitive_load": "La matriz se abre durante la práctica y desaparece en transferencia.",
+                "evidence": "Retoma el organizador de Genética y los contrastes de Célula; su efecto aquí queda por comprobar.",
+                "accessibility": "Filas identificadas por encabezado y contenido equivalente en texto.",
+                "cost": "Reutiliza Bridge y la matriz del motor compartido.",
+                "verifiability": "Comparar el significado desde la matriz, su versión textual y el oráculo."
+              },
+              {
+                "id": "tarjetas",
+                "simulation": false,
+                "design": "Escoger primero la tarjeta que contiene la evidencia y después la conclusión que permite.",
+                "learning": "Leer filas y barras y justificar la lectura de las categorías.",
+                "cognitive_load": "Añade un paso a cada práctica y admite volver a la evidencia.",
+                "evidence": "Alternativa de diseño para evaluar si la matriz no permite distinguir los hechos.",
+                "accessibility": "Botones con nombre y orden estable, sin arrastrar tarjetas.",
+                "cost": "Exige adaptar interacción adicional al flujo actual.",
+                "verifiability": "Controlar evidencia correcta con conclusión incompatible y a la inversa."
+              }
+            ],
+            "selected": "matriz",
+            "selection_reason": "Reutiliza el organizador de Célula y Genética para distinguir observaciones con un equivalente textual y sin añadir pasos al caso autónomo.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Activar controles nativos con Tab y Enter y verificar foco tras comprobar o volver.",
+              "screen_reader": "Etiquetar filas y estados; verificar lectura lineal antes de apoyar decisiones en la matriz.",
+              "mobile": "Mantener la evidencia en una columna legible sin desplazamiento horizontal.",
+              "low_bandwidth": "Sin medios remotos ni dependencias adicionales; entregar el texto completo."
+            }
+          },
+          {
+            "id": "TG-02-familia",
+            "objective_ids": [
+              "TG-02"
+            ],
+            "observable": "Interpretar registros de una tabla y de una gráfica. Conservar el orden de la resta",
+            "depth": "Agrupa las barras o los turnos de cada registro antes de restar. Un saldo negativo indica que el primer total es menor.",
+            "diagnosis": "Dejar responder primero y usar la opción elegida como señal del fundamento que conviene recuperar.",
+            "recovery": "Agrupa las barras o los turnos de cada registro antes de restar. Un saldo negativo indica que el primer total es menor.",
+            "return_path": "Permitir volver a la síntesis o al fundamento sin borrar la posición.",
+            "clarity": "Identificar con palabras los registros y sus roles; ninguna marca visual decide por sí sola.",
+            "feedback": "Invertiste la comparación y perdiste el signo. Sumaste las tres barras en vez de comparar. Falta descontar las ventas del miércoles.",
+            "worked_example": "Tabla de envíos por turno. A (8, 4) y B (5, 9). A suma 12 y B suma 14. El saldo A menos B es −2.",
+            "fading": "Mostrar fundamento y ayudas optativas en práctica; retirar matriz, pista y reintento para la transferencia.",
+            "independent_oracle": "Norte reúne 18 cajas y sur reúne 21. El saldo norte menos sur es 18 − 21 = −3 cajas.",
+            "transfer": "TG-T2",
+            "review": "Compara primero el subtotal con el valor de referencia.",
+            "progress": "Conservar únicamente posición por revisión; comprobar que la carga no restaura la respuesta.",
+            "hypothesis": "Reconstruir los valores antes de operar ayuda a distinguir una altura de una cantidad y a conservar el signo del saldo.",
+            "indicator": "Resolver el nuevo escenario sin ayudas y justificar las unidades.",
+            "representation": "Tabla de dos columnas o alturas de barras en unidades explícitas. Conservar el orden de la resta",
+            "representation_limit": "La relación completa debe quedar en texto para que la decisión no dependa del tamaño de pantalla.",
+            "sequence_rationale": "Comparar evidencia, modelar la justificación, practicar y probar en otro contexto sin apoyos.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Leer etiquetas y operar cantidades en la misma unidad.",
+                "depth": "Reconocimiento",
+                "provenance": "TG-A2",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "fundamento",
+                "type": "FUNDAMENTO",
+                "description": "Agrupa las barras o los turnos de cada registro antes de restar. Un saldo negativo indica que el primer total es menor.",
+                "depth": "Comprensión",
+                "provenance": "TG-A2"
+              },
+              {
+                "id": "puente",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Tabla de envíos por turno. A (8, 4) y B (5, 9). A suma 12 y B suma 14. El saldo A menos B es −2.",
+                "depth": "Contraste",
+                "provenance": "TG-A2"
+              },
+              {
+                "id": "competencia",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Las barras de ventas de lunes a miércoles indican 6, 8 y 17 libros. ¿Cuál es el saldo de los dos primeros días menos el tercero?",
+                "depth": "Aplicación",
+                "provenance": "TG-A2"
+              },
+              {
+                "id": "transferencia",
+                "type": "TRANSFERENCIA",
+                "description": "Tabla de cajas (pequeñas, grandes). Bodega norte (7, 11). Bodega sur (12, 9). ¿Qué saldo resulta del total norte menos el total sur?",
+                "depth": "Transferencia",
+                "provenance": "TG-A2"
+              }
+            ],
+            "links": [
+              {
+                "to": "fundamento",
+                "reason": "Distinguir lo que está registrado antes de aplicar la relación.",
+                "provenance": "TG-A2",
+                "from": "pre"
+              },
+              {
+                "to": "puente",
+                "reason": "Ver el mismo principio en un contexto distinto.",
+                "provenance": "TG-A2",
+                "from": "fundamento"
+              },
+              {
+                "to": "competencia",
+                "reason": "Usar la operación con retroalimentación guiada.",
+                "provenance": "TG-A2",
+                "from": "puente"
+              },
+              {
+                "to": "transferencia",
+                "reason": "Resolver sin organizador ni indicación de pasos.",
+                "provenance": "TG-A2",
+                "from": "competencia"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "texto",
+                "simulation": false,
+                "design": "Dos bloques de texto con evidencia y decisión; ejemplo opcional y feedback tras comprobar.",
+                "learning": "Conservar el orden de la resta y justificar la lectura de las categorías.",
+                "cognitive_load": "Presenta una relación por bloque y no acumula etiquetas decorativas.",
+                "evidence": "Usa la práctica con recuperación y el contraste de representaciones del patrón de las rutas compartidas.",
+                "accessibility": "Texto lineal y botones nativos.",
+                "cost": "Reutiliza SharedReview y su feedback.",
+                "verifiability": "Se puede leer de principio a fin y recuperar cada respuesta desde el estímulo."
+              },
+              {
+                "id": "matriz",
+                "simulation": false,
+                "design": "Dos pasos de texto opcionales, primero el criterio y luego un ejemplo resuelto. Se retiran en transferencia.",
+                "learning": "Conservar el orden de la resta y justificar la lectura de las categorías.",
+                "cognitive_load": "La matriz se abre durante la práctica y desaparece en transferencia.",
+                "evidence": "Retoma el organizador de Genética y los contrastes de Célula; su efecto aquí queda por comprobar.",
+                "accessibility": "Filas identificadas por encabezado y contenido equivalente en texto.",
+                "cost": "Reutiliza Bridge y la matriz del motor compartido.",
+                "verifiability": "Comparar el significado desde la matriz, su versión textual y el oráculo."
+              },
+              {
+                "id": "tarjetas",
+                "simulation": false,
+                "design": "Escoger primero la tarjeta que contiene la evidencia y después la conclusión que permite.",
+                "learning": "Conservar el orden de la resta y justificar la lectura de las categorías.",
+                "cognitive_load": "Añade un paso a cada práctica y admite volver a la evidencia.",
+                "evidence": "Alternativa de diseño para evaluar si la matriz no permite distinguir los hechos.",
+                "accessibility": "Botones con nombre y orden estable, sin arrastrar tarjetas.",
+                "cost": "Exige adaptar interacción adicional al flujo actual.",
+                "verifiability": "Controlar evidencia correcta con conclusión incompatible y a la inversa."
+              }
+            ],
+            "selected": "matriz",
+            "selection_reason": "Reutiliza el organizador de Célula y Genética para distinguir observaciones con un equivalente textual y sin añadir pasos al caso autónomo.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Activar controles nativos con Tab y Enter y verificar foco tras comprobar o volver.",
+              "screen_reader": "Etiquetar filas y estados; verificar lectura lineal antes de apoyar decisiones en la matriz.",
+              "mobile": "Mantener la evidencia en una columna legible sin desplazamiento horizontal.",
+              "low_bandwidth": "Sin medios remotos ni dependencias adicionales; entregar el texto completo."
+            }
+          },
+          {
+            "id": "TG-03-familia",
+            "objective_ids": [
+              "TG-03"
+            ],
+            "observable": "Interpretar registros de una tabla y de una gráfica. Corregir el registro antes de comparar",
+            "depth": "Asocia cada cambio a su categoría. Actualiza solo las celdas afectadas y vuelve a calcular los totales en el orden pedido.",
+            "diagnosis": "Dejar responder primero y usar la opción elegida como señal del fundamento que conviene recuperar.",
+            "recovery": "Asocia cada cambio a su categoría. Actualiza solo las celdas afectadas y vuelve a calcular los totales en el orden pedido.",
+            "return_path": "Permitir volver a la síntesis o al fundamento sin borrar la posición.",
+            "clarity": "Identificar con palabras los registros y sus roles; ninguna marca visual decide por sí sola.",
+            "feedback": "Usaste las alturas iniciales sin corregir. Olvidaste añadir cuatro pedidos al miércoles. Cambiaste el orden de la resta final.",
+            "worked_example": "Si A suma 18 y B suma 15, retirar 2 de A y agregar 3 a B deja 16 frente a 18. El nuevo saldo es −2.",
+            "fading": "Mostrar fundamento y ayudas optativas en práctica; retirar matriz, pista y reintento para la transferencia.",
+            "independent_oracle": "A pasa de 21 a 19 viajes y B de 18 a 22. Al restar 19 − 22, el saldo es −3 viajes.",
+            "transfer": "TG-T3",
+            "review": "Escribe una fila nueva con cada corrección antes de calcular el saldo.",
+            "progress": "Conservar únicamente posición por revisión; comprobar que la carga no restaura la respuesta.",
+            "hypothesis": "Reconstruir los valores antes de operar ayuda a distinguir una altura de una cantidad y a conservar el signo del saldo.",
+            "indicator": "Resolver el nuevo escenario sin ayudas y justificar las unidades.",
+            "representation": "Tabla de dos columnas o alturas de barras en unidades explícitas. Corregir el registro antes de comparar",
+            "representation_limit": "La relación completa debe quedar en texto para que la decisión no dependa del tamaño de pantalla.",
+            "sequence_rationale": "Comparar evidencia, modelar la justificación, practicar y probar en otro contexto sin apoyos.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Leer etiquetas y operar cantidades en la misma unidad.",
+                "depth": "Reconocimiento",
+                "provenance": "TG-A3",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "fundamento",
+                "type": "FUNDAMENTO",
+                "description": "Asocia cada cambio a su categoría. Actualiza solo las celdas afectadas y vuelve a calcular los totales en el orden pedido.",
+                "depth": "Comprensión",
+                "provenance": "TG-A3"
+              },
+              {
+                "id": "puente",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Si A suma 18 y B suma 15, retirar 2 de A y agregar 3 a B deja 16 frente a 18. El nuevo saldo es −2.",
+                "depth": "Contraste",
+                "provenance": "TG-A3"
+              },
+              {
+                "id": "competencia",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Un gráfico muestra 9, 5 y 12 pedidos de lunes a miércoles. Se quitan 2 del lunes y se agregan 3 al martes y 4 al miércoles. ¿Qué saldo queda al restar el miércoles del total de los dos primeros días?",
+                "depth": "Aplicación",
+                "provenance": "TG-A3"
+              },
+              {
+                "id": "transferencia",
+                "type": "TRANSFERENCIA",
+                "description": "Tabla de viajes (mañana, tarde). Línea A (15, 6). Línea B (8, 10). Se descuentan 2 viajes de la tarde de A y se añaden 4 a la mañana de B. ¿Cuánto da A menos B tras la revisión?",
+                "depth": "Transferencia",
+                "provenance": "TG-A3"
+              }
+            ],
+            "links": [
+              {
+                "to": "fundamento",
+                "reason": "Distinguir lo que está registrado antes de aplicar la relación.",
+                "provenance": "TG-A3",
+                "from": "pre"
+              },
+              {
+                "to": "puente",
+                "reason": "Ver el mismo principio en un contexto distinto.",
+                "provenance": "TG-A3",
+                "from": "fundamento"
+              },
+              {
+                "to": "competencia",
+                "reason": "Usar la operación con retroalimentación guiada.",
+                "provenance": "TG-A3",
+                "from": "puente"
+              },
+              {
+                "to": "transferencia",
+                "reason": "Resolver sin organizador ni indicación de pasos.",
+                "provenance": "TG-A3",
+                "from": "competencia"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "texto",
+                "simulation": false,
+                "design": "Dos bloques de texto con evidencia y decisión; ejemplo opcional y feedback tras comprobar.",
+                "learning": "Corregir el registro antes de comparar y justificar la lectura de las categorías.",
+                "cognitive_load": "Presenta una relación por bloque y no acumula etiquetas decorativas.",
+                "evidence": "Usa la práctica con recuperación y el contraste de representaciones del patrón de las rutas compartidas.",
+                "accessibility": "Texto lineal y botones nativos.",
+                "cost": "Reutiliza SharedReview y su feedback.",
+                "verifiability": "Se puede leer de principio a fin y recuperar cada respuesta desde el estímulo."
+              },
+              {
+                "id": "matriz",
+                "simulation": false,
+                "design": "Dos pasos de texto opcionales, primero el criterio y luego un ejemplo resuelto. Se retiran en transferencia.",
+                "learning": "Corregir el registro antes de comparar y justificar la lectura de las categorías.",
+                "cognitive_load": "La matriz se abre durante la práctica y desaparece en transferencia.",
+                "evidence": "Retoma el organizador de Genética y los contrastes de Célula; su efecto aquí queda por comprobar.",
+                "accessibility": "Filas identificadas por encabezado y contenido equivalente en texto.",
+                "cost": "Reutiliza Bridge y la matriz del motor compartido.",
+                "verifiability": "Comparar el significado desde la matriz, su versión textual y el oráculo."
+              },
+              {
+                "id": "tarjetas",
+                "simulation": false,
+                "design": "Escoger primero la tarjeta que contiene la evidencia y después la conclusión que permite.",
+                "learning": "Corregir el registro antes de comparar y justificar la lectura de las categorías.",
+                "cognitive_load": "Añade un paso a cada práctica y admite volver a la evidencia.",
+                "evidence": "Alternativa de diseño para evaluar si la matriz no permite distinguir los hechos.",
+                "accessibility": "Botones con nombre y orden estable, sin arrastrar tarjetas.",
+                "cost": "Exige adaptar interacción adicional al flujo actual.",
+                "verifiability": "Controlar evidencia correcta con conclusión incompatible y a la inversa."
+              }
+            ],
+            "selected": "matriz",
+            "selection_reason": "Reutiliza el organizador de Célula y Genética para distinguir observaciones con un equivalente textual y sin añadir pasos al caso autónomo.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Activar controles nativos con Tab y Enter y verificar foco tras comprobar o volver.",
+              "screen_reader": "Etiquetar filas y estados; verificar lectura lineal antes de apoyar decisiones en la matriz.",
+              "mobile": "Mantener la evidencia en una columna legible sin desplazamiento horizontal.",
+              "low_bandwidth": "Sin medios remotos ni dependencias adicionales; entregar el texto completo."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
