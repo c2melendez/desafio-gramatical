@@ -1076,17 +1076,25 @@ test('STEM-05 CE01 graph stays unbound until every transitive runtime import has
  assert.equal(fresh,null);
  const compare=(g,f)=>cellGraphModule.currentCellGraph(g,f,report.runtime_sha256);
  const reviewedRuntime='a889f4edc948a5e3341a728d87d1e5d43bceb6d71704f0d809dd7e48c925e78d';
- const exact=cellGraphModule.currentCellGraph(report.imports,report.files,reviewedRuntime);
+ // Keep 17949974604 tied to its exact manifest. The new lint tool cannot inherit it.
+ const originalFiles=structuredClone(report.files);
+ const baselineHash='745698910a5f8334be367a584363300d064bc574009901a80a3f450f6c2ff556';
+ assert.equal(report.files['package.json'].sha256,'7da2a55d51366b66418b4fbc57dbde46a0011bce62176e1f0f3c74c53d9fe22a');
+ const priorManifest=readFileSync('package.json','utf8').replace('11.0.25','11.0.10');
+ originalFiles['package.json']={sha256:baselineHash,checkout_sha256:baselineHash,
+  blob:execFileSync('git',['hash-object','--stdin'],{input:priorManifest,encoding:'utf8'}).trim()};
+ assert.equal(cellGraphModule.currentCellGraph(report.imports,report.files,reviewedRuntime),null);
+ const exact=cellGraphModule.currentCellGraph(report.imports,originalFiles,reviewedRuntime);
  assert.equal(exact?.artifact,17949974604);
  assert.equal(exact.publication_authorized,false);
  assert.equal(exact.reuse_authorized,false);
  assert.equal(exact.new_pass,0);
  for(const path of ['.github/workflows/ci.yml','src/lib/science-cell-r147-oracle.ts','src/lib/science-m3.ts']){
-  const drift=structuredClone(report.files);
+  const drift=structuredClone(originalFiles);
   drift[path].sha256='0'.repeat(64);
   assert.equal(cellGraphModule.currentCellGraph(report.imports,drift,reviewedRuntime),null);
  }
- if(report.producer&&report.node_identity&&report.runtime_sha256===reviewedRuntime){
+ if(report.producer&&report.node_identity&&compare(report.imports,report.files)&&report.runtime_sha256===reviewedRuntime){
   const scoped=report.node_identity.retained_assertions;
   assert.deepEqual(scoped.reference,exact);
   assert.equal(scoped.scope,'RETAINED_ASSERTIONS_ONLY');
