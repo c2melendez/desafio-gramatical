@@ -169,6 +169,16 @@ export const teacherReviewCandidates = [
       () => import("@/lib/rdg/correction-candidate").then((m) => m.CORRECTION_REVIEW),
     ),
   },
+  {
+    id: "organizacion",
+    area: "espanol",
+    topic: "Redacción",
+    title: "Organización textual",
+    Preview: reviewPreview(
+      "organizacion",
+      () => import("@/lib/rdg/organization-candidate").then((m) => m.ORGANIZATION_REVIEW),
+    ),
+  },
 ] as const;
 
 export function reviewCandidateFor({ area, tema, subtema }: StudySelection) {
