@@ -1,0 +1,52 @@
+{
+  "schema_version": "7.8",
+  "block_id": "MATEMATICAS-01",
+  "revision": "1",
+  "status": "RDG_READY",
+  "subtopic_scope": {
+    "area": "matematicas",
+    "topic": "Aritmética",
+    "subtopic": "MCD y MCM"
+  },
+  "route_path": "src/routes/index.tsx",
+  "route_sha256": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+  "plan_path": "qa/certification/rdg/plans/MATEMATICAS-01-MCD-MCM.json",
+  "plan_sha256": "b4824231fb40c25369d94ce165c90d341444801fa2d40ecd392e2b77ea874f82",
+  "data_path": "src/lib/rdg/factors-candidate.ts",
+  "data_sha256": "425946e24e53d35a3f70cbeaab406ec321806766a47d380fcd94bde6a132046e",
+  "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+  "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+  "dependency_hashes": {
+    "src/routes/index.tsx": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+    "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+    "src/components/review/ReviewEntry.tsx": "73befbfd6b7aadc76afa281a0c82a670dbf7e27fe7defa9c0179ba3ac0b6e3c3",
+    "src/components/review/SharedReview.tsx": "cf9948e30e10a36742364fc74462cd6a46a0e5550fa25828acd1d96116dba8c2",
+    "src/pages-client.tsx": "eefd5fe623f82ed71e438c4a8caec80417f5410b7d40b8655a92a27e91de06ae",
+    "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+    "qa/certification/rdg/plans/MATEMATICAS-01-MCD-MCM.json": "b4824231fb40c25369d94ce165c90d341444801fa2d40ecd392e2b77ea874f82",
+    "src/lib/rdg/factors-candidate.ts": "425946e24e53d35a3f70cbeaab406ec321806766a47d380fcd94bde6a132046e"
+  },
+  "objective_ids": [
+    "MC-01",
+    "MC-02",
+    "MC-03"
+  ],
+  "evidence_ref": "qa/certification/rdg/evidence/MATEMATICAS-01-MCD-MCM-R1-pages.json",
+  "readiness_limit": "Cobertura LIMITADA de la guía. Repaso verificado en dos navegadores y dos anchos. PT-01 factores, PT-02 productos, PT-03 composición y cociente. Sin inferir admisión de bancos ni aprobación docente.",
+  "teacher_status": "PENDING",
+  "empirical_status": "NOT_RUN",
+  "gate_evidence": {
+    "ci_run": 52877197741,
+    "ci": "SUCCESS",
+    "tested_sha": "6e70aa17235086b980b5296b1b376a91a679150e",
+    "head_sha": "6e70aa17235086b980b5296b1b376a91a679150e",
+    "event": "push",
+    "browser_artifact": 18294092976,
+    "browser_artifact_sha256": "30159c82376b39421673f7e66567569f22440ce3bdd0715e3589f298d21987ee",
+    "pages_run": 52878900894,
+    "pages_deploy_job": 163703682574,
+    "pages": "LIVE_WHEN_OBSERVED",
+    "pages_sha": "6e70aa17235086b980b5296b1b376a91a679150e",
+    "observed_browser_evidence_sha256": "35a6276cd8517b4c33284cb9ff0e2fa9c0d4deda17790734946b0080e06b6e6f"
+  }
+}

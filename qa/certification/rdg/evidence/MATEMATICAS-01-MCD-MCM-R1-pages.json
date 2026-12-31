@@ -1,0 +1,79 @@
+{
+  "scope": {
+    "area": "matematicas",
+    "topic": "Aritmética",
+    "subtopic": "MCD y MCM"
+  },
+  "checkout": "6e70aa17235086b980b5296b1b376a91a679150e",
+  "native_ci": {
+    "run": 52877197741,
+    "checkout": "6e70aa17235086b980b5296b1b376a91a679150e",
+    "status": "SUCCESS",
+    "job": 163697096567,
+    "artifact": 18294092976,
+    "digest": "30159c82376b39421673f7e66567569f22440ce3bdd0715e3589f298d21987ee",
+    "report_sha256": "c26556d02b983c129f06cd6fded1abde174bab02ec72cc7fc8e5149e629e2703"
+  },
+  "native_pages": {
+    "run": 52878900894,
+    "marker": "6e70aa17235086b980b5296b1b376a91a679150e",
+    "deploy_job": 163703682574,
+    "build_job": 163702520055,
+    "artifact": 18293723299,
+    "digest": "e59f3d63bbacafbbccea3bac3ccda84535c9faadb753f95a4016c70f9e2c88c6"
+  },
+  "records": [
+    {
+      "scope": "factors",
+      "engine": "chromium",
+      "profile": "desktop",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "factors",
+      "engine": "chromium",
+      "profile": "mobile",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "factors",
+      "engine": "firefox",
+      "profile": "desktop",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "factors",
+      "engine": "firefox",
+      "profile": "mobile",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    }
+  ],
+  "teacher_status": "PENDING",
+  "empirical_status": "NOT_RUN",
+  "physical_device": false,
+  "screen_reader": false
+}

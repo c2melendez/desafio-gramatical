@@ -1,0 +1,3214 @@
+{
+  "schema_version": "7.8",
+  "block_id": "MATEMATICAS-01",
+  "subtopic_scope": {
+    "area": "matematicas",
+    "topic": "Aritmética",
+    "subtopic": "MCD y MCM"
+  },
+  "rdg_contract": {
+    "schema_version": "7.8",
+    "block_id": "MATEMATICAS-01",
+    "revision": "1",
+    "status": "RDG_READY",
+    "subtopic_scope": {
+      "area": "matematicas",
+      "topic": "Aritmética",
+      "subtopic": "MCD y MCM"
+    },
+    "route_path": "src/routes/index.tsx",
+    "route_sha256": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+    "plan_path": "qa/certification/rdg/plans/MATEMATICAS-01-MCD-MCM.json",
+    "plan_sha256": "b4824231fb40c25369d94ce165c90d341444801fa2d40ecd392e2b77ea874f82",
+    "data_path": "src/lib/rdg/factors-candidate.ts",
+    "data_sha256": "425946e24e53d35a3f70cbeaab406ec321806766a47d380fcd94bde6a132046e",
+    "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+    "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+    "dependency_hashes": {
+      "src/routes/index.tsx": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+      "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+      "src/components/review/ReviewEntry.tsx": "73befbfd6b7aadc76afa281a0c82a670dbf7e27fe7defa9c0179ba3ac0b6e3c3",
+      "src/components/review/SharedReview.tsx": "cf9948e30e10a36742364fc74462cd6a46a0e5550fa25828acd1d96116dba8c2",
+      "src/pages-client.tsx": "eefd5fe623f82ed71e438c4a8caec80417f5410b7d40b8655a92a27e91de06ae",
+      "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+      "qa/certification/rdg/plans/MATEMATICAS-01-MCD-MCM.json": "b4824231fb40c25369d94ce165c90d341444801fa2d40ecd392e2b77ea874f82",
+      "src/lib/rdg/factors-candidate.ts": "425946e24e53d35a3f70cbeaab406ec321806766a47d380fcd94bde6a132046e"
+    },
+    "objective_ids": [
+      "MC-01",
+      "MC-02",
+      "MC-03"
+    ],
+    "evidence_ref": "qa/certification/rdg/evidence/MATEMATICAS-01-MCD-MCM-R1-pages.json",
+    "readiness_limit": "Cobertura LIMITADA de la guía. Repaso verificado en dos navegadores y dos anchos. PT-01 factores, PT-02 productos, PT-03 composición y cociente. Sin inferir admisión de bancos ni aprobación docente.",
+    "teacher_status": "PENDING",
+    "empirical_status": "NOT_RUN",
+    "gate_evidence": {
+      "ci_run": 52877197741,
+      "ci": "SUCCESS",
+      "tested_sha": "6e70aa17235086b980b5296b1b376a91a679150e",
+      "head_sha": "6e70aa17235086b980b5296b1b376a91a679150e",
+      "event": "push",
+      "browser_artifact": 18294092976,
+      "browser_artifact_sha256": "30159c82376b39421673f7e66567569f22440ce3bdd0715e3589f298d21987ee",
+      "pages_run": 52878900894,
+      "pages_deploy_job": 163703682574,
+      "pages": "LIVE_WHEN_OBSERVED",
+      "pages_sha": "6e70aa17235086b980b5296b1b376a91a679150e",
+      "observed_browser_evidence_sha256": "35a6276cd8517b4c33284cb9ff0e2fa9c0d4deda17790734946b0080e06b6e6f"
+    }
+  },
+  "items": [
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-clasificar-principiante-0",
+      "content_sha256": "342f640cb5e8c127ffe1b84a1547ae92fe4108abc77024e1552a6eb2fa482694",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-clasificar-principiante-1",
+      "content_sha256": "3721e62a0fa9a284e52c22245236b6829ec7fc86a45f8c42034a2e26056ce117",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-clasificar-principiante-2",
+      "content_sha256": "f6423d1b8d95ef546dc1f496369834fe0c5e206932615833d7f011006ea7e7e7",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-clasificar-principiante-3",
+      "content_sha256": "852c83d876da575bb564dde22e43838397c7d22188f34c014e1713620ec3c4c1",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-clasificar-principiante-4",
+      "content_sha256": "0d84cfe8f67b611a54b79685a7568dc6764aa7fa239966beb35d6c764a235e79",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-clasificar-principiante-5",
+      "content_sha256": "cb057b1ded59837e1cb5a2767ee611e97e3c85adf7e20f97f2e79ae10aa1216f",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-clasificar-principiante-6",
+      "content_sha256": "a0f4a5fdeb1abe735c617a3cbe44080850161c2f32000ee915794e16c86cc35d",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-clasificar-principiante-7",
+      "content_sha256": "2bc7f5ee2989889d1d35deeccc509d7dce656c75f854eb7ee844d26ecb4ddf7d",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-clasificar-principiante-8",
+      "content_sha256": "e4dd1349a804d18bf3fddb8cc0e03e8cffd9d7d26b516c6d59c0b94952afec7d",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-clasificar-principiante-9",
+      "content_sha256": "aecfe6b7e37ca1e52dd8ed264f9fc85eccca58921c72c42af14df814a08800eb",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-principiante-0",
+      "content_sha256": "7941968da72fde60ddd59ba979c46268fb2450dfd7379167085cc4f9b22d525d",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-principiante-1",
+      "content_sha256": "ffce9612d10338829e26131e37c930bd9a9c164ca3bb142e0dbfb01c7086d9ee",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-principiante-2",
+      "content_sha256": "40fb579382ff3825e398a26a458d20a989ce54e643ba89ac01babb0a28227fa5",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-principiante-3",
+      "content_sha256": "4389c510a5ae2438d1b9ba7fe8b33b1e2ce20129a3094ebe5c6aee4a7578d7fa",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-principiante-4",
+      "content_sha256": "2d34339c6dcb30abcfd2bfa171ea553236e29037623e9ccd40271e7c31627580",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-principiante-5",
+      "content_sha256": "743d08fee5fb5995d2555b4b10b653fdb3dfe31b2bb2281692989da37e671957",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-principiante-6",
+      "content_sha256": "108c85959e082f1d7b6e50e08f712ade7b422fb2e715feacc363ff6c1c766650",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-principiante-7",
+      "content_sha256": "6e1af844d9b77a258cce205b9ae50e6e75468b0e2d4254f4f351fc67ed8d6159",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-principiante-8",
+      "content_sha256": "bc325d67fad042796cc94a3efdd13b565e97f3b00a9eb523c0df64e39c2b6da8",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-principiante-9",
+      "content_sha256": "a6a79aba0c822e046406940425d521523b32c1ffc8ba248a2fbb0180eb000277",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-clasificar-principiante-0",
+      "content_sha256": "dbafb0df30bd3b375b7356a06fbda6507b1d35dc4191670282f65bea31cb9c59",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-clasificar-principiante-1",
+      "content_sha256": "9de65713403b1afe206212ac041d334e054ac33a96880e377a55790e899335bb",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-clasificar-principiante-2",
+      "content_sha256": "3a222f8310b40e4c5f6b4c6471073cee19df5a5fafddd86f3a3902c2a00ed45c",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-clasificar-principiante-3",
+      "content_sha256": "104bad5309c77e0bfbfd45d1462287524f8c3f22de2288111ec07c17a5c2f1d7",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-clasificar-principiante-4",
+      "content_sha256": "f89613d146c8f300aa891024a14dd73f635ef5b49268d7ac23b333f8c9a78487",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-clasificar-principiante-5",
+      "content_sha256": "0c61254de342f14c8aeee2494a33173edcd4a9dd0f529cf9194f2733dd0c1c0b",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-clasificar-principiante-6",
+      "content_sha256": "8eeae14cde81940017cea9a07b432afc1537d01f34ece5943a132fdd77229330",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-clasificar-principiante-7",
+      "content_sha256": "40882bab7a29b080c2b5378598392e42d15fe7058a782bcbc5b48c2084a95169",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-clasificar-principiante-8",
+      "content_sha256": "268d754405aa257e1f2cb34504a6d2a0ccce4aefad9aaf22533c4c2318f12e8d",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-clasificar-principiante-9",
+      "content_sha256": "64e6c13bfe714ec13d26c46359ec2fc0b3934404cf5201cd800fcd9220f1d43c",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-quiz-principiante-0",
+      "content_sha256": "ea9a8eca7908e2df947ae63fb622a630c713e69726aa725744b7724f6cd5747a",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-quiz-principiante-1",
+      "content_sha256": "ff54a55ee1651f326cb188ee1126b8f9c049e8701dfb2a294f748a9ae362d66b",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-quiz-principiante-2",
+      "content_sha256": "49e31156ebb6f28df50ed4a344f7094e8225dbd442511c2d982f3232e7c73ba5",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-quiz-principiante-3",
+      "content_sha256": "46e6db97f7d877c6c3baede7173c3705efe0f75371e77c2465f867b6c74db803",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-quiz-principiante-4",
+      "content_sha256": "8032876830b9a60ab34c91e695d1497e20992833e63637d24b2d477f33db1d42",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-quiz-principiante-5",
+      "content_sha256": "7bf9e51a4aeb10ef68d92ed00f54cae59a19c0ea74ef78c58d6b75dc498d64f3",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-quiz-principiante-6",
+      "content_sha256": "f3744673c3b1b3bde52bf3a7c099b0ad1a97a1b113c3147b98cedf0e2b5ea961",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-quiz-principiante-7",
+      "content_sha256": "c56ea5d3189c171ef485773db1a0d5d582c3903ab94e836a3e94dd3b859893bb",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-quiz-principiante-8",
+      "content_sha256": "c8659470519fe0a00d905d819df814bcae71bde5ff644f2a467a27ccb44757b3",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-quiz-principiante-9",
+      "content_sha256": "70cfbc892c84b94eaaeeb8af61021e6f72bd985641d6a6690e271224953a3113",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-principiante-0",
+      "content_sha256": "32739c60a9423809fcde242a902b1d7441866a11e6a2a47c728aa869539513df",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-principiante-1",
+      "content_sha256": "efb375d46db52c6e5e258a47b82fb74af86c8e97029cd577fb943b1cb4ae0369",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-principiante-2",
+      "content_sha256": "132e2f42c9d1ed845551fb1a80db168e95a9e715ad7dd5e80073c5f3f9140742",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-principiante-3",
+      "content_sha256": "ddbbef2bd1e2cb86164177e6363c055e29344bade7cd07e5917ddcddad908dff",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-principiante-4",
+      "content_sha256": "c4418e8ae9d15394a5246cc4bcf526979e3c1c9bc3ba8f66624eb0e8b7e90eed",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-principiante-5",
+      "content_sha256": "b4fb9774396dbde44a627e0d9d7efbd37bf42b6b7947238bbf374e9e2469b7f2",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-principiante-6",
+      "content_sha256": "a090b38a78d0e8904e9e67da53c66d4682e82bbf00a3d08594923a9b30c28260",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-principiante-7",
+      "content_sha256": "a38e6ac5900a2a43dc2f9a61dba3a0211b9100f887c99ca66185ccd52314d159",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-principiante-8",
+      "content_sha256": "d9b671da142e0a71dc4f6a4acb5f6ef1668894b993962628266881e5434b3638",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-principiante-9",
+      "content_sha256": "1a35f570e25f8c7560e345b54e8b0ef1ddcade976bfa3665680b4b903f3fd60f",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-quiz-principiante-0",
+      "content_sha256": "80095333875fabd71e0dfe0e39040a3a2e637cbdb9c1985e31004d87e296ac2b",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-quiz-principiante-1",
+      "content_sha256": "c076085bbeefb1ed4ccbf80a2b1988290f7e11e68494434b2c879c93865fed34",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-quiz-principiante-2",
+      "content_sha256": "9cd526d10306c2219650b26f932bb455d94a985b062a62a7fadffc51ec09ae2e",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-quiz-principiante-3",
+      "content_sha256": "2603ec01e8818da8494acf656d1470bbfcb93533ea48b4917419fd66de918339",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-quiz-principiante-4",
+      "content_sha256": "597f9c783b25063417b7754f4b6c35383a54f589e81f24330858bc28b6b90d89",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-quiz-principiante-5",
+      "content_sha256": "6dbb187c5c5e6e38f09c80b52130b9e3e44da31e9145211ca575897a842c4f99",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-quiz-principiante-6",
+      "content_sha256": "7815230895cd8ee12efed1cc867ca846c5273144a7a2cf1998dcdeb142e202e8",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-quiz-principiante-7",
+      "content_sha256": "1a4403e0252b1da15f86a5b233e3e9ddf9fe56602060d1f31b37775e9169cbe8",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-quiz-principiante-8",
+      "content_sha256": "a3365add8a58b13eea30c91d243128b7f9501786a486d69a81f35fb6f5914468",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-quiz-principiante-9",
+      "content_sha256": "a6cb02b108340dcf991ffc289e4252f113fefd4079fe9c7c49d604ddb3b0a413",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-construir-principiante-0",
+      "content_sha256": "3a140176ad91ef1f9048de681dd8f6783dd8cb6700ccabcf0bc77e129b21afb6",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-construir-principiante-1",
+      "content_sha256": "2c5b238ded2b8037c016f801c5e176b685918af61bd6a17f53f9dc903843e69b",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-construir-principiante-2",
+      "content_sha256": "16c49c3506b7230807d0856aaef1abd253bacfcc9782731a4321323c4456602b",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-construir-principiante-3",
+      "content_sha256": "7c3159c93353e92df493f0ddad60278f8a72a757b87216467b4abfda130b1319",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-construir-principiante-4",
+      "content_sha256": "55e3486f6385412fc2367979bb1873715f74eb21b3bb8871c92a28f36445168b",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-construir-principiante-5",
+      "content_sha256": "fa97ae9f836b24e1fa153739a28082eb4eea7689e8b1f7ac4de997d42cfd5dc4",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-construir-principiante-6",
+      "content_sha256": "1e43a6fec80f400b61e59790b10a7746f632e8e33540cfd82d41aefe057134cc",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-construir-principiante-7",
+      "content_sha256": "a1308d55ad67a411e7b89923f3a68376526c996a99dbe3943e0d0bcb57d30a8f",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-construir-principiante-8",
+      "content_sha256": "55f1eb053a8afe197e3609f85d703a9e5f129183001d27dde5b52369f43d0476",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-construir-principiante-9",
+      "content_sha256": "9d1f6e1831a8ac7c19cf6dfa72184f413d721f8ad9586624a7a36b0a7b3571a4",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-principiante-0",
+      "content_sha256": "e720d2e1acca41a351f6df1672112dd241a211b7764aadcb467e868fad14157f",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-principiante-1",
+      "content_sha256": "c28e5739ed2429483ba96f72714e4734aa3e6e2545c72f2db16acb341e1a4edc",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-principiante-2",
+      "content_sha256": "ae0a24026088d93a6092fa9d9495fc49f08edc7882dc556b1b67a2984fd36f96",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-principiante-3",
+      "content_sha256": "9afc2b9e2d98341dda53553e3ef4d03be36c4e9019045a533250c8d0e98469a2",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-principiante-4",
+      "content_sha256": "1391794929122fddf3ce4550fd972c5870193538f6b3ada268d504df10674cf1",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-principiante-5",
+      "content_sha256": "bb6c84df6d633e36b48711a456dfeead7c18cbc89f7ad26e5de725a62c268bcd",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-principiante-6",
+      "content_sha256": "161404018d228f566057fb31b0e396be9f216d58496101667d0a944b327e16dc",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-principiante-7",
+      "content_sha256": "84df39d2ca6e3c63d5a3a05d283ab886ff9840aea81ec4465e4fac51aa4fe503",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-principiante-8",
+      "content_sha256": "2cb6fe464c72ddfe0cacef66ea86945d59a469b8ea61fdc4de4a4280123da8d7",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-principiante-9",
+      "content_sha256": "523ad775d7a806ff030810d3a5dacfab4369b7d146e936bb8cbb7dbebe965fa4",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-construir-principiante-0",
+      "content_sha256": "8f424cdd012ead2e293b8e274bc9a6f14f8dc331895c87e31879ba32500eb61a",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-construir-principiante-1",
+      "content_sha256": "72fe35fbd734575b9e3364fc881a15c3f293c1ea317a19f97a639da5d045085b",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-construir-principiante-2",
+      "content_sha256": "8eb3ec0efe158437a8179227161f3c1e4bd9a79fabf7cefa5908bb624c8e1dc7",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-construir-principiante-3",
+      "content_sha256": "4e4fadaad04b7578123e910f0d1dd17f4bb25fb911cb6e5954c208ff6f90d034",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-construir-principiante-4",
+      "content_sha256": "d1c4a3225b39c6e1bb9f174535a63e243d7551956ff23824598fb0cb25d6a322",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-construir-principiante-5",
+      "content_sha256": "89fe8a8ba6178c5860923d7531e7b4ea26943a609ec32b43d3efa841ddb87640",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-construir-principiante-6",
+      "content_sha256": "9322471cfda0b56c15ad9430f3c073d537b730f6bcaf0b8bd17a6a84df900267",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-construir-principiante-7",
+      "content_sha256": "bed0a641ce4a92f22fbacbc676b7a46e7c96fe278a73fa15cb09cba8773db9f3",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-construir-principiante-8",
+      "content_sha256": "899d83bace43f24dde98600028d5f0cb3edf34a700000070a7e4a50138667760",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-construir-principiante-9",
+      "content_sha256": "9a61264ee49de45bd4fe41ea4bd4efc04afad197d17cf0a9521e4f48532cd303",
+      "objective_ids": [
+        "MC-01"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-clasificar-intermedio-0",
+      "content_sha256": "aa317ac37e72654466e3fe6911005c6cd7a6b4a96126ddbd608e0fd7092e7b12",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-clasificar-intermedio-1",
+      "content_sha256": "bd82bbc0487f682abbf68c078b111cb7fa56be2854975fd55d9324413171f976",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-clasificar-intermedio-2",
+      "content_sha256": "24f181dfdec1fd3a5506845654bf9259e4f1e7fd11cf565d18309b6c52a199a1",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-clasificar-intermedio-3",
+      "content_sha256": "d41a13556ac6dca14a53e2d745d1de346ea0f3c9dfd890fd011dce5e059466f0",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-clasificar-intermedio-4",
+      "content_sha256": "3301b3bef0bd1011ffb46e6de3f286dc2d34777e5ecd4450e743a180ebb7330e",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-clasificar-intermedio-5",
+      "content_sha256": "65fa202654bca36fd8e5b91ac6ed492ac4a07b8ca5cd7c4c9e0c12805ab7a66c",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-clasificar-intermedio-6",
+      "content_sha256": "024d74b288ee47c27afe534299baced4766a08ce58b7ec74fac8294714580dc8",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-clasificar-intermedio-7",
+      "content_sha256": "65bbbfa117224977e5bc395f4350bba53a3354d280e4a897cd9e43f91c4290bc",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-clasificar-intermedio-8",
+      "content_sha256": "e5077bd4f111f456ccf90af16cc8ea47f4beecb7cbef4e9f947334eec7cbf566",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-clasificar-intermedio-9",
+      "content_sha256": "6d978567e92dd8b74b249107d338c022d2d8c888250f9209c8dd4b4bfdac22d4",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-clasificar-intermedio-10",
+      "content_sha256": "0361348199c446c6dcb4629b90b46c274f9a77cab411a65235ce4b51aeb6cf3b",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-clasificar-intermedio-11",
+      "content_sha256": "1e0fe7cfb2eb10f394ddbfbe4be877468f8e225cc644689981eb998624ced564",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-clasificar-intermedio-12",
+      "content_sha256": "94d12ee1f9490279bbf7b933241e8b3aeda036dbaee48b978f7a18a1536b287d",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-clasificar-intermedio-13",
+      "content_sha256": "fe6aa373af3e8f9c398a37a32fecf71d5b6a66e9b6a85a814efc593d60f57371",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-clasificar-intermedio-14",
+      "content_sha256": "6c6a2721fb85b42f25335d833cccdba4cbdb5b5b0a01c944b7d05ec1394d3eef",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-intermedio-0",
+      "content_sha256": "3a99dad3c7a05b46a92d91899cac9e699b8a0198a834e26ebf5dbe2572b6d3b5",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-intermedio-1",
+      "content_sha256": "ab08f14963125084f5e7c17e20604a512f002cd5c3b0362b0bb334610a349d69",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-intermedio-2",
+      "content_sha256": "df53147913b6ac9f65b6b763b0ed8926cea7e9f04a607216dad5acf64bdda7c4",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-intermedio-3",
+      "content_sha256": "6b41e0750be2cba22ef3f5c80f49d9cb25432ef207b5f246addc79f99ad262ab",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-intermedio-4",
+      "content_sha256": "59282a460c7a138616d52292d289981f08041eb33ff3aa5637f2f9b5ddcf733e",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-intermedio-5",
+      "content_sha256": "a5dc3b9b9854d8aa4fdd6f70387f93301163ae4136241b28f3e3da6853111089",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-intermedio-6",
+      "content_sha256": "e94885c7fa5c9ad044e4b4be0e801c575a27320c9dd07a037434784aa96f7e6f",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-intermedio-7",
+      "content_sha256": "f44b1582ea275d5d8181e119a8d203a46957169e3b6322c9391357a76705166d",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-intermedio-8",
+      "content_sha256": "600909ec5e92849a5b1830d66477f7d81b9ee80c318412284a4c92853dc186e4",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-intermedio-9",
+      "content_sha256": "73deb7c94ce983e9141fc30abaac0f62ee431638434169cf0229a7c4c77d1607",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-intermedio-10",
+      "content_sha256": "da563178587f16b427955db5d8810dd1000f3940f6cb5d7daf499ed975fb8208",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-intermedio-11",
+      "content_sha256": "c538825a559582a6d08ad4b39c9aff3217b042cb905efd119a71d132d7bede2f",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-intermedio-12",
+      "content_sha256": "f7e83ebe43f531dbbd6cf1e51fb20ac8eab62045a90a375294e29e5cd2a364ad",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-intermedio-13",
+      "content_sha256": "7f306865e30173da65eeae47836f58d2b2694cf37f6d2e90e15559ca6277f618",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-intermedio-14",
+      "content_sha256": "08e8cf9e2eaeca3f4bb7184612cf700237279223c277283a7ef73f418d01c21d",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-intermedio-15",
+      "content_sha256": "9f0e900597700a5ad6accee5c045579ba7932966a5a1e8d459826b9a194c3f9b",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-intermedio-16",
+      "content_sha256": "588a7f888ffbabc4286e008d38be88da4cb3b5f0a70f09397821304fcd32677f",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-intermedio-17",
+      "content_sha256": "ceff45678ee0f1a7e5633ea5926b412d8b3f193c06f3a84629442569da76cf6d",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-intermedio-18",
+      "content_sha256": "52bb6ea85cb731c79f29993ee1bb7c0a1dc2fbe8f2d9dd0d11a9472cb7242fdd",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-intermedio-19",
+      "content_sha256": "dc80df41b58e51e88786d3b53deba7324940dfe8b1ef181f5e6c7433809a92e7",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-clasificar-intermedio-0",
+      "content_sha256": "09fc3ec91e5d9208b24e18fe4faa4a3614d85e45149e9640baa09ccc06c75c5b",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-clasificar-intermedio-1",
+      "content_sha256": "20dc46b3601f43d8f595175f112f868c4fd7e5964784ae3d885fc7f53df2ae83",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-clasificar-intermedio-2",
+      "content_sha256": "f125d3cdc5f873a4e03f443bf32a8a733bbe1ee42e37fb020314bb47c88b5b02",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-clasificar-intermedio-3",
+      "content_sha256": "015842af19e5f07deefb0e0092585a9dd7ea832ef42646661ebed1f78da95e66",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-clasificar-intermedio-4",
+      "content_sha256": "aad527fa60904b6a21ec51aae57b96c5704b8d0903e63cfb3747a2892f0ea5da",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-clasificar-intermedio-5",
+      "content_sha256": "0bdc907f5a228c13398cd7e4847b1d66bd0ba9f0508cc3131f5d550d1f6857a9",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-clasificar-intermedio-6",
+      "content_sha256": "3217eefd33971b4027cc6df3bb6fae2a5c2adb5f595f1531735b023c0f1f2c7f",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-clasificar-intermedio-7",
+      "content_sha256": "3d745a9b7f2de36dbe89cfd8368eccdb56b5b719b77c202e90dc910152b68962",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-clasificar-intermedio-8",
+      "content_sha256": "eec6dca9415e32ef536e97194c2b7e374083762fa3d9f287987fec30bed5f0de",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-clasificar-intermedio-9",
+      "content_sha256": "2dc29d0525421819ad956f28fd7c6fa897fd7d711453ed8c4e65dbbdd19a9862",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-clasificar-intermedio-10",
+      "content_sha256": "844862e7b72ec0602c4eda1d8e1984aa964cce8bb912670fca10f057107b4144",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-clasificar-intermedio-11",
+      "content_sha256": "5ef513bd175b74ab3e48ba5b604c381a0f4cc434384f62f156a92346baf1602b",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-clasificar-intermedio-12",
+      "content_sha256": "919e5a9bd502a98572458266161e7f2c7d075080529c837b67cf6ca024994473",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-clasificar-intermedio-13",
+      "content_sha256": "18406e617e07d4549a569584a1f3004bf7d9c36e53082276e43d737353703503",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-clasificar-intermedio-14",
+      "content_sha256": "bd267eeb25f83bf99d4da5d53fc96136cd1478750faa7f425f309e1689d96de1",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-quiz-intermedio-0",
+      "content_sha256": "c932ffd45022d2ded2ca79ec3fa9ae18411ff9b5dd5518209ace94bdd7a86ec5",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-quiz-intermedio-1",
+      "content_sha256": "6dd16d94e360ce4efbb2c76a6ea01f542213a6fe3f9b192c7f9323ce35018e6d",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-quiz-intermedio-2",
+      "content_sha256": "a808a298d3119e46f62b650738b03e62600fa1f57f30fe646312d7151d62d936",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-quiz-intermedio-3",
+      "content_sha256": "9b39d0fe53ad134bff290d183bc300f9818a36cc4c29a124773006e40eb7a750",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-quiz-intermedio-4",
+      "content_sha256": "d18b9b1969c93940a0d5ae876081a3fc0bd1ed8deac39d0e50a5d8ec2550bcc9",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-quiz-intermedio-5",
+      "content_sha256": "c6810ac9a90cae0e9c164d4f072e9446590bf8013b970b09f6c07a66afcf7217",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-quiz-intermedio-6",
+      "content_sha256": "b65eeecad14830a61e5ac199696dda9b5bb9887b056170daa92c437b03ec64b0",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-quiz-intermedio-7",
+      "content_sha256": "f85ec58870aaa911fa8a3cac57b7fb0f5a49e8d46abb16457913d1fc27019c32",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-quiz-intermedio-8",
+      "content_sha256": "25056a469b68b334ee684d73753ad3e339ade356e38615611cb2996f8a276184",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-quiz-intermedio-9",
+      "content_sha256": "21099348823c47bc445a4b9ceb6ca280dfd7d4e370bf9a1373c5af3103458d63",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-quiz-intermedio-10",
+      "content_sha256": "6af58fcba25de673277be53e4cf09435a0be0842bafb22d1cc8818e1502959b7",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-quiz-intermedio-11",
+      "content_sha256": "6bdb96755ebfb18e91d3f8eb52214351e113376c21bc89670b83681e619ac3a1",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-quiz-intermedio-12",
+      "content_sha256": "31f55e155615152853b38cf267f8c11c2c5f89c56afcc0a375f49cdedc573ea5",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-quiz-intermedio-13",
+      "content_sha256": "8ec32910ef61a5b9a7d12b7920b5f822068ce4d20f3babfe3b27db9fd502ff40",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-quiz-intermedio-14",
+      "content_sha256": "1a95ddb0c6f9869914a15bd856f465f4e513069e6fcaf6e343019c29f1323f8f",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-intermedio-0",
+      "content_sha256": "4df1a9875491285121d32d257c5513013f9110d96e1ae09139735350552de90e",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-intermedio-1",
+      "content_sha256": "4b281d736eae0b8737909ea5967b74c8500aa73be2ba77864d670edf85a6ddf2",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-intermedio-2",
+      "content_sha256": "2421e5a7416a5204644bc237fb1724dc107b2889bebaef1cf869945325c84680",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-intermedio-3",
+      "content_sha256": "39eb923845c0c2532b48a0694cbe50f9e61826a845a36ab5c065cce0878778df",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-intermedio-4",
+      "content_sha256": "52a7d87ae4ba92c5dae9947cc40e2070565bdb7d62af6a6b9f12fc7084867a54",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-intermedio-5",
+      "content_sha256": "f8bbb9ca95809ae2ed1f41d217905a3c3510a75768be791513028ec69473958a",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-intermedio-6",
+      "content_sha256": "da4bdc41f3555753cdf930deedbe7bcd418594813d13c7c027e0106dee6aca79",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-intermedio-7",
+      "content_sha256": "14b6ea3a6fae2d58301f1a5661fd09bb5f33af1686ab7710e9ae338fdccd7fb8",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-intermedio-8",
+      "content_sha256": "ae51472d0f7bcce31323a2c5650acfdb139fe8b1d98f7ea6a5c1ef9d3d994974",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-intermedio-9",
+      "content_sha256": "54263074b2910678b5401de8e236950f76f13d5fe2b0ee06b71c7c73d40bc81d",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-intermedio-10",
+      "content_sha256": "88786e9aadd7b40f58516e26487fabe93e9e82d7ab146007d895fad6802e6399",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-intermedio-11",
+      "content_sha256": "a8c36c67fc54d9d19b915a4d30c847cb20d4b2ba8788979dab6b891ec03536f1",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-intermedio-12",
+      "content_sha256": "32ed69f7deee8612f22b6833b7bd4ea954b0a8062b51cd860a0e5130b7cb1eaa",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-intermedio-13",
+      "content_sha256": "866070342be285d2cd939014b39512ac10d1688810725023d851ea64ab637235",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-intermedio-14",
+      "content_sha256": "c2952811e21bff78ff5fe977184bb31aa5045cd94f42a6c23d54f833fa4b444c",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-intermedio-15",
+      "content_sha256": "d9af274e080671c5812991377ac4fc48539ba752f6acbe4acbf78bc0c536a137",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-intermedio-16",
+      "content_sha256": "afd579416db718542b3faa842639589d573601134c23e5de9510f1ff550e5894",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-intermedio-17",
+      "content_sha256": "a9ee2c8934932b388b317db7f987cc045fa2892f0893e0a746c7d80942502148",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-intermedio-18",
+      "content_sha256": "93654b48d0d643d021471fdf9cb09d51870a385969921c803a6a5f33a2e844a3",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-intermedio-19",
+      "content_sha256": "3d681d3452763540f770f37bc6ed5bd85af6aed379e0d81f6f1b52e2de7fa4a9",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-quiz-intermedio-0",
+      "content_sha256": "d3567e2a371048511261f697cf3c4297ef84500260e75b90b9385d501f277869",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-quiz-intermedio-1",
+      "content_sha256": "58779783b379d21017b9438872d534a50d4348ce9bd100c33e56bd3f2423b222",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-quiz-intermedio-2",
+      "content_sha256": "c053d1a40b14551dd017a8434923370c87fe53f5dc1f33363765af3332468191",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-quiz-intermedio-3",
+      "content_sha256": "66a2433f5ab9e05ff18b69291510b8b2d638a8026fca61a074e86f79d4d552d8",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-quiz-intermedio-4",
+      "content_sha256": "bf1f3120dd6f4ff64a38e17c5cc351363a8ebd751da179580207ec650b0fe63e",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-quiz-intermedio-5",
+      "content_sha256": "7bafd68ef9520018092b558be6e4451d8f0f321929c7e7a2342313a134d13536",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-quiz-intermedio-6",
+      "content_sha256": "46109e397f4dc843e1eaf0c6bc6ac2aeee759b6b9b67fd5257b043a7fe894d8d",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-quiz-intermedio-7",
+      "content_sha256": "2dc056a8d5bceb9be291dbf77f88f3b1fd71c22c92108f34e54f52bb07a480a4",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-quiz-intermedio-8",
+      "content_sha256": "9be7d6268ffe9c9b725cc5b91a3a7703ffb4d940ea1b46aa049cce35535ac18a",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-quiz-intermedio-9",
+      "content_sha256": "928da1a82df7f9b3a722c898afcefbd958175f806c5a73fbc2dd3b4d4bc58926",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-quiz-intermedio-10",
+      "content_sha256": "696fd7f17a8615d50d48795f06b5f2d1a8b468f1b1d2a9d21e17988a3b72b55f",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-quiz-intermedio-11",
+      "content_sha256": "b8386a169ec403c8200f2323c39c797d9f8189bc44e59e153ca5766973c76f03",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-quiz-intermedio-12",
+      "content_sha256": "dec0c64e119680682692cf0e21c777e39f7944c2922999a110351bb6040c1c66",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-quiz-intermedio-13",
+      "content_sha256": "c35b8c80446f3f7d9bf6a8d089a066e270e2f877e39351f5baefccd128e748e3",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-quiz-intermedio-14",
+      "content_sha256": "f8d6df056467a4fdbd3380782483b16634c0dc497b2f61f98f19260f2d2302eb",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-construir-intermedio-0",
+      "content_sha256": "2559de384355893af9236f5cc9d3be9184eedbe106883d852f74c8b85fee43b1",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-construir-intermedio-1",
+      "content_sha256": "4e435dad922de615193ce35558aa91ec397b6639cf3e103ab2895e53dfb4624a",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-construir-intermedio-2",
+      "content_sha256": "c552ffd89510078d2cc556bfe51909813e0594a435479640de662c37edaabf0b",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-construir-intermedio-3",
+      "content_sha256": "cb4a22c44d914d5b27a33d4f0a9d1edeb0cb2e8e7cf3f9028af3453e5f5deaee",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-construir-intermedio-4",
+      "content_sha256": "cd159347a915571cebf91149f747b6ef04fb815f816586284c48afa4e2050339",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-construir-intermedio-5",
+      "content_sha256": "24fa67ecd624c2a3e68af4e40861434e6aff9b3472eeedb7f2b5ef9485b6468f",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-construir-intermedio-6",
+      "content_sha256": "bf0aae0bf5f0eb1adcebf45599ed7d76ece21eee258927b40b5fb6abaac57890",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-construir-intermedio-7",
+      "content_sha256": "5f88aadd688c51ad76c4a10d1be325db1a703cac40d29a55b78567cb93a6ffc3",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-construir-intermedio-8",
+      "content_sha256": "7c3f861ab03fc2b35ed441b384ee09182c5b7b7e660d9f34cbb100688d197eb0",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-construir-intermedio-9",
+      "content_sha256": "c793285dd1082ba496a7e91a628133510fb1f5c59b410295c5503b2bea885d76",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-construir-intermedio-10",
+      "content_sha256": "b274977c4e96031fcea355b9f8c943fdcaee80576ca3027e1a6958771f5f4965",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-construir-intermedio-11",
+      "content_sha256": "88aa4095dd6866b613df8bbb50e4b7d884f313730ccbe1b02e47f048deb0c027",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-construir-intermedio-12",
+      "content_sha256": "0ebb0f867e25c945d6cd94a8c64d3218503478639f30e2464c90c534cfacf5cd",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-construir-intermedio-13",
+      "content_sha256": "9b7c8f321b24870f080e6697a8d6266b8d0c68c31b821a2e851f26104d4dc005",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-construir-intermedio-14",
+      "content_sha256": "bfca26a8552c2dfb5847b84f690f15c05b88ae8f7c674de6656c65748c6945ac",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-intermedio-0",
+      "content_sha256": "94330c5f818bacacf0a8450fed573b4f73cd3dc59e0315596de46e1921ec1c32",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-intermedio-1",
+      "content_sha256": "146827529011f468dd530d194353cc80306077ef9dd008996ac4d9a470ccefb4",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-intermedio-2",
+      "content_sha256": "eaa5b37f320ce1cc1b6a737eba39a7018bb63600a436489b40abc64012a73362",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-intermedio-3",
+      "content_sha256": "37059426cbdded863ca27b78fd5c6491d20483a53adb0afa7358111bc0f45c81",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-intermedio-4",
+      "content_sha256": "91dbb8546a698cb4ddd50163eec699e99caa8b767d973e01000d36103839e72e",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-intermedio-5",
+      "content_sha256": "fbb5c919738c30f4f7557e9b778e728a69c9ecd65974870cdb8b0aa98aafe677",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-intermedio-6",
+      "content_sha256": "d6e6a47c678bd5160798e6de37fdc8659cb9e8c85b3386d2d6b624fb6043d0a3",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-intermedio-7",
+      "content_sha256": "bf51e776c114edf365b9f0e352e03abff41363df7059826440f5376456644039",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-intermedio-8",
+      "content_sha256": "ed6248f8d993dbde44dd2b3c8479074b6fb42200c876a538ac0ba09155fbf017",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-intermedio-9",
+      "content_sha256": "c9128599dd713229ef7317d6e02cd690cece3d00377161a51c886d9c3a08e9d2",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-intermedio-10",
+      "content_sha256": "52b97ee53a857ffb875fa1fb4f779e76d2951beb179c26bf8d49619e508b7432",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-intermedio-11",
+      "content_sha256": "340dc233cf3f2912a566fe43c62fd66cf906e07e749fa4160228b2de213daee9",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-intermedio-12",
+      "content_sha256": "e822e475a6961245497364a5beef18e37df6121b6e6d5afd7d383c3fa6c8fc0d",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-intermedio-13",
+      "content_sha256": "592dd17da4333b4175df9d0166dee1455558f05f78e4055480ba55151e39db1c",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-intermedio-14",
+      "content_sha256": "baacb2511256c18625b9bc1a21f340cc54eab089b2ca5d98bde6f5a4fb4bfad2",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-intermedio-15",
+      "content_sha256": "3979bbc376857421235c7ff4f6120ba2e07274fd26d2201dcca41a1b60aac332",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-intermedio-16",
+      "content_sha256": "f6edbca827d3ff837f407392c7f03958817a64a6b575f7afc13828e29a7fb5b4",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-intermedio-17",
+      "content_sha256": "45b5fcc1d475caf07e58bf0dc2cb36f1eae6a543dcb834e90251b4613e62f992",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-intermedio-18",
+      "content_sha256": "61611abd633b95c307d6e7da23cce95671276cc9d361ff376730fdfa6b1fb0dd",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-intermedio-19",
+      "content_sha256": "f9a5a2db11d06a26536352da38f12dc49b39d54907de69f69c42e8d1bb2c4787",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-construir-intermedio-0",
+      "content_sha256": "eb9e663f128681cbc7a267cce9f5ba1f6f6f5fed57ba909d022a04f6955c89a7",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-construir-intermedio-1",
+      "content_sha256": "5d9d1c63ed662718323dcc5acf3933cbd2631e85578c47df920bd1027bf95133",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-construir-intermedio-2",
+      "content_sha256": "57972e1cb44d43c76a09af6c76dd78ec7134b566ef959afbec4435e0f7bb1a51",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-construir-intermedio-3",
+      "content_sha256": "4822ea8e90e738f3d934c681a686f5dd15ec52dbb04ceec580bf1668fcce32a6",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-construir-intermedio-4",
+      "content_sha256": "3bd96a5bbc0b8a7b4fa34195cb39be0f08722fd13637e42c01a34d00ada006c2",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-construir-intermedio-5",
+      "content_sha256": "92cbcafce9a438238af6536a20610afef4498debfc08c690c90d2a6308856801",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-construir-intermedio-6",
+      "content_sha256": "8eb1116943b04f414abc6893d55999e4ecc9dd7b3d4d98a6e02545c24c581971",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-construir-intermedio-7",
+      "content_sha256": "593bb3ab32e3ae68229f6afa3f22f041cc3de2643b408e84b71899344c461a94",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-construir-intermedio-8",
+      "content_sha256": "e16b0a9cd3d8908fdc3552b5415b5b9111847cabd9aca8d04bd3c42a24861ab9",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-construir-intermedio-9",
+      "content_sha256": "fcff329e91fbc1318eef7b1ca59f9c3df275ca90f5cdaa9c046618409aa0dad5",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-construir-intermedio-10",
+      "content_sha256": "87e48782b523bcd1f7fadbc8ec734f81b7a2079d97ecae85e0a2f9fc7b796606",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-construir-intermedio-11",
+      "content_sha256": "fe99cc95b99bd76f13792e66c02bd283c909fcdda850f3aa7fb065cee87526e7",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-construir-intermedio-12",
+      "content_sha256": "90bfdd534c6b68291b3511ce85596102016da9cb0e51aa74eca8a6f712ba64e5",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-construir-intermedio-13",
+      "content_sha256": "33c6bf1281d4457ee4f5bdede7f6c4c49203bd21815e0e0d4fbb89aa67a448b9",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-construir-intermedio-14",
+      "content_sha256": "b6f1fff268ad4523c9ffcd1132d9ce9330152ccca0746800729973f98e2b5d14",
+      "objective_ids": [
+        "MC-02"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-clasificar-avanzado-0",
+      "content_sha256": "c8e52414f227f4f901a5366959ae79d3be60539c8dfde0601cb50fc0f389fa54",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-clasificar-avanzado-1",
+      "content_sha256": "9896a85ef32ace4f6df136954bd301395d12a54830046403b98221b0f30227be",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-clasificar-avanzado-2",
+      "content_sha256": "5729a0a21fb987fc9f75740b42590d266cde579784e34b6f81140ec2343c5726",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-clasificar-avanzado-3",
+      "content_sha256": "303b6ba46d27a8c963c0a095159546ced998902e6d7a21c55e032b0d6eb131f0",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-clasificar-avanzado-4",
+      "content_sha256": "feb2cbc1a05fb824e7f99478693e8525c5c7387abe74042b07f0eb9560effca2",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-clasificar-avanzado-5",
+      "content_sha256": "fe7f16cad29717f8982858c51806592ca59dd4c9f93ea77d1ade04eb551db77b",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-clasificar-avanzado-6",
+      "content_sha256": "384412ac3b4d52cba823c2466c1212ebe11c18c63026e1f300bde7acca8920c0",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-clasificar-avanzado-7",
+      "content_sha256": "fd37ccbb57bc5e0cbf49d9ded3cd0e9dc30642945dd151d7c1c170176b2f519d",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-clasificar-avanzado-8",
+      "content_sha256": "1eb3a29dea2964979aca9e6b6ce1b7665b5dc4f22b5cf7a1af58a909eb84e3fc",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-clasificar-avanzado-9",
+      "content_sha256": "6e0aa34259e81139a0d31638129e216319d67a8031f72dab2f9af7b92bb3c06b",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-clasificar-avanzado-10",
+      "content_sha256": "e41fdabf0c62166983f0245b21c688a9efb71fbd7deb09b9967eece52678b190",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-clasificar-avanzado-11",
+      "content_sha256": "aabc8b4f43cea5b3904ef313ef41f4180c503d2f985653c03ee0e3ebb0da7284",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-clasificar-avanzado-12",
+      "content_sha256": "1ef757cd067438ab73ba89ef46a2a0831b054cbf6faea643fc3c3ad40f9ee35b",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-clasificar-avanzado-13",
+      "content_sha256": "1986659f8084b30ef6446806b22bc7998a8dd213288c859a199d95daabfc02ce",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-clasificar-avanzado-14",
+      "content_sha256": "33498ff8b46d511245888ce8bfb1b60f0e2d7a0d7959dc058e1da611b85338b0",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-clasificar-avanzado-15",
+      "content_sha256": "6fc6656c580a1b0916515a4d09281c4f794d468caa72047fee08e5714325d219",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-clasificar-avanzado-16",
+      "content_sha256": "370b1f95b7592d8b79b38e291d00a000b618369ee399cf393d7714d7c09fccbb",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-clasificar-avanzado-17",
+      "content_sha256": "4ad18b13ba8520dd86c7f927956973d42b9f432be5abd47301b78a51e071e3fc",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-clasificar-avanzado-18",
+      "content_sha256": "bb0089a0986eaf548c0ec0456b95df54671a9ca8188bb12d202d53cdc28584ba",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-clasificar-avanzado-19",
+      "content_sha256": "6a43b796af4c80ce392b418922da0b4f821ea1d12345e96d11f3062dc3a568fd",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-avanzado-0",
+      "content_sha256": "02acf55cf498bcdd703411ef128713b493d60d707ba8998fad11700c1e4b61d7",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-avanzado-1",
+      "content_sha256": "8f671469b4fa747041d3702f68daaf4ebf34224c249cc76d408ba560b7fe18b9",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-avanzado-2",
+      "content_sha256": "0b083d8384fbee72a7d22ed3b50d2c01713d8c6736047db90385736b0e3cd41c",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-avanzado-3",
+      "content_sha256": "2f1ae0af73b5561d9a86d315cb1493db486504087e40dc8cc9ab58418e77b3ec",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-avanzado-4",
+      "content_sha256": "4093114b3608a9681157520a824e624f365c1316a411c4cc9d143c2ee148dc44",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-avanzado-5",
+      "content_sha256": "2b796d17f7b3dec5b8f59169e2cac5a34d7326bda2a04230e5e8f592d46b8154",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-avanzado-6",
+      "content_sha256": "6502e6e3dc2b688c0bfa1dbd5a85c0a445c4ca2f449fc4d2f49a22279a8d7430",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-avanzado-7",
+      "content_sha256": "bebe27ec29f7ae4f9373a7a00bb338a2efb822fa8036da11fb3be5b18e357fee",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-avanzado-8",
+      "content_sha256": "e948da94846d584538591b3c249c8fc83fa3fa766c3ea40689cd3e3cf16001b6",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-avanzado-9",
+      "content_sha256": "5ed4e5ac621851c1581096e11b04e1aa6c1e432c2dd8c4171bddf672c01740e0",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-avanzado-10",
+      "content_sha256": "c86eb333095b7bc9215326aa024fec0e741be6729e5c879e877e7dd329830d16",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-avanzado-11",
+      "content_sha256": "cdc756f3ed5858aa09c0155f9f92a2ea32b8ce4c3ca0ce548fa45192e69140ac",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-avanzado-12",
+      "content_sha256": "579e543b879cf75c6af1387a279c8a93d0d65fce98435f72f85d72b10819d8e9",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-avanzado-13",
+      "content_sha256": "ab07cc71923df399d2ba3a909fad24a2dd801ee90adcd11fee8e99edbeba69d4",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-avanzado-14",
+      "content_sha256": "cd19b8e45c6db1a81fd6d50b1e272f7d11398586b96629ee52f0269094ce327e",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-avanzado-15",
+      "content_sha256": "4c6f2564050dedd01e23daac9a01442c46b5181c38aa6310f228581b4cddd1ec",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-avanzado-16",
+      "content_sha256": "6fca038d3195026a9d0e19e7a46e5df8e9f77945f5f5de4f900af11b4b0a186d",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-avanzado-17",
+      "content_sha256": "28ba211e91f3ee83f737fad3337f4082bb4e7230b498ba32873ffa6731cf393e",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-avanzado-18",
+      "content_sha256": "41449da8c0c2d3c0e80b9aaf25e223f0159759a0a624d269a594ca5256f8b44c",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-avanzado-19",
+      "content_sha256": "bb42725b6a8b50912dadb9c329bcf859b661a7f7ffe5f72773c45876c6fb64dd",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-avanzado-20",
+      "content_sha256": "54ceddddf4817f1b1e66d61364dbab9557c7f386da645a4dbd170c4147320f45",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-avanzado-21",
+      "content_sha256": "ab7d4ad20149084fd9623e359f204f469fee74c89c638a241bee143b9290dca3",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-avanzado-22",
+      "content_sha256": "8dac293835ba5ad7b15dcaefabb5eafc709e89a27ea3d88081b3a743b56a6ee7",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-avanzado-23",
+      "content_sha256": "cf2c8395b4ed4f326c71a15cdabac137240cee19c057975d0c2f617f5c82e0b1",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-clasificar-avanzado-24",
+      "content_sha256": "76f1aaf818e777318a3054b85128cd1980e94f411cf2f798892726ce02c4ee04",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-clasificar-avanzado-0",
+      "content_sha256": "2b8e354a42a39957e7ac4555d2c22949c15ef78f1d109e2cbb43e2b6e3131d3d",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-clasificar-avanzado-1",
+      "content_sha256": "c3988a1759a106e6a038fcf57549c419ad158d05150dce43929d67cc4e3d68a0",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-clasificar-avanzado-2",
+      "content_sha256": "67b966d893401eda5bdf5530c7045c2eae219875c20fe12cbecac9c2d335d70d",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-clasificar-avanzado-3",
+      "content_sha256": "326a5211125e381be30668cc65101fba023af6667fc8a8cf1f6d4a439826bf13",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-clasificar-avanzado-4",
+      "content_sha256": "cbc41bba4b18f089a62f0cb5cdaec59237cfd7562e873325758841ac0f4a33f3",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-clasificar-avanzado-5",
+      "content_sha256": "004aa02bf90d63dd908f7992190fc52ca9ea2d367d10db05f3893d0d3a96c2b0",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-clasificar-avanzado-6",
+      "content_sha256": "ccfd74b2843cc390d1a14fb134ed5f33d8584749ce7cf449365ca5dcdfd14d41",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-clasificar-avanzado-7",
+      "content_sha256": "0cc2df4e6e02253a181a6def3c2e7fef675b95ee830b7717eec9648cdd10a742",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-clasificar-avanzado-8",
+      "content_sha256": "07f7814ea46826fdbec27bf109f300adbc3ce2669ffdd4dd942c36d8f5ba890d",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-clasificar-avanzado-9",
+      "content_sha256": "ec8575524b95d85f2f5da03042fa7dccf8bf8f9c2afdf9782196a56fbd28c9f6",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-clasificar-avanzado-10",
+      "content_sha256": "5822e0075aed32327e0caa1c1291ceccdc3e880bf27e19aa3be2d2bdb977cd9f",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-clasificar-avanzado-11",
+      "content_sha256": "ca7b2c00f77d10aaa633d805970c2cc73d3b93716c040cf96053de61979f4216",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-clasificar-avanzado-12",
+      "content_sha256": "d348570438efab71373345e3e55f6c74f3381ca140b82b95f7e3c7508cd8ce1c",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-clasificar-avanzado-13",
+      "content_sha256": "be78dbb9ab8bae16534411feee9765393250d25c4c80922a0049f69b2ba2970e",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-clasificar-avanzado-14",
+      "content_sha256": "85a9ff0040e54eff353704caa461adb81c4a5d4abc21a777b7f4138e5570b44d",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-clasificar-avanzado-15",
+      "content_sha256": "4ee3e0272a416c23214dc7229f72b9ea4bcc53cbce7fd256d5d0551a3ca06de9",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-clasificar-avanzado-16",
+      "content_sha256": "9f50838e02797d67a627c2ab98e3e2d94e835f0d876a34aee1787b9250ffd984",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-clasificar-avanzado-17",
+      "content_sha256": "ab6307de274f7bfefe9103f5b590e5b7938e4b95178b8b4d24f0b78e5bb2a9d1",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-clasificar-avanzado-18",
+      "content_sha256": "eeb8644dcbcb45cb8140e69d51d647da13381e5fa8185949e506d1b943853cd6",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-clasificar-avanzado-19",
+      "content_sha256": "1cd0c60795687e4d68ec1bfd6b72b20da034ef5bd761f8c37036fcdfbbeecae9",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-clasificar-avanzado-20",
+      "content_sha256": "c0c1e8daac6e1c3f026e6532ede768973376b0ee92db9fed6a21988ea93e6586",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-clasificar-avanzado-21",
+      "content_sha256": "3e0c0972be488a727ef71670995530b920f8491d064204701014c30d72caffbb",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-clasificar-avanzado-22",
+      "content_sha256": "1f6d23beafbfa7bb5c6d380295a1ccaed6b654340382833be9d8d56729004146",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-clasificar-avanzado-23",
+      "content_sha256": "6d3148ca33f97951445bb8f1d0856d7a60ed33ab1a9bc24b29fe50af3bcefacd",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-clasificar-avanzado-24",
+      "content_sha256": "2d9648b051fe962d0eb47b5321e3d65e5f086e40516ab8c5c674a8efb5fb86e3",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-quiz-avanzado-0",
+      "content_sha256": "e9c2058f1b301921044b72d915a325553ac7b6135c6533a6bf736b9dd179b342",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-quiz-avanzado-1",
+      "content_sha256": "9819e6d8c50f003e07c2ecde20dd49da858d946b075ae5fba1629da30ac2cb90",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-quiz-avanzado-2",
+      "content_sha256": "8fd055e66a8fc093535502b98412034971bdcfef8a809aaeafec6eedcf70dfe6",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-quiz-avanzado-3",
+      "content_sha256": "a4c8c50172f2c76f12f2338f4476fdf244c3290f0c7d97ff5c9ba40d29a73be6",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-quiz-avanzado-4",
+      "content_sha256": "541a74faf00e7565df5d3b4e8089837f321b85a0983c271d363dd1ffb4c87df5",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-quiz-avanzado-5",
+      "content_sha256": "39e780f4c8716534c35e6eff029f6821c0143d9eb8344b697830b800fb4fb6c5",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-quiz-avanzado-6",
+      "content_sha256": "a9e6c04dca647e43d753d907e38585f20dea6d300d9661db5c4ee44139e8b960",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-quiz-avanzado-7",
+      "content_sha256": "54d4ccdd11444209681d6a83f2b5686280dcd970c796dcb84357998f6c3addcd",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-quiz-avanzado-8",
+      "content_sha256": "b09ec0b97cad6b700e5b92f774c6b44e8e87b81e28dbd6c41c07ef70e2f3f90c",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-quiz-avanzado-9",
+      "content_sha256": "d213a7d52627193117f2d21e9477b0744c45d5964ba86aa7a67f98ba18f70e47",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-quiz-avanzado-10",
+      "content_sha256": "1eb2b5a175340eb2d4eb65ca2e1e225fe91952faf091d04c5fc588d0946c155a",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-quiz-avanzado-11",
+      "content_sha256": "49e65a874fa91369fd05caff5712351399d528f7306a3cb3393cbd292dce9e0a",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-quiz-avanzado-12",
+      "content_sha256": "661e7c5a02beac2ad6cff4ec508f3ff074608f406b4227608aac05a11ffc13d3",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-quiz-avanzado-13",
+      "content_sha256": "f2a625dbcb64d56e5a6d471a5d74a0b75dbfbd8d5249f64995a387ce3db53b67",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-quiz-avanzado-14",
+      "content_sha256": "93ab49d22c598fe53ef6a109a1f3691d61022c1d38a4fc9f726069856ef23e32",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-quiz-avanzado-15",
+      "content_sha256": "da2a919e65f5c8d51a043f523a4243f590101a3ec869bcda424bc3a677eda78a",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-quiz-avanzado-16",
+      "content_sha256": "d8bd6d4a975b0a1faf450ab6787578c1f434b1e05fb83b5c85ad15fba18ec47e",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-quiz-avanzado-17",
+      "content_sha256": "d82dc64126df68c2ee4f28859b86bb68f565e6ac8edfab1180c720650841309e",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-quiz-avanzado-18",
+      "content_sha256": "3b99824c8aa0e936bd526494e2f2a8621c44b284beae837991b7ff62d3e50561",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-quiz-avanzado-19",
+      "content_sha256": "a9cfb02d77e4e8d2c68f0e4d5d225b178fdd5412ea4acd4efadba134d6b4c47b",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-avanzado-0",
+      "content_sha256": "a7323d8686e296bb8c28f74ed036ef6edb0c7c99de42a0611b8cd97474c44615",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-avanzado-1",
+      "content_sha256": "ebcedb343af556bcf0d2bd91a7a99381048596c2ec3bfc493d57d81d372e2b68",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-avanzado-2",
+      "content_sha256": "7cb7625cd779f9dba0f9f2bf4f6a5b16b80676350eae8d3a4fc416edcae1318b",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-avanzado-3",
+      "content_sha256": "9cc052f5073ebb458cc25ee18bfdf737a43a8aaf4c2bea891ed0de08269f9039",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-avanzado-4",
+      "content_sha256": "8de0fdf5f8fff80ca5bbcdb85a9185c97f92e33469a1809b6ae79db451da9590",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-avanzado-5",
+      "content_sha256": "d6bf44a1382e512918e7e0b500076f3854fe6594bbbe8b91e426eed40b6846b7",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-avanzado-6",
+      "content_sha256": "8ba8b39fbb70c2575cb97379f75661d62769d836097e3a696cffb1523173321a",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-avanzado-7",
+      "content_sha256": "4da66632c0b3eae3ef491ee42a948eee0fed3563225833934bb5e3132d7b07a2",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-avanzado-8",
+      "content_sha256": "c12c6e28775ae423bc94afd4c9a910619bd6e98a92b8c409fdf9900ac179655b",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-avanzado-9",
+      "content_sha256": "872643e8f1c5b7febfd0bfffd90966ba13045707d607f3304c439e95e62e60ab",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-avanzado-10",
+      "content_sha256": "02e4187a111549b74fe55a37c0cd2cf82a7aa5864ac4c160f7175871c7e06bb6",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-avanzado-11",
+      "content_sha256": "8901be4b9ac13f136d08769b3a924c55417aece2641260251f9ffd3faaf7b288",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-avanzado-12",
+      "content_sha256": "18cf167fda68007cf387e45bcc4ba18a915112e913d70a6c7cfd64ebf863a339",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-avanzado-13",
+      "content_sha256": "4c299a8bc869a459271d512a7e16849f5263ba2fa0a28d4128e0f29c79fa5fa3",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-avanzado-14",
+      "content_sha256": "0e0f62f7435d8b2c46154781c2aa28343ef7f36555c2bba3a3c8a28fd69bf9fc",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-avanzado-15",
+      "content_sha256": "6c16092b593562ea8ca08e9c207e4853fa2cd44493c05ca455aaf0f30c0458b7",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-avanzado-16",
+      "content_sha256": "70a95f2d6d01bbad4bceb4f339febf18f5deff255b0e08cd8078ca9f167d86e8",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-avanzado-17",
+      "content_sha256": "560e821db9b4612bc6a7340d8fa9c449d2001762d8e6ce32a17adf8ecf0375da",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-avanzado-18",
+      "content_sha256": "647a6981889a08e971d626b2ae4b179bdf24e68bd20cce0744a7cfae4c88643a",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-avanzado-19",
+      "content_sha256": "35d88712dd83e85ebc86e2a8b45e47c1651d02ab7825a056c0327160d17cef2d",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-avanzado-20",
+      "content_sha256": "0cc58f81d3f47e07a5c469c2cf7483683f3ed5cf951cd480341a3c073d9c12db",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-avanzado-21",
+      "content_sha256": "47506278c7a3d00c81060048790bdd6dd9adc05c2f01ea1e73ce2df2f43e2ca5",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-avanzado-22",
+      "content_sha256": "b601459df935084410512f807f7b127472c3728a2e11103e931bd0de822a6d9b",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-avanzado-23",
+      "content_sha256": "76dfa68cc0daf90d5a171f84d98a50c261ad46f4fba1a32af07bf1f8b06b9dd9",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-quiz-avanzado-24",
+      "content_sha256": "e72424ec2f89a2747f1b3594ef5beb30eacf2ef86a6ec7259eb9bb2f5867f265",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-quiz-avanzado-0",
+      "content_sha256": "1c26543f0c1f6ed6a46d3848a63f789985f250d2226570d670c0d1284dd5afcd",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-quiz-avanzado-1",
+      "content_sha256": "e62f3b455de30ec1b276d3ec9751682317e7435fb16628baf5732c8b9b7de11c",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-quiz-avanzado-2",
+      "content_sha256": "e20f52f00145740c80449c7379a285cd47474e8074927c39469eed7637e90b29",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-quiz-avanzado-3",
+      "content_sha256": "00e118b775b753a2e16036e2fc6a8653db70b29e7d863424a09e7717c675b02c",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-quiz-avanzado-4",
+      "content_sha256": "d47dc45184f2fa2a6e7be46e32f5b2eb5a0acea1b605f748ccabda01b8733e44",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-quiz-avanzado-5",
+      "content_sha256": "c7358b30b2ee451e412e224b4797eda62bee2d8240e2c2f3a1eae28eb7402969",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-quiz-avanzado-6",
+      "content_sha256": "dd4c9cc864f780314fdba16fa6763b212d2e41b410d83bf47a31606b0ff2288d",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-quiz-avanzado-7",
+      "content_sha256": "e27c40793169e5dc012681d76f8293a85ac2ced2fd769389a5629647f94f606e",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-quiz-avanzado-8",
+      "content_sha256": "a22939ff052be5c6322cebf303f44d26d89b3beaed57c43f4090b77fdf202b9f",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-quiz-avanzado-9",
+      "content_sha256": "e7c5103613862dda8b322d3669735e5682ec48b63b971cb473c8f41ff31371b7",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-quiz-avanzado-10",
+      "content_sha256": "49119b497621c936b42f28a72d428372f7e435c7799cb01011283a745ca9e981",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-quiz-avanzado-11",
+      "content_sha256": "f28ca39b231b35c9c928f49f3558a2b61f9a728acb260dea95c7cbe3a5b995f9",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-quiz-avanzado-12",
+      "content_sha256": "ea39fa35c593e74cb6dc36f4c91d06bd43700f2541763883b132e0bc614fa652",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-quiz-avanzado-13",
+      "content_sha256": "4f6e117df22cbd1a1ac546e2f7391f42d8a447033f10821dcf415902b0aca7f4",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-quiz-avanzado-14",
+      "content_sha256": "320f2dd39db0c46007f469d33b9eedcfd6808a5bdffab35169bd1c532a56dc85",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-quiz-avanzado-15",
+      "content_sha256": "c9e49b17ff44c5821f664c5c13f76006f08c5c1d6dbbf4991bf09b9c00bb8f9a",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-quiz-avanzado-16",
+      "content_sha256": "ce7aeb132540b604a4bb943d329d1f0a96e2ed6794be99eef8de9eafa2901762",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-quiz-avanzado-17",
+      "content_sha256": "84690ca43825c4d1b2e953e7b354d509ee2cb42b833cdbb50753969f3cfb6ab6",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-quiz-avanzado-18",
+      "content_sha256": "decb9aef10992b6ff14fdfcba1771d484b3b706b1e405c071f7943ed349c43a0",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-quiz-avanzado-19",
+      "content_sha256": "a9dbda669e380088c7973a0a258a47d9fe244ae735cc2fca851d1c1c6c7fb120",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-quiz-avanzado-20",
+      "content_sha256": "202537c007d00f8a16955da74a19d66ce70a60f964bdae9cef96772840ed2efd",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-quiz-avanzado-21",
+      "content_sha256": "2825eaefdf0861118c09dd5af2c2b6c6368ba7b759100a5dd1fe2051473745f1",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-quiz-avanzado-22",
+      "content_sha256": "d4cf085f41761cbc49f401366007c10182d7e7a9b3de6fe468cf523232150899",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-quiz-avanzado-23",
+      "content_sha256": "a9221b751614befc1efde70b739d21b3be2c1af8e8918f217d562c4820efb3aa",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-quiz-avanzado-24",
+      "content_sha256": "ff4c7179adfb5d19e3f66ed8598d75cf3d59e4eeeedabe2de7dfdde3cc32c3c7",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-construir-avanzado-0",
+      "content_sha256": "fdc69ccde8e7789b1a504fad55bbc520897fecc7d6ecf4d2e7c2f633f9866bb9",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-construir-avanzado-1",
+      "content_sha256": "09943791d2202b1691b2d140fce3bcaee3ee0fff884fd339054ef1189b1ab85e",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-construir-avanzado-2",
+      "content_sha256": "bdc39cd6494e10b32dae443d33db77c0b1546ab6240bee4d5babd604bbc68156",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-construir-avanzado-3",
+      "content_sha256": "287d9f2d9dd8da7c27e6a55ec4da1fb7668d03b72f6032e08d24aaf60bf2248e",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-construir-avanzado-4",
+      "content_sha256": "bf95588a6c71df430bec73342b3b0069fd495c4c818ffbbbb1e84ff3d0d5125d",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-construir-avanzado-5",
+      "content_sha256": "0164d24c9b11467da41a5a3fdfafbda5d8587796e8c0362d244d93ec097f9ae1",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-construir-avanzado-6",
+      "content_sha256": "53edb80c5fefa488b025824f162a4492cdd0eec90f0e597518a7e74440beaa79",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-construir-avanzado-7",
+      "content_sha256": "a1471f64a93f7f210ed037df09d57c13130c9ab35e7e87b66ac071072292b989",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-construir-avanzado-8",
+      "content_sha256": "84520b5197e699c256f9183178a221e161101d22ff87d7c891d29bd556c173a4",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-construir-avanzado-9",
+      "content_sha256": "d0d6a2ed9ee564b2b8eaa5c82736dbcbc3be9479027e62d8946954bd28926449",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-construir-avanzado-10",
+      "content_sha256": "12656d1db451a24d69b517285aafc134d07a5e274a9a821803b40272e2504af3",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-construir-avanzado-11",
+      "content_sha256": "ad8b17055386c2221d5e909d70f40db18df846303d1522c1ed03a4f08d6719ac",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-construir-avanzado-12",
+      "content_sha256": "f0e482af681bfa75b79ec404d30b41e763a812603ab638857f1b32c7b2f12809",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-construir-avanzado-13",
+      "content_sha256": "a459c7969c37908d705f7795531e147b41262748c8622a9eabc4a10420fd5623",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-construir-avanzado-14",
+      "content_sha256": "c6d1b450ff9429e1866e19ca6a65167a0b16e81a5492ee342fc48153eadc0bfd",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-construir-avanzado-15",
+      "content_sha256": "c3b4eb4135eca467823cf0d698bc1376cb170f1a18a29601dced3a669feb3011",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-construir-avanzado-16",
+      "content_sha256": "a01291ae227a1470914168a7bf2ab74ff7d08c6d26a1655ed393bc54e68919f2",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-construir-avanzado-17",
+      "content_sha256": "83974333cf1f01dcfffaff972c73c71d8badc042a30139a0255be0ae6de20073",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-construir-avanzado-18",
+      "content_sha256": "2cfafc26832f0f79589e0b33a867c92fba34df1bb479d5ee347e2f4790149e88",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m1-aritmetica-mcd-y-mcm-construir-avanzado-19",
+      "content_sha256": "e2aa2654240d104f2b94339b041d222eb64f113faad8a85922a6c7a62e1b6dbf",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-avanzado-0",
+      "content_sha256": "7f1659c44bcce1e8567b8c78ed1b586ffd50f1f577b76f189f8b7e3664341cdf",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-avanzado-1",
+      "content_sha256": "fc6ae574280e2c393e0ef7524a282b2e2f69a9cb3a333e8eec1b7552723e7080",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-avanzado-2",
+      "content_sha256": "583ea79b94320e2aca2aedd44b7ab3c74c146bf2f3692911ca5673582375006a",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-avanzado-3",
+      "content_sha256": "c4aa9ba8f61ec89fc1be13ba8ee96ecec07cbf0fd33f9877606aa335a1b89486",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-avanzado-4",
+      "content_sha256": "38676ac0b260239ff1c82a0e4c58587341d4e0c21dd2caff8f539f1f76cf3b00",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-avanzado-5",
+      "content_sha256": "0dc824aac8a5bb9407f1f48f7db13b9d9549317aa7ac98830350349e78ba9cc2",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-avanzado-6",
+      "content_sha256": "f60dae78a3a3e383f154c1b280ed6e19d60cee709f0cc654290370164037e710",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-avanzado-7",
+      "content_sha256": "81b7a407c2698a2552c341b6af44444814299e28212140e79e62f0b464b60c19",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-avanzado-8",
+      "content_sha256": "c4345be9f152f5a6e0eaba9a3bff93d8a8d1f6ccf147c91588f598334d99ae42",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-avanzado-9",
+      "content_sha256": "501ac60192071a3006b94ecb2f8f90c0e3a729192898cabc1b6ee494e8373f35",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-avanzado-10",
+      "content_sha256": "ec6137828feea735ef3648ded5c2f91902636c3264ecf6df4adf30e09165129c",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-avanzado-11",
+      "content_sha256": "d3e243b68a4c66d200da7ac901644731bdc8789f1a35a77510fa592c56176612",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-avanzado-12",
+      "content_sha256": "001b8797870d5f2c71d5a6f6e2a817728440ad88ca47b7cfa696b07e9ad01b96",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-avanzado-13",
+      "content_sha256": "5c9e7f7dd59273dca1681b7b4c2d2789fb4eab06320139a2fb2f84befd135dfe",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-avanzado-14",
+      "content_sha256": "a128d3067e8b30e0b751cc18053ebaafda4ac2962aa838b2ad4bbb7192bc4bb9",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-avanzado-15",
+      "content_sha256": "13007001d8db03fae2210d1b850eff0c6c14f7f1987298063d002d724557ed97",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-avanzado-16",
+      "content_sha256": "13884c311d2fbc5b6ed2af280dc917f996f52f25575b89821cdaa689640618a3",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-avanzado-17",
+      "content_sha256": "80dbaf575d6cc4ad50a43dbed95359b4d75dca4280657aa398dfbbc84097f3d2",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-avanzado-18",
+      "content_sha256": "904b4c2a7003af97818576db378b139b532b4ca825c25a6b55f1363146420a59",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-avanzado-19",
+      "content_sha256": "94661c9897082ab1958d18c96f62984fc949d1a4346bd7adb5b31f3ce1e3f8eb",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-avanzado-20",
+      "content_sha256": "49fcc429c3563d3bac8d194c480d02ad331ba69323c93f2912e6baa6688a33e2",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-avanzado-21",
+      "content_sha256": "c9a5d65650e83679ebd88c9768acec58d5be188d718969b3ba1e52231626a67a",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-avanzado-22",
+      "content_sha256": "c762cef3ae31e87384b69217da7899b8378195c401fe8fe4f51285381a8802d7",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-avanzado-23",
+      "content_sha256": "f36efe6a0cc536aed71e936d3832f3091986e2d6da3637442896d09ac611ed02",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m2-aritmetica-mcd-y-mcm-construir-avanzado-24",
+      "content_sha256": "30f68883997f3c2cf2107ff917dcf3c5b624164d2553d8cd7c3aab8e737edb1b",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-construir-avanzado-0",
+      "content_sha256": "41beac5e4e63aaf38691c23ead1a35a5cf499fd27b35cc0cf644848268089a5d",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-construir-avanzado-1",
+      "content_sha256": "d17863eab0dfc1fdc3cf2ef77da566c9c7c6b35ae2e89f402daba306e2a3117d",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-construir-avanzado-2",
+      "content_sha256": "005b06670d19a702b290e9ba917dc7b94620392b708e472fd79974d7222ee43e",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-construir-avanzado-3",
+      "content_sha256": "ec75380425353fb1021710f778474b9fe0ae3a9d9ddf8d32c11ec488a5b289b4",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-construir-avanzado-4",
+      "content_sha256": "0b1e2a7aca1456123f6e617967a8b5c157bca2cde41e9480ec790a2e5c64ea1d",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-construir-avanzado-5",
+      "content_sha256": "03485f6b99accb80ae17ab893072605420ad390c93a36d22039a83b04ea2cc71",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-construir-avanzado-6",
+      "content_sha256": "5b86377d67e935937d77bbd218c9eabfd03f7c13ea740a865365643acd648306",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-construir-avanzado-7",
+      "content_sha256": "3daf47c8410893cf40dc9f1ae505184fba19020d90eb314c14b4abd9224dfa3d",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-construir-avanzado-8",
+      "content_sha256": "9788cb0cd7d3bf2c428d2045430f0cb56b26b1a2a40957443ecb262bc676efd9",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-construir-avanzado-9",
+      "content_sha256": "286d90ecd1442e9a825082d562283fef5a8721fc5073dc4c81f1f6c3d7f01fc5",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-construir-avanzado-10",
+      "content_sha256": "36fdebfd36e317fedc871bdbe3a78731daf9317f13c7666395b9cb6409f28749",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-construir-avanzado-11",
+      "content_sha256": "a15da2656c3d905f546560a72a93e968a466900d988ccefc9ec26a546b8528e9",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-construir-avanzado-12",
+      "content_sha256": "701c38193f28de8bb1ac6b9280d5cf0c541a36a4395afcd6e99973ba40ec528a",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-construir-avanzado-13",
+      "content_sha256": "04cf27e39e261f3d46dc6fbc9ddd927a9b9e8c1baadd8418a31dc137e8fc9ede",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-construir-avanzado-14",
+      "content_sha256": "4f7dd38999e070d505d0d1c567328ca243ebe92a6dccfc0941063be57d82209a",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-construir-avanzado-15",
+      "content_sha256": "af97f083509aaaa626737764d1eced17bb6e2bfd9ef9c6bd0455973f61b48ce3",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-construir-avanzado-16",
+      "content_sha256": "73c9ea915311035ae1cff1820f4e08fbe4f7f421764479cdf01f64296100d84f",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-construir-avanzado-17",
+      "content_sha256": "35d1a0a20d989a96d5d91971ff584399e76a12402ffb9b0374f670b577bd00e8",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-construir-avanzado-18",
+      "content_sha256": "e775f8acca5daa0f03c02e1d0e5694a3086332bba8f5be01a58cc72cd3d3aa55",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-construir-avanzado-19",
+      "content_sha256": "7a37cbbf5f8df8248650d6cc372fda80d17b260f3a6f1b1be4808212b8a29070",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-construir-avanzado-20",
+      "content_sha256": "c227f19fd7bfbd1c5676437028bee547c7a9bbf28cd5f701ecbd199782b31da3",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-construir-avanzado-21",
+      "content_sha256": "22f2c7cf1e22f2c0bc71b66355cf7c1867e457ead4e4db91426af6b7fee327e3",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-construir-avanzado-22",
+      "content_sha256": "cf7390227c7d33713acd06629cffdb5f762f531110cdbf2b3c1b7875a872be4f",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-construir-avanzado-23",
+      "content_sha256": "718bc767fafde3b71dbadcc3ca0731ffee8386b678f078fc1c3a1c3fdff01f7c",
+      "objective_ids": [
+        "MC-03"
+      ]
+    },
+    {
+      "id": "math-m3-aritmetica-mcd-y-mcm-construir-avanzado-24",
+      "content_sha256": "1b64377120c46494a336cee01e0939c3848b81d23a0c1ecbac61c01ce23aef5e",
+      "objective_ids": [
+        "MC-03"
+      ]
+    }
+  ],
+  "batch_id": "MATEMATICAS-01-MCD-MCM-450"
+}
