@@ -17767,22 +17767,22 @@
     "new_pass": 0
   },
   "mc_lock_review": {
-  "project": "ADM",
-  "repository": "c2melendez/desafio-gramatical",
-  "branch": "adm/mc-e1-434fb183",
-  "sha": "f37cf26e943581715329766b6c3fbb8c94fae58b",
-  "scope": "bun.lock",
-  "blobs": [
-    "87f3833f14b3306cbf780d95f8c82ac6df292ed9",
-    "ba0744ea2aba2d607fdbf286e19d478ee6214133"
-  ],
-  "sha256": [
-    "5f1120bad6bdd3fd08f3d7161618fe3b55f62f3ba9b143aeaf318d47b59db11d",
-    "49a32ce3d088fae0028a8ab629ac5296805e9dd6941cdc2385b72f8bf377d174"
-  ],
-  "history": "30 dic 2026 · ADM Play · STEM v2.2 · MC-03 · H14-03 · PR #656 f37cf26 · REVIEW_FULL_NATIVE_SCOPE. CI 52870196669, job 163673435193. El cambio de js-yaml y ws en bun.lock invalida 22 pruebas encadenadas desde Biomoléculas. Se registra solo la transición exacta del blob y SHA-256 en mc_m1_pins con control negativo. Corrección candidata. Revalidar STEM, M0, M4 y Pages antes de admitir. SAC de mc_review sin ventana comparable. Sin PASS adicional.",
-  "new_pass": 0
-},
+    "project": "ADM",
+    "repository": "c2melendez/desafio-gramatical",
+    "branch": "adm/mc-e1-434fb183",
+    "sha": "f37cf26e943581715329766b6c3fbb8c94fae58b",
+    "scope": "bun.lock",
+    "blobs": [
+      "87f3833f14b3306cbf780d95f8c82ac6df292ed9",
+      "ba0744ea2aba2d607fdbf286e19d478ee6214133"
+    ],
+    "sha256": [
+      "5f1120bad6bdd3fd08f3d7161618fe3b55f62f3ba9b143aeaf318d47b59db11d",
+      "49a32ce3d088fae0028a8ab629ac5296805e9dd6941cdc2385b72f8bf377d174"
+    ],
+    "history": "30 dic 2026 · ADM Play · STEM v2.2 · MC-03 · H14-03 · PR #656 f37cf26 · REVIEW_FULL_NATIVE_SCOPE. CI 52870196669, job 163673435193. El cambio de js-yaml y ws en bun.lock invalida 22 pruebas encadenadas desde Biomoléculas. Se registra solo la transición exacta del blob y SHA-256 en mc_m1_pins con control negativo. Corrección candidata. Revalidar STEM, M0, M4 y Pages antes de admitir. SAC de mc_review sin ventana comparable. Sin PASS adicional.",
+    "new_pass": 0
+  },
   "mc_e1": {
     "date": "2026-12-30",
     "repository": "c2melendez/desafio-gramatical",
@@ -18789,7 +18789,7 @@
       "review": "INTEROPERABILITY_VERIFIED"
     },
     "tests": "src/test/rdg-organization.test.tsx · qa/certification/rdg/organization-games.mjs · scripts/audit-shared-review-browser.mjs",
-    "history": "30 dic 2026 · ADM AP · c2melendez/desafio-gramatical · main 2722a374f1ab9b4d2afdd5355f10af238aaefa8d · ADM y STEM v2.2 · Organización textual · PHUMA p. 6, calibración limitada. OT-01 a OT-03 · H11-10/H14-03/H15-03. Secuencia, causalidad y alcance de una conclusión. 450 ID previos y 432 estímulos en el cribado inicial. Contrastar textos y orden por dependencia en las nueve combinaciones. src/test/rdg-organization.test.tsx · qa/certification/rdg/organization-games.mjs · scripts/audit-shared-review-browser.mjs. 7.11 REVIEW_FULL_NATIVE_SCOPE por grafo incompleto de Play. Revisión local completa del subtema en cada consumidor. H15-03 · MEASURE_AND_CONTINUE. Coordinador 52821505860 anterior a ambos consumidores, sin SAC comparable. Candidatos locales sin dictamen. Cotejar CI, M4 y Pages por SHA antes de E1. Sin autorización de REUSE ni PASS de mecanismo. Matriz 18270817288 verificada. Proyección programada pendiente por divergencia externa en --adm-only. Coordinador debe sincronizar las cinco fuentes y verificar de nuevo. H14-03 · OT-C02 · bce6672 · 52885182553/163723779948. Se derivaban claves antiguas en 211 casos. semantic-lineage.mjs conserva la huella de los 450 vínculos y deriva del estímulo visible. Antes 211 bloqueos. Después 0, 2100 derivaciones. Mutaciones rechazadas por OT_SOURCE_ID_DRIFT e inspectOT. Las 26 pruebas de huellas afectadas exigen el sucesor exacto de C02 en ot_m1_pins. Candidato pendiente de CI. TypeScript global fuera de puerta con 5434 diagnósticos idénticos a la base.",
+    "history": "30 dic 2026 · ADM AP · c2melendez/desafio-gramatical · main 2722a374f1ab9b4d2afdd5355f10af238aaefa8d · ADM y STEM v2.2 · Organización textual · PHUMA p. 6, calibración limitada. OT-01 a OT-03 · H11-10/H14-03/H15-03. Secuencia, causalidad y alcance de una conclusión. 450 ID previos y 432 estímulos en el cribado inicial. Contrastar textos y orden por dependencia en las nueve combinaciones. src/test/rdg-organization.test.tsx · qa/certification/rdg/organization-games.mjs · scripts/audit-shared-review-browser.mjs. 7.11 REVIEW_FULL_NATIVE_SCOPE por grafo incompleto de Play. Revisión local completa del subtema en cada consumidor. H15-03 · MEASURE_AND_CONTINUE. Coordinador 52821505860 anterior a ambos consumidores, sin SAC comparable. Candidatos locales sin dictamen. Cotejar CI, M4 y Pages por SHA antes de E1. Sin autorización de REUSE ni PASS de mecanismo. Matriz 18270817288 verificada. Proyección programada pendiente por divergencia externa en --adm-only. Coordinador debe sincronizar las cinco fuentes y verificar de nuevo. H14-03 · OT-C02 · bce6672 · 52885182553/163723779948. Se derivaban claves antiguas en 211 casos. semantic-lineage.mjs conserva la huella de los 450 vínculos y deriva del estímulo visible. Antes 211 bloqueos. Después 0, 2100 derivaciones. Mutaciones rechazadas por OT_SOURCE_ID_DRIFT e inspectOT. Las 26 pruebas de huellas afectadas exigen el sucesor exacto de C02 en ot_m1_pins. Candidato pendiente de CI. TypeScript global fuera de puerta con 5434 diagnósticos idénticos a la base. 30 dic 2026 · OT-05-01 · Play adm/ot-m1-2722a374 0ff16bd84162b1876c528023e17084983b50c30c · CI 52886900312 M0 bloqueado. scripts/check_m0_contract_lock.py reproduce deriva única de writing.ts. PR #658 · 450 ID de Organización textual conservados. Sin diferencias en Corrección, Conectores y Elisión y adición. M4 52886900312. Control de secuencia, causa y alcance. Registrar también el proveedor y rechazar deriva de ambos. Revalidar M0 y observadores históricos en CI. Candidato, sin PASS adicional. SAC sin nueva ventana comparable.",
     "projection": "PENDING",
     "sources": {
       ".github/workflows/pages-docente.yml": "edcd0ceaff4973c7335304fbbeee82271f0d3f6477307f24d15b9eb6fe1b2522",
@@ -18806,7 +18806,8 @@
       "src/lib/teacher-game-scopes.ts": "1c32af6b5161bcaeac2240db21d813ba264041efb34adc9ee817a9cbe7e13730",
       "src/lib/writing.ts": "845e2c992930aa74219fadc09da267ea52ce10a15ad6d47b6fc98ed30453ea81",
       "src/test/rdg-organization.test.tsx": "d56d833d282511a094169e64de1727648e6065f70ff157fd2ade5243838a9b37",
-      "qa/certification/semantic-lineage.mjs": "4b9f72db7f59f3a91a90633754c548c7d7c330cb373760ebd34bf544fe691547"
+      "qa/certification/semantic-lineage.mjs": "4b9f72db7f59f3a91a90633754c548c7d7c330cb373760ebd34bf544fe691547",
+      "docs/m0-contract-lock.json": "62c249b73a03f344417e05c65ef3d4fb7a15445b985628d77ff628612633510a"
     },
     "source_blobs": {
       ".github/workflows/pages-docente.yml": "ecf8207c021ade1e7ad68d4d698e6ade8ec45c29",
@@ -18823,7 +18824,8 @@
       "src/lib/teacher-game-scopes.ts": "4f9b82f260ec677d4b1f2fe2b34f75641d814d7b",
       "src/lib/writing.ts": "8d3fd330bd16fc0d78b772c0b0edc9c3e5ab5642",
       "src/test/rdg-organization.test.tsx": "efc14b0a01ed4dd6df74f79e0a3e5f08dfc9b7c7",
-      "qa/certification/semantic-lineage.mjs": "4cbae05686b1bc59c0aa8c537745916843d10f39"
+      "qa/certification/semantic-lineage.mjs": "4cbae05686b1bc59c0aa8c537745916843d10f39",
+      "docs/m0-contract-lock.json": "95c3b3e02c07d2ea7db535214c5bf33c37ef53d6"
     }
   },
   "stem_revalidation_ot_m1_20261230": {
