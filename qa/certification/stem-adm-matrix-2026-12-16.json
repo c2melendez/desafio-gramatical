@@ -21687,5 +21687,12 @@
         "cohort": "Elisión y adición"
       }
     }
+  },
+  "ea_vocabulary_review": {
+    "date": "2026-12-31",
+    "mechanism": "STEM-14",
+    "history": "31 dic 2026 · ADM AP · H14-03 · EA-14-01. PR #662 b6a1982e3e0e666d04ecd9395ca5afab74d48d2b, auditoría 52919370982/163835507434. Seis regresiones por omisión de la huella sucesora de vocabulary-r242.mjs en observe_reading_e1. Se añade exclusivamente el blob 31fcc5326eb2536645e7510b993f065307e952d7 posterior a fb900a72c3d9eb23243821e3abbbb6f9e584bcd4. Verificar Inferencias, compatibilidad histórica y rechazo de alteración con ElisionE1Test. 7.11 REVIEW, corrección candidata. Confirmar en CI. Sin cambio del banco ni nuevo PASS.",
+    "receipt": "ea_e1",
+    "new_pass": 0
   }
 }
