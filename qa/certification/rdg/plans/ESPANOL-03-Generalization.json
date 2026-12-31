@@ -1,0 +1,892 @@
+{
+  "schema_version": "7.8",
+  "block_id": "ESPANOL-03",
+  "architecture_sha256": "eb1aa817e7ea491d7014f9666947315b84111c14d3843170977cd052eb37912e",
+  "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+  "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+  "route_scope": {
+    "area": "espanol",
+    "topic": "Redacción",
+    "subtopic": "Generalización e integración"
+  },
+  "route_specs": [
+    {
+      "scope": {
+        "area": "espanol",
+        "topic": "Redacción",
+        "subtopic": "Generalización e integración"
+      },
+      "sources": [
+        {
+          "source_id": "PHUMA-UNAH-2026",
+          "sha256": "cd248afe2a90605b1037f3b2fa6d32f070a6a457a6c4830d24b6c6784eaeabf0",
+          "pages": [
+            6,
+            14,
+            16
+          ],
+          "finding": "Guía impresa p. 5. Coherencia y cohesión en textos literarios y no literarios. Las preguntas de lectura de las páginas físicas 14 y 16 sirven como referencia para decidir entre cuatro alternativas según lo que aporta el texto."
+        },
+        {
+          "source_id": "PAA-CB-PRACTICA",
+          "sha256": "5801f046a0caa7236fc80f4680c511fbb09203c547e979b4d710cc05cd349c86",
+          "pages": [
+            5
+          ],
+          "finding": "Práctica PAA en español, p. física 5. Complementa la contrastación de inferencias con información disponible del pasaje. Conserva el alcance local de PHUMA."
+        }
+      ],
+      "didactic_evidence": [
+        {
+          "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+          "accessed_at": "2026-12-11",
+          "finding": "Evidencia moderada para alternar ejemplos resueltos y problemas a resolver.",
+          "limitations": "Sin estimación propia de comprensión, retención o transferencia."
+        }
+      ],
+      "objectives": [
+        {
+          "id": "GI-01",
+          "statement": "Busca una categoría que abarque cada ejemplo. Descarta las etiquetas que dejen fuera algún elemento.",
+          "operation": "Busca una categoría que abarque cada ejemplo. Descarta las etiquetas que dejen fuera algún elemento.",
+          "depth": "Encontrar la categoría común con evidencia del texto.",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        },
+        {
+          "id": "GI-02",
+          "statement": "Distingue a quiénes se observó y cuántos cumplen la condición. No extiendas el resultado a personas ajenas a la muestra.",
+          "operation": "Distingue a quiénes se observó y cuántos cumplen la condición. No extiendas el resultado a personas ajenas a la muestra.",
+          "depth": "Limitar el alcance con evidencia del texto.",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        },
+        {
+          "id": "GI-03",
+          "statement": "Relaciona cada dato con su grupo y momento. Conserva las diferencias sin convertir una coincidencia en causa.",
+          "operation": "Relaciona cada dato con su grupo y momento. Conserva las diferencias sin convertir una coincidencia en causa.",
+          "depth": "Integrar sin inventar causas con evidencia del texto.",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        }
+      ],
+      "foundations": [
+        "Busca una categoría que abarque cada ejemplo. Descarta las etiquetas que dejen fuera algún elemento.",
+        "Distingue a quiénes se observó y cuántos cumplen la condición. No extiendas el resultado a personas ajenas a la muestra.",
+        "Relaciona cada dato con su grupo y momento. Conserva las diferencias sin convertir una coincidencia en causa."
+      ],
+      "bridges": [
+        "¿Cuál de las etiquetas sirve para cada objeto por separado?",
+        "¿Qué grupo participó y cuántas respuestas se conocen?",
+        "¿Qué relación muestran las fechas por sí solas?"
+      ],
+      "common_errors": [
+        "Ningún ejemplo se emplea para practicar deporte. El borrador sirve para quitar marcas, no para escribir. Los tres objetos se pueden guardar en un pupitre, pero ninguno es un mueble.",
+        "La encuesta no cubre necesariamente a la comunidad entera. Se registraron ocho solicitudes. No pedir un parque no significa oponerse a él.",
+        "El aumento se observó después de abrir la sala. Que algo ocurra después no prueba que sea consecuencia de lo anterior. La apertura ocurrió el lunes."
+      ],
+      "activities": [
+        {
+          "id": "GI-A1",
+          "objective_ids": [
+            "GI-01"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Elegir una síntesis entre cuatro opciones y contrastar los datos con la fuente.",
+          "representation": "Organizador textual con regla y ejemplo independiente. Encontrar la categoría común.",
+          "prompt": "Una lista de compras dice «cuadernos, lápices y borradores». ¿Qué encabezado específico incluye todo?",
+          "expected_reasoning": "Los tres objetos sirven para el trabajo escolar. El cuaderno y el borrador no son instrumentos para escribir.",
+          "feedback": "Ningún ejemplo se emplea para practicar deporte. El borrador sirve para quitar marcas, no para escribir. Los tres objetos se pueden guardar en un pupitre, pero ninguno es un mueble.",
+          "help": "¿Cuál de las etiquetas sirve para cada objeto por separado?",
+          "acceptance": "Una decisión sustentada, explicación de la causa del error y salida voluntaria."
+        },
+        {
+          "id": "GI-A2",
+          "objective_ids": [
+            "GI-02"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Elegir una síntesis entre cuatro opciones y contrastar los datos con la fuente.",
+          "representation": "Organizador textual con regla y ejemplo independiente. Limitar el alcance.",
+          "prompt": "De veinte familias encuestadas, ocho pidieron un parque. ¿Qué afirmación se sostiene?",
+          "expected_reasoning": "Ocho solicitudes expresan una preferencia dentro del grupo encuestado. El silencio de las demás familias no implica rechazo.",
+          "feedback": "La encuesta no cubre necesariamente a la comunidad entera. Se registraron ocho solicitudes. No pedir un parque no significa oponerse a él.",
+          "help": "¿Qué grupo participó y cuántas respuestas se conocen?",
+          "acceptance": "Una decisión sustentada, explicación de la causa del error y salida voluntaria."
+        },
+        {
+          "id": "GI-A3",
+          "objective_ids": [
+            "GI-03"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Elegir una síntesis entre cuatro opciones y contrastar los datos con la fuente.",
+          "representation": "Organizador textual con regla y ejemplo independiente. Integrar sin inventar causas.",
+          "prompt": "El lunes abrió una sala de estudio. El martes aumentaron los préstamos. ¿Qué síntesis conserva ambos hechos?",
+          "expected_reasoning": "La secuencia de fechas permite ordenar los hechos. Sin una comparación adicional no podemos establecer causalidad.",
+          "feedback": "El aumento se observó después de abrir la sala. Que algo ocurra después no prueba que sea consecuencia de lo anterior. La apertura ocurrió el lunes.",
+          "help": "¿Qué relación muestran las fechas por sí solas?",
+          "acceptance": "Una decisión sustentada, explicación de la causa del error y salida voluntaria."
+        }
+      ],
+      "worked_examples": [
+        "Buses y trenes se agrupan como transportes. La etiqueta «vehículos de carretera» deja fuera al tren.",
+        "Si tres de siete visitantes piden una guía, escribe «tres de los siete visitantes», sin hablar por todo el público.",
+        "Una sede abre temprano y otra cierra tarde. Ambas amplían horarios por vías diferentes. No sabemos si una imitó a la otra."
+      ],
+      "transfer_tasks": [
+        {
+          "prompt": "Se archivan sonetos, romances y décimas. ¿Qué etiqueta reúne los tres tipos de composición?",
+          "solution": "Formas poéticas",
+          "oracle": "Los tres ejemplos son composiciones en verso. La forma poética es el rasgo que comparten.",
+          "objective_ids": [
+            "GI-01"
+          ]
+        },
+        {
+          "prompt": "Cinco de las nueve tiendas visitadas ofrecían envases retornables. ¿Qué puede publicarse?",
+          "solution": "Cinco tiendas visitadas ofrecen envases retornables",
+          "oracle": "La observación se limita a nueve comercios y documenta la oferta en cinco. No mide la situación nacional.",
+          "objective_ids": [
+            "GI-02"
+          ]
+        },
+        {
+          "prompt": "En la costa bajó la lluvia. En el valle se mantuvo estable. ¿Qué titular integra los informes?",
+          "solution": "Menos lluvia en la costa y estabilidad en el valle",
+          "oracle": "El titular conserva el lugar y la tendencia de cada informe sin afirmar un vínculo causal.",
+          "objective_ids": [
+            "GI-03"
+          ]
+        }
+      ],
+      "games": [
+        {
+          "mode": "clasificar",
+          "level": "principiante",
+          "objective_ids": [
+            "GI-01"
+          ],
+          "operation": "Revisar la propuesta de síntesis. Busca una categoría que abarque cada ejemplo. Descarta las etiquetas que dejen fuera algún elemento."
+        },
+        {
+          "mode": "quiz",
+          "level": "principiante",
+          "objective_ids": [
+            "GI-01"
+          ],
+          "operation": "Elegir el cambio respaldado. Busca una categoría que abarque cada ejemplo. Descarta las etiquetas que dejen fuera algún elemento."
+        },
+        {
+          "mode": "construir",
+          "level": "principiante",
+          "objective_ids": [
+            "GI-01"
+          ],
+          "operation": "Reconstruir el razonamiento editorial. Busca una categoría que abarque cada ejemplo. Descarta las etiquetas que dejen fuera algún elemento."
+        },
+        {
+          "mode": "clasificar",
+          "level": "intermedio",
+          "objective_ids": [
+            "GI-02"
+          ],
+          "operation": "Revisar la propuesta de síntesis. Distingue a quiénes se observó y cuántos cumplen la condición. No extiendas el resultado a personas ajenas a la muestra."
+        },
+        {
+          "mode": "quiz",
+          "level": "intermedio",
+          "objective_ids": [
+            "GI-02"
+          ],
+          "operation": "Elegir el cambio respaldado. Distingue a quiénes se observó y cuántos cumplen la condición. No extiendas el resultado a personas ajenas a la muestra."
+        },
+        {
+          "mode": "construir",
+          "level": "intermedio",
+          "objective_ids": [
+            "GI-02"
+          ],
+          "operation": "Reconstruir el razonamiento editorial. Distingue a quiénes se observó y cuántos cumplen la condición. No extiendas el resultado a personas ajenas a la muestra."
+        },
+        {
+          "mode": "clasificar",
+          "level": "avanzado",
+          "objective_ids": [
+            "GI-03"
+          ],
+          "operation": "Revisar la propuesta de síntesis. Relaciona cada dato con su grupo y momento. Conserva las diferencias sin convertir una coincidencia en causa."
+        },
+        {
+          "mode": "quiz",
+          "level": "avanzado",
+          "objective_ids": [
+            "GI-03"
+          ],
+          "operation": "Elegir el cambio respaldado. Relaciona cada dato con su grupo y momento. Conserva las diferencias sin convertir una coincidencia en causa."
+        },
+        {
+          "mode": "construir",
+          "level": "avanzado",
+          "objective_ids": [
+            "GI-03"
+          ],
+          "operation": "Reconstruir el razonamiento editorial. Relaciona cada dato con su grupo y momento. Conserva las diferencias sin convertir una coincidencia en causa."
+        }
+      ],
+      "acceptance": [
+        "Comprobar una única solución a partir del estímulo.",
+        "Revisar cada alternativa con una explicación específica.",
+        "Retirar pistas durante la transferencia.",
+        "Validar el regreso al contexto y la navegación con teclado."
+      ],
+      "external_research": {
+        "status": "CALIBRACION_CUALITATIVA",
+        "searches": [
+          {
+            "query": "https://owl.purdue.edu/owl/research_and_citation/conducting_research/research_overview/synthesizing_sources.html",
+            "date": "2026-12-31",
+            "channel": "Consulta documental web",
+            "results_reviewed": 1,
+            "finding": "Agrupar ejemplos por rasgos comunes permite sintetizar una lista con una categoría."
+          },
+          {
+            "query": "https://owl.purdue.edu/owl/general_writing/academic_writing/logic_in_argumentative_writing/fallacies.html",
+            "date": "2026-12-31",
+            "channel": "Consulta documental web",
+            "results_reviewed": 1,
+            "finding": "Una muestra limitada no justifica conclusiones sobre toda la población. La secuencia temporal tampoco demuestra causalidad."
+          },
+          {
+            "query": "https://www.unr.edu/writing-speaking-center/writing-speaking-resources/mapping-a-synthesis-essay",
+            "date": "2026-12-31",
+            "channel": "Consulta documental web",
+            "results_reviewed": 1,
+            "finding": "Integrar las observaciones por temas permite presentar coincidencias y diferencias entre registros."
+          }
+        ],
+        "resources": [
+          {
+            "id": "purdue-1",
+            "url": "https://owl.purdue.edu/owl/research_and_citation/conducting_research/research_overview/synthesizing_sources.html",
+            "title": "Synthesizing Sources",
+            "producer": "Purdue OWL",
+            "lineage": "purdue",
+            "kind": "OTRO",
+            "access": "PARCIAL",
+            "locator": "Synthesizing Sources",
+            "finding": "Agrupar ejemplos por rasgos comunes permite sintetizar una lista con una categoría.",
+            "quality": "Orientación universitaria sobre escritura y argumentación.",
+            "limitations": "Referencia conceptual sin calibración de dificultad PHUMA.",
+            "decision": "REFUERZA",
+            "scope": "DISCIPLINAR"
+          },
+          {
+            "id": "purdue-2",
+            "url": "https://owl.purdue.edu/owl/general_writing/academic_writing/logic_in_argumentative_writing/fallacies.html",
+            "title": "Fallacies",
+            "producer": "Purdue OWL",
+            "lineage": "purdue",
+            "kind": "OTRO",
+            "access": "PARCIAL",
+            "locator": "Fallacies",
+            "finding": "Una muestra limitada no justifica conclusiones sobre toda la población. La secuencia temporal tampoco demuestra causalidad.",
+            "quality": "Orientación universitaria sobre escritura y argumentación.",
+            "limitations": "Referencia conceptual sin calibración de dificultad PHUMA.",
+            "decision": "REFUERZA",
+            "scope": "DISCIPLINAR"
+          },
+          {
+            "id": "xunta-arg",
+            "url": "https://www.unr.edu/writing-speaking-center/writing-speaking-resources/mapping-a-synthesis-essay",
+            "title": "Mapping a Synthesis Essay",
+            "producer": "University of Nevada, Reno",
+            "lineage": "unr",
+            "kind": "OTRO",
+            "access": "PARCIAL",
+            "locator": "Mapping a Synthesis Essay",
+            "finding": "Integrar las observaciones por temas permite presentar coincidencias y diferencias entre registros.",
+            "quality": "Orientación universitaria sobre escritura y argumentación.",
+            "limitations": "Referencia conceptual sin calibración de dificultad PHUMA.",
+            "decision": "REFUERZA",
+            "scope": "DISCIPLINAR"
+          }
+        ],
+        "coverage_note": "Categorías para resumir ejemplos, alcance de la evidencia e integración sin inventar causas.",
+        "stop_reason": "Tres apoyos documentales para las operaciones y ancla PHUMA de coherencia. No se atribuye equivalencia empírica.",
+        "limitations": "Dificultad cualitativa; sin tiempo ni equivalencia psicométrica. Ejemplos y transferencias propios, sin reutilizar textos de examen.",
+        "profiles": [
+          {
+            "level": "principiante",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "purdue-1"
+            ],
+            "operation": "Busca una categoría que abarque cada ejemplo. Descarta las etiquetas que dejen fuera algún elemento.",
+            "reasoning_steps": "Encontrar la categoría común con evidencia del texto.",
+            "prerequisites": "Reconocer el significado de los sustantivos de una lista.",
+            "representations": "Organizador textual con regla y ejemplo independiente. Encontrar la categoría común.",
+            "reading_load": "Dos enunciados breves y cuatro alternativas de respuesta.",
+            "distractors": "Ningún ejemplo se emplea para practicar deporte. El borrador sirve para quitar marcas, no para escribir. Los tres objetos se pueden guardar en un pupitre, pero ninguno es un mueble.",
+            "format": "Cuatro versiones con elección única y contraste contextual.",
+            "autonomy": "Ejemplo y apoyo voluntario; transferencia distinta sin ayuda.",
+            "time_basis": "Sin medición. Calibración cualitativa.",
+            "phuma_relation": "PREPARATORIO",
+            "original_example": "Buses y trenes se agrupan como transportes. La etiqueta «vehículos de carretera» deja fuera al tren.",
+            "decision": "El orden se justifica por referencias internas en un texto breve. Se mantiene la selección entre cuatro alternativas."
+          },
+          {
+            "level": "intermedio",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "purdue-2"
+            ],
+            "operation": "Distingue a quiénes se observó y cuántos cumplen la condición. No extiendas el resultado a personas ajenas a la muestra.",
+            "reasoning_steps": "Limitar el alcance con evidencia del texto.",
+            "prerequisites": "Distinguir una parte del total observado.",
+            "representations": "Organizador textual con regla y ejemplo independiente. Limitar el alcance.",
+            "reading_load": "Dos enunciados breves y cuatro alternativas de respuesta.",
+            "distractors": "La encuesta no cubre necesariamente a la comunidad entera. Se registraron ocho solicitudes. No pedir un parque no significa oponerse a él.",
+            "format": "Cuatro versiones con elección única y contraste contextual.",
+            "autonomy": "Ejemplo y apoyo voluntario; transferencia distinta sin ayuda.",
+            "time_basis": "Sin medición. Calibración cualitativa.",
+            "phuma_relation": "PREPARATORIO",
+            "original_example": "Si tres de siete visitantes piden una guía, escribe «tres de los siete visitantes», sin hablar por todo el público.",
+            "decision": "El orden se justifica por referencias internas en un texto breve. Se mantiene la selección entre cuatro alternativas."
+          },
+          {
+            "level": "avanzado",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "xunta-arg"
+            ],
+            "operation": "Relaciona cada dato con su grupo y momento. Conserva las diferencias sin convertir una coincidencia en causa.",
+            "reasoning_steps": "Integrar sin inventar causas con evidencia del texto.",
+            "prerequisites": "Relacionar lugares, turnos y cantidades en dos enunciados.",
+            "representations": "Organizador textual con regla y ejemplo independiente. Integrar sin inventar causas.",
+            "reading_load": "Dos enunciados breves y cuatro alternativas de respuesta.",
+            "distractors": "El aumento se observó después de abrir la sala. Que algo ocurra después no prueba que sea consecuencia de lo anterior. La apertura ocurrió el lunes.",
+            "format": "Cuatro versiones con elección única y contraste contextual.",
+            "autonomy": "Ejemplo y apoyo voluntario; transferencia distinta sin ayuda.",
+            "time_basis": "Sin medición. Calibración cualitativa.",
+            "phuma_relation": "COMPARABLE",
+            "original_example": "Una sede abre temprano y otra cierra tarde. Ambas amplían horarios por vías diferentes. No sabemos si una imitó a la otra.",
+            "decision": "El orden se justifica por referencias internas en un texto breve. Se mantiene la selección entre cuatro alternativas."
+          }
+        ],
+        "decisions": [
+          {
+            "objective_ids": [
+              "GI-01"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "resource_ids": [
+              "purdue-1"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Encontrar la categoría común con evidencia del texto."
+          },
+          {
+            "objective_ids": [
+              "GI-02"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "resource_ids": [
+              "purdue-2"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Limitar el alcance con evidencia del texto."
+          },
+          {
+            "objective_ids": [
+              "GI-03"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "resource_ids": [
+              "xunta-arg"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Integrar sin inventar causas con evidencia del texto."
+          }
+        ]
+      },
+      "uni_review": {
+        "policy": "REPASO-UNI-1.0",
+        "source": {
+          "repository": "c2melendez/Academia_Play",
+          "path": "sistema-maestro/PROMPT_MAESTRO.md",
+          "blob": "af0da7c8785b991053ddbd81dc1025bc33d7107b"
+        },
+        "research": [
+          {
+            "id": "wwc-2007",
+            "status": "CONSULTED",
+            "topic": "Ejemplos resueltos alternados con resolución",
+            "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+            "date": "2026-12-11",
+            "study_type": "Guía de práctica con revisión de evidencia",
+            "population": "Contextos escolares de instrucción con contenidos; sin muestra local.",
+            "context": "Alternancia entre ejemplos resueltos, práctica propia y mayor autonomía.",
+            "findings": "Evidencia moderada para alternar ejemplos resueltos y problemas a resolver.",
+            "contradictions": "La guía no compara los tres diseños de esta ruta de síntesis.",
+            "confidence": "Moderada en la recomendación general. Pertinencia local por comprobar.",
+            "decision": "Alternar ejemplo y aplicación guiada con una transferencia sin pista.",
+            "limitations": "Sin estimación propia de comprensión, retención o transferencia."
+          }
+        ],
+        "profiles": [
+          {
+            "id": "GI-01-familia",
+            "objective_ids": [
+              "GI-01"
+            ],
+            "observable": "Busca una categoría que abarque cada ejemplo. Descarta las etiquetas que dejen fuera algún elemento.",
+            "depth": "Encontrar la categoría común con evidencia del texto.",
+            "diagnosis": "Una lista de compras dice «cuadernos, lápices y borradores». ¿Qué encabezado específico incluye todo?",
+            "recovery": "Busca una categoría que abarque cada ejemplo. Descarta las etiquetas que dejen fuera algún elemento.",
+            "return_path": "Ofrecer retorno voluntario con nivel y modalidad de origen.",
+            "clarity": "Contrastar la opción con el contexto y explicar el cambio.",
+            "feedback": "Ningún ejemplo se emplea para practicar deporte. El borrador sirve para quitar marcas, no para escribir. Los tres objetos se pueden guardar en un pupitre, pero ninguno es un mueble.",
+            "worked_example": "Buses y trenes se agrupan como transportes. La etiqueta «vehículos de carretera» deja fuera al tren.",
+            "fading": "Mostrar un ejemplo al inicio. La práctica guiada permite consultar un apoyo; la transferencia nueva retira el apoyo y conserva solo el estímulo.",
+            "independent_oracle": "Los tres ejemplos son composiciones en verso. La forma poética es el rasgo que comparten.",
+            "transfer": "GI-T1",
+            "review": "Volver a la regla y comprobar su aplicación en un contexto nuevo.",
+            "progress": "Guardar posición por identidad y revisión. Verificar recarga y salida. No usar respuesta persistida para reconstruir la solución.",
+            "hypothesis": "Localizar dependencias antes de ordenar puede reducir inversiones.",
+            "indicator": "Resolver un caso inédito y justificar con hechos del estímulo. Ensayo con alumnos pendiente.",
+            "representation": "Organizador textual con regla y ejemplo independiente. Encontrar la categoría común.",
+            "representation_limit": "Esquema textual. El mismo contenido deberá ser legible sin color ni animación.",
+            "sequence_rationale": "Reconocer que una expresión retoma un elemento previo. Encontrar la categoría común con evidencia del texto.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Reconocer que una expresión retoma un elemento previo.",
+                "depth": "Encontrar la categoría común con evidencia del texto.",
+                "provenance": "PHUMA 2026, página impresa 5",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "foundation",
+                "type": "FUNDAMENTO",
+                "description": "Busca una categoría que abarque cada ejemplo. Descarta las etiquetas que dejen fuera algún elemento.",
+                "depth": "Encontrar la categoría común con evidencia del texto.",
+                "provenance": "purdue-1"
+              },
+              {
+                "id": "bridge",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "¿Cuál de las etiquetas sirve para cada objeto por separado?",
+                "depth": "Encontrar la categoría común con evidencia del texto.",
+                "provenance": "GI-A1"
+              },
+              {
+                "id": "objective",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Busca una categoría que abarque cada ejemplo. Descarta las etiquetas que dejen fuera algún elemento.",
+                "depth": "Encontrar la categoría común con evidencia del texto.",
+                "provenance": "GI-01"
+              },
+              {
+                "id": "transfer",
+                "type": "TRANSFERENCIA",
+                "description": "Se archivan sonetos, romances y décimas. ¿Qué etiqueta reúne los tres tipos de composición?",
+                "depth": "Encontrar la categoría común con evidencia del texto.",
+                "provenance": "GI-T1"
+              }
+            ],
+            "links": [
+              {
+                "to": "foundation",
+                "reason": "Reconocer que una expresión retoma un elemento previo.",
+                "provenance": "GI-01",
+                "from": "pre"
+              },
+              {
+                "to": "bridge",
+                "reason": "Busca una categoría que abarque cada ejemplo. Descarta las etiquetas que dejen fuera algún elemento.",
+                "provenance": "GI-01",
+                "from": "foundation"
+              },
+              {
+                "to": "objective",
+                "reason": "Encontrar la categoría común con evidencia del texto.",
+                "provenance": "GI-01",
+                "from": "bridge"
+              },
+              {
+                "to": "transfer",
+                "reason": "Los tres ejemplos son composiciones en verso. La forma poética es el rasgo que comparten.",
+                "provenance": "GI-01",
+                "from": "objective"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "simulation": false,
+                "design": "Organizador textual con regla y ejemplo independiente. Encontrar la categoría común.",
+                "learning": "Busca una categoría que abarque cada ejemplo. Descarta las etiquetas que dejen fuera algún elemento.",
+                "cognitive_load": "Una sola situación y dos unidades etiquetadas durante la enseñanza.",
+                "evidence": "Ejemplo resuelto y práctica alternada, según WWC, con pertinencia local pendiente.",
+                "accessibility": "Texto en orden y botones nativos para consultar cada apoyo.",
+                "cost": "Configurar el organizador textual de SharedReview.",
+                "verifiability": "Comprobar apertura, cierre, foco y desaparición del apoyo en transferencia."
+              },
+              {
+                "id": "D2",
+                "simulation": false,
+                "design": "Contrastar dos borradores anotados e identificar qué significado se pierde.",
+                "learning": "Identificar una alteración del significado atribuible a la edición.",
+                "cognitive_load": "Aumenta la necesidad de revisar el párrafo entero en pantalla pequeña.",
+                "evidence": "Encontrar la categoría común con evidencia del texto.",
+                "accessibility": "Anotaciones textuales junto a cada opción.",
+                "cost": "Reutilizar las tarjetas de síntesis y comprobar la transición de foco.",
+                "verifiability": "Comparar una revisión válida y otra que cambie el sentido."
+              },
+              {
+                "id": "D3",
+                "simulation": false,
+                "design": "Ordenar en tres tarjetas el borrador, el diagnóstico y la revisión.",
+                "learning": "Vincular el cambio propuesto con su motivo.",
+                "cognitive_load": "Añade una segunda operación de selección con costo de navegación.",
+                "evidence": "Hipótesis de diseño. No hay estudio local que mida la ventaja de emparejar.",
+                "accessibility": "Botones explícitos con estado seleccionado y sin arrastre obligatorio.",
+                "cost": "Extender el control de emparejamiento y verificar secuencia completa.",
+                "verifiability": "Comprobar un emparejamiento válido y dos cruces incompatibles."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "La regla y el ejemplo pueden consultarse en orden antes de una aplicación independiente.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Completar la ruta con Tab y Enter. Verificar foco tras comprobar y volver.",
+              "screen_reader": "Nombre y orden de controles y alternativas. Prueba con lector pendiente.",
+              "mobile": "A 390 px leer los dos segmentos y las cuatro alternativas antes y después de retirar la ayuda.",
+              "low_bandwidth": "Texto y componentes locales. Sin archivos multimedia necesarios."
+            }
+          },
+          {
+            "id": "GI-02-familia",
+            "objective_ids": [
+              "GI-02"
+            ],
+            "observable": "Distingue a quiénes se observó y cuántos cumplen la condición. No extiendas el resultado a personas ajenas a la muestra.",
+            "depth": "Limitar el alcance con evidencia del texto.",
+            "diagnosis": "De veinte familias encuestadas, ocho pidieron un parque. ¿Qué afirmación se sostiene?",
+            "recovery": "Distingue a quiénes se observó y cuántos cumplen la condición. No extiendas el resultado a personas ajenas a la muestra.",
+            "return_path": "Ofrecer retorno voluntario con nivel y modalidad de origen.",
+            "clarity": "Contrastar la opción con el contexto y explicar el cambio.",
+            "feedback": "La encuesta no cubre necesariamente a la comunidad entera. Se registraron ocho solicitudes. No pedir un parque no significa oponerse a él.",
+            "worked_example": "Si tres de siete visitantes piden una guía, escribe «tres de los siete visitantes», sin hablar por todo el público.",
+            "fading": "Mostrar un ejemplo al inicio. La práctica guiada permite consultar un apoyo; la transferencia nueva retira el apoyo y conserva solo el estímulo.",
+            "independent_oracle": "La observación se limita a nueve comercios y documenta la oferta en cinco. No mide la situación nacional.",
+            "transfer": "GI-T2",
+            "review": "Volver a la regla y comprobar su aplicación en un contexto nuevo.",
+            "progress": "Guardar posición por identidad y revisión. Verificar recarga y salida. No usar respuesta persistida para reconstruir la solución.",
+            "hypothesis": "Localizar dependencias antes de ordenar puede reducir inversiones.",
+            "indicator": "Resolver un caso inédito y justificar con hechos del estímulo. Ensayo con alumnos pendiente.",
+            "representation": "Organizador textual con regla y ejemplo independiente. Limitar el alcance.",
+            "representation_limit": "Esquema textual. El mismo contenido deberá ser legible sin color ni animación.",
+            "sequence_rationale": "Distinguir qué ocurrió de por qué ocurrió. Limitar el alcance con evidencia del texto.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Distinguir qué ocurrió de por qué ocurrió.",
+                "depth": "Limitar el alcance con evidencia del texto.",
+                "provenance": "PHUMA 2026, página impresa 5",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "foundation",
+                "type": "FUNDAMENTO",
+                "description": "Distingue a quiénes se observó y cuántos cumplen la condición. No extiendas el resultado a personas ajenas a la muestra.",
+                "depth": "Limitar el alcance con evidencia del texto.",
+                "provenance": "purdue-2"
+              },
+              {
+                "id": "bridge",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "¿Qué grupo participó y cuántas respuestas se conocen?",
+                "depth": "Limitar el alcance con evidencia del texto.",
+                "provenance": "GI-A2"
+              },
+              {
+                "id": "objective",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Distingue a quiénes se observó y cuántos cumplen la condición. No extiendas el resultado a personas ajenas a la muestra.",
+                "depth": "Limitar el alcance con evidencia del texto.",
+                "provenance": "GI-02"
+              },
+              {
+                "id": "transfer",
+                "type": "TRANSFERENCIA",
+                "description": "Cinco de las nueve tiendas visitadas ofrecían envases retornables. ¿Qué puede publicarse?",
+                "depth": "Limitar el alcance con evidencia del texto.",
+                "provenance": "GI-T2"
+              }
+            ],
+            "links": [
+              {
+                "to": "foundation",
+                "reason": "Distinguir qué ocurrió de por qué ocurrió.",
+                "provenance": "GI-02",
+                "from": "pre"
+              },
+              {
+                "to": "bridge",
+                "reason": "Distingue a quiénes se observó y cuántos cumplen la condición. No extiendas el resultado a personas ajenas a la muestra.",
+                "provenance": "GI-02",
+                "from": "foundation"
+              },
+              {
+                "to": "objective",
+                "reason": "Limitar el alcance con evidencia del texto.",
+                "provenance": "GI-02",
+                "from": "bridge"
+              },
+              {
+                "to": "transfer",
+                "reason": "La observación se limita a nueve comercios y documenta la oferta en cinco. No mide la situación nacional.",
+                "provenance": "GI-02",
+                "from": "objective"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "simulation": false,
+                "design": "Organizador textual con regla y ejemplo independiente. Limitar el alcance.",
+                "learning": "Distingue a quiénes se observó y cuántos cumplen la condición. No extiendas el resultado a personas ajenas a la muestra.",
+                "cognitive_load": "Una sola situación y dos unidades etiquetadas durante la enseñanza.",
+                "evidence": "Ejemplo resuelto y práctica alternada, según WWC, con pertinencia local pendiente.",
+                "accessibility": "Texto en orden y botones nativos para consultar cada apoyo.",
+                "cost": "Configurar el organizador textual de SharedReview.",
+                "verifiability": "Comprobar apertura, cierre, foco y desaparición del apoyo en transferencia."
+              },
+              {
+                "id": "D2",
+                "simulation": false,
+                "design": "Contrastar dos borradores anotados e identificar qué significado se pierde.",
+                "learning": "Identificar una alteración del significado atribuible a la edición.",
+                "cognitive_load": "Aumenta la necesidad de revisar el párrafo entero en pantalla pequeña.",
+                "evidence": "Limitar el alcance con evidencia del texto.",
+                "accessibility": "Anotaciones textuales junto a cada opción.",
+                "cost": "Reutilizar las tarjetas de síntesis y comprobar la transición de foco.",
+                "verifiability": "Comparar una revisión válida y otra que cambie el sentido."
+              },
+              {
+                "id": "D3",
+                "simulation": false,
+                "design": "Ordenar en tres tarjetas el borrador, el diagnóstico y la revisión.",
+                "learning": "Vincular el cambio propuesto con su motivo.",
+                "cognitive_load": "Añade una segunda operación de selección con costo de navegación.",
+                "evidence": "Hipótesis de diseño. No hay estudio local que mida la ventaja de emparejar.",
+                "accessibility": "Botones explícitos con estado seleccionado y sin arrastre obligatorio.",
+                "cost": "Extender el control de emparejamiento y verificar secuencia completa.",
+                "verifiability": "Comprobar un emparejamiento válido y dos cruces incompatibles."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "La regla y el ejemplo pueden consultarse en orden antes de una aplicación independiente.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Completar la ruta con Tab y Enter. Verificar foco tras comprobar y volver.",
+              "screen_reader": "Nombre y orden de controles y alternativas. Prueba con lector pendiente.",
+              "mobile": "A 390 px leer los dos segmentos y las cuatro alternativas antes y después de retirar la ayuda.",
+              "low_bandwidth": "Texto y componentes locales. Sin archivos multimedia necesarios."
+            }
+          },
+          {
+            "id": "GI-03-familia",
+            "objective_ids": [
+              "GI-03"
+            ],
+            "observable": "Relaciona cada dato con su grupo y momento. Conserva las diferencias sin convertir una coincidencia en causa.",
+            "depth": "Integrar sin inventar causas con evidencia del texto.",
+            "diagnosis": "El lunes abrió una sala de estudio. El martes aumentaron los préstamos. ¿Qué síntesis conserva ambos hechos?",
+            "recovery": "Relaciona cada dato con su grupo y momento. Conserva las diferencias sin convertir una coincidencia en causa.",
+            "return_path": "Ofrecer retorno voluntario con nivel y modalidad de origen.",
+            "clarity": "Contrastar la opción con el contexto y explicar el cambio.",
+            "feedback": "El aumento se observó después de abrir la sala. Que algo ocurra después no prueba que sea consecuencia de lo anterior. La apertura ocurrió el lunes.",
+            "worked_example": "Una sede abre temprano y otra cierra tarde. Ambas amplían horarios por vías diferentes. No sabemos si una imitó a la otra.",
+            "fading": "Mostrar un ejemplo al inicio. La práctica guiada permite consultar un apoyo; la transferencia nueva retira el apoyo y conserva solo el estímulo.",
+            "independent_oracle": "El titular conserva el lugar y la tendencia de cada informe sin afirmar un vínculo causal.",
+            "transfer": "GI-T3",
+            "review": "Volver a la regla y comprobar su aplicación en un contexto nuevo.",
+            "progress": "Guardar posición por identidad y revisión. Verificar recarga y salida. No usar respuesta persistida para reconstruir la solución.",
+            "hypothesis": "Localizar dependencias antes de ordenar puede reducir inversiones.",
+            "indicator": "Resolver un caso inédito y justificar con hechos del estímulo. Ensayo con alumnos pendiente.",
+            "representation": "Organizador textual con regla y ejemplo independiente. Integrar sin inventar causas.",
+            "representation_limit": "Esquema textual. El mismo contenido deberá ser legible sin color ni animación.",
+            "sequence_rationale": "Distinguir la muestra observada del conjunto total. Integrar sin inventar causas con evidencia del texto.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Distinguir la muestra observada del conjunto total.",
+                "depth": "Integrar sin inventar causas con evidencia del texto.",
+                "provenance": "PHUMA 2026, página impresa 5",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "foundation",
+                "type": "FUNDAMENTO",
+                "description": "Relaciona cada dato con su grupo y momento. Conserva las diferencias sin convertir una coincidencia en causa.",
+                "depth": "Integrar sin inventar causas con evidencia del texto.",
+                "provenance": "xunta-arg"
+              },
+              {
+                "id": "bridge",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "¿Qué relación muestran las fechas por sí solas?",
+                "depth": "Integrar sin inventar causas con evidencia del texto.",
+                "provenance": "GI-A3"
+              },
+              {
+                "id": "objective",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Relaciona cada dato con su grupo y momento. Conserva las diferencias sin convertir una coincidencia en causa.",
+                "depth": "Integrar sin inventar causas con evidencia del texto.",
+                "provenance": "GI-03"
+              },
+              {
+                "id": "transfer",
+                "type": "TRANSFERENCIA",
+                "description": "En la costa bajó la lluvia. En el valle se mantuvo estable. ¿Qué titular integra los informes?",
+                "depth": "Integrar sin inventar causas con evidencia del texto.",
+                "provenance": "GI-T3"
+              }
+            ],
+            "links": [
+              {
+                "to": "foundation",
+                "reason": "Distinguir la muestra observada del conjunto total.",
+                "provenance": "GI-03",
+                "from": "pre"
+              },
+              {
+                "to": "bridge",
+                "reason": "Relaciona cada dato con su grupo y momento. Conserva las diferencias sin convertir una coincidencia en causa.",
+                "provenance": "GI-03",
+                "from": "foundation"
+              },
+              {
+                "to": "objective",
+                "reason": "Integrar sin inventar causas con evidencia del texto.",
+                "provenance": "GI-03",
+                "from": "bridge"
+              },
+              {
+                "to": "transfer",
+                "reason": "El titular conserva el lugar y la tendencia de cada informe sin afirmar un vínculo causal.",
+                "provenance": "GI-03",
+                "from": "objective"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "simulation": false,
+                "design": "Organizador textual con regla y ejemplo independiente. Integrar sin inventar causas.",
+                "learning": "Relaciona cada dato con su grupo y momento. Conserva las diferencias sin convertir una coincidencia en causa.",
+                "cognitive_load": "Una sola situación y dos unidades etiquetadas durante la enseñanza.",
+                "evidence": "Ejemplo resuelto y práctica alternada, según WWC, con pertinencia local pendiente.",
+                "accessibility": "Texto en orden y botones nativos para consultar cada apoyo.",
+                "cost": "Configurar el organizador textual de SharedReview.",
+                "verifiability": "Comprobar apertura, cierre, foco y desaparición del apoyo en transferencia."
+              },
+              {
+                "id": "D2",
+                "simulation": false,
+                "design": "Contrastar dos borradores anotados e identificar qué significado se pierde.",
+                "learning": "Identificar una alteración del significado atribuible a la edición.",
+                "cognitive_load": "Aumenta la necesidad de revisar el párrafo entero en pantalla pequeña.",
+                "evidence": "Integrar sin inventar causas con evidencia del texto.",
+                "accessibility": "Anotaciones textuales junto a cada opción.",
+                "cost": "Reutilizar las tarjetas de síntesis y comprobar la transición de foco.",
+                "verifiability": "Comparar una revisión válida y otra que cambie el sentido."
+              },
+              {
+                "id": "D3",
+                "simulation": false,
+                "design": "Ordenar en tres tarjetas el borrador, el diagnóstico y la revisión.",
+                "learning": "Vincular el cambio propuesto con su motivo.",
+                "cognitive_load": "Añade una segunda operación de selección con costo de navegación.",
+                "evidence": "Hipótesis de diseño. No hay estudio local que mida la ventaja de emparejar.",
+                "accessibility": "Botones explícitos con estado seleccionado y sin arrastre obligatorio.",
+                "cost": "Extender el control de emparejamiento y verificar secuencia completa.",
+                "verifiability": "Comprobar un emparejamiento válido y dos cruces incompatibles."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "La regla y el ejemplo pueden consultarse en orden antes de una aplicación independiente.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Completar la ruta con Tab y Enter. Verificar foco tras comprobar y volver.",
+              "screen_reader": "Nombre y orden de controles y alternativas. Prueba con lector pendiente.",
+              "mobile": "A 390 px leer los dos segmentos y las cuatro alternativas antes y después de retirar la ayuda.",
+              "low_bandwidth": "Texto y componentes locales. Sin archivos multimedia necesarios."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

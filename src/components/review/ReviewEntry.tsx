@@ -170,6 +170,16 @@ export const teacherReviewCandidates = [
     ),
   },
   {
+    id: "generalization",
+    area: "espanol",
+    topic: "Redacción",
+    title: "Generalización e integración",
+    Preview: reviewPreview(
+      "generalization",
+      () => import("@/lib/rdg/generalization-candidate").then((m) => m.GENERALIZATION_REVIEW),
+    ),
+  },
+  {
     id: "elision",
     area: "espanol",
     topic: "Redacción",

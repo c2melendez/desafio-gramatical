@@ -1,3 +1,4 @@
+import {inspectGI,solveGI} from './rdg/gi-games.mjs';
 import {inspectEA,solveEA} from './rdg/ea-games.mjs';
 import {inspectOT,solveOT} from './rdg/ot-games.mjs';
 /** Certificación C02: oráculos de linaje calculados desde ejercicios fuente.
@@ -40,6 +41,9 @@ if(createHash('sha256').update(JSON.stringify(edges)).digest('hex')!=='bab6e79bc
 const correctionEdges=inspectCO().map(({item})=>[item.id,item.sourceIds??[]]).sort(([a],[b])=>a<b?-1:a>b?1:0);
 if(createHash('sha256').update(JSON.stringify(correctionEdges)).digest('hex')!=='34539aef89b48b185c1c02b371e3717526f58cbce03e23d30ec30d001675be81')
  findings.push({kind:'CO_SOURCE_ID_DRIFT'});
+const generalizationEdges=inspectGI().map(({item})=>[item.id,item.sourceIds??[]]).sort(([a],[b])=>a<b?-1:a>b?1:0);
+if(createHash('sha256').update(JSON.stringify(generalizationEdges)).digest('hex')!=='d9a116ec51561b1dd0477a3618a1ae040645190e9e0bfcf7d96809f935f5a0d2')
+ findings.push({kind:'GI_SOURCE_ID_DRIFT'});
 const elisionEdges=inspectEA().map(({item})=>[item.id,item.sourceIds??[]]).sort(([a],[b])=>a<b?-1:a>b?1:0);
 if(createHash('sha256').update(JSON.stringify(elisionEdges)).digest('hex')!=='48bbad9fec5343628f760b0055136f794f6bf94f32ed3dc61d613e20b914f924')
  findings.push({kind:'EA_SOURCE_ID_DRIFT'});
@@ -52,9 +56,9 @@ const derive=(row,item)=>{
  counts.source_linked++;
  let sources=ids.map(source);
  if(sources.some(s=>!s)){counts.unresolved_sources++;add('SOURCE_UNRESOLVED',row,item,ids.filter(id=>!source(id)).join(', '));return null;}
- if(row.topic==='Redacción'&&['Corrección','Conectores','Organización textual','Elisión y adición'].includes(row.subtopic)){
+ if(row.topic==='Redacción'&&['Corrección','Conectores','Organización textual','Elisión y adición','Generalización e integración'].includes(row.subtopic)){
   const text=item.steps?.slice().reverse()??item.gap??item.flawed;
-  const result=row.subtopic==='Elisión y adición'?solveEA(text):row.subtopic==='Organización textual'?solveOT(text):row.subtopic==='Corrección'?solveCO(text):solveCN(text);
+  const result=row.subtopic==='Generalización e integración'?solveGI(text):row.subtopic==='Elisión y adición'?solveEA(text):row.subtopic==='Organización textual'?solveOT(text):row.subtopic==='Corrección'?solveCO(text):solveCN(text);
   return {expected:item.steps?JSON.stringify(result):result,
    actual:item.steps?JSON.stringify(item.steps):item.connector??item.correctConnector,sourceIds:ids};
  }

@@ -1790,3 +1790,14 @@ class ElisionE1Test(unittest.TestCase):
         self.assertEqual(audit.observe_in_e1(root), "MATCHED")
         with patch.object(audit, "stem09_bytes", lambda r, p: read(r,p) + (b"x" if str(p)=="qa/certification/rdg/vocabulary-r242.mjs" else b"")):
             self.assertEqual(audit.observe_in_e1(root), "REVIEW")
+
+class Generalizationm1Test(unittest.TestCase):
+    def test_trace(self):
+        from pathlib import Path
+        root = Path(__file__).resolve().parents[2]
+        self.assertEqual(audit.observe_gi_m1(root), "MATCHED")
+        self.assertEqual(audit.observe_ea_e1(root), "MATCHED")
+        original = audit.stem09_bytes
+        for path in ['.github/workflows/pages-docente.yml', 'docs/m0-contract-lock.json', 'qa/certification/rdg/criterion-impact.mjs', 'qa/certification/rdg/gi-games.mjs', 'qa/certification/rdg/plans/ESPANOL-03-Generalization.json', 'qa/certification/rdg/route-scope-compatibility.mjs', 'qa/certification/semantic-lineage.mjs', 'scripts/audit-shared-review-browser.mjs', 'scripts/rdg-shared-review-browser-entry.tsx', 'src/components/games/TeacherGameReview.tsx', 'src/components/review/ReviewEntry.tsx', 'src/lib/generalization-provider.ts', 'src/lib/rdg/generalization-candidate.ts', 'src/lib/teacher-game-scopes.ts', 'src/lib/writing.ts', 'src/test/rdg-generalization.test.tsx']:
+            with patch.object(audit, "stem09_bytes", lambda r,p: b"{}" if str(p)==path else original(r,p)):
+                self.assertEqual(audit.observe_gi_m1(root), "REVIEW", path)

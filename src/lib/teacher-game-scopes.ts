@@ -14,6 +14,7 @@ export const teacherGameScopes = [
  {name:"Independencia",route:"sociales",kind:"science",topic:"Historia de Honduras"},
  {name:"Proporciones",route:"matematicas",kind:"math",topic:"Aritmética"},
  {name:"Corrección",route:"redaccion",kind:"writing",topic:"Redacción"},
+ {name:"Generalización e integración",route:"redaccion",kind:"writing",topic:"Redacción"},
  {name:"Elisión y adición",route:"redaccion",kind:"writing",topic:"Redacción"},
  {name:"Organización textual",route:"redaccion",kind:"writing",topic:"Redacción"},
  {name:"Conectores",route:"redaccion",kind:"writing",topic:"Redacción"},
