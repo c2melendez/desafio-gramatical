@@ -1,0 +1,30 @@
+name: ADM M0 · diagnóstico de controles de Organización textual
+on:
+  push:
+    branches: ['adm/ot-m0-diagnostic-8d35cdf8']
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      M0_EXPORT_CHECKED_REPORTS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 8d35cdf8c266138205c073a90b4687706409d0ab
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: python3 scripts/qa_m0.py --output m0-evidence.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: m0-diagnostico
+          path: m0-evidence.json
+          retention-days: 3
