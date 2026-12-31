@@ -170,6 +170,16 @@ export const teacherReviewCandidates = [
     ),
   },
   {
+    id: "elision",
+    area: "espanol",
+    topic: "Redacción",
+    title: "Elisión y adición",
+    Preview: reviewPreview(
+      "elision",
+      () => import("@/lib/rdg/elision-candidate").then((m) => m.ELISION_REVIEW),
+    ),
+  },
+  {
     id: "organizacion",
     area: "espanol",
     topic: "Redacción",

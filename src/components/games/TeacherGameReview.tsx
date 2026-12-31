@@ -49,7 +49,7 @@ export function TeacherGameReview(){
    if((scope==="Proporciones"&&batch.proportions.length)||(scope==="Porcentajes"&&batch.percentages.length))
     return {kind:"selected-proportions" as const,rows:selectedProportions.pool("Aritmética",scope,level,mode)};
    const selected=teacherGameScopes.find(s=>s.name===scope)!;
-   if(selected.name==="Conectores"||selected.name==="Corrección"||selected.name==="Organización textual")return {kind:"writing" as const,rows:writingPool(level,selected.name,mode)};
+   if(selected.name==="Conectores"||selected.name==="Corrección"||selected.name==="Organización textual"||selected.name==="Elisión y adición")return {kind:"writing" as const,rows:writingPool(level,selected.name,mode)};
    if(selected.name==="Independencia")return {kind:"science" as const,rows:socialIHPool(selected.topic,selected.name,level,mode)};
    return selected.kind==="math"
     ? {kind:"math" as const,rows:mathM3R197CandidatePool(selected.topic,selected.name,level,mode)}

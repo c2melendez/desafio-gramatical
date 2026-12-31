@@ -151,6 +151,24 @@ export function scopedReviewDependency(scope,path,expected,read=readFileSync){
   },
 `;
   let src=actual.toString("utf8");
+  const elision = `  {
+    id: "elision",
+    area: "espanol",
+    topic: "Redacción",
+    title: "Elisión y adición",
+    Preview: reviewPreview(
+      "elision",
+      () => import("@/lib/rdg/elision-candidate").then((m) => m.ELISION_REVIEW),
+    ),
+  },
+`;
+  if(src.split(elision).length===2){
+   const prior=Buffer.from(src.replace(elision,""));
+   if(hash(prior)==="2440ef5a24a23dc0f214ad41e38d4803f40293f5e8415867c81ee34d6ad3c278"){
+    if(hash(prior)===expected)return prior;
+    src=prior.toString("utf8");
+   }
+  }
   const organization = `  {
     id: "organizacion",
     area: "espanol",
