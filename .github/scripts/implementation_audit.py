@@ -1975,12 +1975,33 @@ def observe_bm_e1(root):
     return observe_reading_e1(root, "Biomoléculas", "bm_c09_e1", 18)
 
 
+def gi_m1_pins(pins, blobs=False):
+    changes = {'.github/workflows/pages-docente.yml': ('59f0064385546445d2b74086be9ee02c58b206de', '765afc7f0a65919494731d299853e2a05955d05d'), 'docs/m0-contract-lock.json': ('1f148b1630c255489c72e0845aee7924cd791710', '634321f78bee667bc4d449e7a53d9c91b8ea2963'), 'qa/certification/rdg/criterion-impact.mjs': ('0efbcd3adaa2b1ae7780f98fc9a523eb33f65e35', '24d04686c16183e06a71479c17c2cac7cc87301f'), 'qa/certification/rdg/route-scope-compatibility.mjs': ('d41d92977b7cce7474f192127e02f7ca77335fd5', '3b6c7035f7bd72960a8f6c5dbd61331599fd024a'), 'qa/certification/semantic-lineage.mjs': ('f06601377badd87d6760d8dc5c359f0fd8bb408c', '1f4776542065b699f66dd4b19e74134f6364ba3e'), 'scripts/audit-shared-review-browser.mjs': ('c465ec48d4c11c487eb7c4648654c6654dba95c4', '92172234efaa30ce7e8dbc365f93a404df57468a'), 'scripts/rdg-shared-review-browser-entry.tsx': ('891804b2ad3c900f30fd139c7cd3e5d6d4196550', 'e050df689abd665a2d03e824b589d6d2bad0f7b0'), 'src/components/games/TeacherGameReview.tsx': ('496a20ffa3d55c87dca2df75e5bddbb5be843f38', '83604b9ebdb5418e7879153d063e5d10780493f2'), 'src/components/review/ReviewEntry.tsx': ('02da0c3d3d30a9868f1143dfa1a06ebfd7f5da8b', '088d775139ff9818829c504a2f7ef047a72e60b8'), 'src/lib/teacher-game-scopes.ts': ('cd17964906a8addd11636915821910ea67b6496e', 'c2253563364fd52c90b7c8ea6198927e6ff4a67d'), 'src/lib/writing.ts': ('49771e3e5414e188d404744b0b47cce0a0be8e62', '831ab66e89dec39e7dec256d3a24f1c1aaa03372')} if blobs else {'.github/workflows/pages-docente.yml': ('60fc86dbb38a38fc8693ad65184eb605d41fc93f96c1d4fc5e42841adac9db0e', '0147b50e28b944003303dc05dafeb8010762a80005a0c0de4b96ad3cde3ec62c'), 'docs/m0-contract-lock.json': ('0fb165d1e0d7754c84b8d8605b1a2ff221c55f79ddb54c6cc3cd872f093a1752', '4c513fa8605c8b98ffe8f41974603212607ab09e5a6ccc595e25e49934448f79'), 'qa/certification/rdg/criterion-impact.mjs': ('a0011dd669c2076e82eb646f87cec568c4c59f88a9c2ff5bcbfc85c3fbf1718c', '1ce405eef12a3230063ee088e0c0678bdea020be3e6f6a31a44ce7a7eae86432'), 'qa/certification/rdg/route-scope-compatibility.mjs': ('a42e15dbfa55ac04fab4b576f099b98e52f5223252439d2b6b27ca0cb463d25f', '044307b83c1fb58ac60de790e566c90be057a3131b9299d546a84d5ed3b952cb'), 'qa/certification/semantic-lineage.mjs': ('088a63797ece354dbe46c29ba3bdf393a7257e7b4761467817fb36bdaec39847', '533403ad42e20cde19f60a49e7a46f0fb8b9464180e0cfcf1db34c0fa6bde211'), 'scripts/audit-shared-review-browser.mjs': ('7634387389ec4b6983989c119b88c9553e51b6a6cba11b83ce66481dc0750ee0', 'b314967a53a5e5765dcbdf3a2e80f7d2c0f438da4ead8129588a51487d6e3fdd'), 'scripts/rdg-shared-review-browser-entry.tsx': ('a5a614c10a322c51334a021f52633da142218cb896a08417b7af7a8209549ed2', '7784461f469fbb5ac8682a373d5326bf9edcd973c9e5fdf11dc7e348f31ac9a6'), 'src/components/games/TeacherGameReview.tsx': ('60bcaf177cd6defdf1c3a1afa92d27487950321c2a919ad0443029bcd15ea969', 'a36393663da6bc64ab226a7dabf8d8a497ade4d0063be76ee671d11cce419d78'), 'src/components/review/ReviewEntry.tsx': ('9083ea8593483cb5d41defba9a4db311b94872ba4bc3846996b234611c34602d', 'f4c083645f5a67879a894615ee559a2c50873555c4a6a2e0025604ed8d841686'), 'src/lib/teacher-game-scopes.ts': ('46136485f6b374e8763f93aeb2722ad0936786b3c767018db047ee1e82e9b281', '6c6314006ef5f48506d332c4ab7c6b1035d67765775fd5527cfbfd5b3ba13c4e'), 'src/lib/writing.ts': ('b07389a4f6ad76eeb0b206e2de23c08ff467548177bbcc32c34dc65d1c820c16', 'd810e7c5f848025207bc3882cff0f02aa24a298ba7d7cfdafbdc7fea1235938d')}
+    result = dict(pins)
+    for path, (previous, current) in changes.items():
+        if result.get(path) == previous:
+            result[path] = current
+    return result
+
+
+def observe_gi_m1(root):
+    try:
+        ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["gi_m1"]
+        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "56293cec908f7466417a2b30c134ae37236c41a281663a681bb5182b88fea2ed":
+            return "REVIEW"
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ea_feedback_pins(ref["sources"]).items()):
+            return "REVIEW"
+        return "MATCHED"
+    except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
+        return "REVIEW"
+
+
 def observe_ea_e1(root):
     try:
         ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["ea_e1"]
         if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "b41835a00de9039e722a5308038b6aeb5b5ff7d9e12fa498c4537efa886a219b":
             return "REVIEW"
-        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in gi_m1_pins(ref["sources"]).items()):
             return "REVIEW"
         return observe_reading_e1(root, "Elisión y adición", "ea_e1", 18)
     except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
@@ -2011,7 +2032,7 @@ def ea_e1_pins(pins, blobs=False):
     for path, (previous, current) in changes.items():
         if result.get(path) == previous:
             result[path] = current
-    return result
+    return gi_m1_pins(result, blobs)
 
 
 def observe_ea_m1(root):
@@ -2922,6 +2943,7 @@ def main():
     stem15_lines.append("H15-03 · Tablas y gráficas m1 · " + observe_tg_m1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Dispersión de datos m1 · " + observe_dd_m1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · MCD y MCM e1 · " + observe_mc_e1(Path(".")) + " · trazabilidad.")
+    stem15_lines.append("H15-03 · Generalización e integración m1 · " + observe_gi_m1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Elisión y adición E1 · " + observe_ea_e1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Elisión y adición m1 · " + observe_ea_m1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Organización textual e1 · " + observe_ot_e1(Path(".")) + " · trazabilidad.")

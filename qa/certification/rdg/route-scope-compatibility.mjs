@@ -151,6 +151,24 @@ export function scopedReviewDependency(scope,path,expected,read=readFileSync){
   },
 `;
   let src=actual.toString("utf8");
+  const generalization = `  {
+    id: "generalization",
+    area: "espanol",
+    topic: "Redacción",
+    title: "Generalización e integración",
+    Preview: reviewPreview(
+      "generalization",
+      () => import("@/lib/rdg/generalization-candidate").then((m) => m.GENERALIZATION_REVIEW),
+    ),
+  },
+`;
+  if(src.split(generalization).length===2){
+   const prior=Buffer.from(src.replace(generalization,""));
+   if(hash(prior)==="9083ea8593483cb5d41defba9a4db311b94872ba4bc3846996b234611c34602d"){
+    if(hash(prior)===expected)return prior;
+    src=prior.toString("utf8");
+   }
+  }
   const elision = `  {
     id: "elision",
     area: "espanol",

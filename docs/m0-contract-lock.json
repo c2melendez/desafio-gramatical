@@ -9,7 +9,7 @@
     "src/lib/rotation.ts": "67db478e704c3d2326eda1f2281166d126febb07",
     "src/lib/grammar.ts": "767f866b55e6ca7143590511b4ca29172592e63f",
     "src/lib/reading.ts": "fb0c8fbd6afd60aeec84ea2d7d207042e8605188",
-    "src/lib/writing.ts": "49771e3e5414e188d404744b0b47cce0a0be8e62",
+    "src/lib/writing.ts": "831ab66e89dec39e7dec256d3a24f1c1aaa03372",
     "src/routes/index.tsx": "6f0e0e0252ca8dde8a3247efa90bddeb4f340d1d",
     "src/routes/jugar.tsx": "a1e4f4e2fad6cd392c901a145d32743bb38cac04",
     "src/routes/lectura.tsx": "16b9a2be56dc7c91b0450a2c237c741aaecebf2c",
