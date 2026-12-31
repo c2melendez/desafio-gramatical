@@ -1,3 +1,4 @@
+import {inspectOT,solveOT} from './rdg/ot-games.mjs';
 /** Certificación C02: oráculos de linaje calculados desde ejercicios fuente.
  * Controla claves compuestas de lectura/redacción, no la verdad académica fuente.
  * También inventaría distractores sospechosos para decisión editorial.
@@ -38,15 +39,18 @@ if(createHash('sha256').update(JSON.stringify(edges)).digest('hex')!=='bab6e79bc
 const correctionEdges=inspectCO().map(({item})=>[item.id,item.sourceIds??[]]).sort(([a],[b])=>a<b?-1:a>b?1:0);
 if(createHash('sha256').update(JSON.stringify(correctionEdges)).digest('hex')!=='34539aef89b48b185c1c02b371e3717526f58cbce03e23d30ec30d001675be81')
  findings.push({kind:'CO_SOURCE_ID_DRIFT'});
+const organizationEdges=inspectOT().map(({item})=>[item.id,item.sourceIds??[]]).sort(([a],[b])=>a<b?-1:a>b?1:0);
+if(createHash('sha256').update(JSON.stringify(organizationEdges)).digest('hex')!=='2bd1edd68785e65b8c4b9ceef3533de7d505273d26573b320b5e6a9a4f455b3d')
+ findings.push({kind:'OT_SOURCE_ID_DRIFT'});
 const derive=(row,item)=>{
  const ids=item.sourceIds??[];
  if(!Array.isArray(ids)||!ids.length)return null;
  counts.source_linked++;
  let sources=ids.map(source);
  if(sources.some(s=>!s)){counts.unresolved_sources++;add('SOURCE_UNRESOLVED',row,item,ids.filter(id=>!source(id)).join(', '));return null;}
- if(row.topic==='Redacción'&&['Corrección','Conectores'].includes(row.subtopic)){
+ if(row.topic==='Redacción'&&['Corrección','Conectores','Organización textual'].includes(row.subtopic)){
   const text=item.steps?.slice().reverse()??item.gap??item.flawed;
-  const result=row.subtopic==='Corrección'?solveCO(text):solveCN(text);
+  const result=row.subtopic==='Organización textual'?solveOT(text):row.subtopic==='Corrección'?solveCO(text):solveCN(text);
   return {expected:item.steps?JSON.stringify(result):result,
    actual:item.steps?JSON.stringify(item.steps):item.connector??item.correctConnector,sourceIds:ids};
  }
