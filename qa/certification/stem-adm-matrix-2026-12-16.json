@@ -17765,5 +17765,22 @@
       }
     },
     "new_pass": 0
-  }
+  },
+  "mc_lock_review": {
+  "project": "ADM",
+  "repository": "c2melendez/desafio-gramatical",
+  "branch": "adm/mc-e1-434fb183",
+  "sha": "f37cf26e943581715329766b6c3fbb8c94fae58b",
+  "scope": "bun.lock",
+  "blobs": [
+    "87f3833f14b3306cbf780d95f8c82ac6df292ed9",
+    "ba0744ea2aba2d607fdbf286e19d478ee6214133"
+  ],
+  "sha256": [
+    "5f1120bad6bdd3fd08f3d7161618fe3b55f62f3ba9b143aeaf318d47b59db11d",
+    "49a32ce3d088fae0028a8ab629ac5296805e9dd6941cdc2385b72f8bf377d174"
+  ],
+  "history": "30 dic 2026 · ADM Play · STEM v2.2 · MC-03 · H14-03 · PR #656 f37cf26 · REVIEW_FULL_NATIVE_SCOPE. CI 52870196669, job 163673435193. El cambio de js-yaml y ws en bun.lock invalida 22 pruebas encadenadas desde Biomoléculas. Se registra solo la transición exacta del blob y SHA-256 en mc_m1_pins con control negativo. Corrección candidata. Revalidar STEM, M0, M4 y Pages antes de admitir. SAC de mc_review sin ventana comparable. Sin PASS adicional.",
+  "new_pass": 0
+}
 }

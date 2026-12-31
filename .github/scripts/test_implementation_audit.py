@@ -1691,3 +1691,20 @@ class FactorsReviewTest(unittest.TestCase):
             matrix["mc_review"][key] = value
             with patch.object(audit, "stem09_bytes", lambda r,p: json.dumps(matrix).encode() if str(p)==path else original(r,p)):
                 self.assertEqual(audit.observe_mc_review(root), "REVIEW", key)
+
+class McLockReview(unittest.TestCase):
+    def test_lock_transition(self):
+        import implementation_audit as audit
+        from pathlib import Path
+        import json
+        from unittest.mock import patch
+        root = Path(__file__).resolve().parents[2]
+        rec = json.loads(audit.stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["mc_lock_review"]
+        for blobs, field in [(True, "blobs"), (False, "sha256")]:
+            old, new = rec[field]
+            self.assertEqual(audit.mc_m1_pins({"bun.lock": old}, blobs)["bun.lock"], new)
+            self.assertEqual(audit.mc_m1_pins({"bun.lock": "other"}, blobs)["bun.lock"], "other")
+        read = audit.stem09_bytes
+        self.assertEqual(audit.observe_bm_m1(root), "MATCHED")
+        with patch.object(audit, "stem09_bytes", side_effect=lambda r,p: b"other" if str(p) == "bun.lock" else read(r,p)):
+            self.assertEqual(audit.observe_bm_m1(root), "REVIEW")
