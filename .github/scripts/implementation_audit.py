@@ -1977,11 +1977,25 @@ def observe_bm_e1(root):
 
 def mc_m1_pins(pins, blobs=False):
     changes = {'.github/workflows/pages-docente.yml': ('e21ed15496eef88d1b1382612c9b64b63873655b', 'c1bd2cc07c2c21655eca45f395ddffa2aa8f4f11'), 'qa/certification/rdg/criterion-impact.mjs': ('f9196a0dcf7006c1f41a9b67e23081df43b3b155', 'cf99012821032054d408ff4faf83fecd90e583bf'), 'qa/certification/rdg/route-scope-compatibility.mjs': ('ab4a287fd51942efeac4951644505b66e4cd3b40', '7611ca6469d676f7fc87ced2e2ac232b6017c19a'), 'scripts/audit-shared-review-browser.mjs': ('1e8748ac95b9998257cf468512adf871a420e9be', '49ddc76dc400b16f53907c7fd040c7da671e122a'), 'scripts/rdg-shared-review-browser-entry.tsx': ('0f89ceb4603b5f041ed840a5b595be033539dad2', 'c37f2211a2f66fee31044052babb5c36411763eb'), 'src/components/review/ReviewEntry.tsx': ('3de6683fecfa3514ed7b313db46803654f1d52c7', 'a272c05c803390ee39d83e5a2592530d1b4b7990'), 'src/lib/math-m3.ts': ('6529259cfe1ddbfb24aa522850e60c2c353d5be2', 'afe4ff87696f30985faaed23188b2f9f6ed16c8b'), 'src/lib/teacher-game-scopes.ts': ('f955535010bef9d62d33b0a3adaedd1dc9757ade', 'a0a96c2cf34756c5a578b6de3361b5f056e28ab9'), 'src/test/rdg-operations.test.tsx': ('905a5198a9010212e680f2887022687320f7e6a1', '97f2badecf05e49a89ef7ee06c2fb9e0f9cbd976')} if blobs else {'.github/workflows/pages-docente.yml': ('ebdcdf8301fe3693f0338eb6e6b1656cecdb237c8be38cf0f481f4b939b5f92c', '2ed09f315eb8c8ee2644bbbfd9b5602345422043c6a6370a3f36476b5bff5722'), 'qa/certification/rdg/criterion-impact.mjs': ('2d3403e309307d65e0f52faadfa67f533696a52aae28c64e0023ccf45b8790cf', '04904e45a4a77bdf8e4fa881b19cbf1d3553f75b8be49ca9cd822d3186a02e1f'), 'qa/certification/rdg/route-scope-compatibility.mjs': ('c5002be361873f142c32b9cf43377851ff7b5302cfdc0e1392897d519dc2f877', 'e272b26cf80ba6ae89035810b64c387e6484704f4bdf041b9d7bb1863a372f2e'), 'scripts/audit-shared-review-browser.mjs': ('e1b12409bb4fdedb6df91dd1bb2d3ff689f9ef29993b1e6eb75415eab6d335d9', '88269f296f4faec35e916465f6d76482558370165f7dce99bf5a03485793a8e5'), 'scripts/rdg-shared-review-browser-entry.tsx': ('51641c3c73ff806d2a51f15237522223ead11567e7382e314bcc4f1de7ba89be', 'ba45089b5443f93152286f68449b55cf8be747e4922d39d0dcc826bb2ae0bfce'), 'src/components/review/ReviewEntry.tsx': ('b6af3ef1a4c54a85b9023e42781cf32d0b5f76aff998a30df32992c32f2358c0', '73befbfd6b7aadc76afa281a0c82a670dbf7e27fe7defa9c0179ba3ac0b6e3c3'), 'src/lib/math-m3.ts': ('e580ae406c2578ea950973332e147d1c67699a3343f721e8429ae4845b04d8db', 'b858b6a282d78cb841b328cd2071d9fa1ca47931d21613d991cbd1de81e64216'), 'src/lib/teacher-game-scopes.ts': ('45bc3ececbd94f84715831182b219753dc997f2b669138d346da90d23b18a991', '87423aa9406e98e33de117308ad37521b450aee4fec59408f59fc752c73194a6'), 'src/test/rdg-operations.test.tsx': ('147b9354643a2cc8bf45c5cec703a77c2280a0f98c1290cf7c4279ee905aba00', '1aabae6dac16ec8d53d9bf2a29447da136af781ff2ae2125aa9792fbd607c6b1')}
+    changes["bun.lock"] = ('87f3833f14b3306cbf780d95f8c82ac6df292ed9', 'ba0744ea2aba2d607fdbf286e19d478ee6214133') if blobs else ('5f1120bad6bdd3fd08f3d7161618fe3b55f62f3ba9b143aeaf318d47b59db11d', '49a32ce3d088fae0028a8ab629ac5296805e9dd6941cdc2385b72f8bf377d174')
     result = dict(pins)
     for path, (previous, current) in changes.items():
         if result.get(path) == previous:
             result[path] = current
     return result
+
+
+def observe_mc_review(root):
+    """Reconcile MC publication evidence without granting admission."""
+    try:
+        evidence = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["mc_review"]
+        if hashlib.sha256(json.dumps(evidence, sort_keys=True).encode()).hexdigest() != "9263fbea5244b9a69bd9743da585d5c11e4c3d64080718ed4c73a974149f2698":
+            return "REVIEW"
+        if observe_mc_m1(root) != "MATCHED" or evidence["new_pass"] != 0:
+            return "REVIEW"
+        return "MATCHED"
+    except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
+        return "REVIEW"
 
 
 def observe_mc_m1(root):
@@ -2783,6 +2797,7 @@ def main():
     stem15_lines = format_stem15_observation(observe_play_stem15(Path(".")))
     stem15_lines.append("H15-03 · Probabilidad m1 · " + observe_pb_m1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Dispersión de datos e1 · " + observe_dd_e1(Path(".")) + " · trazabilidad.")
+    stem15_lines.append("H15-03 · MCD y MCM · C09 pendiente · recibo " + observe_mc_review(Path(".")))
     stem15_lines.append("H15-03 · MCD y MCM m1 · " + observe_mc_m1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Potencias m1 · " + observe_pt_m1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Potencias e1 · " + observe_pt_e1(Path(".")) + " · trazabilidad.")

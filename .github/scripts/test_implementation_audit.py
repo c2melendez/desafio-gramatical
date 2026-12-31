@@ -1677,3 +1677,34 @@ class FactorsReceiptTest(unittest.TestCase):
         for path in ['.github/workflows/pages-docente.yml', 'qa/certification/rdg/criterion-impact.mjs', 'qa/certification/rdg/plans/MATEMATICAS-01-MCD-MCM.json', 'qa/certification/rdg/factors-games.mjs', 'qa/certification/rdg/route-scope-compatibility.mjs', 'scripts/audit-shared-review-browser.mjs', 'scripts/rdg-shared-review-browser-entry.tsx', 'src/components/review/ReviewEntry.tsx', 'src/lib/math-m3.ts', 'src/lib/factors.ts', 'src/lib/rdg/factors-candidate.ts', 'src/lib/teacher-game-scopes.ts', 'src/test/rdg-factors.test.tsx', 'qa/certification/rdg/validate.mjs', 'qa/certification/rdg/architecture.json', 'src/lib/phuma-catalog.ts', 'src/test/rdg-operations.test.tsx']:
             with patch.object(audit, "stem09_bytes", lambda r,p: b"{}" if str(p)==path else read(r,p)):
                 self.assertEqual(audit.observe_mc_m1(root), "REVIEW", path)
+
+class FactorsReviewTest(unittest.TestCase):
+    def test_mc_publication_review(self):
+        from pathlib import Path
+        root = Path(__file__).resolve().parents[2]
+        self.assertEqual(audit.observe_mc_review(root), "MATCHED")
+        self.assertEqual(audit.observe_pt_e1(root), "MATCHED")
+        path = "qa/certification/stem-adm-matrix-2026-12-16.json"
+        original = audit.stem09_bytes
+        for key, value in [("new_pass", 1), ("observed_sha", "0" * 40), ("evidence", {})]:
+            matrix = json.loads(original(root, path))
+            matrix["mc_review"][key] = value
+            with patch.object(audit, "stem09_bytes", lambda r,p: json.dumps(matrix).encode() if str(p)==path else original(r,p)):
+                self.assertEqual(audit.observe_mc_review(root), "REVIEW", key)
+
+class McLockReview(unittest.TestCase):
+    def test_lock_transition(self):
+        import implementation_audit as audit
+        from pathlib import Path
+        import json
+        from unittest.mock import patch
+        root = Path(__file__).resolve().parents[2]
+        rec = json.loads(audit.stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["mc_lock_review"]
+        for blobs, field in [(True, "blobs"), (False, "sha256")]:
+            old, new = rec[field]
+            self.assertEqual(audit.mc_m1_pins({"bun.lock": old}, blobs)["bun.lock"], new)
+            self.assertEqual(audit.mc_m1_pins({"bun.lock": "other"}, blobs)["bun.lock"], "other")
+        read = audit.stem09_bytes
+        self.assertEqual(audit.observe_bm_m1(root), "MATCHED")
+        with patch.object(audit, "stem09_bytes", side_effect=lambda r,p: b"other" if str(p) == "bun.lock" else read(r,p)):
+            self.assertEqual(audit.observe_bm_m1(root), "REVIEW")
