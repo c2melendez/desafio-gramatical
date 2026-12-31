@@ -1,0 +1,117 @@
+{
+  "scope": {
+    "area": "espanol",
+    "topic": "Redacción",
+    "subtopic": "Generalización e integración"
+  },
+  "checkout": "2bf688c16111fa928d7848c32c1ae6d48bf244bd",
+  "native_pages": {
+    "run": 53026557870,
+    "checkout": "2bf688c16111fa928d7848c32c1ae6d48bf244bd",
+    "status": "SUCCESS",
+    "build_job": 164192382941,
+    "deploy_job": 164193694752,
+    "marker": "2bf688c16111fa928d7848c32c1ae6d48bf244bd",
+    "artifact": 18355800796,
+    "digest": "326afb05992239023de5d990f0a3b3ff9bc00f4b2d0af9fe7a74f44cdf0b6e31"
+  },
+  "native_ci": {
+    "run": 53024711315,
+    "checkout": "2bf688c16111fa928d7848c32c1ae6d48bf244bd",
+    "status": "SUCCESS",
+    "job": 164186453017,
+    "artifact": 18354198989,
+    "digest": "aeb92ce3481bd6a144983c3f00c170d3d50ec26ae3053c15cc449a76cdddc364",
+    "report_sha256": "3cb29ae97f62e1e1a3f4b6661f3d3af0675cbd9ee835f3df85419e97061b2ff8"
+  },
+  "records": [
+    {
+      "scope": "generalization",
+      "engine": "chromium",
+      "profile": "desktop",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "generalization",
+      "engine": "chromium",
+      "profile": "mobile",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "generalization",
+      "engine": "firefox",
+      "profile": "desktop",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "generalization",
+      "engine": "firefox",
+      "profile": "mobile",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    }
+  ],
+  "teacher_status": "PENDING",
+  "empirical_status": "NOT_RUN",
+  "physical_device": false,
+  "screen_reader": false,
+  "screen": {
+    "method": "Estímulo normalizado sin opciones. Inventario Play, ambos bancos PAA y panel docente.",
+    "positions": 40500,
+    "bank": 1042,
+    "game": 270,
+    "teacher": 3930,
+    "unique_texts": 12144,
+    "sha256": "c677654c23af48854dfaba3ee1ae3eb4dabfc52789f2612f576bcb97d325f05a",
+    "signals": [],
+    "records": [
+      {
+        "id": "GI-A1",
+        "content_sha256": "9824259a388efda2806b950ead4c6759e54eedd0668f942a9b1afde5ee92d568"
+      },
+      {
+        "id": "GI-A2",
+        "content_sha256": "008358abb3bb78baba31249c94862a6e39c76892b9cc9456ec518d706529ef48"
+      },
+      {
+        "id": "GI-A3",
+        "content_sha256": "9a6bbc6caf3f02300967a4e2e541f733dcb8c3611627f2c10bc1c438e9457f5b"
+      },
+      {
+        "id": "GI-T1",
+        "content_sha256": "2ddfaf026d15b27c0a6bc96cbc6ced2311d7a43a43be9bc4ee6eeb178cd2d3c3"
+      },
+      {
+        "id": "GI-T2",
+        "content_sha256": "88d5cb54aa1c857748b9349be17ae5d1682d42dba016738cfc09710fe16f14dd"
+      },
+      {
+        "id": "GI-T3",
+        "content_sha256": "686cfb5396a8c912814c607e0b5f174492bbd9b0a36e40c877d40baca73c7d64"
+      }
+    ]
+  }
+}

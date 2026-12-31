@@ -22037,5 +22037,218 @@
       }
     },
     "new_pass": 0
+  },
+  "gi_e1": {
+    "date": "2026-12-31",
+    "repository": "c2melendez/desafio-gramatical",
+    "branch": "adm/gi-e1-2bf688c1",
+    "checkout": "2bf688c16111fa928d7848c32c1ae6d48bf244bd",
+    "project": "ADM",
+    "consumer": "AP",
+    "authority": "STEM y ADM v2.2",
+    "criterion": "7.11",
+    "scope": "Generalización e integración",
+    "planner": "REVIEW_FULL_NATIVE_SCOPE",
+    "items": 450,
+    "new_pass": 450,
+    "sources": {
+      ".github/workflows/pages-docente.yml": "0147b50e28b944003303dc05dafeb8010762a80005a0c0de4b96ad3cde3ec62c",
+      "bun.lock": "48fa33872e88f19902ac80f72c5ddcd41bc0746df9e6b07c961a978151364050",
+      "docs/m0-contract-lock.json": "4c513fa8605c8b98ffe8f41974603212607ab09e5a6ccc595e25e49934448f79",
+      "qa/certification/rdg/continuity-v244.json": "2f6a80d8cbbcccd81dd49dc97a2b7281595ee49cea52a3ebf1de87169a11a655",
+      "qa/certification/rdg/contracts/ESPANOL-03-Generalization-R1.json": "fd3a47fc3a183d3dd1d20c12c3b7969fa975e0e136e6e0adae2eae440d5b0eec",
+      "qa/certification/rdg/criterion-impact.mjs": "1ce405eef12a3230063ee088e0c0678bdea020be3e6f6a31a44ce7a7eae86432",
+      "qa/certification/rdg/evidence/ESPANOL-03-Generalization-450-pass.json": "ca8a329525549e67ad33fca8c47a95bb307d69d214107f035e4943fa2af0633f",
+      "qa/certification/rdg/evidence/ESPANOL-03-Generalization-R1-pages.json": "9233b1611bdb93809f52adf7653c80ad45b0e659eb187b610c7ba8223e654753",
+      "qa/certification/rdg/incremental-index.mjs": "24fb7a3fb777c3667a82d00274043ad0608b8be178e41db4ccce60641f91c29e",
+      "qa/certification/rdg/gi-admission.mjs": "11ac5a59668e188e9ff9fa7df4e5d57e44e6db1e7ed20c135b5a26f69c28a3dc",
+      "qa/certification/rdg/gi-games.mjs": "940fc820f245a7f88ce60a7575a291d4882c62197b065d065abb039a451592a1",
+      "qa/certification/rdg/plans/ESPANOL-03-Generalization.json": "a6875b3d78cc6cf9a3c06e7e10ba8776177dc4b0da55fa5d17359ac4bdcf6b1b",
+      "qa/certification/rdg/route-scope-compatibility.mjs": "044307b83c1fb58ac60de790e566c90be057a3131b9299d546a84d5ed3b952cb",
+      "qa/certification/rdg/selections/ESPANOL-03-Generalization-450.json": "50ea3f24fcc985bbf70950a8209cc46c41096043877b730987956d67faf71a37",
+      "qa/certification/rdg/validate.mjs": "6c1d73bade05e887e61f532dd7dc0e370ab03f4605497ca678fbc518821a0330",
+      "qa/certification/rdg/vocabulary-r242.mjs": "63203956fd356174fee365728d1efb91e5f29591e0e2792118b6bb22aff9e9fb",
+      "qa/certification/semantic-lineage.mjs": "533403ad42e20cde19f60a49e7a46f0fb8b9464180e0cfcf1db34c0fa6bde211",
+      "scripts/audit-shared-review-browser.mjs": "b314967a53a5e5765dcbdf3a2e80f7d2c0f438da4ead8129588a51487d6e3fdd",
+      "scripts/rdg-shared-review-browser-entry.tsx": "7784461f469fbb5ac8682a373d5326bf9edcd973c9e5fdf11dc7e348f31ac9a6",
+      "src/components/games/TeacherGameReview.tsx": "a36393663da6bc64ab226a7dabf8d8a497ade4d0063be76ee671d11cce419d78",
+      "src/components/review/ReviewEntry.tsx": "f4c083645f5a67879a894615ee559a2c50873555c4a6a2e0025604ed8d841686",
+      "src/lib/generalization-provider.ts": "feaff52f7326c14d28346e1bcb8db75b554665100f8779fe6bc0c1863e382018",
+      "src/lib/rdg/generalization-candidate.ts": "bf09f08ae314b593ba942d05121e886fef538ffc3c6e064fbae999dc27ed6a3b",
+      "src/lib/teacher-game-scopes.ts": "6c6314006ef5f48506d332c4ab7c6b1035d67765775fd5527cfbfd5b3ba13c4e",
+      "src/lib/writing.ts": "d810e7c5f848025207bc3882cff0f02aa24a298ba7d7cfdafbdc7fea1235938d",
+      "src/test/rdg-generalization.test.tsx": "0c1c22a2358dbf332277b6a0d5621e78975a13ebaa5608b6d1c627e6162d4cc1"
+    },
+    "source_blobs": {
+      ".github/workflows/pages-docente.yml": "765afc7f0a65919494731d299853e2a05955d05d",
+      "bun.lock": "d18063246bb5dca3a6fa67290095c49dccc3b26e",
+      "docs/m0-contract-lock.json": "634321f78bee667bc4d449e7a53d9c91b8ea2963",
+      "qa/certification/rdg/continuity-v244.json": "0a8d1108646f4b43a90037bb0648ad5f82d82004",
+      "qa/certification/rdg/contracts/ESPANOL-03-Generalization-R1.json": "88ae8a2c10694f7dc0d2140815d61e4977d950b6",
+      "qa/certification/rdg/criterion-impact.mjs": "24d04686c16183e06a71479c17c2cac7cc87301f",
+      "qa/certification/rdg/evidence/ESPANOL-03-Generalization-450-pass.json": "0a6a9d42afcb479e7b3e947f189c9a5a624dbecd",
+      "qa/certification/rdg/evidence/ESPANOL-03-Generalization-R1-pages.json": "1d931d2c6effc4f2dd9b39151416fea363a56a7c",
+      "qa/certification/rdg/incremental-index.mjs": "b244ed52fe251ed01ff769c233b1aa2ae93afc7a",
+      "qa/certification/rdg/gi-admission.mjs": "5b84cc1bcda6fe750d0c3d4e4afb4abd6f922704",
+      "qa/certification/rdg/gi-games.mjs": "0fa65752a9474586c232493653186a28306ad90f",
+      "qa/certification/rdg/plans/ESPANOL-03-Generalization.json": "cd0e800327b91355f2019f79ccaa3fdbd7a972c0",
+      "qa/certification/rdg/route-scope-compatibility.mjs": "3b6c7035f7bd72960a8f6c5dbd61331599fd024a",
+      "qa/certification/rdg/selections/ESPANOL-03-Generalization-450.json": "d5ee09679045690feb5371eff18fcb09d093f2ef",
+      "qa/certification/rdg/validate.mjs": "edb17ed102ca22d2b93520e669c9918f0f14fd6d",
+      "qa/certification/rdg/vocabulary-r242.mjs": "301e30fa21de3d6ade229e99bce447c171922fe8",
+      "qa/certification/semantic-lineage.mjs": "1f4776542065b699f66dd4b19e74134f6364ba3e",
+      "scripts/audit-shared-review-browser.mjs": "92172234efaa30ce7e8dbc365f93a404df57468a",
+      "scripts/rdg-shared-review-browser-entry.tsx": "e050df689abd665a2d03e824b589d6d2bad0f7b0",
+      "src/components/games/TeacherGameReview.tsx": "83604b9ebdb5418e7879153d063e5d10780493f2",
+      "src/components/review/ReviewEntry.tsx": "088d775139ff9818829c504a2f7ef047a72e60b8",
+      "src/lib/generalization-provider.ts": "b0ae61491677a933666224fd5dede9ce1011ab8e",
+      "src/lib/rdg/generalization-candidate.ts": "2e9dcc546a8c943bee8fa06498a5f7fadf7f998a",
+      "src/lib/teacher-game-scopes.ts": "c2253563364fd52c90b7c8ea6198927e6ff4a67d",
+      "src/lib/writing.ts": "831ab66e89dec39e7dec256d3a24f1c1aaa03372",
+      "src/test/rdg-generalization.test.tsx": "6f2fa97cb963fbbabe748f474bac1ff68039f8d9"
+    },
+    "dependencies": {
+      "qa/certification/rdg/continuity-v244.json": [
+        "865136ff4e4ab5831d1e7dda16302f1034c7adf350aceafdeafba8d74ff41885",
+        "2f6a80d8cbbcccd81dd49dc97a2b7281595ee49cea52a3ebf1de87169a11a655"
+      ],
+      "qa/certification/rdg/incremental-index.mjs": [
+        "43bed6ab5b102b426e53b0fab4ff2909a6110322246a0f11b76aeb7772d51c94",
+        "24fb7a3fb777c3667a82d00274043ad0608b8be178e41db4ccce60641f91c29e"
+      ],
+      "qa/certification/rdg/vocabulary-r242.mjs": [
+        "8184f1647b2c944031183642139133653fbb7da5761f7d1671b0293875afd24e",
+        "63203956fd356174fee365728d1efb91e5f29591e0e2792118b6bb22aff9e9fb"
+      ]
+    },
+    "coordinator": {
+      "run": 52926246330,
+      "artifact": 18313004154,
+      "heads": {
+        "LITE": "b0ddeeca7f81eba774d55f477bb60aee7ddafd7d",
+        "PLUS": "8072230ac2ee02d4fd493f865681db8eb2c9dc3f",
+        "AP": "98859513ff56930e56a51b6e9508c4e72df031fa",
+        "PLAY": "9a3bbd6c2d851978cddec93083ea5f6738046090",
+        "SIM": "c9052ad2a33f605effcf279cea1c8d57bd931e0c",
+        "UNI": "0938542d5585657a13992257f100ee323d027d8f"
+      },
+      "vigence": "27 PARCIAL, 3 REVALIDACIÓN PENDIENTE. PAA REVIEW_REQUIRED"
+    },
+    "projection": "PENDING",
+    "receipt": "qa/certification/evidence/ADM-ESPANOL-03-gi-c09-pages-e1.json",
+    "sha256": "934a48c7f257dc64e3acfb142b80632aaed021797f5986b48083b3f41f84e13a",
+    "ci": 53024711315,
+    "pages": 53026557870,
+    "pair_sha256": "0cd513e5e38604481a82d94ffb66fb2e472a0472b6f4e16ac7ab8302f4ace113",
+    "pace": {
+      "line": "ADM",
+      "scope": "Generalización e integración",
+      "repository": "c2melendez/desafio-gramatical",
+      "criterion": "Generalización A-H 7.11",
+      "cohort_sha256": "b0dece95b42dee825a87b5589581759d5a2a3fe401673f9846ba1f29443e6e7e",
+      "denominator": 450,
+      "before_sha": "2bf688c16111fa928d7848c32c1ae6d48bf244bd",
+      "after_sha": "2bf688c16111fa928d7848c32c1ae6d48bf244bd",
+      "start": "2026-12-31T18:43:39+00:00",
+      "end": "2026-12-31T19:41:48.855290+00:00",
+      "evidence_ref": "qa/certification/evidence/ADM-ESPANOL-03-gi-c09-pages-e1.json",
+      "added": 450,
+      "revoked": 0,
+      "net": 450,
+      "coverage": 1.0,
+      "wall_hours": 0.9694042472222222,
+      "rate_wall": 464.20262887175477,
+      "rate_active": null,
+      "baseline": null,
+      "rate_basis": "rate_wall",
+      "signals": [],
+      "decision": "COMPLETE_COHORT",
+      "comparable_windows": 1,
+      "history_boundary": "START_OF_HISTORY",
+      "accepted_count": 450,
+      "remaining_in_cohort": 0
+    },
+    "local_diagnostic": {
+      "line": "ADM",
+      "repository": "c2melendez/desafio-gramatical",
+      "scope": "Generalización e integración",
+      "criterion": "Generalización A-H 7.11",
+      "cohort_sha256": "b0dece95b42dee825a87b5589581759d5a2a3fe401673f9846ba1f29443e6e7e",
+      "before_sha": "2bf688c16111fa928d7848c32c1ae6d48bf244bd",
+      "after_sha": "2bf688c16111fa928d7848c32c1ae6d48bf244bd",
+      "start": "2026-12-31T18:43:39+00:00",
+      "end": "2026-12-31T19:41:48.855290+00:00",
+      "evidence_ref": "qa/certification/evidence/ADM-ESPANOL-03-gi-c09-pages-e1.json",
+      "signals": [],
+      "action": "CONTINUE",
+      "continue_independent": null,
+      "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH"
+    },
+    "observation": "31 dic 2026 · ADM AP c2melendez/desafio-gramatical main 2bf688c16111fa928d7848c32c1ae6d48bf244bd → adm/gi-e1-2bf688c1 · ADM/STEM v2.2 · H11-10/H14-03/H15-03 · 7.11 REVIEW_FULL_NATIVE_SCOPE. Generalización e integración · gi_e1. 450 ID conservados. Adaptar las tres modalidades al control de categoría, alcance e integración. Verificar gi-games.mjs y 4200 recorridos M4. Corrección del conteo preliminar de M1 (1800) por las seis permutaciones de orden. #664 matriz truncada en 2492631a, restaurada y verificada en 34046cd2. M4 164173620694 Firefox NS_BINDING_ABORTED en Independencia, no reproducido en 164180706846 al repetir solo M4 sin cambios. Vigilar recurrencia. CI 53024711315 y Pages 53026557870. E1 individual. Confirmar integración y marcador sucesor. Compatibilidad M1→E1 corregida tras detectar recursión local entre lectores de huellas. Verificar ambos sentidos y negativos. SAC CONTINUE. Tiempo activo y coste desconocidos. Coordinador 52926246330/18313004154 previo, proyección pendiente por divergencia UN-01 fuera del alcance ADM. Conciliar en el coordinador antes de sincronizar. Examen deshabilitado."
+  },
+  "stem_revalidation_gi_e1_20261231": {
+    "mechanisms": {
+      "STEM-01": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "gi_e1"
+      },
+      "STEM-02": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "gi_e1"
+      },
+      "STEM-03": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "gi_e1"
+      },
+      "STEM-04": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "gi_e1"
+      },
+      "STEM-05": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "gi_e1"
+      },
+      "STEM-06": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "gi_e1"
+      },
+      "STEM-07": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "gi_e1"
+      },
+      "STEM-08": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "gi_e1"
+      },
+      "STEM-09": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "gi_e1"
+      },
+      "STEM-10": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "gi_e1"
+      },
+      "STEM-11": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "gi_e1"
+      },
+      "STEM-12": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "gi_e1"
+      },
+      "STEM-13": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "gi_e1"
+      },
+      "STEM-14": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "gi_e1"
+      },
+      "STEM-15": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "gi_e1"
+      }
+    },
+    "new_pass": 450
   }
 }

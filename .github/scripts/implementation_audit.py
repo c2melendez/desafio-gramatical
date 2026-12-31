@@ -1981,7 +1981,7 @@ def gi_m1_pins(pins, blobs=False):
     for path, (previous, current) in changes.items():
         if result.get(path) == previous:
             result[path] = current
-    return result
+    return gi_e1_pins(result, blobs)
 
 
 def observe_gi_m1(root):
@@ -1992,6 +1992,27 @@ def observe_gi_m1(root):
         if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ea_feedback_pins(ref["sources"]).items()):
             return "REVIEW"
         return "MATCHED"
+    except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
+        return "REVIEW"
+
+
+def gi_e1_pins(pins, blobs=False):
+    changes = {'qa/certification/rdg/continuity-v244.json': ('6cb54ec721e4b45e4de12d9c6278637e1ac898b8', '0a8d1108646f4b43a90037bb0648ad5f82d82004'), 'qa/certification/rdg/incremental-index.mjs': ('14e32a896d355ac74b7946ebaabcf4fbab0b9925', 'b244ed52fe251ed01ff769c233b1aa2ae93afc7a'), 'qa/certification/rdg/vocabulary-r242.mjs': ('31fcc5326eb2536645e7510b993f065307e952d7', '301e30fa21de3d6ade229e99bce447c171922fe8')} if blobs else {'qa/certification/rdg/continuity-v244.json': ('865136ff4e4ab5831d1e7dda16302f1034c7adf350aceafdeafba8d74ff41885', '2f6a80d8cbbcccd81dd49dc97a2b7281595ee49cea52a3ebf1de87169a11a655'), 'qa/certification/rdg/incremental-index.mjs': ('43bed6ab5b102b426e53b0fab4ff2909a6110322246a0f11b76aeb7772d51c94', '24fb7a3fb777c3667a82d00274043ad0608b8be178e41db4ccce60641f91c29e'), 'qa/certification/rdg/vocabulary-r242.mjs': ('8184f1647b2c944031183642139133653fbb7da5761f7d1671b0293875afd24e', '63203956fd356174fee365728d1efb91e5f29591e0e2792118b6bb22aff9e9fb')}
+    result = dict(pins)
+    for path, (previous, current) in changes.items():
+        if result.get(path) == previous:
+            result[path] = current
+    return result
+
+
+def observe_gi_e1(root):
+    try:
+        ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["gi_e1"]
+        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "f44f4e950233765d3281a6798470cbf063b829b80b8d6a8c7983dfa127c47d0a":
+            return "REVIEW"
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in gi_m1_pins(ref["sources"]).items()):
+            return "REVIEW"
+        return observe_reading_e1(root, "Generalización e integración", "gi_e1", 27)
     except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
         return "REVIEW"
 
@@ -2944,6 +2965,7 @@ def main():
     stem15_lines.append("H15-03 · Dispersión de datos m1 · " + observe_dd_m1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · MCD y MCM e1 · " + observe_mc_e1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Generalización e integración m1 · " + observe_gi_m1(Path(".")) + " · trazabilidad.")
+    stem15_lines.append("H15-03 · Generalización e integración e1 · " + observe_gi_e1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Elisión y adición E1 · " + observe_ea_e1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Elisión y adición m1 · " + observe_ea_m1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Organización textual e1 · " + observe_ot_e1(Path(".")) + " · trazabilidad.")

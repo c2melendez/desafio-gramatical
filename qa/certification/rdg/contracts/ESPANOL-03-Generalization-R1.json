@@ -1,0 +1,52 @@
+{
+  "schema_version": "7.8",
+  "block_id": "ESPANOL-03",
+  "revision": "1",
+  "status": "RDG_READY",
+  "subtopic_scope": {
+    "area": "espanol",
+    "topic": "Redacción",
+    "subtopic": "Generalización e integración"
+  },
+  "route_path": "src/routes/index.tsx",
+  "route_sha256": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+  "plan_path": "qa/certification/rdg/plans/ESPANOL-03-Generalization.json",
+  "plan_sha256": "a6875b3d78cc6cf9a3c06e7e10ba8776177dc4b0da55fa5d17359ac4bdcf6b1b",
+  "data_path": "src/lib/rdg/generalization-candidate.ts",
+  "data_sha256": "bf09f08ae314b593ba942d05121e886fef538ffc3c6e064fbae999dc27ed6a3b",
+  "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+  "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+  "dependency_hashes": {
+    "src/routes/index.tsx": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+    "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+    "src/components/review/ReviewEntry.tsx": "f4c083645f5a67879a894615ee559a2c50873555c4a6a2e0025604ed8d841686",
+    "src/components/review/SharedReview.tsx": "cf9948e30e10a36742364fc74462cd6a46a0e5550fa25828acd1d96116dba8c2",
+    "src/pages-client.tsx": "eefd5fe623f82ed71e438c4a8caec80417f5410b7d40b8655a92a27e91de06ae",
+    "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+    "qa/certification/rdg/plans/ESPANOL-03-Generalization.json": "a6875b3d78cc6cf9a3c06e7e10ba8776177dc4b0da55fa5d17359ac4bdcf6b1b",
+    "src/lib/rdg/generalization-candidate.ts": "bf09f08ae314b593ba942d05121e886fef538ffc3c6e064fbae999dc27ed6a3b"
+  },
+  "objective_ids": [
+    "GI-01",
+    "GI-02",
+    "GI-03"
+  ],
+  "evidence_ref": "qa/certification/rdg/evidence/ESPANOL-03-Generalization-R1-pages.json",
+  "readiness_limit": "Guía LIMITADA. GI-01 categoría común, GI-02 alcance de la muestra y GI-03 síntesis de dos registros. Dos motores y dos anchos. Docencia pendiente.",
+  "teacher_status": "PENDING",
+  "empirical_status": "NOT_RUN",
+  "gate_evidence": {
+    "ci_run": 53024711315,
+    "ci": "SUCCESS",
+    "tested_sha": "2bf688c16111fa928d7848c32c1ae6d48bf244bd",
+    "head_sha": "2bf688c16111fa928d7848c32c1ae6d48bf244bd",
+    "event": "push",
+    "browser_artifact": 18354198989,
+    "browser_artifact_sha256": "aeb92ce3481bd6a144983c3f00c170d3d50ec26ae3053c15cc449a76cdddc364",
+    "pages_run": 53026557870,
+    "pages_deploy_job": 164193694752,
+    "pages": "LIVE_WHEN_OBSERVED",
+    "pages_sha": "2bf688c16111fa928d7848c32c1ae6d48bf244bd",
+    "observed_browser_evidence_sha256": "9233b1611bdb93809f52adf7653c80ad45b0e659eb187b610c7ba8223e654753"
+  }
+}

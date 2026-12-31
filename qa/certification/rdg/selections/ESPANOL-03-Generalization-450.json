@@ -1,0 +1,3214 @@
+{
+  "schema_version": "7.8",
+  "block_id": "ESPANOL-03",
+  "subtopic_scope": {
+    "area": "espanol",
+    "topic": "Redacción",
+    "subtopic": "Generalización e integración"
+  },
+  "rdg_contract": {
+    "schema_version": "7.8",
+    "block_id": "ESPANOL-03",
+    "revision": "1",
+    "status": "RDG_READY",
+    "subtopic_scope": {
+      "area": "espanol",
+      "topic": "Redacción",
+      "subtopic": "Generalización e integración"
+    },
+    "route_path": "src/routes/index.tsx",
+    "route_sha256": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+    "plan_path": "qa/certification/rdg/plans/ESPANOL-03-Generalization.json",
+    "plan_sha256": "a6875b3d78cc6cf9a3c06e7e10ba8776177dc4b0da55fa5d17359ac4bdcf6b1b",
+    "data_path": "src/lib/rdg/generalization-candidate.ts",
+    "data_sha256": "bf09f08ae314b593ba942d05121e886fef538ffc3c6e064fbae999dc27ed6a3b",
+    "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+    "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+    "dependency_hashes": {
+      "src/routes/index.tsx": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+      "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+      "src/components/review/ReviewEntry.tsx": "f4c083645f5a67879a894615ee559a2c50873555c4a6a2e0025604ed8d841686",
+      "src/components/review/SharedReview.tsx": "cf9948e30e10a36742364fc74462cd6a46a0e5550fa25828acd1d96116dba8c2",
+      "src/pages-client.tsx": "eefd5fe623f82ed71e438c4a8caec80417f5410b7d40b8655a92a27e91de06ae",
+      "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+      "qa/certification/rdg/plans/ESPANOL-03-Generalization.json": "a6875b3d78cc6cf9a3c06e7e10ba8776177dc4b0da55fa5d17359ac4bdcf6b1b",
+      "src/lib/rdg/generalization-candidate.ts": "bf09f08ae314b593ba942d05121e886fef538ffc3c6e064fbae999dc27ed6a3b"
+    },
+    "objective_ids": [
+      "GI-01",
+      "GI-02",
+      "GI-03"
+    ],
+    "evidence_ref": "qa/certification/rdg/evidence/ESPANOL-03-Generalization-R1-pages.json",
+    "readiness_limit": "Guía LIMITADA. GI-01 categoría común, GI-02 alcance de la muestra y GI-03 síntesis de dos registros. Dos motores y dos anchos. Docencia pendiente.",
+    "teacher_status": "PENDING",
+    "empirical_status": "NOT_RUN",
+    "gate_evidence": {
+      "ci_run": 53024711315,
+      "ci": "SUCCESS",
+      "tested_sha": "2bf688c16111fa928d7848c32c1ae6d48bf244bd",
+      "head_sha": "2bf688c16111fa928d7848c32c1ae6d48bf244bd",
+      "event": "push",
+      "browser_artifact": 18354198989,
+      "browser_artifact_sha256": "aeb92ce3481bd6a144983c3f00c170d3d50ec26ae3053c15cc449a76cdddc364",
+      "pages_run": 53026557870,
+      "pages_deploy_job": 164193694752,
+      "pages": "LIVE_WHEN_OBSERVED",
+      "pages_sha": "2bf688c16111fa928d7848c32c1ae6d48bf244bd",
+      "observed_browser_evidence_sha256": "9233b1611bdb93809f52adf7653c80ad45b0e659eb187b610c7ba8223e654753"
+    }
+  },
+  "items": [
+    {
+      "id": "writing-principiante-12-0--clasificar",
+      "content_sha256": "44ba607838647cfed43ecc948a03febdf10a175eaca003f039ce1ae1b682d6b4",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "writing-principiante-12-1--clasificar",
+      "content_sha256": "8a42d808a2712f11924246693b20cd941b8b05702cd3081100f0c0c6c59cfc8b",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "writing-principiante-12-2--clasificar",
+      "content_sha256": "0878e959d30b4162c8c984db1033fa6593b58af775772727a80f3066577c4087",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "writing-generalization-hunter-v1-principiante-0",
+      "content_sha256": "4c99f2400cac4536f766dc26a6309315d64c32397dba483768d9634b60d921a4",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "writing-generalization-hunter-v1-principiante-1",
+      "content_sha256": "4742feefee6eb52740094286d4de2d36f2829c35966eefe223274b592cf9a8ad",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "writing-generalization-hunter-v1-principiante-2",
+      "content_sha256": "d61e9403816fe3c0916b2b36dff97090f4eaae077d09b7cf5d29118a28977d1b",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "writing-generalization-hunter-v1-principiante-3",
+      "content_sha256": "de06e44e75a55db0017d2fbe346d5c939593fbef4fee0a8b5a7dc568ffb77a80",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "writing-generalization-hunter-v1-principiante-4",
+      "content_sha256": "4378e4d35213e3939fd43b34d7efca177af4f17b26cd1139def4c6f3f53a9f73",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "writing-generalization-hunter-v1-principiante-5",
+      "content_sha256": "094ffd05f2a7e34845df84dcc32da808c51ffd9406af8d93ee65aa19234023a8",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "writing-generalization-hunter-v1-principiante-6",
+      "content_sha256": "794171cdb0eaa907c72776f0ddfc7c1a54238b590eabbeb8d65ac6d8b24ee5f2",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-principiante-1",
+      "content_sha256": "385e82730c550204fcced0a193bbd8da3f7c9d83a4ab5628845c01e63ae92bc5",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-principiante-2",
+      "content_sha256": "89f5f8839742ccc32952792317eeca3f04dd02061c89a51991fdd37e561d69ea",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-principiante-3",
+      "content_sha256": "463621e9c5ef006734fcc160da65b2ae9f536f8572d3c61acdb31ff9aa9bf2a5",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-principiante-4",
+      "content_sha256": "586d1ec77c8a42e518efd039503ed0e6828a514860887eb608040853e18a40fa",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-principiante-5",
+      "content_sha256": "b0acf9a819ac947ca96897a4fc58bae8944e3cc23e5b48ba8c3966edf068a10d",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-principiante-6",
+      "content_sha256": "149d9a535bd227ef73b2339d8e24ff9ddf4d9aea99f512d37ecf77db49a131f7",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-principiante-7",
+      "content_sha256": "614936d122c6f2fd2b5dc4d6dfe5b234904fde4f53da8541121433e63052aef9",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-principiante-8",
+      "content_sha256": "27b44777e1adfbecb0eb934778748b0f73f69fce247bbde23e9e32cabef291c7",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-principiante-9",
+      "content_sha256": "6244a5509a70e61855c41d87896262d611d0582ed019b38fac4c2fb650998e50",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-principiante-10",
+      "content_sha256": "1db9ee8dcf1aa878a373f5a924dec97dd211f25634cbe5c5624e5785cfde0c06",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-clasificar-principiante-1",
+      "content_sha256": "7e02a515b20b7a708a3aae53a0faadc5b7230eee802f20be0e5feb8e7738c2c8",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-clasificar-principiante-2",
+      "content_sha256": "37b6838afd5c367856fd66db9061e7d446be8013937ce087ba7bad7d696e703d",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-clasificar-principiante-3",
+      "content_sha256": "89353c32d482c851bc901d99430b2971c7b39b641cd0fe398b0eeae405762846",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-clasificar-principiante-4",
+      "content_sha256": "190da215aaf34f7cb8071f74452ae7431d1aa4d5b8721b2df0ae4f5e0df958c7",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-clasificar-principiante-5",
+      "content_sha256": "9eb77a66e6b41fa16d424f0e638a68ef7db56c39e438faa6a3a3bf9e2faf8d28",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-clasificar-principiante-6",
+      "content_sha256": "861ec39ecca82482aed72ffd9b6348676deab11c9a86958468b98eeb92456839",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-clasificar-principiante-7",
+      "content_sha256": "afdc044acc6b19b9a6d71f7332357348bb98fbb17138c3ec0ccba43a93320007",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-clasificar-principiante-8",
+      "content_sha256": "57b3a2a2be8012197b4d4b32fdec215ae539e16be29093e9a2d13c07f9cd0c8e",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-clasificar-principiante-9",
+      "content_sha256": "269e5b48e6284f6ce7880cab14ad7d04960a79b58fe1398334239d3df0eb2e89",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-clasificar-principiante-10",
+      "content_sha256": "8c73e66057468579039f74b2f6ac6ba713f88301a62dc99c4520f7d476afe6c8",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "writing-principiante-12-0--quiz",
+      "content_sha256": "728c24c6d9f3d13776c87d29ce1576cc8cbc2221bdd9addc6e84f756f043d72a",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "writing-principiante-12-1--quiz",
+      "content_sha256": "c60f3439c654c3ae0490d3e3522e6ad16dc79a1b49cb8ca8f851d503a04928e3",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "writing-principiante-12-2--quiz",
+      "content_sha256": "badad1079abc1b08670d1132901afbd1a16af1584ed48be008a8c7ca215afb7d",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "writing-generalization-choice-v1-principiante-0",
+      "content_sha256": "682a0a162426ffaf8e9aa3098f6b594cada784d6becd59b045c8ee066f26ac7b",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "writing-generalization-choice-v1-principiante-1",
+      "content_sha256": "f07440894e8f7636f8c1a02024659accf4f7f10467354d1f46279004f28ce915",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "writing-generalization-choice-v1-principiante-2",
+      "content_sha256": "873b18e4c4ec05db0069d86c8bc8a3bdce255502f3ae82cc7c178e1615544d61",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "writing-generalization-choice-v1-principiante-3",
+      "content_sha256": "4d364d6d32ad749c97659f7a6af89f3e0ae129d9aa2d0346141a7485187e27cc",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "writing-generalization-choice-v1-principiante-4",
+      "content_sha256": "34214c011a2daa35db278fa4867c094822f4864732c479f9069fa22dd06e837c",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "writing-generalization-choice-v1-principiante-5",
+      "content_sha256": "1dbbba2eabda5b7699a36abab5db64ac075c022857be7f60ad57048312a484eb",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "writing-generalization-choice-v1-principiante-6",
+      "content_sha256": "65c7348771fd572800e25b746a426e5d8e6e6dcc7a2ecaeb37aecb44a55a6d58",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-principiante-1",
+      "content_sha256": "b03e452dd69ffb21ee7615567cdc24263adb5d9c1dd14581c06252e7aa7380f9",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-principiante-2",
+      "content_sha256": "16603d313792e29985fce781994027b429a0315a2af4f120a71cef3305c4ffd7",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-principiante-3",
+      "content_sha256": "73b98d7a7aabc177a8c79f1b4281b9d642d84d525308d14a83cf880af56a3323",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-principiante-4",
+      "content_sha256": "c790639ff93880923fbe630a58880f222e4db13c316c315915791e8fab8719a2",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-principiante-5",
+      "content_sha256": "7f09e9e1497bd13896592807c6dd336e56e020af93f27dda2a459668a51bf08c",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-principiante-6",
+      "content_sha256": "0278737c5a0db5ff28ccbd44f7e54c6c4a8ee9d5662c59e1ca42ceb249ac65d9",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-principiante-7",
+      "content_sha256": "ee144e43035b12c82213c0ce6282d1657d4eeb9f4434d01a6d5629b8122c9cdd",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-principiante-8",
+      "content_sha256": "687b4c3430e3c47dde8cf64ace05603fb3e460c0df6d0cdbb952cf3f6de6b2ca",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-principiante-9",
+      "content_sha256": "e71c164a6a9af206af4144131a2f6e1209ed7d5c21067460ca81d5bbcbdc4b87",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-principiante-10",
+      "content_sha256": "1bc9b4727ee61732bf84faab5ac15856e3687eae63c2dde56064471c48edc8f8",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-quiz-principiante-1",
+      "content_sha256": "b49a8c3cdc19125726601550bbfe78b0100d3854fb5ec15b48aa6d4ea84c1130",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-quiz-principiante-2",
+      "content_sha256": "6aa12a46a843d4bd7ca91bc575d03cd9b619251a5f6794f8976e71e9b6d4d35f",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-quiz-principiante-3",
+      "content_sha256": "c530ae5fe740f3531791c7c8e9455ecb70805245c3e31bbed2da0fa796a84d27",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-quiz-principiante-4",
+      "content_sha256": "fb6a02b3e3013b23d68def7d8ec1824af950e49bb9b8021d9e875902d8f81650",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-quiz-principiante-5",
+      "content_sha256": "ea70f259fed3a29f2fa4f45f893d41f5c043441825d6c061b018d34a6a58ed3c",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-quiz-principiante-6",
+      "content_sha256": "aedc57ca59e5f7c5bd708fe984aaf3496cdaeaec876e81354bb82e7656c53ea6",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-quiz-principiante-7",
+      "content_sha256": "10747db141ad22b4e5035d7ef88ad3b296e1d0e7a33829167d72951dc7b30e9b",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-quiz-principiante-8",
+      "content_sha256": "29ed9a7a8f8260934a2ec5ccc3c9045378acd63fbb096c58787f8e159317e0b9",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-quiz-principiante-9",
+      "content_sha256": "b7f5306b22521cc7865cd24dadc239400fdb9444462fc631f7780b9eda04912c",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-quiz-principiante-10",
+      "content_sha256": "887706bfce715d71dcc9d3b088cc0dc5b4068a4f15046c7a029a723785febaef",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "writing-principiante-12-0--construir",
+      "content_sha256": "0e462f8ce7c01e755e2527b361be13f42eda3ecfb00ac45fc7c621140ee514cb",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "writing-principiante-12-1--construir",
+      "content_sha256": "8ebe7de5739b1473233f7bbcaa559a128503dabb3f056ddbe6551ea1b35c3788",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "writing-principiante-12-2--construir",
+      "content_sha256": "2fe56be81508a051a8c99373bddbfdf8d5792e40d8caeef1f472258f82161651",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "writing-generalization-editor-v1-principiante-0",
+      "content_sha256": "949a57995bec3e967177f83d6f8c266fca0e1d46a81a6fb1664b1a33c8be101f",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "writing-generalization-editor-v1-principiante-1",
+      "content_sha256": "10245546bb4043b8a13a9fd7868e065a0921e28d14ca42b708ff1a620f3e4bfa",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "writing-generalization-editor-v1-principiante-2",
+      "content_sha256": "be84b756c69769eb12ad998cc6d474b759d6fec1d493a338000ba312065510c9",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "writing-generalization-editor-v1-principiante-3",
+      "content_sha256": "443328a498941d8ebb84db56569f8c11eb4d2d9e42f45eb97d604bef48669c95",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "writing-generalization-editor-v1-principiante-4",
+      "content_sha256": "fa643934619573993703818c871d76f2c53a9d20fec2e9fa4abb7b0c3786112c",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "writing-generalization-editor-v1-principiante-5",
+      "content_sha256": "66b20194b3319eca74f5a68ca6d1a1d4e52a82213afa151bacc857d7b06a989a",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "writing-generalization-editor-v1-principiante-6",
+      "content_sha256": "e11295a7dcd86c26d941f61fde9b922f2ea0c9356cfc120c9f52d215c916574f",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-principiante-1",
+      "content_sha256": "92052087f5faaf02a77b51a083086672ab8469c8cf6a7f88733a3431e4c7ad9f",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-principiante-2",
+      "content_sha256": "baa41424ebc3219075641b19ef0e22de249f0addb30626de9c868458c9641138",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-principiante-3",
+      "content_sha256": "c0d2bfd9f5d3456d5871d72fd0f052b23060e9df56c33848430393652f2e4f55",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-principiante-4",
+      "content_sha256": "fd9e646f2233fef68d7ae50a8dddd56a68750a99f2f5280725f7a693339b196e",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-principiante-5",
+      "content_sha256": "92beb6fb699b7c5850d273ba65ce19b5fe4e04d298b82cc77ed07ad978f89ac1",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-principiante-6",
+      "content_sha256": "c713cd1b0d1e980cccc6b8f379f2786af955f86b480d8384bd3aa79cec735ea8",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-principiante-7",
+      "content_sha256": "4626245cff94b34e2ca03b43cf30e5ffbe5277a2c18f07a2f8cc234411e72e4f",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-principiante-8",
+      "content_sha256": "af1af4f7b3feb17d8736db48721370e79703c245c64fb2d079e2b17d15a6a5f0",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-principiante-9",
+      "content_sha256": "290d96b1523b1518dc00543924d56a292e2f2cf2ec60036b03ffb47444184da0",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-principiante-10",
+      "content_sha256": "9b40f59211daae69e5b48d2ebfd16704e148dadf4a4cb36da2fec40fe5b57aa5",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-construir-principiante-1",
+      "content_sha256": "c2fd7b834758675a4c648b38312e6cf1cf3c833a552751b6a705ef4d6c22f42c",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-construir-principiante-2",
+      "content_sha256": "1b68f97dc1587d924d52ac594ca1c47c320ffa3f0452067829c5487873391604",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-construir-principiante-3",
+      "content_sha256": "1de2e49486c44a1965bac3c09c443e5ece639386b28bc0c239faf58ba9ad780f",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-construir-principiante-4",
+      "content_sha256": "1c9272392dc852594daf5e74b8eb82f5c311f91729d4883811a32fa93158f1a2",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-construir-principiante-5",
+      "content_sha256": "569400ce9cf2fba56da6271f7ae9b2f78d7adc02a69deb81b21890e6a6773f04",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-construir-principiante-6",
+      "content_sha256": "3908ded4392436ccbb414f84145b82cb351e097db5c4568cb275d21f46b3a00d",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-construir-principiante-7",
+      "content_sha256": "8e707d5e5d484705ece53863ea69db1b62f562b116a9cbf611e4e959101c0379",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-construir-principiante-8",
+      "content_sha256": "55629801df32bec26e47201387cff490bf39a6a7feddf65641a6c97b7114e12c",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-construir-principiante-9",
+      "content_sha256": "3ad8a359fdd6c107db1b6fffb1377037facbc2a8466f6f5186fb9f6bf45c2610",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-construir-principiante-10",
+      "content_sha256": "d9211526fd970edb607b3ccf38aefaaa90b1ac8932b9c1975b9481bcf5d435f9",
+      "objective_ids": [
+        "GI-01"
+      ]
+    },
+    {
+      "id": "writing-intermedio-13-0--clasificar",
+      "content_sha256": "40a69c9b8017277ece4664bb75d652139e6470802c5aa226a641e9c530343783",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "writing-intermedio-13-1--clasificar",
+      "content_sha256": "548e5ba400456a2e7c147f79ea23fd559f2e6e2ed65d173b801f79ce49645179",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "writing-intermedio-13-2--clasificar",
+      "content_sha256": "233b46d493d473ad1d9bf587b6bc8f87e23835008332fa0b92b896ab0dc42ccf",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "writing-generalization-hunter-v1-intermedio-7",
+      "content_sha256": "0607c07ca528eb7ca302d2d69d652862b11835d22d3fc9a01f0184cba123bc33",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "writing-generalization-hunter-v1-intermedio-8",
+      "content_sha256": "38c3d5adbbfc4da236bf1d332f26738f06b6e66ee1129908726d42bace872681",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "writing-generalization-hunter-v1-intermedio-9",
+      "content_sha256": "15c2ab90ffc42ce308268d932eb47e23bf04fa8aa98d093a12e0d17e5c1016e9",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "writing-generalization-hunter-v1-intermedio-10",
+      "content_sha256": "159d262e5bf82e65ee1d903ae80ce34b2110ee74d5d99bb4f63023f4e192dad9",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "writing-generalization-hunter-v1-intermedio-11",
+      "content_sha256": "75083a44aa9deb38198729572819be342ce050bdce1d98d192f0e7ac22311412",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "writing-generalization-hunter-v1-intermedio-12",
+      "content_sha256": "d831abe57c06d1fe7a9b8f1a7d6aff732aba029e9f3f998a9c869047cddfda08",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "writing-generalization-hunter-v1-intermedio-13",
+      "content_sha256": "d8352fea7e5df726f781cdbc582276221eb437af8b875a713620a54b3677d974",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "writing-generalization-hunter-v1-intermedio-14",
+      "content_sha256": "475a99e63c42f09b545d654dbcf35c19b3e768fa3703ee1d5be05040d2102340",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "writing-generalization-hunter-v1-intermedio-15",
+      "content_sha256": "ff259e28b3a7e260d3480310da15edaaea1fb2e14518fef95ba0bcd555487596",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "writing-generalization-hunter-v1-intermedio-16",
+      "content_sha256": "a678490db9137e4ccb89e416d5c1a33cb082f5cc9aa8cbb7a6b2fa687dddbdb1",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "writing-generalization-hunter-v1-intermedio-17",
+      "content_sha256": "18b4693a477dfa595835c2b5549c325a028894174fe8c6463364fd63803ce130",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "writing-generalization-hunter-v1-intermedio-18",
+      "content_sha256": "dab0c127727d5989c86958c77fdddbdf8d9bcea603f3f381538dd0e9db1503f4",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-intermedio-1",
+      "content_sha256": "57c6ca7766493e4f3dad8020b382836fe64e776cc8c4fc418541f48e6f3806fc",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-intermedio-2",
+      "content_sha256": "d74c71b091192c284a9afd2ddeddc6c6084162c43f80cbd89d42068ddb3a55f5",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-intermedio-3",
+      "content_sha256": "f6fcea481317e8ddb8047297700de64f862ef06fdb8735ec9964956061bd912c",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-intermedio-4",
+      "content_sha256": "346086d9fb5df6c963f491ec13b73ab2532ec1bd44b6204adcbe6a0711596b54",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-intermedio-5",
+      "content_sha256": "f2ea690385bd293d20bb025cbce3f82b80f6a182dda46f038bb9bbbf03bde8a8",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-intermedio-6",
+      "content_sha256": "6b9a0e4ab26fda814ed65e51134f2524adebdc7ff5b8d73583a60ecc22e7227b",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-intermedio-7",
+      "content_sha256": "b8ae4944005613868831056d7ab18ad1eaea2cdda99686e1eb6ef4768725d49e",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-intermedio-8",
+      "content_sha256": "b7d4f5fea3d3521958e5b54fabf24d3012e5386ac76204259a065c6867c19075",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-intermedio-9",
+      "content_sha256": "045abe661385c50bb9e01225fdf96a5118c57ae72a0bad947d6b4f64505e6a88",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-intermedio-10",
+      "content_sha256": "a82bdb230e368a484060d4cf1c5897f5669dac30fdfabf47c10893dbdb814f6f",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-intermedio-11",
+      "content_sha256": "a614a8efead34bb1c31d592a5c9009fe93b9de6c00dbf19742e298576c004241",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-intermedio-12",
+      "content_sha256": "3ea9b6ae0b380af9a382336d8a4d670ac0618de59e04cf6a8a1e89299fc5a560",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-intermedio-13",
+      "content_sha256": "f94dbe2cb3b0095e8d1702054ed4cbc4d54ea856cf4324a603fb98b9f1d1265a",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-intermedio-14",
+      "content_sha256": "73eefe143651d1e8435099ccc4068135e4a23725017446f4a0a85662a3fd7c1d",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-intermedio-15",
+      "content_sha256": "61c92bc1ad4af1486fb129831c8469cce55648fe8adb4f6c3edb6cfa4dbbdd81",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-intermedio-16",
+      "content_sha256": "f31b4cdd5f6e0a3a02f069775bcb94ccb5bfabd6ffb91bee023ac1f8debc404e",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-intermedio-17",
+      "content_sha256": "7e8cf35f53fceeb913622d2f141e34f84b8c5922f0bfbead5aa68ffa9c533a5d",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-intermedio-18",
+      "content_sha256": "b08b99eb577dac29a69c4a55c8d4a91bf9a41362df9019acaed60791849f0951",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-intermedio-19",
+      "content_sha256": "00d5ac6ea6b563c78a4ad0bb587a3de73deeacde570c2fc2b9557af4e9df474e",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-intermedio-20",
+      "content_sha256": "69b19ddac54f59226ab976052b5e7d2031190db0c7f92201ee1e21c37ccee220",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-clasificar-intermedio-1",
+      "content_sha256": "76f62a31ba45a060675a0aa8a93631212eb97949f1236f82cd2eec0637be3ec7",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-clasificar-intermedio-2",
+      "content_sha256": "aa46ef4808ffa710471c6cfa1649727d99ab205e38a41f3034d6636a6fda99f8",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-clasificar-intermedio-3",
+      "content_sha256": "8433c7bf60bf78a2c234702461979b803b4a41e41c20ddd3ae1ba6a32a479ddf",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-clasificar-intermedio-4",
+      "content_sha256": "d696e8d2f335b29ac5de6fee88ae3587620b526e46efbcb875682b2aa6bfd9c6",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-clasificar-intermedio-5",
+      "content_sha256": "892638cb23ac93e4d04d4ab4af12e50c652725a5d67dd1c95876f90c415c5464",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-clasificar-intermedio-6",
+      "content_sha256": "43f75620de29688b235229a259f669209782e25e10eaac9788ec08573bc2c668",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-clasificar-intermedio-7",
+      "content_sha256": "9c83286037869bcbc8b3e822a9a614c26668df35d896c374bb042372bd85e3e0",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-clasificar-intermedio-8",
+      "content_sha256": "a3ae9f2db139e35ad8589bd8a0ade8ef2b18079d8ab2293a998fefce2bc085c2",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-clasificar-intermedio-9",
+      "content_sha256": "c99a03de2c7e75539c1a6a7f7c72d1942da559f4d05e114cb91f2816a36a393a",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-clasificar-intermedio-10",
+      "content_sha256": "0d2b4738a3d7d9b85afd39507a2a21829488550343e55f5029478dc119358725",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-clasificar-intermedio-11",
+      "content_sha256": "db69b0b3a721482d2f9e92121c669299ea92957d81b9662a82dd0a3fd55bdc3d",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-clasificar-intermedio-12",
+      "content_sha256": "53fc276cbde4d6c0a0624fd941f8419302e1ad409864e4925401c4866bc838c8",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-clasificar-intermedio-13",
+      "content_sha256": "c21249c454fc9ac53445e8ee2afc035357748d8651960868d39335d1c9eaa8e5",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-clasificar-intermedio-14",
+      "content_sha256": "8098808f29f274a2b902adeec064b7f5c917aa1024b4c030af231c416cd2d60f",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-clasificar-intermedio-15",
+      "content_sha256": "60984ed4e6789e8e4b3a0eb2652b3b3c697dd1b492ea89249c66db80ab5aa521",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "writing-intermedio-13-0--quiz",
+      "content_sha256": "407738f9d2304652b846adbddcc313a04b71eedd04d0932a453e0d49a7ed776a",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "writing-intermedio-13-1--quiz",
+      "content_sha256": "7978bb4c40d64a29453f4ab5d603d0502f627498c83cf4b8a1852b98e09f7d68",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "writing-intermedio-13-2--quiz",
+      "content_sha256": "1aea87bee48d0253b97bb57035b2674108cb402e0c929eacea2a47d1df878c21",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "writing-generalization-choice-v1-intermedio-7",
+      "content_sha256": "3d58558e8b87d934c27bdec82766f1444867a9e477d503bd086c9c03a71f965b",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "writing-generalization-choice-v1-intermedio-8",
+      "content_sha256": "099a8c48bb169f5aa3c6ece88b2be2200dc76c29536e260cbd24e4d30aa705d6",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "writing-generalization-choice-v1-intermedio-9",
+      "content_sha256": "88e2edb4298bb5a698882ea67aa12cd6d094db6814ba9961bd782e6f45e4734a",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "writing-generalization-choice-v1-intermedio-10",
+      "content_sha256": "2494ebaf8c29f485e8dde9c04eb19eb09589b36b607064c7ddc4ccd713aa5bd4",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "writing-generalization-choice-v1-intermedio-11",
+      "content_sha256": "eaf23865393917e29d7bc01319cf2ed30f1b60caa242705f05009f01178fce1c",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "writing-generalization-choice-v1-intermedio-12",
+      "content_sha256": "fd1e0ec29fea18cae756a85fd7b61f385eb870d4bcebbdb377c96009021f648a",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "writing-generalization-choice-v1-intermedio-13",
+      "content_sha256": "f0dcc41373748c2c9ae33fe02aa8fed4c514441df8b0f4a46d93da6e3924bc01",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "writing-generalization-choice-v1-intermedio-14",
+      "content_sha256": "a8946870b902164979faa8a515f7d5b596446ddc54514ded74457de08f98f84f",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "writing-generalization-choice-v1-intermedio-15",
+      "content_sha256": "fca22161cb81b67da2e0101811b0cfabcd7eb0f6be127ea3a6b6ae05a541f05f",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "writing-generalization-choice-v1-intermedio-16",
+      "content_sha256": "4dcb3ac761b6b829ae1baa9ba10eead24fb75bed620542d429b43de8fbe6c8b7",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "writing-generalization-choice-v1-intermedio-17",
+      "content_sha256": "99c1371d6da5e0a7dfe77e9707c33b3da734eacedc108945669d75a4a11c91a8",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "writing-generalization-choice-v1-intermedio-18",
+      "content_sha256": "cb97d660b58d55e6d62ef8726434e07516bf91ae8718a1965663a6ca4aa6cd05",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-intermedio-1",
+      "content_sha256": "846ff73e9034e9d345113d4d955f52ec2a463a5eabc59125e18973000c561565",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-intermedio-2",
+      "content_sha256": "93414473bc2c8f6663333464b2ad1d94881dfa30fd8f554313452a0991fa28fe",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-intermedio-3",
+      "content_sha256": "7dd484268b714f4595b7539770b006e749544e508fcc22a102f40caac0a600e8",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-intermedio-4",
+      "content_sha256": "faa780cab5a8ea6500a696b152bd6a41f21dfca5c87339956c621854d60e3242",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-intermedio-5",
+      "content_sha256": "be0de373d272c979ea177740ec589752c4602600f7c1e24b1c3dc10b90a95c75",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-intermedio-6",
+      "content_sha256": "f1e5caaafa5758bf6499014a5892ea2e9159e0fae5c9ad3c01fb19569e645ec0",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-intermedio-7",
+      "content_sha256": "cdd301dd27c1f57d735962ff09fb9c056909dd0ea28f072d4864a86706175892",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-intermedio-8",
+      "content_sha256": "6f8ee6c7a311866c3614d81b6efa37de1a22201d59aa95ce7a36d0d867e33df1",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-intermedio-9",
+      "content_sha256": "644ae773e9898fd8c77db1ba1f204755ae429dcf4b1a81af9ca3114e84c8fe03",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-intermedio-10",
+      "content_sha256": "ed044c2b36cdb50ceb7463b4068c5704f7da1fc9933fe258ae311282d9ac331d",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-intermedio-11",
+      "content_sha256": "42c4a346572e6ad010b8baecee4ed53cced0c40e05f37b54544645edd1d9fc71",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-intermedio-12",
+      "content_sha256": "4687bb0379a5f8987e94b4859c4dc41c9358273e4ac2d310e239e7433adebbf9",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-intermedio-13",
+      "content_sha256": "8baca8b56dfc9958f6e3344a8f266e24c483b8e75fe14ad93028bccaf4e6a388",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-intermedio-14",
+      "content_sha256": "a98eb9c728b0f23f3d2d14c18c25e8ce7bdb75247cd50d2d2d200945e0c61874",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-intermedio-15",
+      "content_sha256": "186fd0c006e11c4564ea468104d7487938826aafdf5766a487711b9f936e5ed8",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-intermedio-16",
+      "content_sha256": "70c65d35e681017f70305398cc41ce4f596ce3ca0ddd1dec823f54f432a1446a",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-intermedio-17",
+      "content_sha256": "d0b6306e471628b8ab19a15d02eb4bf9af36eabdc8e7b57ba8f28faf9c325677",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-intermedio-18",
+      "content_sha256": "1ab8207282839006a42d3805861b17fab8edda18bbc3158cbb3296ee91844857",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-intermedio-19",
+      "content_sha256": "1dee699912264d31d3c0bcf4eac51177c241f62caeae9d35b558aa6f2d6c9ae1",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-intermedio-20",
+      "content_sha256": "d2abba8a0c3b1851a2d7e58811702f1a753698f769ac38fccc88e2d53345ece0",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-quiz-intermedio-1",
+      "content_sha256": "2510cfe708bbd34f1e92e1754bcf2d7bb672bf907a7301148da816f7ba86a949",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-quiz-intermedio-2",
+      "content_sha256": "8a00dee669bda994d583e1b1911583a2649b8c84b145115bd8829501bbe73e66",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-quiz-intermedio-3",
+      "content_sha256": "146462285010b4288c72ada8a8d1ea1b994c9b4c94fc724c4a10bcff0cceecf6",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-quiz-intermedio-4",
+      "content_sha256": "c1ddb9e1ac5b8fd5a20185d8e57b4dfe00e731ce13f888fae2f39a2f74df8eb4",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-quiz-intermedio-5",
+      "content_sha256": "faa70083689ed4b7c90ed53afb2d88813a208df9cfcf12c8f21cfe8e830ae2c8",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-quiz-intermedio-6",
+      "content_sha256": "36fe11956fceffab4516b8196cbba616efebfc77c94761c8c7f815e154002fec",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-quiz-intermedio-7",
+      "content_sha256": "9434b916d921ce2b9be9b5a7a30f868e3bd31a97015b707b060a1b5c393d7c6a",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-quiz-intermedio-8",
+      "content_sha256": "89bae69badd9fc6739adb5c2c3c260a89a9edca083cb3ca59e637a8be109f80d",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-quiz-intermedio-9",
+      "content_sha256": "a97229afda246a87a202e434884f719ed4cc92d51577ac43b84de7525494deea",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-quiz-intermedio-10",
+      "content_sha256": "0d9f06d4086757f197d1022b78d60b2b4efc4bac8b7d28ad1174f5eb70d72ee4",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-quiz-intermedio-11",
+      "content_sha256": "353a5efa0a0987052a64597e9c3811c29a1f3484a59dffd57b0cb70c812d0715",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-quiz-intermedio-12",
+      "content_sha256": "2cd4882ccdbdcf5d8e1fddd8e7d5e8df09397477813610ae66ef20864ecd1138",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-quiz-intermedio-13",
+      "content_sha256": "6c11e90ca2ee6b4c1dcfe962041a83a07a64affaa2ee168f149ce54767c34eff",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-quiz-intermedio-14",
+      "content_sha256": "615a8134d51713eecaf1bc94679bcf2a999b43cfaf72c007dfc1eda6cc7afadb",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-quiz-intermedio-15",
+      "content_sha256": "158e6737534a7bfb9ba3d3c153f6025378620a98dfbc919feb3650e0b2c0927e",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "writing-intermedio-13-0--construir",
+      "content_sha256": "4a38e8750574bb06476428a1217224f6a42f57730c6002c4a8c4aaa85dd0c919",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "writing-intermedio-13-1--construir",
+      "content_sha256": "5089106c09b2c8708c6d0a2558cf42726a7e48b2f25191aeaa689396c210e6ef",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "writing-intermedio-13-2--construir",
+      "content_sha256": "a476a9b0fcf527e0434086a013158238ba92ba7180102e04003ae46405196ebb",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "writing-generalization-editor-v1-intermedio-7",
+      "content_sha256": "a33e46d9c00efe38f7c29dd5b26f473edbacbf95fc0a2d2df1dab1482200eb44",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "writing-generalization-editor-v1-intermedio-8",
+      "content_sha256": "91479a750536d1a1574e7f3cf59f2a2104cec8bb5297d0f40663dc283f98bc91",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "writing-generalization-editor-v1-intermedio-9",
+      "content_sha256": "45ecc601f12fd134c7ec66d890e26d72c14072eccaf7a7be63216c01915e8cf6",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "writing-generalization-editor-v1-intermedio-10",
+      "content_sha256": "990fc1258521429c9ed553b9e5cde185e054543cc94888ee27d20c614069e418",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "writing-generalization-editor-v1-intermedio-11",
+      "content_sha256": "271a7f84bc2134a1febc62228da3ab3eed1673402a6383d6d95bc4dedea79afd",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "writing-generalization-editor-v1-intermedio-12",
+      "content_sha256": "716760b1dcf0224d0c914e8d33f093d22909d96db78bed1e3df3f8cc8b261c65",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "writing-generalization-editor-v1-intermedio-13",
+      "content_sha256": "f69498c7f5ab9427e78393be41f388e9ad5a756b13053edea73641daf9f915b8",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "writing-generalization-editor-v1-intermedio-14",
+      "content_sha256": "dda24f3eab377bb0a25bece8dfc8ddd19d974d35c0cf151bc2ec00794db1db1e",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "writing-generalization-editor-v1-intermedio-15",
+      "content_sha256": "29ef4335c9db199071e9fde195d72e3eb8f0a54815f27c014a549e2e0ebfd115",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "writing-generalization-editor-v1-intermedio-16",
+      "content_sha256": "76e4d19bc2056e5156d6a89338825bac0e18e5f800e3b9d43475aff4e94b68e3",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "writing-generalization-editor-v1-intermedio-17",
+      "content_sha256": "d219cf310357047fb5c98094ba328f1c36cce9298f50cce15169fa96911de507",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "writing-generalization-editor-v1-intermedio-18",
+      "content_sha256": "2700c8056aaafd40a82bdab22a85797fe58f232ab2c026641b89c5eb20b212dd",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-intermedio-1",
+      "content_sha256": "89e8f8c97dfa10b7f1cd0988bbcb3ed120d5acc3243e27b1d8f057b0afe53f7c",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-intermedio-2",
+      "content_sha256": "530f833d3535e47a75e16aafff6d514db5254107daed99a155715a1143ce3db8",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-intermedio-3",
+      "content_sha256": "75e337a9b12a08ec8f2ed887a00f005646e1e04d4a60dcc912802e447226ce64",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-intermedio-4",
+      "content_sha256": "057f66ba97088e067c3a4b3a80af7fec6ed0a56bce4e8276cdcc2e16e308106f",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-intermedio-5",
+      "content_sha256": "e32b3b0f2980ff896302b6b47966a768aa5536050072fbfda271b5de1200f2d9",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-intermedio-6",
+      "content_sha256": "38f51d27f4a22b495f01c7e352c0763a90a231d4a3ecdfd73af61b2f0f61f9e8",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-intermedio-7",
+      "content_sha256": "45bf12ba7727c2aa214757d5043dfcd6d364b8cfc3736b912427f956d88dfbe1",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-intermedio-8",
+      "content_sha256": "9708686f6836402ccde148b543a4728ea050d5d32d303d60ffc3745361b8362a",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-intermedio-9",
+      "content_sha256": "6126e14d95e83109d0d0bf069ba20f674f8dc0eac278243fca8c2e7eef1c49ae",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-intermedio-10",
+      "content_sha256": "1e26dffed9bdf150f2e6602a6634b29ba99bfb3e1dca46106f0e8540102ef745",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-intermedio-11",
+      "content_sha256": "e69e9fc4a0d84900f9e1ad9ea310b313e895c766b5427027fc067a3baa2b9c86",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-intermedio-12",
+      "content_sha256": "39953e105957ea85250427d1e4b459d09f763f97f089aeaf23f24cd9c7691852",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-intermedio-13",
+      "content_sha256": "ff12c21ae14e25a516e3ecb9e31971bcba39792e175f3de1144a47844af7dbcb",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-intermedio-14",
+      "content_sha256": "b291c6000b6b9348da2c0b1625f3aa40371a3a439d2adbca4a41c10acf9c0fb8",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-intermedio-15",
+      "content_sha256": "2c854b0d0fcfe777369b36fd31dfea3f46babd4f92ade9dda08a66ec06b2c353",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-intermedio-16",
+      "content_sha256": "c47a14a666681534e38c50377fc71300a2f8df09225e16f8eb83eaf7b5a55c4e",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-intermedio-17",
+      "content_sha256": "51b778a0f52043ce0172b71da324483b40010f88f00eecce2fe4fd3e27c0d18c",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-intermedio-18",
+      "content_sha256": "800eff479dbd46814398cddcf7d667267b767cbaa41badff3f92884d54f1cb1c",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-intermedio-19",
+      "content_sha256": "51e94d47249734cbe2a3c1ec2134371ef754e07fec60ca24fa2ffab59d917636",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-intermedio-20",
+      "content_sha256": "49a289b7cf64a14376afb9b18eb4835b1c90aac8e5361b874c35bfed80908c3a",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-construir-intermedio-1",
+      "content_sha256": "2802e4a23ea292553634bd3deab2c18e7da879833b557bcf0983b0e6e5ccf9e7",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-construir-intermedio-2",
+      "content_sha256": "0e8f6166fb3b4123a06af06dee114236523fe10411c2967f041667a16701436b",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-construir-intermedio-3",
+      "content_sha256": "36272d4af75ed66d725316be1cdb7205288fa4f122d3ed70bbc435421524cc3f",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-construir-intermedio-4",
+      "content_sha256": "82c39f84430bf02ec2e51389b1a293ee9fb658bf288b828a568a3da877269e62",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-construir-intermedio-5",
+      "content_sha256": "3d923d9cf32e054c326cc67f1f49df5ab68ecd627f22fb155014f14094fba597",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-construir-intermedio-6",
+      "content_sha256": "1c94c22998e2c3004051859f0fc16b49e3c0984ca419756b4e7d8c5f08c7b4d4",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-construir-intermedio-7",
+      "content_sha256": "27b50736ca1d2bd5a3f61546223747336405c505a5ab4b5c42f48e3090113fed",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-construir-intermedio-8",
+      "content_sha256": "4d8e00a08ddf0d7703bb52fb7629e2daa6e0ac88e252c65be6d73b7a7302c574",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-construir-intermedio-9",
+      "content_sha256": "3119418e71897a3e177a71949f9c1d90bee87579a2b3d41f2550d4789bbff1d5",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-construir-intermedio-10",
+      "content_sha256": "c79e90efb2368356e5e79a4daabdd1184bc23186efc84d98c6a16cd7bfbfa8ee",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-construir-intermedio-11",
+      "content_sha256": "d3c80dccfb236c78c0c767d178ac6c773001ac6b2f5b3a8b9c42e820cfcb201f",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-construir-intermedio-12",
+      "content_sha256": "83b9201a325011c4ba3600fc95e6a7c92588ffc0ace1c4ed947b57a8fdc642d9",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-construir-intermedio-13",
+      "content_sha256": "5aee788d367f91a0ab033bbf6d54dcbab0dd0eefb01a71914dffc47181a13ccf",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-construir-intermedio-14",
+      "content_sha256": "2f847217d08e23c65ad117c1db3af35e9fb40edc01ba42c2040abd4075ed906c",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-construir-intermedio-15",
+      "content_sha256": "fea1de50a59ff341c9b939ddcc20d076bb9f5ddb6bc60f7b5842984f8286b0fc",
+      "objective_ids": [
+        "GI-02"
+      ]
+    },
+    {
+      "id": "writing-avanzado-14-0--clasificar",
+      "content_sha256": "a688a5b562f2e3c1747361e27f808d24b70e0e53679709fdb4569cbf4194403f",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-avanzado-14-1--clasificar",
+      "content_sha256": "8b1c32c1432417f862c83e56f84aab1b884a8ecc8917341ddcf0ff4988958088",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-avanzado-14-2--clasificar",
+      "content_sha256": "60d18029c7bf471c2ecb06970e38c220e648f91efdd59658a92f83848dded8fd",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-hunter-v1-avanzado-19",
+      "content_sha256": "7ed4b2fbf8fe2c09c91c4f211bf5db4116be7c67ad422323a4744e818eb1c8ea",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-hunter-v1-avanzado-20",
+      "content_sha256": "f01af168551ab763e79517c828a0e13a3ed6f527c17caa487ce6faff013ae18c",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-hunter-v1-avanzado-21",
+      "content_sha256": "595004995f088e5a26ccde7e237a91ea8ae30d07028027c57da71a999e417201",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-hunter-v1-avanzado-22",
+      "content_sha256": "5ce6fc651c9c746b6cfcdf147bc48ced4a5fb6d56f9321c9d369c97daf51d58d",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-hunter-v1-avanzado-23",
+      "content_sha256": "08a38234b82d1a2c507c288079798af921051d01a8e2db8bbe4c263e7e6ef37a",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-hunter-v1-avanzado-24",
+      "content_sha256": "cb211fdff9ba8428178a9d752622285997d3a4f2c23180166fb564ec0973305d",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-hunter-v1-avanzado-25",
+      "content_sha256": "942b131e60d19fd5f78e63da124063d655bf794c221286869ab967e39c2695c1",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-hunter-v1-avanzado-26",
+      "content_sha256": "a29b7ed47fa1a687b9f1425d658821a92139260c3bbabc955b25e2d6bf50e9e0",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-hunter-v1-avanzado-27",
+      "content_sha256": "b28fe49b5adc57c3cd5bce4612430c34c428f8eede7d5dcfbcdbef5a24fe0120",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-hunter-v1-avanzado-28",
+      "content_sha256": "6bd4356bb5c4b7926d7ea15379662d57a6b1f20ad0a5de9444c08db4cb223416",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-hunter-v1-avanzado-29",
+      "content_sha256": "d4d003afa9920c02c20dc8bba67ae4093f236c75f439dc5f326af4274d9a910f",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-hunter-v1-avanzado-30",
+      "content_sha256": "6b93f2df71beda213e542a121f4d910a6dd4a672215387722685a541b36e8200",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-hunter-v1-avanzado-31",
+      "content_sha256": "fa6caeb53abb3fb1b0c834e09439bb6a41c1a983d0207e27ef8270a461518bb7",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-hunter-v1-avanzado-32",
+      "content_sha256": "12fc039bba08a0796f76b129218b803c05db6fde1af2d3136a43ab9a40eb82ab",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-hunter-v1-avanzado-33",
+      "content_sha256": "81ea9ba70514f87e3b87f0310438a3d509593e6079b4da1d25b4377f69761e73",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-hunter-v1-avanzado-34",
+      "content_sha256": "cd70129a84759b3c992de41633dc059edadc68d9e1cf5b129c2e1303bb644a50",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-hunter-v1-avanzado-35",
+      "content_sha256": "947f50159ab1c3b68591b518dd06b2b863f691c6495408d3e60a6269c0c420e3",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-avanzado-1",
+      "content_sha256": "cb74963ab8b6eca28c92a5abbed4b30ea22c069b4ca4483b0776953885eb44a9",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-avanzado-2",
+      "content_sha256": "556ed53acedbfcb8e647aced4593f3f69b6747529e32ed164d3f26b49506436e",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-avanzado-3",
+      "content_sha256": "ccc21a629a5197379df505350f631b7eaf1d19ab2b066b650f1a6ddbd61438e6",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-avanzado-4",
+      "content_sha256": "8858ae980f904c24ed65e6510397f3d149184a9848a33b98d0986724ca35c841",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-avanzado-5",
+      "content_sha256": "99f68308934922dd1cfdce309a9cd9482d28bb377e97d0c473be92f5ca43c7db",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-avanzado-6",
+      "content_sha256": "57dd5201e8d68df7cb4b10816db7ee5f9ea3cc9a4fda3b159a8e37cd4579e967",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-avanzado-7",
+      "content_sha256": "b5110a36743d79eb10f04ea88548b38e07d72ed1ac0208d0d4e61a0a38e7cc22",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-avanzado-8",
+      "content_sha256": "8c8cb6b3c4f2bf60c9add98d860f411e7408daac919d04fa9d0dc03f1143a59d",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-avanzado-9",
+      "content_sha256": "e49587467d7c06e86f958ba53b032e5c93ab8463d810d9018b36373669ea1fe4",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-avanzado-10",
+      "content_sha256": "1361cb0a303491ac7b6918734ca4953fa33e89bf433a4d79966256ee2eabad34",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-avanzado-11",
+      "content_sha256": "5a0cc0e07f2bbd099833b82105119441632ff2528d4e47f1969629dd098d2715",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-avanzado-12",
+      "content_sha256": "ae3c35267533f144fe11e369a937fafbb351b55b3e3b70054b83f01cedc3a4c1",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-avanzado-13",
+      "content_sha256": "c012a759acec0b47e12c7b0ccfd3d811203f639ab3de9165d36a43ab4e4531fe",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-avanzado-14",
+      "content_sha256": "627365e70c32194a94bf7558e3cfe9768965e972f63d86662b8d3ca5a9b8bf42",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-avanzado-15",
+      "content_sha256": "cf9d4f3fd4244782399a6ee66cb8de6fdbe905548dbc341a0edcb056bcea46de",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-avanzado-16",
+      "content_sha256": "fe2a299e947a62a86e4a05a64f2a67754889567d34fc9e5057d6657e96e2908e",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-avanzado-17",
+      "content_sha256": "9737f5b9b88dc5ab3123ad321a484ba07cb07c7b3dc6d1d4371b273c1fb7c0d7",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-avanzado-18",
+      "content_sha256": "2db3f92bbf5470f7388c923fef49b10623a151fc4610cfa261e49b19a9141d74",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-avanzado-19",
+      "content_sha256": "695f3776b39ac41070c50c82e48274d659dd88f765fa8901e977d2b0cd261934",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-avanzado-20",
+      "content_sha256": "49bd9cfe2397a1303b44076f9c0cebbcec1e5ecee5cf6a6c326eb94b5e067760",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-avanzado-21",
+      "content_sha256": "aabefda6481c0362c245f7903e8bb37b88edac1c0f911081a590a41702e5c210",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-avanzado-22",
+      "content_sha256": "e2a4bc543fb3b07b2ac6ace15cdc217614f3eeac8616c9ac94172775dc575525",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-avanzado-23",
+      "content_sha256": "22e8165662ffc3bcb97c23e4967893b80dadea34956e592db21cdcaded039da4",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-avanzado-24",
+      "content_sha256": "5f3ad4650ad40c63e5ebe0b1a7bc5d4113e3ad0e68bf2667f17abccab0711387",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-clasificar-avanzado-25",
+      "content_sha256": "9754473b442e66c4deff7863e60c49db3cfe3a3490d37e6bbc18b9fc0140fc87",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-clasificar-avanzado-1",
+      "content_sha256": "e979cfb71dc4a723897a508001d2d25a0d448d4871b25b523b37117d9932bb6c",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-clasificar-avanzado-2",
+      "content_sha256": "7b43242cbc02086d1f4cbb0f386888e830739dd438a413386f1eba2056e166e1",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-clasificar-avanzado-3",
+      "content_sha256": "5da76d8a85c29476291622e6c4d427791ea6b3d47c1b933ac4d1090750415786",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-clasificar-avanzado-4",
+      "content_sha256": "3ba61166594a075541c70fc917deb978a31d10a2654f13d0c80225f49e7a333a",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-clasificar-avanzado-5",
+      "content_sha256": "9c7995fc8c1acea7a71e83dfc512a722729f50341f74473afd62554c271b4c60",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-clasificar-avanzado-6",
+      "content_sha256": "6a10818719e49574cbb6d0afef9dd3bfb62b4e24d0265ed0f7ff7a02f4c670f8",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-clasificar-avanzado-7",
+      "content_sha256": "2d3c7e023591585e09f52654149e5546963dc89daba94b0b62dbb30fdae218e3",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-clasificar-avanzado-8",
+      "content_sha256": "d238ce5e76c8a0b2deb80f5bc37a2f7129f1b00159b77879f01b2cb87f29f146",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-clasificar-avanzado-9",
+      "content_sha256": "5dbdabe24f8067b6e9d4c3d3acff63874d493d3fddced2a55d5db4c72f6c348e",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-clasificar-avanzado-10",
+      "content_sha256": "e07e978da7aab897b40ff8770e96e088ea16f74db450e1649b14960a1cdfbd31",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-clasificar-avanzado-11",
+      "content_sha256": "dd4533c3f986960ed25d1e38662f48172608f011d954e0d50be9082ebee2abd6",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-clasificar-avanzado-12",
+      "content_sha256": "bc7a400ec48729349d7276530827e345f88363f37f2c653319357a0f53eb15a1",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-clasificar-avanzado-13",
+      "content_sha256": "e0631b775ff898edd6c9826c940181a62e7099acf10281fd750088e2242348b8",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-clasificar-avanzado-14",
+      "content_sha256": "7493222cc0a3782b68f9d61364cd212f2edbeed30893ee2a6963a49d078e5148",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-clasificar-avanzado-15",
+      "content_sha256": "6099ee50f1109cdc9953e7821f0bb5fe9615b452580fa2901aa41ce9bd5f67fc",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-clasificar-avanzado-16",
+      "content_sha256": "21db45a92c7e4176643c675fd3fe362685e0c10d5c0187cb5b921e92ba758f27",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-clasificar-avanzado-17",
+      "content_sha256": "765885d5ab64b7a7d0ee343f79e573dbe046db89d70a6edc0d10062b76082390",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-clasificar-avanzado-18",
+      "content_sha256": "55321d447fea4a21bffcc8c9180c6207b1d0e67a44e950c1bcc6f924a6ff428b",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-clasificar-avanzado-19",
+      "content_sha256": "2d17de709512b9156eb7b67668e6320706f505518e7a20a3b394f7c09c0c3440",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-clasificar-avanzado-20",
+      "content_sha256": "e4ed6a81d8a81529539c76589dc8c0d1a58ac79b27dc2074fc50b5e5b2e10972",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-clasificar-avanzado-21",
+      "content_sha256": "d2bd0a47aeebe3221469d68a5788dc6c45b6025573ae38b60c4b64d1b0087d87",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-clasificar-avanzado-22",
+      "content_sha256": "f6c260ace9ab22967cf818919d08944cdd1c54daaaae5dca282c1b702c280fbb",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-clasificar-avanzado-23",
+      "content_sha256": "e7c39e36048c552364b1e913adee2f0ffbd88d1124c2c98b56a5aaf49b1f8a43",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-clasificar-avanzado-24",
+      "content_sha256": "d0306e1505e012ee817226d48773166cab1fe814404158712e53eeea0077159c",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-clasificar-avanzado-25",
+      "content_sha256": "8b2c2445f6f46464788e12ca19860d3e360c483625045d57f2f4e2fc5aac62b2",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-avanzado-14-0--quiz",
+      "content_sha256": "b63b56258bfc264cf1b4fca6f75e35b7ba4f54b205ef89711a70339a5fd0fce3",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-avanzado-14-1--quiz",
+      "content_sha256": "e9d05f35efd0f8775edb5894364d2e4ad7188c5b756081d13d606ca2f6e61fc1",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-avanzado-14-2--quiz",
+      "content_sha256": "82975486838e83232349550b4f17329b1d59ad045f6f4334f24db372b4a624b0",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-choice-v1-avanzado-19",
+      "content_sha256": "861dd0f960b0a1791a25b23bf2eccbb1ddad7c1cd41991bae75ac6e96349e790",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-choice-v1-avanzado-20",
+      "content_sha256": "f7814f1bdd3edd7aac239dceec36e3e344b2a8991b14ae210529b34e8f0750ba",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-choice-v1-avanzado-21",
+      "content_sha256": "7defca338f7ec9049870e14270565fbc5555956c988ebd480473c9fad3abbbcc",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-choice-v1-avanzado-22",
+      "content_sha256": "cc27d3fc7da396d42863bb14ecad7d7473bda8a210df379e7ed4c3b5a54901b5",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-choice-v1-avanzado-23",
+      "content_sha256": "c42564b9320e3ec0a42cd155f0a0510b2bb7872a789e3b91dd0f9e7399ebfa0e",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-choice-v1-avanzado-24",
+      "content_sha256": "015f3d516d2e9b9c7b8841a8f45e8b139e578db5c608888e690642ad16ccba76",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-choice-v1-avanzado-25",
+      "content_sha256": "1c0b212bdf80469c4b5cf58291a09c952773f2bd7b6b440194d5259ee0206e98",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-choice-v1-avanzado-26",
+      "content_sha256": "0db088216bdba594e83e9123ffcdeb63984ddb8d680d6e59b9a73a4da763530f",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-choice-v1-avanzado-27",
+      "content_sha256": "2daf6ce896adaabdb7dbe9a1e21852f296f9871f258f82c733e008ba960b3a02",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-choice-v1-avanzado-28",
+      "content_sha256": "2ae9cb4b61d5ae1b43461f7d397df3fe1d81d935aecbd39d04c53dc9132421dc",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-choice-v1-avanzado-29",
+      "content_sha256": "a363d7062379fd2d82ad3480f4c4a1770fa57a36e6e4651953c1e41a1f0d1054",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-choice-v1-avanzado-30",
+      "content_sha256": "c5f2ecd63f8772eb4e2de63e084b2d456a29794750ca156c1040c5964e6c9376",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-choice-v1-avanzado-31",
+      "content_sha256": "3910b8874947fd584eab069f44aae5698197280e1fadce874e147b55b3554455",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-choice-v1-avanzado-32",
+      "content_sha256": "8140eec37eff6ac33fac81bfd4bb1b667eb946c90d364c523500cf09db54c60a",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-choice-v1-avanzado-33",
+      "content_sha256": "d23ade4b1ba1964ebda91f4b6554ce85b7e8ff35006c177663cc6880f4406dd4",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-choice-v1-avanzado-34",
+      "content_sha256": "2e15d6fe323b03b0b6bccb7898933d926b6b6fa2741bc599a7a39d312825818b",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-choice-v1-avanzado-35",
+      "content_sha256": "7cf3f44c16c8286e692a15a373ab2fdb1c166f9d8f26b3a68eb15cf08e8d002e",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-avanzado-1",
+      "content_sha256": "6343319937446effd7209646a395e9329f9ffef64fc1e798b3ab3a86ed284a2e",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-avanzado-2",
+      "content_sha256": "38e5fff504dd96f2378fb3e6693ad0a0774629d775fd4b9c187b0fc752d4604e",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-avanzado-3",
+      "content_sha256": "f0e756c87ab66b139a4d9eebab06c6fa9458e506787cb327e5b6b546599237cd",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-avanzado-4",
+      "content_sha256": "ed107d4de5681f67d6295c6fe0db1fef44d181fd1750ce2e8923804cd2b033b9",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-avanzado-5",
+      "content_sha256": "4da290c3152fab9d9a541377b0d7855ea6acf596e71b11dba20320500e5eee3c",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-avanzado-6",
+      "content_sha256": "6cd4a50cdb76f4daa53134fb8231203d8d24a76c82130bc9100f6d8f0058f42b",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-avanzado-7",
+      "content_sha256": "5424ade36ac73e17a382110e7f3e513c1ad15ece4433e18579a858950170fd40",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-avanzado-8",
+      "content_sha256": "8e77e07dec9e1b11b1885cdbb25af948fe3826f91b228a560c8e97bf4fd72dd4",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-avanzado-9",
+      "content_sha256": "10b8d27e09746113a0e15b4614b85bfc4afee52b044bd2a9af37104d8fda7f52",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-avanzado-10",
+      "content_sha256": "560e59442d5e98b86057c6783208abb609738370a5a9e74fc303fbbfc529bb24",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-avanzado-11",
+      "content_sha256": "d44b9b4ee6e13a5cf08435cfbe50c8ddfcb891499758709c618bbdb75bee862b",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-avanzado-12",
+      "content_sha256": "ce6629eafaae6dea6b8526d03b0d611df4ce9490f92aa93f3a2559af59501ad2",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-avanzado-13",
+      "content_sha256": "6aa8464f9058968bf359a69ce5bc61890ee6d63d4b6a2151ea1749e7d0320554",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-avanzado-14",
+      "content_sha256": "c262a8be9022941ca3a681f51888d414298713749c06e63065ab16c2535b182f",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-avanzado-15",
+      "content_sha256": "a5ec68157a03b5219d1a64a2581911ecdb5c204868988d4484e794de072886dc",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-avanzado-16",
+      "content_sha256": "c5d648d6886d5d81736e1c2a69fb93d964fd21fdb18c4331b6a6084207f5b2d4",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-avanzado-17",
+      "content_sha256": "65b48da0d23763c5914eb5670941723a701b67e8b60b9ec62af56f01b9ee692c",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-avanzado-18",
+      "content_sha256": "e0392ed27a5d0e68d095ef54a4d625d5710889736b89751b39f2fc3f57532bf9",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-avanzado-19",
+      "content_sha256": "bd72579b61957b6ded8333ac65563a1cae93899f22d76719b77578105f5c83af",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-avanzado-20",
+      "content_sha256": "64b96aac0a7e888dc30593c2b46e7508091c9056f7d23d9f90565dcc60c72b64",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-avanzado-21",
+      "content_sha256": "35ff2c7460b25bae1fc9b6a4f0dee82d9473be352dbed8a87c430633164f2196",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-avanzado-22",
+      "content_sha256": "b8ea0efc2c5175aa8d301dc6e8f61ff3d4a72ccb4e10e6fdd1bf5ae50e967eae",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-avanzado-23",
+      "content_sha256": "5f4e40497c0e2a2b15bc0b5b197768dc0bbd6b5e4706a1fc9c7e3367e761e2e2",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-avanzado-24",
+      "content_sha256": "9b4079f63c4fa0b3c686d410f48833fb9d124b85299823b5cd3064e6fd197592",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-quiz-avanzado-25",
+      "content_sha256": "8c18949d1d78d02865f2ec780cb6d6f10c731dcb9b66360447dc6027db37e9b0",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-quiz-avanzado-1",
+      "content_sha256": "e651c2bbc83ffbcc4ca2786aec218988ffbd70b8d33e76901293a05e53f26cb2",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-quiz-avanzado-2",
+      "content_sha256": "e95c4c53c8f0ed407e3633308cc5efebf33338e75a6e0c7b9961ad7a4b6a0406",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-quiz-avanzado-3",
+      "content_sha256": "3fd61ef418c17335eb29fa9cee7742b80f8292678ded2cb87845b7e607855c8e",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-quiz-avanzado-4",
+      "content_sha256": "ce86ff3d10f7ee1ff247ec7ac547fc4c9b628b065321c77d2b17d91f5cbb5c10",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-quiz-avanzado-5",
+      "content_sha256": "0b1812051fdb4d4ca01fc091c76219379bacae6793bd18bc3886cf6f56af843d",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-quiz-avanzado-6",
+      "content_sha256": "0c01f4ebe70cc391ac3c783744c78001d83ebc376438734714f2d2bf3bef7ed5",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-quiz-avanzado-7",
+      "content_sha256": "6b907ed98a055678e63abc23ccb2153ba6204c6e173034f0f75a9a7db44ddc78",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-quiz-avanzado-8",
+      "content_sha256": "3986826b146fd27b4f7d3c73ecd2833aecdeb0759e4086dc729d180098bfa4e5",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-quiz-avanzado-9",
+      "content_sha256": "cb9c79e042ff9d88bcc030463ba116f0d0c740313f2b828f2f1b79c408cb9414",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-quiz-avanzado-10",
+      "content_sha256": "a15bf0356ed4c0f4a3be65cb67ccb9e6b76e1b87eb6ae0820b63048db13e326d",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-quiz-avanzado-11",
+      "content_sha256": "2d1bdf546bdd2835036a3a4e1ed75fbfb0e80e3abf50764c9b366277fa4cb2de",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-quiz-avanzado-12",
+      "content_sha256": "14d2f7979dc4c3110c26ee3ecddb68ffe3a96592ce0cb1243613f7d5a4135d13",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-quiz-avanzado-13",
+      "content_sha256": "e95c5663cc8cd7b694bd91f27c1e9b90fa1cb14cd1823d8bf500061b4f7f0f07",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-quiz-avanzado-14",
+      "content_sha256": "5a5df7adc786189a99a8475ed3d095be4cf0d889c76b5ce0ebac74a62ad1082c",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-quiz-avanzado-15",
+      "content_sha256": "1949b543503008b6746054586cc29f7382078528f824f571fe1e8a9df003ce63",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-quiz-avanzado-16",
+      "content_sha256": "c007a5be51feaed08f380cab53d65eada270753d661a2eb1feb5889418d4bbc4",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-quiz-avanzado-17",
+      "content_sha256": "f40eca6f5f33a194756533816658520d8d9ebb946830beb2e725216cd6b98b9c",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-quiz-avanzado-18",
+      "content_sha256": "1ef7bc25ca4ea5db4d2cdd230931f9217ed072f0467bbf830e8eac4b03b910b8",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-quiz-avanzado-19",
+      "content_sha256": "e699b14f1728c2b036ebdc784c3e66294eee29a91646be6da10bba0a090b54cd",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-quiz-avanzado-20",
+      "content_sha256": "aeacebf59705a1ac625c2604d98ecc731971c67512255878482a06b2ca18926c",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-quiz-avanzado-21",
+      "content_sha256": "db4252131ecb8a9e777a01bb5aa804cfd5fe6278843b8ac63f3898de22c52cfc",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-quiz-avanzado-22",
+      "content_sha256": "fff66485648f21f61a294b26952306d772e512c6283dd28b13faa593aa0b2288",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-quiz-avanzado-23",
+      "content_sha256": "7b2fce8ff1f1c07183f7beba8d8d9191d12916ccea280e34bd2e09886101bf0e",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-quiz-avanzado-24",
+      "content_sha256": "e18e685cec03902d700fc3bd0bac6c1057f36e85a6de80b063232d57e4151164",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-quiz-avanzado-25",
+      "content_sha256": "1fc663c835779936108b6bdd945cda4b7c2103e652386e3351dc6889fcb0c802",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-avanzado-14-0--construir",
+      "content_sha256": "97f0851c5c3910c1036d34f11f4747ca423be49a162915b4eb4936e4692b652d",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-avanzado-14-1--construir",
+      "content_sha256": "70439e1fa27ccc376441a4edd7bd703667bd12c86edbfed4b68eda79cbce60d8",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-avanzado-14-2--construir",
+      "content_sha256": "2ac69f5f2df2169fd80eb9dcb26f682e22d3d9e85f2e79d5cd9761afc1223b6f",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-editor-v1-avanzado-19",
+      "content_sha256": "a25b84aeffbdf976e0aa29cdd62e31e44d994877697db34ee337d593f9dcbbb3",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-editor-v1-avanzado-20",
+      "content_sha256": "958671baf694297f2d309b2571ff7ebd145c0fa22eef3a3a088b65fbb6af5b51",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-editor-v1-avanzado-21",
+      "content_sha256": "50041d0121c2267efdfc821ca62c1ba015f813e4015296aae7458f4be1658aab",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-editor-v1-avanzado-22",
+      "content_sha256": "38bd7cce3eddc62c294cf3970e274c7cb936b5ee0d573905ace3c17c3c9da781",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-editor-v1-avanzado-23",
+      "content_sha256": "f287bf1dc0483ef3da25baead18fe7186d192922d97d87af72fe881fb07baf48",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-editor-v1-avanzado-24",
+      "content_sha256": "722de25c4407801129bb03216b32588f53260eb16bf453df12efdc5cdf42ab1b",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-editor-v1-avanzado-25",
+      "content_sha256": "05e64bee3017428afac2bd123e5f33e19eebf6e0c23c9509e51b466757e12c08",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-editor-v1-avanzado-26",
+      "content_sha256": "e0a9be5ff8619081fd96352333d1e46dfbc315f05c134d9c8369bdc12bca16f6",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-editor-v1-avanzado-27",
+      "content_sha256": "2c6a050316896d4ca76480a565ac3efe58c884c5d0bf79c888108a5e62912a8a",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-editor-v1-avanzado-28",
+      "content_sha256": "9c92129c21002e6e00cd59ac940a1e175a36952c51a4d5817b3dc43771af36e4",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-editor-v1-avanzado-29",
+      "content_sha256": "f9b5de4efc9ecb0d54c4f168625dffa496187405907cb50f0a5a20726142a4f1",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-editor-v1-avanzado-30",
+      "content_sha256": "2c9099a80c6da44f22f1139a984bac34bb5a22a7ff0a035105b6ece46ea9ea6c",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-editor-v1-avanzado-31",
+      "content_sha256": "557cac5e5af80075b92598063316cee4f122402c7e98e90eb75ec880d2bb8e38",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-editor-v1-avanzado-32",
+      "content_sha256": "6619897352563d2b6f6d1066fe69884829e248a15d13d2133041192837bd8b75",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-editor-v1-avanzado-33",
+      "content_sha256": "77509bed6d97df3aa4669544e84915dd5c1b1e137234e8e708f0ae1d5b7208e4",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-editor-v1-avanzado-34",
+      "content_sha256": "32ba118a29152e42d3590715a0976b7f898e02136c4ee97e189a2d5b6ceea7a9",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "writing-generalization-editor-v1-avanzado-35",
+      "content_sha256": "79f86d800fa8944be15ed2872b5d33af8f89346057b6f334f65c35f4bf0199cc",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-avanzado-1",
+      "content_sha256": "3e2c6176a37ff92b623e7da072ac389dff1e8d53c4cb697b09122e0f387722a2",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-avanzado-2",
+      "content_sha256": "61e9428700d4e8c528515db41491b4b2052e5cd458c1220510374582c92fd50b",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-avanzado-3",
+      "content_sha256": "6db9d0543aad6baa2920ed07f49f3943a2844c03b1e7c029ded4ce17b5458762",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-avanzado-4",
+      "content_sha256": "0f8aac39020bf71b4937a70b66fd6fb879519ad3124d93a7223cabaa5dab127b",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-avanzado-5",
+      "content_sha256": "67e96a1c48a0f8087611947291cfbb765af4d0885158986548368e231191f7ff",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-avanzado-6",
+      "content_sha256": "355dca6b2f77b3e785d25b9fb79c08e3ec92737544aa449e4353978e94a33def",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-avanzado-7",
+      "content_sha256": "16fe81be5745896b91d6f1903e3410a3ca53db7acef3d8656f352eb6fb10d576",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-avanzado-8",
+      "content_sha256": "c6e931fd031abd73fb65ba1acb566ce105674b736351a06e43d9a60e090622fc",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-avanzado-9",
+      "content_sha256": "dddacf31465cf482b47a977a30ef3f1112595024215b8bd9d3db077fc4019a72",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-avanzado-10",
+      "content_sha256": "6a502768d863cd7625db3d028f89373a949ccfcf29cca972b00805cf8d775774",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-avanzado-11",
+      "content_sha256": "713da0bfe56854207f1a38f57d5a9853048b3d72607099c008c9f9c36ef69be7",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-avanzado-12",
+      "content_sha256": "c6af76486725a38c8acc684f18e9df885d240ac26836df2f52a891a2b6ed4252",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-avanzado-13",
+      "content_sha256": "ec874d96c9a124d2dd04f1ccbc186bff299d8dd0fb152826652fc428a8ccd10e",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-avanzado-14",
+      "content_sha256": "65100d45a5c4689e83b1b45d42ad417331dd4b02949f4016a2045f65d71763cf",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-avanzado-15",
+      "content_sha256": "5eee59b78dd2a48ed747d154a7cc55547de30af9520c1650700f29d3e76e35f6",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-avanzado-16",
+      "content_sha256": "ef0366ac5e844f888ca6d48103b735a99180fe05cefd3a78287a8e3c9951a6ef",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-avanzado-17",
+      "content_sha256": "2eb33480aa97ced6ff82eb41706d76f7cd8eada881d6c3c5b080506f09696d32",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-avanzado-18",
+      "content_sha256": "32e38767860638e6b5cc83d53baf7b41bf16f7b3d918d226d2dfdb299ac92899",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-avanzado-19",
+      "content_sha256": "8c484b53c96e39c95870cdb1da0b340d7e97fd89b7339ac4f95a89a5d467b3c2",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-avanzado-20",
+      "content_sha256": "fcfea3aab0c2c3798494989798f1f7dca17e3c39a520ea7e95c5246217f1ead9",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-avanzado-21",
+      "content_sha256": "068e4445b1bd55a951a2a364fd98a698aff5732702bb72b4ba7c360fccffae2d",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-avanzado-22",
+      "content_sha256": "a2f3443e7c1320feaa5ea5891b81ab852e29978b0fcddcd4a235187294bc5022",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-avanzado-23",
+      "content_sha256": "3a233eda9c2200aaac3754a2ab066f50735972a23bea50e9f45761b5012418a5",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-avanzado-24",
+      "content_sha256": "9f912101a957cb59e19284775afe52733da24e968bcb540e5dc5625076fa8373",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m2-writing-generalizacion-e-integracion-construir-avanzado-25",
+      "content_sha256": "6432da22466576fb7c89c563cf4d88381b3240a06227e4f2e145626fe92e3418",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-construir-avanzado-1",
+      "content_sha256": "414aaeddca3fa37e170f3e7894ec63bb8d972f567c12582c52f983e30c3cfc1a",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-construir-avanzado-2",
+      "content_sha256": "846e4adcc0c68e3d3f3b96eea4e6c233bcc467cc993ad13a801fc8b3f3ef0cce",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-construir-avanzado-3",
+      "content_sha256": "c66578ff02cea571c33cb40777432d4b4aeb62c8ba87ea255b0f1ae27c99ed67",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-construir-avanzado-4",
+      "content_sha256": "8398ea9d2cc6ed4c33616b63cd0414b4d0a138b4ece475b6ef3e753770682d2d",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-construir-avanzado-5",
+      "content_sha256": "1b242b093f3557b062afa6922d14244bc7a2dd07fc884fd092cc68f884b44146",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-construir-avanzado-6",
+      "content_sha256": "73731b2b4196eed96f1b49dfc05aba0156e18cf0ae07585fe2f76e3f007e99eb",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-construir-avanzado-7",
+      "content_sha256": "de7b7c26e6c03661860af5b8b806671ea1d136941de2594ec595c145738ed938",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-construir-avanzado-8",
+      "content_sha256": "739c814327592b163594a0e429b2f8b0d7f8ff314303451d22eea4ebaeedb204",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-construir-avanzado-9",
+      "content_sha256": "6631c6e10d937d52b9d9e1879c69d48a7b4b027e4307dd32e33cb915d2795548",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-construir-avanzado-10",
+      "content_sha256": "d5461977d19874cf1adc01e4a79a118e33b60e41b11230e870dc18377ce4ca93",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-construir-avanzado-11",
+      "content_sha256": "992e0cf2665b1ada05d180aa6a3974c184e2e18ca3da1b7b0a3944444677d188",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-construir-avanzado-12",
+      "content_sha256": "3595248ab35127a7bc5411784756160719dea434e34cb9af1b8ec4c59d70ecdf",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-construir-avanzado-13",
+      "content_sha256": "428d2e1105003cfe6cca0ddf5bb50330e27a275073c5e1d8a9082e232f2a4e10",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-construir-avanzado-14",
+      "content_sha256": "393e75a6c4b4091b485da12cb543b8c210170a0a254595d76461d8d9be2a3e7c",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-construir-avanzado-15",
+      "content_sha256": "f9cec4a1d7240bde75b84ecfceec0997c8969f22328c555aa6538a4af7983e91",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-construir-avanzado-16",
+      "content_sha256": "8d87a0211e7064084bbac8dcb56c1041348f0731325bc834ff52f44f1f618069",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-construir-avanzado-17",
+      "content_sha256": "fb5ae7f1168fb1f060bdecc35e28bbf6985ae9cb8102bb1f7b3d80e10b36a7f7",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-construir-avanzado-18",
+      "content_sha256": "8d982503d60bd389613256e77c106d7d44b74b70535eaae3e29b3863edf034e7",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-construir-avanzado-19",
+      "content_sha256": "3f28e8dedb4e9eb4d7bda36568931b2534187f2a57bfc456492e44c94e3834a4",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-construir-avanzado-20",
+      "content_sha256": "d86b0c5994c182e864b5dc2575dabe38d9ca135c74fe645fca33862c97bbe027",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-construir-avanzado-21",
+      "content_sha256": "b9987cad62a71440ed1217539d7dac1168ea84b0e62be87d27a724d63e417cdf",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-construir-avanzado-22",
+      "content_sha256": "639b1cabee1acb30ce1e33048906bafa2001ccb1450871cc480e93f951953499",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-construir-avanzado-23",
+      "content_sha256": "4a8e515a48c70602edeafd82548a60c3d85d9b9ab9d26cfb97d78cf20d3afb3e",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-construir-avanzado-24",
+      "content_sha256": "0ae8b0b8b9371d415322faf656c1f8d3faf764cd11c645539f22bf91feb211e9",
+      "objective_ids": [
+        "GI-03"
+      ]
+    },
+    {
+      "id": "m3-writing-generalizacion-e-integracion-construir-avanzado-25",
+      "content_sha256": "fd85b51094d970278f73241c33ef67a20bcecdfbebaf4d8c3ba0cb19232be0e4",
+      "objective_ids": [
+        "GI-03"
+      ]
+    }
+  ],
+  "batch_id": "ESPANOL-03-Generalization-450"
+}
