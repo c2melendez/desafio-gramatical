@@ -1,3 +1,4 @@
+import {editOrganization} from './organization-provider';
 import {editCorrection} from './correction-provider';
 import {editConnectors} from './connector-provider';
 import {m2WritingPool} from "./m2-writing";
@@ -629,7 +630,7 @@ export function writingPool(level:Level,subtopic:WritingSubtopic,mode:Mode):Writ
  }
  initial.push(...m2WritingPool(level,subtopic,mode,initial));
  initial.push(...m3WritingPool(level,subtopic,mode,initial));
- return subtopic==="Corrección"?editCorrection(initial,level,mode):subtopic==="Conectores"?editConnectors(initial,level,mode):initial;
+ return subtopic==="Organización textual"?editOrganization(initial,level,mode):subtopic==="Corrección"?editCorrection(initial,level,mode):subtopic==="Conectores"?editConnectors(initial,level,mode):initial;
 }
 /** Convierte identificadores compartidos de los casos semilla sin perder rotaciones guardadas. */
 export function migrateWritingState(state:RotationState,ids:readonly string[],mode:Mode):RotationState{

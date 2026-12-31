@@ -1,0 +1,892 @@
+{
+  "schema_version": "7.8",
+  "block_id": "ESPANOL-03",
+  "architecture_sha256": "eb1aa817e7ea491d7014f9666947315b84111c14d3843170977cd052eb37912e",
+  "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+  "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+  "route_scope": {
+    "area": "espanol",
+    "topic": "Redacción",
+    "subtopic": "Organización textual"
+  },
+  "route_specs": [
+    {
+      "scope": {
+        "area": "espanol",
+        "topic": "Redacción",
+        "subtopic": "Organización textual"
+      },
+      "sources": [
+        {
+          "source_id": "PHUMA-UNAH-2026",
+          "sha256": "cd248afe2a90605b1037f3b2fa6d32f070a6a457a6c4830d24b6c6784eaeabf0",
+          "pages": [
+            6,
+            14,
+            16
+          ],
+          "finding": "Guía impresa p. 5. Coherencia y cohesión en textos literarios y no literarios. Las preguntas de lectura de las páginas físicas 14 y 16 sirven como referencia para decidir entre cuatro alternativas según lo que aporta el texto."
+        },
+        {
+          "source_id": "PAA-CB-PRACTICA",
+          "sha256": "5801f046a0caa7236fc80f4680c511fbb09203c547e979b4d710cc05cd349c86",
+          "pages": [
+            5
+          ],
+          "finding": "Práctica PAA en español, p. física 5. Complementa la contrastación de inferencias con información disponible del pasaje. Conserva el alcance local de PHUMA."
+        }
+      ],
+      "didactic_evidence": [
+        {
+          "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+          "accessed_at": "2026-12-11",
+          "finding": "Evidencia moderada para alternar ejemplos resueltos y problemas a resolver.",
+          "limitations": "Sin estimación propia de comprensión, retención o transferencia."
+        }
+      ],
+      "objectives": [
+        {
+          "id": "OT-01",
+          "statement": "Ordenar acciones por la dependencia entre sus resultados.",
+          "operation": "Ordenar acciones por la dependencia entre sus resultados.",
+          "depth": "Vincular objeto, uso y resultado en tres pasos.",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        },
+        {
+          "id": "OT-02",
+          "statement": "Reconstruir una cadena causal con un efecto intermedio.",
+          "operation": "Reconstruir una cadena causal con un efecto intermedio.",
+          "depth": "Distinguir el origen del cambio y el efecto indirecto.",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        },
+        {
+          "id": "OT-03",
+          "statement": "Ubicar el dato después de la muestra y cerrar sin generalizar indebidamente.",
+          "operation": "Ubicar el dato después de la muestra y cerrar sin generalizar indebidamente.",
+          "depth": "Relacionar participantes, resultado y límite de aplicación.",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        }
+      ],
+      "foundations": [
+        "Una acción que utiliza el resultado de otra debe aparecer después de ella.",
+        "La causa explica el cambio intermedio. Este cambio permite entender la consecuencia final.",
+        "La conclusión debe respetar los límites de la evidencia y del grupo observado."
+      ],
+      "bridges": [
+        "Busca el objeto que debe existir antes de que alguien pueda usarlo.",
+        "Pregunta qué hecho explica el siguiente, sin invertir la dirección de la causa.",
+        "Marca quiénes aportaron los datos. Comprueba a quiénes se refiere el cierre."
+      ],
+      "common_errors": [
+        "Una referencia sin antecedente obliga a adivinar de qué se habla.",
+        "El último efecto no explica el hecho que lo originó.",
+        "Una muestra voluntaria no equivale a toda la población."
+      ],
+      "activities": [
+        {
+          "id": "OT-A1",
+          "objective_ids": [
+            "OT-01"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Elegir una secuencia entre cuatro órdenes y comprobarla con el texto.",
+          "representation": "Organizador textual con regla y ejemplo independiente. La secuencia de una acción.",
+          "prompt": "Una artesana quiere explicar el proceso. A) Pintó la pieza cocida. B) Modeló el barro. C) Coció la pieza modelada. ¿Qué orden sigue el trabajo?",
+          "expected_reasoning": "La forma se obtiene al modelar. La cocción requiere esa forma y la pintura espera a que la pieza esté cocida.",
+          "feedback": "Una referencia sin antecedente obliga a adivinar de qué se habla.",
+          "help": "Busca el objeto que debe existir antes de que alguien pueda usarlo.",
+          "acceptance": "Una decisión sustentada, explicación de la causa del error y salida voluntaria."
+        },
+        {
+          "id": "OT-A2",
+          "objective_ids": [
+            "OT-02"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Elegir una secuencia entre cuatro órdenes y comprobarla con el texto.",
+          "representation": "Organizador textual con regla y ejemplo independiente. Del origen al efecto.",
+          "prompt": "A) El hielo se derritió. B) La bebida se diluyó con el agua del deshielo. C) El vaso quedó al sol y se calentó. ¿Qué orden va de la causa al efecto final?",
+          "expected_reasoning": "El calentamiento explica el deshielo. El agua liberada permite explicar por qué se diluyó la bebida.",
+          "feedback": "El último efecto no explica el hecho que lo originó.",
+          "help": "Pregunta qué hecho explica el siguiente, sin invertir la dirección de la causa.",
+          "acceptance": "Una decisión sustentada, explicación de la causa del error y salida voluntaria."
+        },
+        {
+          "id": "OT-A3",
+          "objective_ids": [
+            "OT-03"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Elegir una secuencia entre cuatro órdenes y comprobarla con el texto.",
+          "representation": "Organizador textual con regla y ejemplo independiente. El alcance del cierre.",
+          "prompt": "A) De ese grupo, doce eligieron teatro. B) El resultado solo describe a quienes participaron. C) Respondieron veinte estudiantes voluntarios. ¿Qué orden presenta la muestra, el dato y su límite?",
+          "expected_reasoning": "Los veinte voluntarios forman el grupo al que se refiere el dato de doce. La última frase restringe la conclusión a esas respuestas.",
+          "feedback": "Una muestra voluntaria no equivale a toda la población.",
+          "help": "Marca quiénes aportaron los datos. Comprueba a quiénes se refiere el cierre.",
+          "acceptance": "Una decisión sustentada, explicación de la causa del error y salida voluntaria."
+        }
+      ],
+      "worked_examples": [
+        "Se llenó un frasco. Ese frasco se selló. El envase sellado pasó al almacén. No se puede sellar después de almacenar el envase ya cerrado.",
+        "Se cortó la corriente. El motor se detuvo. Al detenerse dejó de bombear agua. La parada explica el último efecto.",
+        "Ocho de diez voluntarios prefieren el horario de tarde. Es una mayoría entre esos diez, pero no sabemos qué prefiere el resto de la escuela."
+      ],
+      "transfer_tasks": [
+        {
+          "prompt": "A) El coro ensayó la canción nueva. B) El público aplaudió esa interpretación. C) El coro interpretó la canción ensayada. ¿Qué orden reconstruye la actuación?",
+          "solution": "A – C – B",
+          "oracle": "La canción se ensaya antes de interpretarla y el aplauso responde a la interpretación.",
+          "objective_ids": [
+            "OT-01"
+          ]
+        },
+        {
+          "prompt": "A) El polvo obstruyó el filtro. B) El cuarto se calentó por falta de ventilación. C) La obstrucción impidió el paso del aire. ¿Qué orden explica la cadena de causas?",
+          "solution": "A – C – B",
+          "oracle": "El polvo causa el bloqueo. Sin circulación de aire se explica el aumento de temperatura.",
+          "objective_ids": [
+            "OT-02"
+          ]
+        },
+        {
+          "prompt": "A) Esa proporción no se puede atribuir al barrio entero. B) Contestaron quince vecinos que acudieron al encuentro. C) Nueve de ellos pidieron más árboles. ¿Qué orden expone el grupo, el hallazgo y la cautela?",
+          "solution": "B – C – A",
+          "oracle": "El pronombre ellos remite a los asistentes. La proporción de nueve entre quince solo representa a quienes contestaron.",
+          "objective_ids": [
+            "OT-03"
+          ]
+        }
+      ],
+      "games": [
+        {
+          "mode": "clasificar",
+          "level": "principiante",
+          "objective_ids": [
+            "OT-01"
+          ],
+          "operation": "Sustituir la secuencia errónea por un orden coherente."
+        },
+        {
+          "mode": "quiz",
+          "level": "principiante",
+          "objective_ids": [
+            "OT-01"
+          ],
+          "operation": "Elegir la secuencia que satisface las dependencias del texto."
+        },
+        {
+          "mode": "construir",
+          "level": "principiante",
+          "objective_ids": [
+            "OT-01"
+          ],
+          "operation": "Reconstruir el orden de tres enunciados sin letras de apoyo."
+        },
+        {
+          "mode": "clasificar",
+          "level": "intermedio",
+          "objective_ids": [
+            "OT-02"
+          ],
+          "operation": "Sustituir la secuencia errónea por un orden coherente."
+        },
+        {
+          "mode": "quiz",
+          "level": "intermedio",
+          "objective_ids": [
+            "OT-02"
+          ],
+          "operation": "Elegir la secuencia que satisface las dependencias del texto."
+        },
+        {
+          "mode": "construir",
+          "level": "intermedio",
+          "objective_ids": [
+            "OT-02"
+          ],
+          "operation": "Reconstruir el orden de tres enunciados sin letras de apoyo."
+        },
+        {
+          "mode": "clasificar",
+          "level": "avanzado",
+          "objective_ids": [
+            "OT-03"
+          ],
+          "operation": "Sustituir la secuencia errónea por un orden coherente."
+        },
+        {
+          "mode": "quiz",
+          "level": "avanzado",
+          "objective_ids": [
+            "OT-03"
+          ],
+          "operation": "Elegir la secuencia que satisface las dependencias del texto."
+        },
+        {
+          "mode": "construir",
+          "level": "avanzado",
+          "objective_ids": [
+            "OT-03"
+          ],
+          "operation": "Reconstruir el orden de tres enunciados sin letras de apoyo."
+        }
+      ],
+      "acceptance": [
+        "Comprobar una única solución a partir del estímulo.",
+        "Revisar cada alternativa con una explicación específica.",
+        "Retirar pistas durante la transferencia.",
+        "Validar el regreso al contexto y la navegación con teclado."
+      ],
+      "external_research": {
+        "status": "CALIBRACION_CUALITATIVA",
+        "searches": [
+          {
+            "query": "Secuencias textuales, causa efecto y organización del texto",
+            "date": "2026-12-30",
+            "channel": "Consulta documental web",
+            "results_reviewed": 1,
+            "finding": "Una acción que utiliza el resultado de otra debe aparecer después de ella."
+          },
+          {
+            "query": "Secuencias textuales, causa efecto y organización del texto",
+            "date": "2026-12-30",
+            "channel": "Consulta documental web",
+            "results_reviewed": 1,
+            "finding": "La causa explica el cambio intermedio. Este cambio permite entender la consecuencia final."
+          },
+          {
+            "query": "Tesis argumentos conclusión texto argumentativo",
+            "date": "2026-12-30",
+            "channel": "Consulta documental web",
+            "results_reviewed": 1,
+            "finding": "La conclusión debe respetar los límites de la evidencia y del grupo observado."
+          }
+        ],
+        "resources": [
+          {
+            "id": "minedu-sec",
+            "url": "https://repositorio.minedu.gob.pe/bitstream/handle/20.500.12799/5829/Comprensi%C3%B3n%20lectora%20manual%20para%20el%20docente%20de%20cuarto%20grado%20de%20Secundaria%202018.pdf?sequence=1#page=51",
+            "title": "Secuencias textuales",
+            "producer": "Ministerio de Educación del Perú",
+            "lineage": "minedu",
+            "kind": "OTRO",
+            "access": "PARCIAL",
+            "locator": "Orden de sucesión",
+            "finding": "Una acción que utiliza el resultado de otra debe aparecer después de ella.",
+            "quality": "Referencia lingüística o guía universitaria de redacción.",
+            "limitations": "Consulta de extracto público. Adaptación original sin calibración empírica.",
+            "decision": "REFUERZA",
+            "scope": "DISCIPLINAR"
+          },
+          {
+            "id": "unam-causa",
+            "url": "https://www.cch-oriente.unam.mx/pdf/guias/TLRIID2.pdf#page=57",
+            "title": "Taller de lectura y redacción",
+            "producer": "UNAM CCH Oriente",
+            "lineage": "unam",
+            "kind": "OTRO",
+            "access": "PARCIAL",
+            "locator": "Causa-efecto",
+            "finding": "La causa explica el cambio intermedio. Este cambio permite entender la consecuencia final.",
+            "quality": "Referencia lingüística o guía universitaria de redacción.",
+            "limitations": "Consulta de extracto público. Adaptación original sin calibración empírica.",
+            "decision": "REFUERZA",
+            "scope": "DISCIPLINAR"
+          },
+          {
+            "id": "xunta-arg",
+            "url": "https://centros.edu.xunta.gal/cafi/aulavirtual/pluginfile.php/26651/mod_resource/content/0/Unidad_6/Web_txt_arg_I/estructura_del__texto_argumentativo.html",
+            "title": "Estructura del texto argumentativo",
+            "producer": "Xunta de Galicia",
+            "lineage": "xunta",
+            "kind": "OTRO",
+            "access": "PARCIAL",
+            "locator": "Relación de argumentos y conclusión",
+            "finding": "La conclusión debe respetar los límites de la evidencia y del grupo observado.",
+            "quality": "Referencia lingüística o guía universitaria de redacción.",
+            "limitations": "Consulta de extracto público. Adaptación original sin calibración empírica.",
+            "decision": "REFUERZA",
+            "scope": "DISCIPLINAR"
+          }
+        ],
+        "coverage_note": "Organización temporal, causal y argumentativa. El límite de inferencia se practica con casos originales.",
+        "stop_reason": "Tres apoyos documentales para las operaciones y ancla PHUMA de coherencia. No se atribuye equivalencia empírica.",
+        "limitations": "Dificultad cualitativa; sin tiempo ni equivalencia psicométrica. Ejemplos y transferencias propios, sin reutilizar textos de examen.",
+        "profiles": [
+          {
+            "level": "principiante",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "minedu-sec"
+            ],
+            "operation": "Ordenar acciones por la dependencia entre sus resultados.",
+            "reasoning_steps": "Vincular objeto, uso y resultado en tres pasos.",
+            "prerequisites": "Reconocer que una expresión retoma un elemento previo.",
+            "representations": "Organizador textual con regla y ejemplo independiente. La secuencia de una acción.",
+            "reading_load": "Dos o tres segmentos breves de una misma situación.",
+            "distractors": "Una referencia sin antecedente obliga a adivinar de qué se habla.",
+            "format": "Cuatro versiones con elección única y contraste contextual.",
+            "autonomy": "Ejemplo y apoyo voluntario; transferencia distinta sin ayuda.",
+            "time_basis": "Sin medición. Calibración cualitativa.",
+            "phuma_relation": "PREPARATORIO",
+            "original_example": "Se llenó un frasco. Ese frasco se selló. El envase sellado pasó al almacén. No se puede sellar después de almacenar el envase ya cerrado.",
+            "decision": "El orden se justifica por referencias internas en un texto breve. Se mantiene la selección entre cuatro alternativas."
+          },
+          {
+            "level": "intermedio",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "unam-causa"
+            ],
+            "operation": "Reconstruir una cadena causal con un efecto intermedio.",
+            "reasoning_steps": "Distinguir el origen del cambio y el efecto indirecto.",
+            "prerequisites": "Distinguir qué ocurrió de por qué ocurrió.",
+            "representations": "Organizador textual con regla y ejemplo independiente. Del origen al efecto.",
+            "reading_load": "Dos o tres segmentos breves de una misma situación.",
+            "distractors": "El último efecto no explica el hecho que lo originó.",
+            "format": "Cuatro versiones con elección única y contraste contextual.",
+            "autonomy": "Ejemplo y apoyo voluntario; transferencia distinta sin ayuda.",
+            "time_basis": "Sin medición. Calibración cualitativa.",
+            "phuma_relation": "PREPARATORIO",
+            "original_example": "Se cortó la corriente. El motor se detuvo. Al detenerse dejó de bombear agua. La parada explica el último efecto.",
+            "decision": "El orden se justifica por referencias internas en un texto breve. Se mantiene la selección entre cuatro alternativas."
+          },
+          {
+            "level": "avanzado",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "xunta-arg"
+            ],
+            "operation": "Ubicar el dato después de la muestra y cerrar sin generalizar indebidamente.",
+            "reasoning_steps": "Relacionar participantes, resultado y límite de aplicación.",
+            "prerequisites": "Distinguir la muestra observada del conjunto total.",
+            "representations": "Organizador textual con regla y ejemplo independiente. El alcance del cierre.",
+            "reading_load": "Dos o tres segmentos breves de una misma situación.",
+            "distractors": "Una muestra voluntaria no equivale a toda la población.",
+            "format": "Cuatro versiones con elección única y contraste contextual.",
+            "autonomy": "Ejemplo y apoyo voluntario; transferencia distinta sin ayuda.",
+            "time_basis": "Sin medición. Calibración cualitativa.",
+            "phuma_relation": "COMPARABLE",
+            "original_example": "Ocho de diez voluntarios prefieren el horario de tarde. Es una mayoría entre esos diez, pero no sabemos qué prefiere el resto de la escuela.",
+            "decision": "El orden se justifica por referencias internas en un texto breve. Se mantiene la selección entre cuatro alternativas."
+          }
+        ],
+        "decisions": [
+          {
+            "objective_ids": [
+              "OT-01"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "resource_ids": [
+              "minedu-sec"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Vincular objeto, uso y resultado en tres pasos."
+          },
+          {
+            "objective_ids": [
+              "OT-02"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "resource_ids": [
+              "unam-causa"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Distinguir el origen del cambio y el efecto indirecto."
+          },
+          {
+            "objective_ids": [
+              "OT-03"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "resource_ids": [
+              "xunta-arg"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Relacionar participantes, resultado y límite de aplicación."
+          }
+        ]
+      },
+      "uni_review": {
+        "policy": "REPASO-UNI-1.0",
+        "source": {
+          "repository": "c2melendez/Academia_Play",
+          "path": "sistema-maestro/PROMPT_MAESTRO.md",
+          "blob": "af0da7c8785b991053ddbd81dc1025bc33d7107b"
+        },
+        "research": [
+          {
+            "id": "wwc-2007",
+            "status": "CONSULTED",
+            "topic": "Ejemplos resueltos alternados con resolución",
+            "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+            "date": "2026-12-11",
+            "study_type": "Guía de práctica con revisión de evidencia",
+            "population": "Contextos escolares de instrucción con contenidos; sin muestra local.",
+            "context": "Alternancia entre ejemplos resueltos, práctica propia y mayor autonomía.",
+            "findings": "Evidencia moderada para alternar ejemplos resueltos y problemas a resolver.",
+            "contradictions": "La guía no compara los tres diseños de esta ruta de corrección.",
+            "confidence": "Moderada en la recomendación general. Pertinencia local por comprobar.",
+            "decision": "Alternar ejemplo y aplicación guiada con una transferencia sin pista.",
+            "limitations": "Sin estimación propia de comprensión, retención o transferencia."
+          }
+        ],
+        "profiles": [
+          {
+            "id": "OT-01-familia",
+            "objective_ids": [
+              "OT-01"
+            ],
+            "observable": "Ordenar acciones por la dependencia entre sus resultados.",
+            "depth": "Vincular objeto, uso y resultado en tres pasos.",
+            "diagnosis": "Una artesana quiere explicar el proceso. A) Pintó la pieza cocida. B) Modeló el barro. C) Coció la pieza modelada. ¿Qué orden sigue el trabajo?",
+            "recovery": "Una acción que utiliza el resultado de otra debe aparecer después de ella.",
+            "return_path": "Ofrecer retorno voluntario con nivel y modalidad de origen.",
+            "clarity": "Contrastar la opción con el contexto y explicar el cambio.",
+            "feedback": "Una referencia sin antecedente obliga a adivinar de qué se habla.",
+            "worked_example": "Se llenó un frasco. Ese frasco se selló. El envase sellado pasó al almacén. No se puede sellar después de almacenar el envase ya cerrado.",
+            "fading": "Mostrar un ejemplo al inicio. La práctica guiada permite consultar un apoyo; la transferencia nueva retira el apoyo y conserva solo el estímulo.",
+            "independent_oracle": "La canción se ensaya antes de interpretarla y el aplauso responde a la interpretación.",
+            "transfer": "OT-T1",
+            "review": "Volver a la regla y comprobar su aplicación en un contexto nuevo.",
+            "progress": "Guardar posición por identidad y revisión. Verificar recarga y salida. No usar respuesta persistida para reconstruir la solución.",
+            "hypothesis": "Localizar dependencias antes de ordenar puede reducir inversiones.",
+            "indicator": "Resolver un caso inédito y justificar con hechos del estímulo. Ensayo con alumnos pendiente.",
+            "representation": "Organizador textual con regla y ejemplo independiente. La secuencia de una acción.",
+            "representation_limit": "Esquema textual. El mismo contenido deberá ser legible sin color ni animación.",
+            "sequence_rationale": "Reconocer que una expresión retoma un elemento previo. Vincular objeto, uso y resultado en tres pasos.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Reconocer que una expresión retoma un elemento previo.",
+                "depth": "Vincular objeto, uso y resultado en tres pasos.",
+                "provenance": "PHUMA 2026, página impresa 5",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "foundation",
+                "type": "FUNDAMENTO",
+                "description": "Una acción que utiliza el resultado de otra debe aparecer después de ella.",
+                "depth": "Vincular objeto, uso y resultado en tres pasos.",
+                "provenance": "minedu-sec"
+              },
+              {
+                "id": "bridge",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Busca el objeto que debe existir antes de que alguien pueda usarlo.",
+                "depth": "Vincular objeto, uso y resultado en tres pasos.",
+                "provenance": "OT-A1"
+              },
+              {
+                "id": "objective",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Ordenar acciones por la dependencia entre sus resultados.",
+                "depth": "Vincular objeto, uso y resultado en tres pasos.",
+                "provenance": "OT-01"
+              },
+              {
+                "id": "transfer",
+                "type": "TRANSFERENCIA",
+                "description": "A) El coro ensayó la canción nueva. B) El público aplaudió esa interpretación. C) El coro interpretó la canción ensayada. ¿Qué orden reconstruye la actuación?",
+                "depth": "Vincular objeto, uso y resultado en tres pasos.",
+                "provenance": "OT-T1"
+              }
+            ],
+            "links": [
+              {
+                "to": "foundation",
+                "reason": "Reconocer que una expresión retoma un elemento previo.",
+                "provenance": "OT-01",
+                "from": "pre"
+              },
+              {
+                "to": "bridge",
+                "reason": "Una acción que utiliza el resultado de otra debe aparecer después de ella.",
+                "provenance": "OT-01",
+                "from": "foundation"
+              },
+              {
+                "to": "objective",
+                "reason": "Vincular objeto, uso y resultado en tres pasos.",
+                "provenance": "OT-01",
+                "from": "bridge"
+              },
+              {
+                "to": "transfer",
+                "reason": "La canción se ensaya antes de interpretarla y el aplauso responde a la interpretación.",
+                "provenance": "OT-01",
+                "from": "objective"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "simulation": false,
+                "design": "Organizador textual con regla y ejemplo independiente. La secuencia de una acción.",
+                "learning": "Ordenar acciones por la dependencia entre sus resultados.",
+                "cognitive_load": "Una sola situación y dos unidades etiquetadas durante la enseñanza.",
+                "evidence": "Ejemplo resuelto y práctica alternada, según WWC, con pertinencia local pendiente.",
+                "accessibility": "Texto en orden y botones nativos para consultar cada apoyo.",
+                "cost": "Configurar el organizador textual de SharedReview.",
+                "verifiability": "Comprobar apertura, cierre, foco y desaparición del apoyo en transferencia."
+              },
+              {
+                "id": "D2",
+                "simulation": false,
+                "design": "Contrastar dos borradores anotados e identificar qué significado se pierde.",
+                "learning": "Identificar una alteración del significado atribuible a la edición.",
+                "cognitive_load": "Aumenta la necesidad de revisar el párrafo entero en pantalla pequeña.",
+                "evidence": "Vincular objeto, uso y resultado en tres pasos.",
+                "accessibility": "Anotaciones textuales junto a cada opción.",
+                "cost": "Reutilizar las tarjetas de edición y comprobar la transición de foco.",
+                "verifiability": "Comparar una revisión válida y otra que cambie el sentido."
+              },
+              {
+                "id": "D3",
+                "simulation": false,
+                "design": "Ordenar en tres tarjetas el borrador, el diagnóstico y la revisión.",
+                "learning": "Vincular el cambio propuesto con su motivo.",
+                "cognitive_load": "Añade una segunda operación de selección con costo de navegación.",
+                "evidence": "Hipótesis de diseño. No hay estudio local que mida la ventaja de emparejar.",
+                "accessibility": "Botones explícitos con estado seleccionado y sin arrastre obligatorio.",
+                "cost": "Extender el control de emparejamiento y verificar secuencia completa.",
+                "verifiability": "Comprobar un emparejamiento válido y dos cruces incompatibles."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "La regla y el ejemplo pueden consultarse en orden antes de una aplicación independiente.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Completar la ruta con Tab y Enter. Verificar foco tras comprobar y volver.",
+              "screen_reader": "Nombre y orden de controles y alternativas. Prueba con lector pendiente.",
+              "mobile": "A 390 px leer los dos segmentos y las cuatro alternativas antes y después de retirar la ayuda.",
+              "low_bandwidth": "Texto y componentes locales. Sin archivos multimedia necesarios."
+            }
+          },
+          {
+            "id": "OT-02-familia",
+            "objective_ids": [
+              "OT-02"
+            ],
+            "observable": "Reconstruir una cadena causal con un efecto intermedio.",
+            "depth": "Distinguir el origen del cambio y el efecto indirecto.",
+            "diagnosis": "A) El hielo se derritió. B) La bebida se diluyó con el agua del deshielo. C) El vaso quedó al sol y se calentó. ¿Qué orden va de la causa al efecto final?",
+            "recovery": "La causa explica el cambio intermedio. Este cambio permite entender la consecuencia final.",
+            "return_path": "Ofrecer retorno voluntario con nivel y modalidad de origen.",
+            "clarity": "Contrastar la opción con el contexto y explicar el cambio.",
+            "feedback": "El último efecto no explica el hecho que lo originó.",
+            "worked_example": "Se cortó la corriente. El motor se detuvo. Al detenerse dejó de bombear agua. La parada explica el último efecto.",
+            "fading": "Mostrar un ejemplo al inicio. La práctica guiada permite consultar un apoyo; la transferencia nueva retira el apoyo y conserva solo el estímulo.",
+            "independent_oracle": "El polvo causa el bloqueo. Sin circulación de aire se explica el aumento de temperatura.",
+            "transfer": "OT-T2",
+            "review": "Volver a la regla y comprobar su aplicación en un contexto nuevo.",
+            "progress": "Guardar posición por identidad y revisión. Verificar recarga y salida. No usar respuesta persistida para reconstruir la solución.",
+            "hypothesis": "Localizar dependencias antes de ordenar puede reducir inversiones.",
+            "indicator": "Resolver un caso inédito y justificar con hechos del estímulo. Ensayo con alumnos pendiente.",
+            "representation": "Organizador textual con regla y ejemplo independiente. Del origen al efecto.",
+            "representation_limit": "Esquema textual. El mismo contenido deberá ser legible sin color ni animación.",
+            "sequence_rationale": "Distinguir qué ocurrió de por qué ocurrió. Distinguir el origen del cambio y el efecto indirecto.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Distinguir qué ocurrió de por qué ocurrió.",
+                "depth": "Distinguir el origen del cambio y el efecto indirecto.",
+                "provenance": "PHUMA 2026, página impresa 5",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "foundation",
+                "type": "FUNDAMENTO",
+                "description": "La causa explica el cambio intermedio. Este cambio permite entender la consecuencia final.",
+                "depth": "Distinguir el origen del cambio y el efecto indirecto.",
+                "provenance": "unam-causa"
+              },
+              {
+                "id": "bridge",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Pregunta qué hecho explica el siguiente, sin invertir la dirección de la causa.",
+                "depth": "Distinguir el origen del cambio y el efecto indirecto.",
+                "provenance": "OT-A2"
+              },
+              {
+                "id": "objective",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Reconstruir una cadena causal con un efecto intermedio.",
+                "depth": "Distinguir el origen del cambio y el efecto indirecto.",
+                "provenance": "OT-02"
+              },
+              {
+                "id": "transfer",
+                "type": "TRANSFERENCIA",
+                "description": "A) El polvo obstruyó el filtro. B) El cuarto se calentó por falta de ventilación. C) La obstrucción impidió el paso del aire. ¿Qué orden explica la cadena de causas?",
+                "depth": "Distinguir el origen del cambio y el efecto indirecto.",
+                "provenance": "OT-T2"
+              }
+            ],
+            "links": [
+              {
+                "to": "foundation",
+                "reason": "Distinguir qué ocurrió de por qué ocurrió.",
+                "provenance": "OT-02",
+                "from": "pre"
+              },
+              {
+                "to": "bridge",
+                "reason": "La causa explica el cambio intermedio. Este cambio permite entender la consecuencia final.",
+                "provenance": "OT-02",
+                "from": "foundation"
+              },
+              {
+                "to": "objective",
+                "reason": "Distinguir el origen del cambio y el efecto indirecto.",
+                "provenance": "OT-02",
+                "from": "bridge"
+              },
+              {
+                "to": "transfer",
+                "reason": "El polvo causa el bloqueo. Sin circulación de aire se explica el aumento de temperatura.",
+                "provenance": "OT-02",
+                "from": "objective"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "simulation": false,
+                "design": "Organizador textual con regla y ejemplo independiente. Del origen al efecto.",
+                "learning": "Reconstruir una cadena causal con un efecto intermedio.",
+                "cognitive_load": "Una sola situación y dos unidades etiquetadas durante la enseñanza.",
+                "evidence": "Ejemplo resuelto y práctica alternada, según WWC, con pertinencia local pendiente.",
+                "accessibility": "Texto en orden y botones nativos para consultar cada apoyo.",
+                "cost": "Configurar el organizador textual de SharedReview.",
+                "verifiability": "Comprobar apertura, cierre, foco y desaparición del apoyo en transferencia."
+              },
+              {
+                "id": "D2",
+                "simulation": false,
+                "design": "Contrastar dos borradores anotados e identificar qué significado se pierde.",
+                "learning": "Identificar una alteración del significado atribuible a la edición.",
+                "cognitive_load": "Aumenta la necesidad de revisar el párrafo entero en pantalla pequeña.",
+                "evidence": "Distinguir el origen del cambio y el efecto indirecto.",
+                "accessibility": "Anotaciones textuales junto a cada opción.",
+                "cost": "Reutilizar las tarjetas de edición y comprobar la transición de foco.",
+                "verifiability": "Comparar una revisión válida y otra que cambie el sentido."
+              },
+              {
+                "id": "D3",
+                "simulation": false,
+                "design": "Ordenar en tres tarjetas el borrador, el diagnóstico y la revisión.",
+                "learning": "Vincular el cambio propuesto con su motivo.",
+                "cognitive_load": "Añade una segunda operación de selección con costo de navegación.",
+                "evidence": "Hipótesis de diseño. No hay estudio local que mida la ventaja de emparejar.",
+                "accessibility": "Botones explícitos con estado seleccionado y sin arrastre obligatorio.",
+                "cost": "Extender el control de emparejamiento y verificar secuencia completa.",
+                "verifiability": "Comprobar un emparejamiento válido y dos cruces incompatibles."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "La regla y el ejemplo pueden consultarse en orden antes de una aplicación independiente.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Completar la ruta con Tab y Enter. Verificar foco tras comprobar y volver.",
+              "screen_reader": "Nombre y orden de controles y alternativas. Prueba con lector pendiente.",
+              "mobile": "A 390 px leer los dos segmentos y las cuatro alternativas antes y después de retirar la ayuda.",
+              "low_bandwidth": "Texto y componentes locales. Sin archivos multimedia necesarios."
+            }
+          },
+          {
+            "id": "OT-03-familia",
+            "objective_ids": [
+              "OT-03"
+            ],
+            "observable": "Ubicar el dato después de la muestra y cerrar sin generalizar indebidamente.",
+            "depth": "Relacionar participantes, resultado y límite de aplicación.",
+            "diagnosis": "A) De ese grupo, doce eligieron teatro. B) El resultado solo describe a quienes participaron. C) Respondieron veinte estudiantes voluntarios. ¿Qué orden presenta la muestra, el dato y su límite?",
+            "recovery": "La conclusión debe respetar los límites de la evidencia y del grupo observado.",
+            "return_path": "Ofrecer retorno voluntario con nivel y modalidad de origen.",
+            "clarity": "Contrastar la opción con el contexto y explicar el cambio.",
+            "feedback": "Una muestra voluntaria no equivale a toda la población.",
+            "worked_example": "Ocho de diez voluntarios prefieren el horario de tarde. Es una mayoría entre esos diez, pero no sabemos qué prefiere el resto de la escuela.",
+            "fading": "Mostrar un ejemplo al inicio. La práctica guiada permite consultar un apoyo; la transferencia nueva retira el apoyo y conserva solo el estímulo.",
+            "independent_oracle": "El pronombre ellos remite a los asistentes. La proporción de nueve entre quince solo representa a quienes contestaron.",
+            "transfer": "OT-T3",
+            "review": "Volver a la regla y comprobar su aplicación en un contexto nuevo.",
+            "progress": "Guardar posición por identidad y revisión. Verificar recarga y salida. No usar respuesta persistida para reconstruir la solución.",
+            "hypothesis": "Localizar dependencias antes de ordenar puede reducir inversiones.",
+            "indicator": "Resolver un caso inédito y justificar con hechos del estímulo. Ensayo con alumnos pendiente.",
+            "representation": "Organizador textual con regla y ejemplo independiente. El alcance del cierre.",
+            "representation_limit": "Esquema textual. El mismo contenido deberá ser legible sin color ni animación.",
+            "sequence_rationale": "Distinguir la muestra observada del conjunto total. Relacionar participantes, resultado y límite de aplicación.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Distinguir la muestra observada del conjunto total.",
+                "depth": "Relacionar participantes, resultado y límite de aplicación.",
+                "provenance": "PHUMA 2026, página impresa 5",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "foundation",
+                "type": "FUNDAMENTO",
+                "description": "La conclusión debe respetar los límites de la evidencia y del grupo observado.",
+                "depth": "Relacionar participantes, resultado y límite de aplicación.",
+                "provenance": "xunta-arg"
+              },
+              {
+                "id": "bridge",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Marca quiénes aportaron los datos. Comprueba a quiénes se refiere el cierre.",
+                "depth": "Relacionar participantes, resultado y límite de aplicación.",
+                "provenance": "OT-A3"
+              },
+              {
+                "id": "objective",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Ubicar el dato después de la muestra y cerrar sin generalizar indebidamente.",
+                "depth": "Relacionar participantes, resultado y límite de aplicación.",
+                "provenance": "OT-03"
+              },
+              {
+                "id": "transfer",
+                "type": "TRANSFERENCIA",
+                "description": "A) Esa proporción no se puede atribuir al barrio entero. B) Contestaron quince vecinos que acudieron al encuentro. C) Nueve de ellos pidieron más árboles. ¿Qué orden expone el grupo, el hallazgo y la cautela?",
+                "depth": "Relacionar participantes, resultado y límite de aplicación.",
+                "provenance": "OT-T3"
+              }
+            ],
+            "links": [
+              {
+                "to": "foundation",
+                "reason": "Distinguir la muestra observada del conjunto total.",
+                "provenance": "OT-03",
+                "from": "pre"
+              },
+              {
+                "to": "bridge",
+                "reason": "La conclusión debe respetar los límites de la evidencia y del grupo observado.",
+                "provenance": "OT-03",
+                "from": "foundation"
+              },
+              {
+                "to": "objective",
+                "reason": "Relacionar participantes, resultado y límite de aplicación.",
+                "provenance": "OT-03",
+                "from": "bridge"
+              },
+              {
+                "to": "transfer",
+                "reason": "El pronombre ellos remite a los asistentes. La proporción de nueve entre quince solo representa a quienes contestaron.",
+                "provenance": "OT-03",
+                "from": "objective"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "simulation": false,
+                "design": "Organizador textual con regla y ejemplo independiente. El alcance del cierre.",
+                "learning": "Ubicar el dato después de la muestra y cerrar sin generalizar indebidamente.",
+                "cognitive_load": "Una sola situación y dos unidades etiquetadas durante la enseñanza.",
+                "evidence": "Ejemplo resuelto y práctica alternada, según WWC, con pertinencia local pendiente.",
+                "accessibility": "Texto en orden y botones nativos para consultar cada apoyo.",
+                "cost": "Configurar el organizador textual de SharedReview.",
+                "verifiability": "Comprobar apertura, cierre, foco y desaparición del apoyo en transferencia."
+              },
+              {
+                "id": "D2",
+                "simulation": false,
+                "design": "Contrastar dos borradores anotados e identificar qué significado se pierde.",
+                "learning": "Identificar una alteración del significado atribuible a la edición.",
+                "cognitive_load": "Aumenta la necesidad de revisar el párrafo entero en pantalla pequeña.",
+                "evidence": "Relacionar participantes, resultado y límite de aplicación.",
+                "accessibility": "Anotaciones textuales junto a cada opción.",
+                "cost": "Reutilizar las tarjetas de edición y comprobar la transición de foco.",
+                "verifiability": "Comparar una revisión válida y otra que cambie el sentido."
+              },
+              {
+                "id": "D3",
+                "simulation": false,
+                "design": "Ordenar en tres tarjetas el borrador, el diagnóstico y la revisión.",
+                "learning": "Vincular el cambio propuesto con su motivo.",
+                "cognitive_load": "Añade una segunda operación de selección con costo de navegación.",
+                "evidence": "Hipótesis de diseño. No hay estudio local que mida la ventaja de emparejar.",
+                "accessibility": "Botones explícitos con estado seleccionado y sin arrastre obligatorio.",
+                "cost": "Extender el control de emparejamiento y verificar secuencia completa.",
+                "verifiability": "Comprobar un emparejamiento válido y dos cruces incompatibles."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "La regla y el ejemplo pueden consultarse en orden antes de una aplicación independiente.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Completar la ruta con Tab y Enter. Verificar foco tras comprobar y volver.",
+              "screen_reader": "Nombre y orden de controles y alternativas. Prueba con lector pendiente.",
+              "mobile": "A 390 px leer los dos segmentos y las cuatro alternativas antes y después de retirar la ayuda.",
+              "low_bandwidth": "Texto y componentes locales. Sin archivos multimedia necesarios."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

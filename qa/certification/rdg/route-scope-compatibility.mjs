@@ -151,6 +151,24 @@ export function scopedReviewDependency(scope,path,expected,read=readFileSync){
   },
 `;
   let src=actual.toString("utf8");
+  const organization = `  {
+    id: "organizacion",
+    area: "espanol",
+    topic: "Redacción",
+    title: "Organización textual",
+    Preview: reviewPreview(
+      "organizacion",
+      () => import("@/lib/rdg/organization-candidate").then((m) => m.ORGANIZATION_REVIEW),
+    ),
+  },
+`;
+  if(src.split(organization).length===2){
+   const prior=Buffer.from(src.replace(organization,""));
+   if(hash(prior)==="73befbfd6b7aadc76afa281a0c82a670dbf7e27fe7defa9c0179ba3ac0b6e3c3"){
+    if(hash(prior)===expected)return prior;
+    src=prior.toString("utf8");
+   }
+  }
   const factors = `  {
     id: "mcd-y-mcm",
     area: "matematicas",
