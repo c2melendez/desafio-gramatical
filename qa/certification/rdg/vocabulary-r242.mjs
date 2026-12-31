@@ -15,7 +15,7 @@ export async function prepareVocabulary(){
 }
 
 export async function assembleVocabulary(front,successor=null,profile=VOCABULARY_REVIEW){
- const inference=['Inferencias','Lectura crítica','Genética','Biomoléculas','Independencia','Conectores','Corrección','Promedios','Probabilidad','Dispersión de datos','Tablas y gráficas','Potencias','MCD y MCM'].includes(front.scope.subtopic);
+ const inference=['Inferencias','Lectura crítica','Genética','Biomoléculas','Independencia','Conectores','Corrección','Organización textual','Promedios','Probabilidad','Dispersión de datos','Tablas y gráficas','Potencias','MCD y MCM'].includes(front.scope.subtopic);
  if(inference)assert.ok(successor&&profile!==VOCABULARY_REVIEW);
  const contract=read(front.contract_path),dependencies=contract.dependency_hashes;
  const {current:context}=currentAdjudicationContexts(front.block_id,dependencies);
@@ -34,7 +34,7 @@ export async function assembleVocabulary(front,successor=null,profile=VOCABULARY
    const links=objective_ids.map(objective=>{
     const lesson=profile.lessons.find(x=>x.objectiveIds.includes(objective));
     const transfer=profile.transfer.find(x=>x.objectiveIds.includes(objective));
-    assert.ok(lesson.bridge.length&&transfer.prompt&&!(q.passage??q.prompt??(["Conectores","Corrección"].includes(q.subtopic)?r.prompt:undefined)).includes(transfer.prompt));
+    assert.ok(lesson.bridge.length&&transfer.prompt&&!(q.passage??q.prompt??(["Conectores","Corrección","Organización textual"].includes(q.subtopic)?r.prompt:undefined)).includes(transfer.prompt));
     return {objective,lesson:lesson.id,transfer:transfer.id};
    });
    for(const [criterion,value] of Object.entries(rubric))receipts.push({

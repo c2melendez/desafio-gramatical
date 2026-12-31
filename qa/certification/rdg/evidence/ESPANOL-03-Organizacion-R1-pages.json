@@ -1,0 +1,81 @@
+{
+  "scope": {
+    "area": "espanol",
+    "topic": "Redacción",
+    "subtopic": "Organización textual"
+  },
+  "checkout": "4caaf5f670004187647a78d42e779e04fb905c7c",
+  "native_ci": {
+    "run": 52903194386,
+    "checkout": "4caaf5f670004187647a78d42e779e04fb905c7c",
+    "status": "SUCCESS",
+    "job": 163782897228,
+    "artifact": 18304383453,
+    "digest": "0fd4334d0cb1399b9b0bb81cc240b974003aa0d7d7d5a24e1e2eadde9aab087d",
+    "report_sha256": "a1d25dcc944f4cd849fb1b4dd54df658d5415a5c37b1787e2fc813ccbea1dc21"
+  },
+  "native_pages": {
+    "run": 52904613349,
+    "checkout": "4caaf5f670004187647a78d42e779e04fb905c7c",
+    "marker": "4caaf5f670004187647a78d42e779e04fb905c7c",
+    "status": "SUCCESS",
+    "build_job": 163787315263,
+    "deploy_job": 163788197312,
+    "artifact": 18303619766,
+    "digest": "406d568e638147885ed6087c5c37104586995ac949c8a41e49164031a115bc99"
+  },
+  "records": [
+    {
+      "scope": "organization",
+      "engine": "chromium",
+      "profile": "desktop",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "organization",
+      "engine": "chromium",
+      "profile": "mobile",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "organization",
+      "engine": "firefox",
+      "profile": "desktop",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "organization",
+      "engine": "firefox",
+      "profile": "mobile",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    }
+  ],
+  "teacher_status": "PENDING",
+  "empirical_status": "NOT_RUN",
+  "physical_device": "NOT_RUN",
+  "screen_reader": "NOT_RUN"
+}
