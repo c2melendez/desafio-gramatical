@@ -349,3 +349,10 @@ PT-H-01 · 30 dic 2026 · PR 653, M0 52836707452. Diagnóstico 52838350605 de ec
 
 
 30 dic 2026 · OT-05-02 · H14-03 · Play adm/ot-m1-2722a374 8d35cdf8c266138205c073a90b4687706409d0ab. CI 52899273862, diagnóstico aislado 52900556379 artefacto 18303761015. Solo dependencias_completas falló. ws de desarrollo 8.23.2 → 8.23.4. Integridad y auditorías 52901487968. Sin cambio de política ni de dependencias de producción. Revalidar sucesión exacta desde MC-03, rechazo de deriva y M0 en integración. Sin PASS adicional. SAC sin nueva ventana comparable.
+
+
+### Organización textual · STEM-05 · ot_e1
+
+30 dic 2026 · ADM AP · c2melendez/desafio-gramatical · main 4caaf5f670004187647a78d42e779e04fb905c7c · ADM y STEM v2.2 · Organización textual. PHUMA pp. 6, 14 y 16. 7.11 REVIEW_FULL_NATIVE_SCOPE por cambio de admisión y grafo incompleto. OT-05-02 · ws de desarrollo 8.23.4 comprobado en 52901487968 y CI 52901642388. OT-05-01 · CI 52886900312 bloqueada por la huella de writing.ts. Contrato ampliado al proveedor y revalidado en #658. Corrige la referencia histórica organization-games.mjs, la ruta es ot-games.mjs. OT-01 a 03 · 4.200 recorridos, dos tamaños. Repaso en dos motores. DD-05-01 · comprobar sucesión de vocabulary-r242.mjs y rechazo de deriva. CI 52903194386 y Pages 52904613349 con marcador exacto. A–H y B por ID, 0 → 450 decisiones, 627 ternas exclusivas. H11-10/H14-03 · conservar los 20 cierres, confirmar integración, cola y despliegue de main. Docente y H físico pendientes, sin calibración empírica. Examen desactivado. H15-03 · CONTINUE. Contract QA 52821505860, matriz 18270817288, 40+35 pares. PLAY y SIM en REVIEW, SIM con revisión de contrato. Sin SAC comparable del coordinador, tiempo activo ni ahorro medido. Sin PASS ni REUSE de mecanismo. Sincronización de fichas pendiente del coordinador por divergencia externa.
+
+[Fuente](../../qa/certification/rdg/evidence/ESPANOL-03-Organizacion-450-pass.json) · [Índice y continuidad](../certification/stem-adm-matrix-2026-12-16.json) · src/test/rdg-organization.test.tsx · qa/certification/rdg/ot-games.mjs · scripts/audit-shared-review-browser.mjs · qa/certification/rdg/ot-admission.mjs
