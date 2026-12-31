@@ -226,6 +226,11 @@ export async function readNativeLedger(path,read=path=>readFileSync(path)){
   const {materializePT}=await import('./pt-admission.mjs');
   return materializePT(data);
  }
+ if(path==='qa/certification/rdg/evidence/ESPANOL-03-Elision-450-pass.json'){
+  need(hash(bytes)==='8a9faac84b49743bde63d20645ecbb6f49af66691cd984831acf959e9ec466fb','Elisión y adición decision drift');
+  const {materializeEA}=await import('./ea-admission.mjs');
+  return materializeEA(data);
+ }
  if(path==='qa/certification/rdg/evidence/ESPANOL-03-Organizacion-450-pass.json'){
   need(hash(bytes)==='ea114929c9111b6ece4560b41c1cacb5553033ec1996c000f7ab0fe88f1efab9','Organización textual decision drift');
   const {materializeOT}=await import('./ot-admission.mjs');
@@ -332,13 +337,13 @@ async function materializeCellR230(data,read){
 // The historical admission module is pinned by CE01 and accepts Render only.
 // This scoped adapter consumes the same native dossiers and materialized rows.
 export function admitVocabularyPages(index,dossiers,records,publication,context,rows=null,subtopic='Vocabulario en contexto'){
- const mc=subtopic==='MCD y MCM',pt=mc||subtopic==='Potencias',tg=pt||subtopic==='Tablas y gráficas',dd=tg||subtopic==='Dispersión de datos',pb=dd||subtopic==='Probabilidad',av=pb||subtopic==='Promedios',co=subtopic==='Corrección',ot=subtopic==='Organización textual',cn=ot||subtopic==='Conectores',ih=subtopic==='Independencia',bm=subtopic==='Biomoléculas',ge=bm||subtopic==='Genética',critical=subtopic==='Lectura crítica',inference=av||co||cn||ih||ge||critical||subtopic==='Inferencias';
+ const mc=subtopic==='MCD y MCM',pt=mc||subtopic==='Potencias',tg=pt||subtopic==='Tablas y gráficas',dd=tg||subtopic==='Dispersión de datos',pb=dd||subtopic==='Probabilidad',av=pb||subtopic==='Promedios',co=subtopic==='Corrección',ot=subtopic==='Organización textual',ea=subtopic==='Elisión y adición',cn=ea||ot||subtopic==='Conectores',ih=subtopic==='Independencia',bm=subtopic==='Biomoléculas',ge=bm||subtopic==='Genética',critical=subtopic==='Lectura crítica',inference=av||co||cn||ih||ge||critical||subtopic==='Inferencias';
  need(inference?rows?.size===450:subtopic==='Vocabulario en contexto','invalid reading profile');
  const matches=r=>{
   const item=rows.get(r.id);
   return item&&r.content_hash===item.content_sha256&&r.level===item.item.level&&r.mode===item.mode&&
    JSON.stringify(r.objective_ids)===JSON.stringify(item.objectives)&&r.PF==='NO_APLICA_JUEGOS'&&
-   r.evidence_refs.includes(mc?'qa/certification/rdg/factors-games.mjs':pt?'qa/certification/rdg/powers-games.mjs':tg?'qa/certification/rdg/tables-games.mjs':dd?'qa/certification/rdg/dispersion-games.mjs':pb?'qa/certification/rdg/probability-games.mjs':av?'qa/certification/rdg/averages-games.mjs':co?'qa/certification/rdg/co-games.mjs':ot?'qa/certification/rdg/ot-games.mjs':cn?'qa/certification/rdg/cn-games.mjs':ih?'qa/certification/rdg/ih-games.mjs':bm?'qa/certification/rdg/bm-review.mjs':ge?'qa/certification/rdg/ge-review.mjs':critical?'qa/certification/rdg/lc-review.mjs':inference?'qa/certification/rdg/inference-450-certification.mjs':'qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R252.json');
+   r.evidence_refs.includes(mc?'qa/certification/rdg/factors-games.mjs':pt?'qa/certification/rdg/powers-games.mjs':tg?'qa/certification/rdg/tables-games.mjs':dd?'qa/certification/rdg/dispersion-games.mjs':pb?'qa/certification/rdg/probability-games.mjs':av?'qa/certification/rdg/averages-games.mjs':co?'qa/certification/rdg/co-games.mjs':ea?'qa/certification/rdg/ea-games.mjs':ot?'qa/certification/rdg/ot-games.mjs':cn?'qa/certification/rdg/cn-games.mjs':ih?'qa/certification/rdg/ih-games.mjs':bm?'qa/certification/rdg/bm-review.mjs':ge?'qa/certification/rdg/ge-review.mjs':critical?'qa/certification/rdg/lc-review.mjs':inference?'qa/certification/rdg/inference-450-certification.mjs':'qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R252.json');
  };
   const p=publication;
   need(context.scope===(pt?'MATEMATICAS-01':av?'MATEMATICAS-04':(co||cn)?'ESPANOL-03':ih?'SOCIALES-01':ge?'NATURALES-01':'ESPANOL-01')&&context.repository==='c2melendez/desafio-gramatical'&&context.criteria_revision==='7.11'&&

@@ -1,0 +1,3214 @@
+{
+  "schema_version": "7.8",
+  "block_id": "ESPANOL-03",
+  "subtopic_scope": {
+    "area": "espanol",
+    "topic": "Redacción",
+    "subtopic": "Elisión y adición"
+  },
+  "rdg_contract": {
+    "schema_version": "7.8",
+    "block_id": "ESPANOL-03",
+    "revision": "1",
+    "status": "RDG_READY",
+    "subtopic_scope": {
+      "area": "espanol",
+      "topic": "Redacción",
+      "subtopic": "Elisión y adición"
+    },
+    "route_path": "src/routes/index.tsx",
+    "route_sha256": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+    "plan_path": "qa/certification/rdg/plans/ESPANOL-03-Elision.json",
+    "plan_sha256": "6a1eb2b94933c36f1824c24fb813667ee3e10fe65ecec742a6216c16725d0833",
+    "data_path": "src/lib/rdg/elision-candidate.ts",
+    "data_sha256": "fe2915ef7c3333b67dea8e7aa5e28530516bfeb56dfd5fd4206abcad5410cbaa",
+    "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+    "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+    "dependency_hashes": {
+      "src/routes/index.tsx": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+      "qa/certification/rdg/plans/ESPANOL-03-Elision.json": "6a1eb2b94933c36f1824c24fb813667ee3e10fe65ecec742a6216c16725d0833",
+      "src/lib/rdg/elision-candidate.ts": "fe2915ef7c3333b67dea8e7aa5e28530516bfeb56dfd5fd4206abcad5410cbaa",
+      "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+      "src/components/review/ReviewEntry.tsx": "9083ea8593483cb5d41defba9a4db311b94872ba4bc3846996b234611c34602d",
+      "src/components/review/SharedReview.tsx": "cf9948e30e10a36742364fc74462cd6a46a0e5550fa25828acd1d96116dba8c2",
+      "src/pages-client.tsx": "eefd5fe623f82ed71e438c4a8caec80417f5410b7d40b8655a92a27e91de06ae",
+      "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1"
+    },
+    "objective_ids": [
+      "EA-01",
+      "EA-02",
+      "EA-03"
+    ],
+    "evidence_ref": "qa/certification/rdg/evidence/ESPANOL-03-Elision-R1-pages.json",
+    "readiness_limit": "Tres objetivos y tres transferencias sin pistas. Evidencia de ruta y consumo. No concede admisión, dictamen docente ni equivalencia psicométrica.",
+    "teacher_status": "PENDING",
+    "empirical_status": "NOT_RUN",
+    "gate_evidence": {
+      "ci_run": 52916809133,
+      "ci": "SUCCESS",
+      "tested_sha": "bf3d09743d85900f3546090e186c7e7843bd0ba1",
+      "head_sha": "bf3d09743d85900f3546090e186c7e7843bd0ba1",
+      "event": "push",
+      "browser_artifact": 18310681684,
+      "browser_artifact_sha256": "8e3d32d817c1150c9a0ce3256fcab42148bf28a34f3a46388f9db89e0dd23328",
+      "pages_run": 52918309717,
+      "pages_deploy_job": 163833265139,
+      "pages": "LIVE_WHEN_OBSERVED",
+      "pages_sha": "bf3d09743d85900f3546090e186c7e7843bd0ba1",
+      "observed_browser_evidence_sha256": "179783d4b26321a202c7a5286694fe3c2df1532224d3c0fcb2063fb7f001ac93"
+    }
+  },
+  "items": [
+    {
+      "id": "writing-principiante-9-0--clasificar",
+      "content_sha256": "c62b454ae8a2a284339dcf829146b96895233e4cbe399bbcd513fad80d10a520",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "writing-principiante-9-1--clasificar",
+      "content_sha256": "0b5238012edb76c8994ad94b9307c4118c2d6725446ed844125e4541f36452b4",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "writing-principiante-9-2--clasificar",
+      "content_sha256": "904cd3b699671b06c3fad63fe4005f1534d281e546bc3078fe6dfb591684f659",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "writing-elision-hunter-v1-principiante-0",
+      "content_sha256": "3d8bd853defa205b2fa46c5b0025807817784a5592f20caeb812093be0168ecb",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "writing-elision-hunter-v1-principiante-1",
+      "content_sha256": "bbe35fb1f5b0034aae1541d72565374b6fb757b560d35fc48054bea1d437a60f",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "writing-elision-hunter-v1-principiante-2",
+      "content_sha256": "78554540e41a6cb7d223b9d80175a13cef957a5c64861b5c29304ad26296a7ca",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "writing-elision-hunter-v1-principiante-3",
+      "content_sha256": "51734659d6d8111e4529c5c9a8adc2cf4a01522865a880901e5f87be13edceb4",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "writing-elision-hunter-v1-principiante-4",
+      "content_sha256": "770290b348e978ae3e5fca378f6a850f71e5caf08bb7e5e2a5cdaa68c85df9d5",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "writing-elision-hunter-v1-principiante-5",
+      "content_sha256": "e4ebbafe70c3bb65eae67f5d269af4d99e65d9e3343d83f69569d88563907bbf",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "writing-elision-hunter-v1-principiante-6",
+      "content_sha256": "aa626d5fa1a35bb37a888256e967d735eb69d89210fb5ce0a34cc9781c9760b8",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-principiante-1",
+      "content_sha256": "0fe2fa53f7d05c847ae60a077bcb9d7c123ca5786ff1d091b80007a19c693cb1",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-principiante-2",
+      "content_sha256": "9b639acb4c9e1eb2e94f2405896c24f690e63f8dfa6da30df18f2387a931ded0",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-principiante-3",
+      "content_sha256": "066d269ba0485725d1f6bf7260369784ea94813c43020c333c830000b2f5f706",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-principiante-4",
+      "content_sha256": "4a2efce226c9b8980257e5277ab0bdf3d73dd2ba257a3596c5c8953be98e825c",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-principiante-5",
+      "content_sha256": "3537d401923504de1718b670df20291f70165fa81e6b480e15c651d06b0597d0",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-principiante-6",
+      "content_sha256": "71e22624849970fbc47dab3d9d5fb951802d706c24a0aecf144a1943ccda76ea",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-principiante-7",
+      "content_sha256": "8167c1c9e61575aa7b629ae296f19ab80515cba81d8c42baf35c5983737a38a5",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-principiante-8",
+      "content_sha256": "c76853e133f0ca55df783621c88b6da563a7b216f1b2f2de8afac288b81248fc",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-principiante-9",
+      "content_sha256": "deaad714e87af7e1ae18e7f877c4ec9b52b646bc0432858654ea2da2461d5106",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-principiante-10",
+      "content_sha256": "98d53931ebfe316a80f59d772a904dcffe7986d39a457792d6e5617c95afb525",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-clasificar-principiante-1",
+      "content_sha256": "fd115167e6dcb87afbefc23c2686290db606978dbb49c891c8cc0e97e5bf4aec",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-clasificar-principiante-2",
+      "content_sha256": "40a34cd5c0a8a6fdd0b7e802976f46f9563563ff18d1ec023ddb7858364a0ea5",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-clasificar-principiante-3",
+      "content_sha256": "47e47a1f7b757ac71eb7a4a1abdfe4a9357d96b0f99d4eeef7afacff8a140d85",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-clasificar-principiante-4",
+      "content_sha256": "7df63a63229d61571b6263880efaf409b01a7c46bcf98967e6f90ccc2aba5604",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-clasificar-principiante-5",
+      "content_sha256": "b057e9b55c21bc0013974175230222924b91124733761d271332658fd369e0b4",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-clasificar-principiante-6",
+      "content_sha256": "a9b53ea68ed86d706b4955e9f5a15bbf89cf5393adcd2cb36ce22c6b9eb1419e",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-clasificar-principiante-7",
+      "content_sha256": "be2e62a1343f30e74f16afe8c50904025b7da6e2de6c3c5f418df2b3bb8ec81a",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-clasificar-principiante-8",
+      "content_sha256": "d79e6985b29781ec552559f38d0d05ae7adbe724c078cf083cb53247f6d5a01c",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-clasificar-principiante-9",
+      "content_sha256": "f18aa55c156de2d9c7307cdd38a03826e4e712bec69573bf1828c648434c777a",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-clasificar-principiante-10",
+      "content_sha256": "663b83f7d1ade20e4a716a39a7aa75d5e21e7593d43366cae755da24f0d7a78e",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "writing-principiante-9-0--quiz",
+      "content_sha256": "163ffce535d7ed16439d910c9c188c712ac97ad3cd462a48863276310e4b0785",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "writing-principiante-9-1--quiz",
+      "content_sha256": "1e37cf26cc6f4ad0f0b1f61c6eb79f3537fbeafa75d64aa8f17801d140da2179",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "writing-principiante-9-2--quiz",
+      "content_sha256": "720060c21076801e862d7dd92846e8479b762e5c6f949cc18898b15675409158",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "writing-elision-choice-v1-principiante-0",
+      "content_sha256": "637a1a9299eb7bd465c12cadd15ef2929c80f5de14add353b2ca31461fd4cc5c",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "writing-elision-choice-v1-principiante-1",
+      "content_sha256": "22de309b10b2e0e6d0ec15a2ede45d03b972b9a862ef89a49e2d6b78cbd30e98",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "writing-elision-choice-v1-principiante-2",
+      "content_sha256": "bf50679d8e11c4b2314cf64cf0fc43a055918edb2063a91783bb297306d90b54",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "writing-elision-choice-v1-principiante-3",
+      "content_sha256": "9e2f89068b3a0d1dc6cb4d1bb20ff30b90e51adb87a60812b167d71e88794edc",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "writing-elision-choice-v1-principiante-4",
+      "content_sha256": "5b02eda8bc770aad3b70b26053a6ebad0a7cda8354d784bb388cd2cd38954eda",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "writing-elision-choice-v1-principiante-5",
+      "content_sha256": "0965381d99d662a6063fc40e15020fc68c739904816b8bf2d6b8d39d35f2a886",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "writing-elision-choice-v1-principiante-6",
+      "content_sha256": "5d0915e4d76c9443d04d080c2449baf9a4a953484dcb9e396d3ce0cba6f971de",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-principiante-1",
+      "content_sha256": "dc25db68ab15c0ebbe0313aa4ca435f9bba44e22ffdc19910378d3849ac1aa32",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-principiante-2",
+      "content_sha256": "cd905f35173868b00f8627975518102f0ab66f3355688a2898818f5e1c43e6f6",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-principiante-3",
+      "content_sha256": "48fdfaaa7315dc286afec817eb426e3920d2a43cc2bd36cfab50332f4efdbf07",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-principiante-4",
+      "content_sha256": "29674060dab2ab3c11704f742ffdee9c47526ffcd215b4fa845c9a3f46bac96a",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-principiante-5",
+      "content_sha256": "3aa04751000f47c47b3d94aa48c0c4581c82c869213a95a63468741718f37a44",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-principiante-6",
+      "content_sha256": "d6be36174fc48bf04325d16f14e0f8057a5c562c67a9733a60ae175e464672ec",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-principiante-7",
+      "content_sha256": "03d9157d2289eec9b891399226151915db0c91bbaae88dbdd476fab023cdb53a",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-principiante-8",
+      "content_sha256": "3148cd2617b06983d8b5a525b0d1315f1b24b5680e152230925eb8f413968936",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-principiante-9",
+      "content_sha256": "4f179187443c88a6d9c4d5a3d8f32b069cca3481fcb4d21aa6d7d52fcfa5bf11",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-principiante-10",
+      "content_sha256": "f57ff66cb6a89e2d100ee7b99f72150b3590fd3ac8965fff6ff81fae685f35e5",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-quiz-principiante-1",
+      "content_sha256": "e9e833002c74f517edc4f4a022da71ac7ec2aba052f8c4544b6620ebe02b8d32",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-quiz-principiante-2",
+      "content_sha256": "8e620cfbaf52cbd2c873aa87da862db10202da6d1a15e79c3f4c1edda6b73e84",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-quiz-principiante-3",
+      "content_sha256": "8122eeeeaca28dcbc3ab2a35760dbd5af796f946d917c8cf572771487ef68e8d",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-quiz-principiante-4",
+      "content_sha256": "18c0cd4aa905273951db99a7a27fd414ed48438f67b1a6e0958ddb424470b8e7",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-quiz-principiante-5",
+      "content_sha256": "83d69c7d9dcb3f8c68c182a20867599ce1f2579dfc88eec86f1871af961b991f",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-quiz-principiante-6",
+      "content_sha256": "f7626aefdaf7359d1ad052c6f2727232d62c7d10ce578fdab5da9c88a42520f1",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-quiz-principiante-7",
+      "content_sha256": "a622419f47fa4941e8d35c1e42e71f055d2cc4ec009fb39e0093cd753dac308f",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-quiz-principiante-8",
+      "content_sha256": "a398fc2c7a173056660e772bee10ce333f45c6792aeedb25308750c371d7e122",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-quiz-principiante-9",
+      "content_sha256": "01d706cc0733b2ce7933acb4db7a4fe2422391e59d1f6a1300ae1d3add33e3a7",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-quiz-principiante-10",
+      "content_sha256": "09dd0b11ac12c6a2dd736eb1474d880eb8c74888efa54ada5c441da44034de1d",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "writing-principiante-9-0--construir",
+      "content_sha256": "37113d4fe746b592d809300d605da1b615f1a61ccf8659d56c1dbc80bf1b4ef7",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "writing-principiante-9-1--construir",
+      "content_sha256": "5bb25981e6fcffb1783f5fab8d778b3e7448143d7191cb7443e3c360be3a9dc5",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "writing-principiante-9-2--construir",
+      "content_sha256": "61f5f1ac5750601ba481af5fb90fc01d89958aae75b03443d15af8ba1ee2af45",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "writing-elision-editor-v1-principiante-0",
+      "content_sha256": "0fc03c937f659e6dbde9412eae6c196ec4d61711147312cc53997cb458eabf3b",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "writing-elision-editor-v1-principiante-1",
+      "content_sha256": "4a2d44c13e67f512dc9320609f75981c054ae5b3db69765b0db35f8071bf545e",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "writing-elision-editor-v1-principiante-2",
+      "content_sha256": "314d4476cf443190d96daeecc90edb8872681e79ec26a9eb16ff424c3d380c07",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "writing-elision-editor-v1-principiante-3",
+      "content_sha256": "9c88337aeea9f5d1364a6cdbd21f48a18ea1fb5d4a12167a9379b68c7af619b5",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "writing-elision-editor-v1-principiante-4",
+      "content_sha256": "893f1ba7cfab430b9330eb83478d3d99efc5194c18a67015d92733fc1ca85a69",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "writing-elision-editor-v1-principiante-5",
+      "content_sha256": "54cd084bb003eb7cf8e356eb827e271019c4d13ddb71deab410e959d42094a2d",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "writing-elision-editor-v1-principiante-6",
+      "content_sha256": "76924fad3aa41532eeefadf544d443e9a65320600c8a2c34d2b10383b36074be",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-principiante-1",
+      "content_sha256": "1ff7fb6c06f60ebbdf8e5a2694f39f3485ab2b83590d57a00fd964905d4f2f98",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-principiante-2",
+      "content_sha256": "270426f335f74e1ad9d379ab3c4f14fdf62964793606e3c8b00ec2a7ec4a525d",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-principiante-3",
+      "content_sha256": "c7746a55116efe8fe14b7d5a92af0d59bac6cbf5df29a9ad12580dbe77d60692",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-principiante-4",
+      "content_sha256": "d773dcf7ee74811ed84d43706e1c478f2debc0c1450176ff32dfcacf4988b722",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-principiante-5",
+      "content_sha256": "786f9d6b2e4d9260d0e30af5bd0e81396e6e116322ee55cccc7eec592bce0fe7",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-principiante-6",
+      "content_sha256": "966d89b6aecb3aa1d7f73bfbe0ca9dd8ab00c047582f6e8e8af435969ef5b584",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-principiante-7",
+      "content_sha256": "7b140ded7de33e9cf52236fe2c081956733ca6d8246ce91b3e0f3120eba8ccf3",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-principiante-8",
+      "content_sha256": "4da2fb90fa5d71300d91ef67993390622bddb1b1b9a99b8c2536c3f325f67987",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-principiante-9",
+      "content_sha256": "efc10ff11d2f4530a1fb3a00cfbd55e0410e7af08f6327aa3dd425573b266bc1",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-principiante-10",
+      "content_sha256": "c91a18d3a82d383b0a81ae762125c678d25e8792387691a75cb07b32fc335184",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-construir-principiante-1",
+      "content_sha256": "ae015823951c6fc14f15abd0dcf68899fb71d335eced6e1e9542dce36c97ccfb",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-construir-principiante-2",
+      "content_sha256": "cbf3eb6829e6c2104820b8a21d65cc90c8f510c5c1c87089f14e99ad328e64af",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-construir-principiante-3",
+      "content_sha256": "827e2dc141653e0589c50f70c590344b611051566839147a1ecfac4d08509425",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-construir-principiante-4",
+      "content_sha256": "d667ff22455718d27a80a5ac6ecd632b765d877010a809ff2c2f0aedb4fdfc5d",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-construir-principiante-5",
+      "content_sha256": "6dffa3ca3ecc156da6b313d2c1d009af6366f134a1952db853cdf99ba480f204",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-construir-principiante-6",
+      "content_sha256": "09f77a65b1ea9d12786d2bce2395008620a3146805a66f65ecb2bd50a50d40f8",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-construir-principiante-7",
+      "content_sha256": "89639dea4ee490ea3b7ebeefbded58f77159ddddad69a476c0a75f7af4934d8a",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-construir-principiante-8",
+      "content_sha256": "13cd267b505b0602a13fe19164ad37962b861b47065480dfa899415e7841e41b",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-construir-principiante-9",
+      "content_sha256": "15eaf357d475830a6b76cf6e3f4475149dd32c7bd0c43bc8eaca5ac916c6391d",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-construir-principiante-10",
+      "content_sha256": "7e0c55b36bfcedfb255fa0d5dd26b27079269cf136007d8625365900db43517d",
+      "objective_ids": [
+        "EA-01"
+      ]
+    },
+    {
+      "id": "writing-intermedio-10-0--clasificar",
+      "content_sha256": "3658c9f72ffc0b66d4d83a9044180b8c6185de638257c30df50fdc5f6995c3d1",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "writing-intermedio-10-1--clasificar",
+      "content_sha256": "52b823b041a66f06d962ea967b102de2f7407115a9d768fab4b558bef061a21e",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "writing-intermedio-10-2--clasificar",
+      "content_sha256": "a50f04055f0879de0154e7ecd4de4f0c918196fec38ff5c2886d1b62fe321411",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "writing-elision-hunter-v1-intermedio-7",
+      "content_sha256": "280a85571dedaea6152133aa9e050e6d28bb855e088aa8d3cc8c1fd35f85e753",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "writing-elision-hunter-v1-intermedio-8",
+      "content_sha256": "55bafee7a8b99b65cd538948bd895680742e8d7e42dec00879c35b16304cce4c",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "writing-elision-hunter-v1-intermedio-9",
+      "content_sha256": "281f9b3c5b12731570d4c114455f70655fbd092d866b981bdde08458b10d97de",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "writing-elision-hunter-v1-intermedio-10",
+      "content_sha256": "6c63567f4a180d3daf2704d3aed3a53f170153d554469965346160c1d1f11d9c",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "writing-elision-hunter-v1-intermedio-11",
+      "content_sha256": "d5d9bd15dcc564d8ef8132f514acc7b1b5dbfd1b0241562beea35b7126ce78bb",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "writing-elision-hunter-v1-intermedio-12",
+      "content_sha256": "b2f1b41995d87f23b1ddd670445e6cc11c7ef1044f61d4d52126676d86c2f847",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "writing-elision-hunter-v1-intermedio-13",
+      "content_sha256": "5220eabdfefc2097d9fc0ddfbc610dae937b6f6bb38151a0260c78424259a685",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "writing-elision-hunter-v1-intermedio-14",
+      "content_sha256": "d5f619d559fca503a89064119b4da513e3a24bcd1655ea7ef61ab17abb0298c6",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "writing-elision-hunter-v1-intermedio-15",
+      "content_sha256": "2495eb5b61dc09d348a3237cc00be23cb7c6d4c092b0d30130aa1dd59629cc5a",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "writing-elision-hunter-v1-intermedio-16",
+      "content_sha256": "0f1544ade04338223957e6b3de7ec4992c1fa21edaceec2ae1456aaf6781bc45",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "writing-elision-hunter-v1-intermedio-17",
+      "content_sha256": "d41674af8faf5269944a1964e4c768475df73a0d9c0b6eb6c43a8e9bf2ff478f",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "writing-elision-hunter-v1-intermedio-18",
+      "content_sha256": "224c692ad5acdc41d76f8405536af0a86163add00ddbb2a41541a2cc19d7caea",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-intermedio-1",
+      "content_sha256": "dc2205c1b3478cc4b96d441c04cf8389e0bea10940da4f093bc625e612aeeb0c",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-intermedio-2",
+      "content_sha256": "19c2790458ceb7beb47bd9a50bed9fcf3b5fb96fe25a7145b84e98d28494cd4e",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-intermedio-3",
+      "content_sha256": "da7c4e912178fd0ae1fe0d7c7996b0c24576e41a9cf02bf5160dabb4b009951d",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-intermedio-4",
+      "content_sha256": "ddbd9914e09ff968423be55da42068d3de5a0a73c47c8dd646ba84c660224a62",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-intermedio-5",
+      "content_sha256": "6c7e5dd3dd8764693fe68d26ab512e3f6e68d56c04d3699ad7ec83f2ec5c0cab",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-intermedio-6",
+      "content_sha256": "ce595c9a07d281299f22f896d9df9498c107f04b7a3b1dc6087d0d7d9cbd0300",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-intermedio-7",
+      "content_sha256": "3bc5ecb54b182848e2abb92421e36a525f61df56b85474067b0ed0e3a26969a3",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-intermedio-8",
+      "content_sha256": "3aa705dab1731f162b468d7fbf9a93f935c4217bda55a4d39a921707bd1b29dc",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-intermedio-9",
+      "content_sha256": "273d19f9b78cf0cb1fdc2a69a11d850bba277bd3df4c12c0bd36c7118b1f5333",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-intermedio-10",
+      "content_sha256": "e6d508fa25fb193917c2f98179dddbac47d5291dc2d030409a4a94172c13dea8",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-intermedio-11",
+      "content_sha256": "10d59e26f056c97f96684440cee73998620dd3da15d609f79e13d313f5aaf98d",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-intermedio-12",
+      "content_sha256": "b8485b69c1b8367ed9c9dee9639571f1b76a118fc022a66cd5b129b123246c62",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-intermedio-13",
+      "content_sha256": "ea83a1677bf05e899d6b3704309d36fad5903ab4ad7abcb454fa2af280032af6",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-intermedio-14",
+      "content_sha256": "049d98d4dda991f241fb114a649b6dcd6aa8a6f73a1ca0183c080704e003456e",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-intermedio-15",
+      "content_sha256": "fb1ced6769a6b958b929f78135df66212d9118ed28d857043276a167f1d5b099",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-intermedio-16",
+      "content_sha256": "d0fb1ba5a0cac0b85ab61191e4cb2def25441b779e18230016aa6f2011b6ef94",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-intermedio-17",
+      "content_sha256": "b00ed2cc441bf14902a1f84d6769d860419dcac5f1bae3ae930aa37e18547f77",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-intermedio-18",
+      "content_sha256": "7ca62adce0e2957ef844b61fae22864d883317f504f453de709b260e844fb420",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-intermedio-19",
+      "content_sha256": "5e5ad7c60ef536b235487d5d8bd1504f7299bbc62d69c27d5aea9f342ee33b43",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-intermedio-20",
+      "content_sha256": "3880b6ad0fb11a2412ad1fcfec70911e6e8a144166a44b27b998ee1fafa51c72",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-clasificar-intermedio-1",
+      "content_sha256": "e488f5f3b6f1d909ac9fc6f76a4b1c1332391b10ee6334ff89d74c07a3f4c162",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-clasificar-intermedio-2",
+      "content_sha256": "5058c366a6f67efd5d66201fe66622795e8ae790f4ea4e65882dfb8557629d56",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-clasificar-intermedio-3",
+      "content_sha256": "04513c999b3c8ed29f9cfbb20158c046796151b9c01ec87f078977ab5d32962e",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-clasificar-intermedio-4",
+      "content_sha256": "b39c1b5ea761cc76065a2a1dc50e38801a7d0ae9a553d081f4627ac97ca0e7c5",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-clasificar-intermedio-5",
+      "content_sha256": "320b9bf5314281227345d55cd390fb499792852ba149a2cf5f5ad21a65c7077e",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-clasificar-intermedio-6",
+      "content_sha256": "5f1e9fcc1cd170b09c4d25328e57a9c0a23d283a18d56ddbc3cdfe2580094054",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-clasificar-intermedio-7",
+      "content_sha256": "3917cc3c57c8b454bc4243658b082de42bcccedc4b47f5eb2206cb667cf482d3",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-clasificar-intermedio-8",
+      "content_sha256": "abfdbe088783723768cc26c1e0f573f1551f4b53b515e7ccb2fed51478a62650",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-clasificar-intermedio-9",
+      "content_sha256": "b67e749345d598277a38a50f8be89f1edaa89f33bff4f981b0c1402792204c6a",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-clasificar-intermedio-10",
+      "content_sha256": "4b6f8b2dbb86c5d6e4a75a390f5b61fca19f7232b761d197596ae2dd4e6f554f",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-clasificar-intermedio-11",
+      "content_sha256": "dea6e0fdcbfd55145879133611375ef70a5a069279939587c2db6088abcadf48",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-clasificar-intermedio-12",
+      "content_sha256": "521ea2a7fcd8167c990c87f47ff8dbb548669affd055f523d25037f6bbd2fef8",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-clasificar-intermedio-13",
+      "content_sha256": "a2145c89f6d6fbe13648fd9ea5e6cffa56b1fed1fdce013c90ecb97df98e5c1c",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-clasificar-intermedio-14",
+      "content_sha256": "b209bdbdbf81a3cfa40ee940e9b60708b843300ed0df1b35ddff0a4ee722d247",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-clasificar-intermedio-15",
+      "content_sha256": "d67bb77a2b4e5436c5b99a5877c3079518de20ba3c8914cd49f55ae8f9d0e1b3",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "writing-intermedio-10-0--quiz",
+      "content_sha256": "f3f5adef0a9deb67fdd49969844f9ba995683a0ebf99a2bb378a2c7e159cdec3",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "writing-intermedio-10-1--quiz",
+      "content_sha256": "d229660abd4e9bb267f30cebfb0e5cf589931cf0f08b8cbd03ac9ab886c84ce4",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "writing-intermedio-10-2--quiz",
+      "content_sha256": "5a2665c55fbffc53096d2e8d8e4cec780513ba5c6ae457a1a6fcca044f074961",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "writing-elision-choice-v1-intermedio-7",
+      "content_sha256": "73a02fe2eb75cfe6b9ec46724328033cfc36b068543a0b36ad628731bdb441b5",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "writing-elision-choice-v1-intermedio-8",
+      "content_sha256": "fc14856c0d306510f1eb97a0c831326f76d7d63863402477be98b92eff119c57",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "writing-elision-choice-v1-intermedio-9",
+      "content_sha256": "57c070ca10456af59c45c6ff783c1b1a9044d5245f6b0343aa7a6cffc4e9ccc4",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "writing-elision-choice-v1-intermedio-10",
+      "content_sha256": "f19fe7726d2fc44de7cddade0bba36eefc2aa7fc000aaddfe1a30a683676f6e5",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "writing-elision-choice-v1-intermedio-11",
+      "content_sha256": "a283bc915f16ef096ccb8e6781970eb06491434dda08ba839f32e95b29c50421",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "writing-elision-choice-v1-intermedio-12",
+      "content_sha256": "2ae7849394ecc1bc179b6acb2b6236d6319db1290a6b8e0f47bc286926b1fb72",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "writing-elision-choice-v1-intermedio-13",
+      "content_sha256": "9c0a530c21183d6782832cfa4a69fd5309ee632e685c7f0f8078475e384ce218",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "writing-elision-choice-v1-intermedio-14",
+      "content_sha256": "0b91ea134b3877c9ebd037fda1e2a3bda471e5d3cda09fcf1184ef7b75597798",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "writing-elision-choice-v1-intermedio-15",
+      "content_sha256": "3330688b9a7ba2dce82db5b00d620a5e9147db1a6d469fc550141655afe6275f",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "writing-elision-choice-v1-intermedio-16",
+      "content_sha256": "ca35fdd5c5bd14f92108546a70c6280791ae610f22bf3f564e50a482bbfc43eb",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "writing-elision-choice-v1-intermedio-17",
+      "content_sha256": "8d9250db45ac1e9e01b8407a6739b58c04d28e13c2ea1ae5ededb2f8006bf83e",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "writing-elision-choice-v1-intermedio-18",
+      "content_sha256": "727c0ddc5df8b144575bf5dc2f14dac47eca41665f26eed506914998a4045c7f",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-intermedio-1",
+      "content_sha256": "ca08fd24f7ac1d2f1f758c317b3c48f72825e65cb3a72237c3b9578b04eb3e28",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-intermedio-2",
+      "content_sha256": "29771707047fdc8531bdd49161e04919d715ecd70bad29e912f95fe1d7fba240",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-intermedio-3",
+      "content_sha256": "03309352055f012171b935c5e3013804af65ffdd6b04fc5beb6c753775f96bfe",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-intermedio-4",
+      "content_sha256": "600ff6cc700af476288905ad9509b920e9a525ef61ca03624a1a440bfba41584",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-intermedio-5",
+      "content_sha256": "e3da9a0980442f212bcb1786bfef2d6846ed106ca32e82bf96975dbf651d1ac0",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-intermedio-6",
+      "content_sha256": "514a1d746cc562bb831cb4eab2852685e38537d723224f9583e1906b45311a20",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-intermedio-7",
+      "content_sha256": "3cd68ab98cdc77c4146ce4f9c35351a1277fc845c797b602bb4a588c44da323a",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-intermedio-8",
+      "content_sha256": "65c1cb9004565d9c0772307f0a6fe6fbe321ab6ef0e7a7a1bc0a5177fbb89ab0",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-intermedio-9",
+      "content_sha256": "c29e6e207e179cbcd59e0eb43b57825b0dd93f568230f4c4858956e36f475c29",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-intermedio-10",
+      "content_sha256": "e61989954443abcaa30732a3c0e0d4d72418232541d507152041f6cea41ee41c",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-intermedio-11",
+      "content_sha256": "cc4af0bd2ff21d4ec3d867086d5c3204d742b3f25c7b9399197bdb5a181f7884",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-intermedio-12",
+      "content_sha256": "a1af9317684d6771442173136001d0dff50913135a2fe3d745c070b284b93e55",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-intermedio-13",
+      "content_sha256": "473f9adb26165e687810d0d520d008424c8e2f55fdb3e0bfde991c17f11845c9",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-intermedio-14",
+      "content_sha256": "2a375a90a6f982d051d562615f4defe130e8716f979309b122e2265169eeb389",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-intermedio-15",
+      "content_sha256": "18453b4ae0e7667e2bf008eac124b739793f6b5abfa5fa51ff4fb0644842e28c",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-intermedio-16",
+      "content_sha256": "14e0a3d06464cb14c6d07df8d55fdd02bb6369063ae2ea3ea4349be6a0b37829",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-intermedio-17",
+      "content_sha256": "5bfb13a8dba1ac45ffe5062e9523f07db94781c19934fe3d22725f5c681b17ab",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-intermedio-18",
+      "content_sha256": "add04486ca9edd44eb6477d53dda1b6e448d4d98c54f1a4fd3fa1d43aba6972c",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-intermedio-19",
+      "content_sha256": "066d733c02a1d600aa42f3649049bb00ac0783040d45446139dd7d56b49a0b99",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-intermedio-20",
+      "content_sha256": "d0bb81f0df56446aba950e3224918ad9d4b7bc1ae5cc9671562d2c8db0c743d2",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-quiz-intermedio-1",
+      "content_sha256": "f1193216f6288dd88b9c8f33529441eb1b3c4e868b6ac66a312ec0e1d05377ad",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-quiz-intermedio-2",
+      "content_sha256": "c6c6ecf6dffa7f246facdb0a6eea38b9a097dbd38edec5bdab993bb1dd41012d",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-quiz-intermedio-3",
+      "content_sha256": "8ae6ab43c3427e3d4c62e949674cd36b098e5d3ab34d310ca6dcaacd6409f340",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-quiz-intermedio-4",
+      "content_sha256": "5bd5ded85028a2a8b8f46447c98a601c21f117e2aebdc8d933325a4d71e079ba",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-quiz-intermedio-5",
+      "content_sha256": "396961cb6b967359fcf078a4ccec60d21fdd21cbf555958878da8854542bccf3",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-quiz-intermedio-6",
+      "content_sha256": "7fb792f6e121f322161ca3a8df7dd20572d73a1ddbb5fa3807604c932913cc12",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-quiz-intermedio-7",
+      "content_sha256": "4f4bcf228db9a82febbaf26772334727130ba6430368774b08888b04920eb27e",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-quiz-intermedio-8",
+      "content_sha256": "f98578aa21c0d90919b59a7bbdd5c610b834715c2c79b54eed0ea72bff8141bd",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-quiz-intermedio-9",
+      "content_sha256": "f1cd6f4783981f2d900c23c0579d1209e9880c79d727b5cc4a87267446e4e674",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-quiz-intermedio-10",
+      "content_sha256": "9c93fe461306e2601d38200c93ffbee4c98e14b75e3e97d7dfb252803bb27dc7",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-quiz-intermedio-11",
+      "content_sha256": "c547d5c34f618c11a170b1175d0a11eed860ceed79c2cc0f7dac5dfb1ae47d29",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-quiz-intermedio-12",
+      "content_sha256": "e188a695b0c21b5b022b8228415ac29400bdd62b2d280d14776723c859e81852",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-quiz-intermedio-13",
+      "content_sha256": "39ff022e692cfb0266c809dca78818938c22bf93591ba6aadc0dc97b8b5b2925",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-quiz-intermedio-14",
+      "content_sha256": "e9868fd6989045426271c4845bf0c108e9282ba3e0d99e716a8ef95100849377",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-quiz-intermedio-15",
+      "content_sha256": "9869e46336eb414194a353aaff13eedac9f42e1da56f373ec1a44f09a399890d",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "writing-intermedio-10-0--construir",
+      "content_sha256": "3e3943810eb582eab1d64599bde4cf5846563848d17fe0d354d43576e873ecf1",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "writing-intermedio-10-1--construir",
+      "content_sha256": "5c7dec36955d8ae7b4ab4ce3ba6275b6873d1ff8c7e0ccf2b9e2f36cff4c5ecc",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "writing-intermedio-10-2--construir",
+      "content_sha256": "4a715460d1d2db983b33a365a111e1cd0b2876fbe9098127830d6ab5ce819271",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "writing-elision-editor-v1-intermedio-7",
+      "content_sha256": "ee0cacfab613e23fc4057e9bfcc6b15bfbc66ad1315d63ec38d49752ca86401b",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "writing-elision-editor-v1-intermedio-8",
+      "content_sha256": "1e2626d7828e821110032c0672438c365ab9cb876e1a029d2debe4a719e032af",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "writing-elision-editor-v1-intermedio-9",
+      "content_sha256": "6aaa4c96df2d180f4637bded7e5154c11bf3c4221c3870ff785a9702f5062907",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "writing-elision-editor-v1-intermedio-10",
+      "content_sha256": "3705f79bfb6c9c68c5ec284a0e19b313e9ca3b0dbef5113309a9320f6380982e",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "writing-elision-editor-v1-intermedio-11",
+      "content_sha256": "404d7cd8231c75b247ae648a0faa1c0c28dc2dbba257c7484551d173e27f9617",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "writing-elision-editor-v1-intermedio-12",
+      "content_sha256": "6811f589dfbf30a0135be5e82706b4e403272c4e30e2227b091337dfe291c8b9",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "writing-elision-editor-v1-intermedio-13",
+      "content_sha256": "16538a3029be589de417a790b127dde280031a328e8e25623e8047f94615ad63",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "writing-elision-editor-v1-intermedio-14",
+      "content_sha256": "6c3d69d2d578df16446fbc246c9a99dcae194f5f3cc7e28901970d44ed733c1f",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "writing-elision-editor-v1-intermedio-15",
+      "content_sha256": "2cef72de985dcfff73d15870e9a48c590b4fe3d249b0979f29a014b1db4581a0",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "writing-elision-editor-v1-intermedio-16",
+      "content_sha256": "7a6e4dd80fe57feeaaecb21d90a685e4f36538d3e9666099ccf99d29018a81ac",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "writing-elision-editor-v1-intermedio-17",
+      "content_sha256": "8e125fa7740e3d2c369fecf8fcc11c861e6fab55517b2768b874b76dc6dc4e22",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "writing-elision-editor-v1-intermedio-18",
+      "content_sha256": "70545b8561f8b115811f630693af5ef004da74d70be6a6ece40d8c5ff90b861d",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-intermedio-1",
+      "content_sha256": "71923bcc63de168f9a023ecb7e860cba7a75387cf48d68c6a57843fb1b0b8775",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-intermedio-2",
+      "content_sha256": "0f8df293a4adcc172f40eaecaf6f95ec5ad88aa8862421a92d25d01b2ab8c9a8",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-intermedio-3",
+      "content_sha256": "a6192072368889ec5bec464f8c4abf413c7b44eef849c4012cbe27d0e1fd748d",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-intermedio-4",
+      "content_sha256": "eddecd02afb4fa336cea891ede8d99846ffc633521e393cce12fb469c93742c6",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-intermedio-5",
+      "content_sha256": "c1fb27bb40ca427f05c6ed5a44aa6a6ad5656f4943551718f7c311e668f22b5a",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-intermedio-6",
+      "content_sha256": "ad171e60525e8168102c0d7bc71f20e521323ede5022310a380c53233e4e076d",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-intermedio-7",
+      "content_sha256": "0ac614a15263d0dc5b09d0d353408ac66309f90f968c3f343780b1dcb20bf05b",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-intermedio-8",
+      "content_sha256": "28fc0d451ce5dbae3c083dfe9abc9eba5d565d27a0a71753b2a1cb977ed317fd",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-intermedio-9",
+      "content_sha256": "624a53e17f8dcb99885f341bc1cc230c94ba21b458d7d823d4f0f9c00f1d934d",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-intermedio-10",
+      "content_sha256": "624ae3c630400f90dcb183152d0cb7c4bd5a22c7f30a3001300e0913bfac0b4e",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-intermedio-11",
+      "content_sha256": "42cd5e1a3a6c8423bfc449e1a196e3a701a05ac9e32ed99ce572b13a96ab9e2e",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-intermedio-12",
+      "content_sha256": "c5ad51f4341975991f09dd3ca4dd67623e058732e262f803f4d36007cc6e084d",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-intermedio-13",
+      "content_sha256": "985618579a62a50bcb7bbc15475338f5514bc5a5d540c8ffe44bf79768ed9e2d",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-intermedio-14",
+      "content_sha256": "a66a59facf5056a705a3e587b050b0e3471612e266b1241a6e076f9a4c234255",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-intermedio-15",
+      "content_sha256": "062d7fbd6784d26708365685271e97758943fa34a4bb3d6b845dc1b93bd16ec5",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-intermedio-16",
+      "content_sha256": "aa1896aeda5557f6d75811817277eb4b9c7e0fb8b0d3b40295511b1724fa7229",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-intermedio-17",
+      "content_sha256": "efc87349451389ceb12ffbac74180a5765f6479b2c74cc58ab46df1bea2fd46d",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-intermedio-18",
+      "content_sha256": "c629d97dd6359bc25d8d3fdbf8639282f5c3593e8b296ed2bdf0859c1b47c944",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-intermedio-19",
+      "content_sha256": "07db36811361f997c6e1f1d2b86aec61bf903ab9f3116cdf8fcc7c32e4ea0733",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-intermedio-20",
+      "content_sha256": "33146b43af140ae4648fad785c04db38632fca6050be11d319394984af19945a",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-construir-intermedio-1",
+      "content_sha256": "303f4b9a87d43696be0b268e79ef6b7c92f898cb9459512ed78c335a09f0d654",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-construir-intermedio-2",
+      "content_sha256": "f7eb83fdca28fc8a0422294b0cfad8d81ab85b88f5f31c4b97540ef987d39696",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-construir-intermedio-3",
+      "content_sha256": "9de1b2b7bda88adcef28656d7fe05affae358a730631b315f90d7171ce929963",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-construir-intermedio-4",
+      "content_sha256": "0c9f97abd6e229edd4837958bb55f88835786cdb52c69a37b4bfeeca89065c14",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-construir-intermedio-5",
+      "content_sha256": "f4bf666c005d2c3f1ad143b6d773e60df1db69443eade62e5afeb557079e4bf0",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-construir-intermedio-6",
+      "content_sha256": "69171d9b051d30c9842e455c77c33b1d162f836c57fc028ccf6f69d601b4d783",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-construir-intermedio-7",
+      "content_sha256": "063529c27c04228f5c8a96dd764a42ae1324ced4963a82556f19299176d96c6f",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-construir-intermedio-8",
+      "content_sha256": "a8f421e318ddf41b2dd809824b6706b62f5704828a422995714aa4791a424230",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-construir-intermedio-9",
+      "content_sha256": "4d7e831a33e887c50277b764b121b742a382ec2be4ce0e9b97a8355397da54ba",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-construir-intermedio-10",
+      "content_sha256": "5d72cc2af50ab87d2c9dfda130e4dceb359c17691ec041fc719bb55db36555f8",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-construir-intermedio-11",
+      "content_sha256": "0d6a49a7b46cbcdef70c91518cf1156e86a62f80d9cb1cc0d0a862d50cdf3662",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-construir-intermedio-12",
+      "content_sha256": "329478308164bdfdc715f060e751a3cc83277fc426c3f7aa4904348c37ce7e0a",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-construir-intermedio-13",
+      "content_sha256": "6123e239928b6cc6eb00319f35cf5d12745046e18fd69a1f304cfaa743b5a3ab",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-construir-intermedio-14",
+      "content_sha256": "f04c1257f13fbf03f38db9d749142a86ad79af994abc7e47c383e4188c808cef",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-construir-intermedio-15",
+      "content_sha256": "3addee1a5c3f4dd3dfb29f89d74375a9c016e7470b448d4394a3827117b0b22d",
+      "objective_ids": [
+        "EA-02"
+      ]
+    },
+    {
+      "id": "writing-avanzado-11-0--clasificar",
+      "content_sha256": "e09bc32e09f40eeac907967561b9f6aa2753fd864587c513bb35ae8efea57fdf",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-avanzado-11-1--clasificar",
+      "content_sha256": "53a4766a14bb55b253abfa8bb14b6c00ebc9080b2715c681359647a2c5d4bae0",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-avanzado-11-2--clasificar",
+      "content_sha256": "cd280420d037270d9df144f5f03c437f8590972f230f0afe38d3d6ead701852a",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-hunter-v1-avanzado-19",
+      "content_sha256": "6c63d96866c753e7edde666e8642c5dee37af28465423f230eb179b36a31b50b",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-hunter-v1-avanzado-20",
+      "content_sha256": "089a22bbf3a177e957eab84107d069cdde971ca753c348a89f65ce18f189cb44",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-hunter-v1-avanzado-21",
+      "content_sha256": "20db54b0e022e77a7115b7685f016557f20e18a390efcaf72088912e8ef8c69d",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-hunter-v1-avanzado-22",
+      "content_sha256": "ae879aac3a04c38b0c7865014a62284253e1c373375f2ceac0d4e65928fb521d",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-hunter-v1-avanzado-23",
+      "content_sha256": "f1ff7198332852d56432c59250019d051dad768009d04e92e09a76853a32b08d",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-hunter-v1-avanzado-24",
+      "content_sha256": "81929dedaf9e1a6ee8a5536efadfda1b83cdfd9b8e0340a540c88d0921a7a0e8",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-hunter-v1-avanzado-25",
+      "content_sha256": "53d5c2d7282f2f0cc3290992ee064d2f6b9899e7e42c5cef46c970689bf5d572",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-hunter-v1-avanzado-26",
+      "content_sha256": "abd04d4019a83c1221c8f5a41a765812fb0296b921800a3d8aa73af7a6788637",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-hunter-v1-avanzado-27",
+      "content_sha256": "cea69ac5f86009111ce627d40e386a40105a0fedd3c9cc212f2b6aa56f59878a",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-hunter-v1-avanzado-28",
+      "content_sha256": "c05d48a626e9eb4b5da33452172d5713ce4dd298e155980080fc888b0fc7b015",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-hunter-v1-avanzado-29",
+      "content_sha256": "daebf252e503eeb300cc0303829b765d133d733c00d784f4b9e6133fff52ac25",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-hunter-v1-avanzado-30",
+      "content_sha256": "cad9e46dc7ea3361c751689b0b9539a5c6020febd31f5dcf3d44d740a8d219d4",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-hunter-v1-avanzado-31",
+      "content_sha256": "1d3c1ca3212190333b3f8152b0ae9204bb02a7badb399926e759b148923c4aae",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-hunter-v1-avanzado-32",
+      "content_sha256": "6d4de7913b5cb18b91b9e5e6bb6b72be5b06483560095e26090fd376037ab5cd",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-hunter-v1-avanzado-33",
+      "content_sha256": "b580f147830cbcecf46db11dab8b2c8529dcf99991a9a6d72bae462fe912453a",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-hunter-v1-avanzado-34",
+      "content_sha256": "267f70113371086c44fd35c886425661596e049a2c7deb2e5d859237a4ae813f",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-hunter-v1-avanzado-35",
+      "content_sha256": "695c0c949f9f57ba0fa69f5afaa1d3cb394dd2107b9540d01019db8593a85b5e",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-avanzado-1",
+      "content_sha256": "c38ec889128a81c7bc0bb3967967d65f638affc7c257c64167cd186624070345",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-avanzado-2",
+      "content_sha256": "1c80985a3c1729aa12541241febcd8b92d0f97c491ae04f695c7a327791a12d4",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-avanzado-3",
+      "content_sha256": "5e3ca62438bf60773ca9704bca19354e31f2bf59db17ef26e1b9d7365ceb5d21",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-avanzado-4",
+      "content_sha256": "e52fbe194c246e38ca19a40a18bbd7a65af928b2394b6c2291ca1a6d2ee07c26",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-avanzado-5",
+      "content_sha256": "7d5f9700693f3848449d4a82b515ccb0207d176f8da714cbbb10c09bd2f4d223",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-avanzado-6",
+      "content_sha256": "eb1b1ec4fc499b2d900fa70f40608efd5a41b3c29708df94722121621f0cb36a",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-avanzado-7",
+      "content_sha256": "96c4d86d185f5e781e0ecf0f9cd602967a5908187127bd5ff8855849bb4a245b",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-avanzado-8",
+      "content_sha256": "ccb46a05934f46eecfbb336ddd8f459a1ba262762e322226683503a2dc134278",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-avanzado-9",
+      "content_sha256": "fe3413ceb21c14df79700c5af9bf44fbee1801d9f733123e0f4ff72c2c123f08",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-avanzado-10",
+      "content_sha256": "8d414231fe35e82a0de4c684a0043e1009f63daaaa82d5988a661e66fc13e6b4",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-avanzado-11",
+      "content_sha256": "c416ddfb72527c39609a36a08c803ac1671df2324b9f84dbdcc9d9d685abaf98",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-avanzado-12",
+      "content_sha256": "4ec7e9801be6315ee3706dec71ca7c5d9561c98b7e3fb57f808d463c47f3a115",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-avanzado-13",
+      "content_sha256": "557f3ef34511415d09cf36a18e7f130fe7be15b07a38492778d1bf253376479f",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-avanzado-14",
+      "content_sha256": "e0b7a1f69dd8c890a83de49a7b137a02213de1d605537d1d1c7fb5c60fdd4099",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-avanzado-15",
+      "content_sha256": "82ab98eb118e68d1a18b2c23477fafc9372d5ee6e67843c386d08005aa44039e",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-avanzado-16",
+      "content_sha256": "bba10b198bf30e7c31440630376e5c9d6774c39a7635c8ab38d5affa15241e1f",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-avanzado-17",
+      "content_sha256": "364da85d4957e359e635da880f21fb477f3bf08a05023d9a6ee34f47f4db0ddb",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-avanzado-18",
+      "content_sha256": "84f42123c8d74aef2f224b9613a37c5153d808bfd332b7624144be0438582b5a",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-avanzado-19",
+      "content_sha256": "267daf6b4eecfbf366901b568a688d9a16a9c368ea82c98f2e4ec7d257656b63",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-avanzado-20",
+      "content_sha256": "c3ce076ec6b0954112e33bc49fac6ed344c2279099e8435661b1f320c7b7ad35",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-avanzado-21",
+      "content_sha256": "82294b9f77ab321b6fd9f90c4549dd8aba3df9419755945b76f6deae9ff1293c",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-avanzado-22",
+      "content_sha256": "6c947956483bffb8df649f18b12bb105fc59aac7aabf7ca1fa8a9fd343e219b1",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-avanzado-23",
+      "content_sha256": "64392ae7f2c4e57036b8ebd324cf83e708b4571df2ac541ff7bffd68714e8f2f",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-avanzado-24",
+      "content_sha256": "9fc3934775f0f2f21ba59574d626a4623488fd8f1f2f73ca98301dabd11f7d7a",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-clasificar-avanzado-25",
+      "content_sha256": "7ea9505bb0630860b20a7f3adb0d91715065d5410bb35347af3b020ba7cff63e",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-clasificar-avanzado-1",
+      "content_sha256": "bbb908c8fe2555302d0abf244176c6f7b7950759ee9cbc8b948c0d370506a897",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-clasificar-avanzado-2",
+      "content_sha256": "014294ab5a1697ef148393712ef7e4c4c7fb19ca1919d0b16aaa0a13e8883424",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-clasificar-avanzado-3",
+      "content_sha256": "ae4f586347714791b8599bb4b9b9ab11f645bdd74ff0b79bda39e498ed5d2cae",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-clasificar-avanzado-4",
+      "content_sha256": "a2a173ce5e803af8cc78b4af9d299237b909ecfe17e3e78126dd3d627eac0965",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-clasificar-avanzado-5",
+      "content_sha256": "e38fe2add84c84f8ac1e41dec5f8a536d3f12ddfa74a8527a0fbfce2708549ad",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-clasificar-avanzado-6",
+      "content_sha256": "aba878001c8cdebf69b1eb8266358c035c1c0f60a8832277939ea57780adf2a6",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-clasificar-avanzado-7",
+      "content_sha256": "e73d17e02bf234e08fa626f04ecb37dc7cc6ba76113d7dafd5fbf921f10dfccf",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-clasificar-avanzado-8",
+      "content_sha256": "eba4d7e5129a7196fc512c6d13edc2c7db0ca0264d3cc0517abb55e464e910f0",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-clasificar-avanzado-9",
+      "content_sha256": "8bf2ed665f6697a2a2ae3828077faf01759c1d658fdc3e599a5aba53357f345e",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-clasificar-avanzado-10",
+      "content_sha256": "0ddbf075f33c9296852b4217c24273c7d98705dbf00acd26d1b29151640d473d",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-clasificar-avanzado-11",
+      "content_sha256": "0121f7801af9b1086d86b3caef8615393a0824571ffb0e91c1dad0c1c6ec6031",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-clasificar-avanzado-12",
+      "content_sha256": "a3cd83582576575d4d52957a241eadb93ad926b3751393b4bc8f291e34fe0b1f",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-clasificar-avanzado-13",
+      "content_sha256": "02c5114039f78976f258b688127843d4d796d6e7af131ab14b574d783fc8a158",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-clasificar-avanzado-14",
+      "content_sha256": "51189edcaeb0fe68aca4bcbdfc8f9974c5c8fca7af1f64159b65756a0cfaabda",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-clasificar-avanzado-15",
+      "content_sha256": "ec8155e045cad43f91943c4af149030a1417cc85963a4ef983f44211ff333a5f",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-clasificar-avanzado-16",
+      "content_sha256": "24c3c74b8c6dcee98f439d70248f3a8c8457704629b76a95884f42f9af9bdbb7",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-clasificar-avanzado-17",
+      "content_sha256": "c3624688fb80ba96a00411fbe93e0e73c72491c1b88df001def4acbb94e9be8a",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-clasificar-avanzado-18",
+      "content_sha256": "4371ba8e59a0cdea4acc750445858863c45cb098635f9306aab26247f198a8ac",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-clasificar-avanzado-19",
+      "content_sha256": "3e1934ca6ef9c09a3fa2e1e7bc1d7c48e4fae8c8f1b6446666dd631362d8e959",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-clasificar-avanzado-20",
+      "content_sha256": "30a132f7432aa6413533f94c12179c7d6dde3f13bb64f9b80aa0cf6a3b58a83d",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-clasificar-avanzado-21",
+      "content_sha256": "41a7747eb138266484dacfd52673b084ec495300ecd561d3329a62d2923e6aef",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-clasificar-avanzado-22",
+      "content_sha256": "04601992616b2439e85e5d2aa32809bca7ba9d56f1cdabb4a79e57a99b53894c",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-clasificar-avanzado-23",
+      "content_sha256": "d3215e4c88d900848d8d5f27fe3163a045d414964d6f4d0e8435114426bc33e7",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-clasificar-avanzado-24",
+      "content_sha256": "ee62227d3c2c10e2c0ba41da2b9d5517aa59de782aaca8c96d359014d48aaa97",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-clasificar-avanzado-25",
+      "content_sha256": "4a4d8620abb54465215bb73f1bc8b6146d7591f58253edec4d2af9bd641495d3",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-avanzado-11-0--quiz",
+      "content_sha256": "828a8cdf52d85eb0be63039990b0c7f5b2a1c68924434c4117b992e5f73ee10e",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-avanzado-11-1--quiz",
+      "content_sha256": "a181db45a004001809ed79e9317249d05facc31bfd9cca89a8c13c5d60cc2d0b",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-avanzado-11-2--quiz",
+      "content_sha256": "d24b0f024cd5b099a0cd1fec821c30c87b7b1c701e1b0a8b258381b8ec929930",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-choice-v1-avanzado-19",
+      "content_sha256": "21033a4fb086be13b65966f3decae5a9fe581653811c746cfa651b4438dfcd25",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-choice-v1-avanzado-20",
+      "content_sha256": "3df2fd67e6c6af7208a1a3083443efbc3f0a214cb539bd7963ca4bf66ac6e317",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-choice-v1-avanzado-21",
+      "content_sha256": "8acca3e5a967cfa8c265def81302f17f72657964fe6977e1b498cdaf84b85120",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-choice-v1-avanzado-22",
+      "content_sha256": "f4e422f4a1216076953a3d7750b7e63a21a5c28bbdb6f189fe90497305ca2a3a",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-choice-v1-avanzado-23",
+      "content_sha256": "ae51857dee95010a0e173dc5b24efceca60ea7fc6225073ac383e110b6627ee8",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-choice-v1-avanzado-24",
+      "content_sha256": "b694136939eeed6a93605d55dbba732ac7cc6dfbfcf9c3a61c54987506fad16a",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-choice-v1-avanzado-25",
+      "content_sha256": "2256d2e4248d1df770baeb8497b489ffe4a6144541c353b271ba102faed7c1b8",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-choice-v1-avanzado-26",
+      "content_sha256": "aab970c7d3fac14332f90209a4f5d842490fce5a7fbca49f9b92d5e121ced0b5",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-choice-v1-avanzado-27",
+      "content_sha256": "c4b84ea2fb498ec0f1f8900d732169ce1aa94a2ed64f3d8f21b9d423fec154ad",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-choice-v1-avanzado-28",
+      "content_sha256": "9df69cbbd4c1fc41310374fcb7d26272b7cfc19919f0c4b1413767a3a6df26f2",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-choice-v1-avanzado-29",
+      "content_sha256": "99304006f29b01e7b5896d947bd24eed826cf71b31342418861ac88fd3497bfe",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-choice-v1-avanzado-30",
+      "content_sha256": "cda90cbf565a16a89922a0b4893960facec6bb5145fa29711daa387b17078ae8",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-choice-v1-avanzado-31",
+      "content_sha256": "34b7ea8d870438bd4415bc2be33ec4a2cb9877f3dc4e59ecab3e0ae8307b1490",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-choice-v1-avanzado-32",
+      "content_sha256": "641153dd102aacd1c6280ddb80702db801d82bb7cac8b19c3b01721205d9d742",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-choice-v1-avanzado-33",
+      "content_sha256": "28099962770b53b6ac2d89446a6cdfe51109ce83cafcc24effae1e4567ac6127",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-choice-v1-avanzado-34",
+      "content_sha256": "e6488b51927777935bd61cc649eb89767fca57a8750957ae8c32714d8556b1be",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-choice-v1-avanzado-35",
+      "content_sha256": "5ce145ed7ade98e2891c9da69af9ba6e7d05559f25f29ff00ba26d8a9412f0cf",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-avanzado-1",
+      "content_sha256": "55ee730662099001e94fd096c93974b5e3bbdbbdf3f4a07b5fd044125452b42a",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-avanzado-2",
+      "content_sha256": "db3823d522dbf54abcc3863cc1747e4ad544ee4e59b07510a2146b973c59e509",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-avanzado-3",
+      "content_sha256": "fff2186487797b324ad1a2892a7cf320b2098c5e90ad1c55dc99c2f4268ad03e",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-avanzado-4",
+      "content_sha256": "030342e7a8065faf58afa250d99d14301c4e37ff60601a4d29c63a1acf6444ae",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-avanzado-5",
+      "content_sha256": "7e0a81d0ec1e2aa205d8eab5b005ac7aaed8202adfd2a4748d28f1c2cba2e158",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-avanzado-6",
+      "content_sha256": "3815ac43ebc52881fc236f00b93a374010ea34a1aa20152c655f42a16e756594",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-avanzado-7",
+      "content_sha256": "d2a094cfe3c0851f2e1c06098cbe7df1cde6e7a572f4434abff6d222171ef50f",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-avanzado-8",
+      "content_sha256": "f64d9ce38b09ad067b0df84999e0de8f0474a66511fae049183679bd3d7908c7",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-avanzado-9",
+      "content_sha256": "638289df2173623ac2d6a7b50c8c030053cd9d1882eb7ee1ce0751934d198764",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-avanzado-10",
+      "content_sha256": "170faf22fd3d5726d6936373c9f1353903ec5ea94d495976938150047c3df4d4",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-avanzado-11",
+      "content_sha256": "1f069f310496f4133f0a9081c89a9f960af132f70b425e6f14ef568cb4c05c9b",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-avanzado-12",
+      "content_sha256": "7e35ae53ccbb9020433d6ba8e2b886b5e83828a7bf82d4587820b925428d0234",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-avanzado-13",
+      "content_sha256": "eb096a25d6942c67840994608843e5fbf2463c8c9d05fdceb72ff92f8213e914",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-avanzado-14",
+      "content_sha256": "81c9dafb593091f6ba0a355d200917507a6d3fc125e0f9a7fdc71d6b806ba24a",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-avanzado-15",
+      "content_sha256": "b59c9e261847793d2f9b67ed7b166781418ba869be36008813a334d606577e87",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-avanzado-16",
+      "content_sha256": "1d67fd20d738ee45bc6c0cde67884b35b22abb95236fc3f0151d09a42f979e7a",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-avanzado-17",
+      "content_sha256": "df4328c08ef3459f62954c4bef0ddf75c57c39c74764e53d85a68f9dbb954a96",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-avanzado-18",
+      "content_sha256": "62aecda6bab7303c481e8e67d151540d6c21c9a884d9a89e5e339ac9435d5c3d",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-avanzado-19",
+      "content_sha256": "c56f63442a771d4fbcfde4f100ceee024d7fef5fab0c9b3f31b66b7d8d246adf",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-avanzado-20",
+      "content_sha256": "104cf3d79a9307d289061d4700e55abe2fdc0591ba9e02abbf5df5fbda6299ba",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-avanzado-21",
+      "content_sha256": "0f02a15207d7b38b2173c4cd70c24a1b59e3427311db9925213bee5cc667d225",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-avanzado-22",
+      "content_sha256": "bce4e1cbdf16325fcfb47d981c5c563cc73c4afc47b97d910647c5c2785f6e61",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-avanzado-23",
+      "content_sha256": "bc7bedf904fd980dfde66f114a9cd48e9dbef7ba6c51f4e76a4f296a140217b1",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-avanzado-24",
+      "content_sha256": "acdf768c7d2898c0ad27430ee2b47db6524e73a8a90093ea2a72f002f33450e6",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-quiz-avanzado-25",
+      "content_sha256": "038f4baf4c0e6694dada85824c3c1b93f38df976b1e3a0890e1ca9f21eb80ec7",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-quiz-avanzado-1",
+      "content_sha256": "dc09ce79304e0a3f4481bcb3b59635ec57e408522267ee7f26a1102544ea2e6b",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-quiz-avanzado-2",
+      "content_sha256": "14605b45152eead68d1215489955bdaa8dd0cc4029d2b5860a215eb805081db7",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-quiz-avanzado-3",
+      "content_sha256": "fa23fa48fc3fb7a0d98f8257fa0e2a10795c1c7d0d7625aa16fa073dcca33582",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-quiz-avanzado-4",
+      "content_sha256": "35fe6d2f0a8adb09aac9d99a8141ca936857fd2be3aa57e65e9a2d31b9179c3c",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-quiz-avanzado-5",
+      "content_sha256": "52a99aaf3c8e2aff8708f7435c7e747eb9011f21c2c800cdacaf49b0f818198d",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-quiz-avanzado-6",
+      "content_sha256": "5e1e11798a1e633e833fa2feb7967ffd61a0f940852b9fd27fdbc8aaca33e29d",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-quiz-avanzado-7",
+      "content_sha256": "99f21c6d7aea089bcbbdf08eb42dae568e3b1aa4efee85071bf534bc82f77dd9",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-quiz-avanzado-8",
+      "content_sha256": "68c017b1bc41150227f869745ef7ee0a50028cce7eb27a71b682d9ded06339e1",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-quiz-avanzado-9",
+      "content_sha256": "11bb39cc229176e9b5b27cd25c435b70a6f54f615c9ed50bd9556b1ae43dccdb",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-quiz-avanzado-10",
+      "content_sha256": "81dbcc022fad799922e632962371330dd688acc6d0dcd70127e56e58793efc1e",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-quiz-avanzado-11",
+      "content_sha256": "f4f31bb8292135be9b5c6634f08fab79759574fafa8c84347615bc0dceab5b9f",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-quiz-avanzado-12",
+      "content_sha256": "54a3c6f45e75c37611ba8adca361bbfaf5559691acc518b265897d79cd2be382",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-quiz-avanzado-13",
+      "content_sha256": "9fede56c98fb079fb814da5818669cb829747ec6af5434924e1dd1bb8afa0b1d",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-quiz-avanzado-14",
+      "content_sha256": "c138fa757a9497a5bae00c653d36452ae6c5cc88743fc866f201a0d013cf6ac5",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-quiz-avanzado-15",
+      "content_sha256": "07265ba52b479e18520536fd348cf3e87a99d5aed67117de794905336499bfdd",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-quiz-avanzado-16",
+      "content_sha256": "0eb30a0e752ed71c882430083cc6ecfc9b97e9cfa549a234802257a3848ce5e8",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-quiz-avanzado-17",
+      "content_sha256": "16171e54c391dd24dafd9f34ed84d67d386ea24070bf34c82f0b9b541dcb8043",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-quiz-avanzado-18",
+      "content_sha256": "8ae1e25bb36871d6e64143f5af4f56685b99d9b283b95dca38e585efa5f0f627",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-quiz-avanzado-19",
+      "content_sha256": "d797872d65c8e20637d8838802f39b8176f1fce1fd70c408f7412d9695eef296",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-quiz-avanzado-20",
+      "content_sha256": "323a3ae8a29a4b4ec52a2732f00532f05d6828a1a2d52c1408cb835ee7d81220",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-quiz-avanzado-21",
+      "content_sha256": "4e593b85ded4cc43b27c50f0176f78e8751e88eca4f65fb13ad70006c438c048",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-quiz-avanzado-22",
+      "content_sha256": "97d3b7a7f7571732dbb0a0affd5222dd2d2f1f9331e48ba8461dafc4e4aed31e",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-quiz-avanzado-23",
+      "content_sha256": "2d48ae05cad8da2218ade4d3c67ce0016c3a6b00c8dfef4025e5c3345a53a0c4",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-quiz-avanzado-24",
+      "content_sha256": "198973b3cc56811d5d40a85965efdcf897f2076ae1b165b5dae3102c308af692",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-quiz-avanzado-25",
+      "content_sha256": "59400911e4b317b23fccfb25005d301e22696498f1aafe8148d4e935b6ac85b2",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-avanzado-11-0--construir",
+      "content_sha256": "7f7fd88ba4733c573a47204d46d488ba3ba711f59c4d8343947f4ec0c1cb328a",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-avanzado-11-1--construir",
+      "content_sha256": "6ef591e6f8742b7d6cffcb56ec2c74fa2426c282fd9a8b14ec2ef03150bfbabd",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-avanzado-11-2--construir",
+      "content_sha256": "029c05a0d5ef8ee33d22b939261eda60cc558b827a8f6e374239e92d32a1f856",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-editor-v1-avanzado-19",
+      "content_sha256": "2d7cfa97b92f41df7fe9843dc32e35d7235bea945a28d25822ee3560fc4b6038",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-editor-v1-avanzado-20",
+      "content_sha256": "cde5484685d482242091b93a02c4effea927941376fc4eb6cb7e85cb96c7422a",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-editor-v1-avanzado-21",
+      "content_sha256": "74cf87dc360a9fdc2651e347dab362031ba0ab2e60889f2e0cb0f3a54e1a5463",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-editor-v1-avanzado-22",
+      "content_sha256": "2ac266f11a6a0052f0a2b1ed2136a1de5530a7005cbc65c428b521762907a1dc",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-editor-v1-avanzado-23",
+      "content_sha256": "b8647fad0e46f49f66929341ecdb02e6937ccea022940859093b679ff2d6f240",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-editor-v1-avanzado-24",
+      "content_sha256": "9f2a24d69d5ee934042c25055e7eb004c915442f624a51035a8d955f469e73f5",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-editor-v1-avanzado-25",
+      "content_sha256": "ed6e830398ad7473cf861b67373fc9b2f65e0f89f459aa4f9627e1567454f0b9",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-editor-v1-avanzado-26",
+      "content_sha256": "898e1a95d8c5a511e270b9b73e1021451170b946edd499d83427aa608d09dea8",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-editor-v1-avanzado-27",
+      "content_sha256": "d93db6fe123b19c4e25fa6d56de66dd723df28a4a9b2b4c954d0bfd7d592f308",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-editor-v1-avanzado-28",
+      "content_sha256": "8bfaa77467d99ffae3a6053c27fa05cbbe5d08f31ed70fdbdd2c3d0acfd07de4",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-editor-v1-avanzado-29",
+      "content_sha256": "8abde9049c13d5eb89fbd8824daffda9cd170bec543bf1e226b0598f473f4b7d",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-editor-v1-avanzado-30",
+      "content_sha256": "13fd9b1ae6839e31a6f190c0b944865c52cf736b51bf7f8d5f7639052b229bd3",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-editor-v1-avanzado-31",
+      "content_sha256": "348a9e4330e483d49d778c1d90b3d231730072d594c6c610b75b58dbc911387a",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-editor-v1-avanzado-32",
+      "content_sha256": "74d24dfdcc0133edc2f263736d4e2e0e30f8eb9be9dfcfcc586633f1a144cb27",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-editor-v1-avanzado-33",
+      "content_sha256": "c23bf23d7242ef032a1d5d81906737952193c51468d0c56188a0309980e51841",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-editor-v1-avanzado-34",
+      "content_sha256": "ee61be4d83c54ce4f13f2969b4b0f45d83f7f0aa6cf9ccb4b0c64b4c83d76537",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "writing-elision-editor-v1-avanzado-35",
+      "content_sha256": "6d281ff5109a2f4717222ebfc929d623f26ac4cc0886d3bc821ddb364b2c7c17",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-avanzado-1",
+      "content_sha256": "98e1970393e7f566c2700f58b119a15faaf078c45134cc5bfb0235352b309547",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-avanzado-2",
+      "content_sha256": "1ff73c702134a2de26efa3feedb272702d90f9596243c7307a4bbe13bb593fdf",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-avanzado-3",
+      "content_sha256": "c4190c1edc49ea53175328e06aa6a39f19ab8d97baabdee3b08ea218612bab2b",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-avanzado-4",
+      "content_sha256": "448e01afd44d41bc85fc9403c5cba8fc57878c18f70ce238c6ba99af418af7a8",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-avanzado-5",
+      "content_sha256": "aaba00e2d5dcf865fd110d784d8abf667b689ca7c37aa7140fb8c2c772a28dec",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-avanzado-6",
+      "content_sha256": "88528bf0d3333be5b44cd97e60a3585276e10cb9e7b910b69d100f445152d7b7",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-avanzado-7",
+      "content_sha256": "cc46458e2366cf0f39ea792c81edd9f03f8214f9d87c371c1401743dfb7a07a9",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-avanzado-8",
+      "content_sha256": "ba30563d3e76c074ae3170a2a13998bcb2add1fbe6487c0f9ec6039c62ca28f8",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-avanzado-9",
+      "content_sha256": "dba1de0978c41198071587de2de49f5c7c3ab812950162dd906da6ebc780d869",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-avanzado-10",
+      "content_sha256": "af7cf3cb39f38462eaa2696b82c0b9b67939a4548101af71e6526f4c79a86f00",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-avanzado-11",
+      "content_sha256": "42c4c388bfae89b82f7bfd5a4c524bfb6f8ceb20e3982efcbb65bcd3498f107d",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-avanzado-12",
+      "content_sha256": "4da3d8f313d1ccfa2434b92e0524405e78439d66b56a8ee4c02fc613c7c26d4e",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-avanzado-13",
+      "content_sha256": "51ade5e88e6e2abd80ab035f9883c857ff5c23f7471c229a7130cdeb80841cab",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-avanzado-14",
+      "content_sha256": "dcf52f1bb4b9f3ac88c64be727445e930ef2fe1c3cac278aa61e46983ef6a728",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-avanzado-15",
+      "content_sha256": "8e0c08f2de1a1bbc3241a84287b504fc32890abd88b42a8087f137a99eedeae4",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-avanzado-16",
+      "content_sha256": "fafbdf4a412bdebf10ecf17acfb01ee861724f72b0ed7d39a99d2518d4acaf33",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-avanzado-17",
+      "content_sha256": "71a725863dc6650a47c5761e9eab81c27c17184d2e01dc92c131d0c881d22470",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-avanzado-18",
+      "content_sha256": "5e735e0177911892dcede4fad61512de273945ef2ade057b01e4f39ac9e636a3",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-avanzado-19",
+      "content_sha256": "57f299bd58409f05d3185da1d0cef4bfce5756aa9ddb666c190302b3520d19c9",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-avanzado-20",
+      "content_sha256": "7ab67046cb53cd79f70a13b84a6658724700fb1cef72e34d6755d4ca7fea134a",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-avanzado-21",
+      "content_sha256": "962171e5f771ea048181c9d67ef974d5272c123c2da85a386e5a95e9ab69fb4c",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-avanzado-22",
+      "content_sha256": "b4c2fe823a0c33018b3f4691861b81dd86ab09ccb6169d8f4fd486a7a8a4b039",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-avanzado-23",
+      "content_sha256": "303aa083d439ac775628b1f8c653014750ab4f76c55977599b08f6e6bdb62f3c",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-avanzado-24",
+      "content_sha256": "df1eac57ee71e93bfaa6c669e15d2d3f7cd00905df2d27c3f8fa7c86f1dec324",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m2-writing-elision-y-adicion-construir-avanzado-25",
+      "content_sha256": "4eb75b073fa371526a5ecc8c86f2335c8efdd7d5f0be2293ed3290ae4a746347",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-construir-avanzado-1",
+      "content_sha256": "bf6f1a921d8865f6a7900701876a8a4652137117b13a08db4b63dcbd4d31f6f5",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-construir-avanzado-2",
+      "content_sha256": "a2868556b1a69ef9bff768fbc211b96f13962ea262cb041107d6a4593e9d6648",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-construir-avanzado-3",
+      "content_sha256": "0350f7d5551018505551ac62461771bb5189dbd7d872756c5e2c079f522b1a14",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-construir-avanzado-4",
+      "content_sha256": "219ecdc026f68ac42b4d48be811b8795c60529425486b0c8560a469b22c26e70",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-construir-avanzado-5",
+      "content_sha256": "9bcd39ddf352460911f4a74dd22eda77f978f8c92169078ae5f54b14f82d1fc7",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-construir-avanzado-6",
+      "content_sha256": "ea40e390dd9ac1b9e0a2d2ab1010db5eaa101716c9f5fdb1ee84ddd7207f0405",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-construir-avanzado-7",
+      "content_sha256": "7ec51fc730e27e18f718289bdba9ef378933ced9ebe33f3c5d0420742d082c23",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-construir-avanzado-8",
+      "content_sha256": "f90dcb2bc052f6bf148fd84cd08af3ce947152ba6fb1de36ebe54412350a8fa8",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-construir-avanzado-9",
+      "content_sha256": "cc819008edf5a24c5467104ce668e1e7f1c01694e85f421112a0674199e97602",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-construir-avanzado-10",
+      "content_sha256": "2e2f684f67d3b125e72714cd9eed64d4f881f7f53e21d8dcd894df2621026c0f",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-construir-avanzado-11",
+      "content_sha256": "b23532b42c0813030a44a281f914b6e5a182188ded88711274f544e4d9a74ca8",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-construir-avanzado-12",
+      "content_sha256": "92ad31e2b9441bf778aaaaf1abf2396b3b2d86922f45dd1b3c64fb5a46773509",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-construir-avanzado-13",
+      "content_sha256": "bf7aa5336b3f3e540db293494ec07452ca8dbf9a0c8db01b0f01798d309d6a0b",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-construir-avanzado-14",
+      "content_sha256": "a1e566ab4860472e731f078d81c5fc3d048dfbe0b043387e3eef75063d3e829b",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-construir-avanzado-15",
+      "content_sha256": "a4fe4082593454566bfad687aa4d54d66706b3238ecf6b1f9674b8d9962b1133",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-construir-avanzado-16",
+      "content_sha256": "78a6660324684aea7e6e25b9a72467365472c276b6b6b0cc286f14ad21cc14c9",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-construir-avanzado-17",
+      "content_sha256": "501c0345a4bc47d7df65ad2be05f8cd32f659ab0c8c7f9b29d3a0df191cdf1e2",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-construir-avanzado-18",
+      "content_sha256": "6e37252b448964562933da373c020a43bdd2d9d1d895f1c44b527caa488b8cb4",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-construir-avanzado-19",
+      "content_sha256": "82798e439e9715fcbf956b1122827953a50407ad6317b642984c53c372e5bf6a",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-construir-avanzado-20",
+      "content_sha256": "c26b63382eb2596814ab25f9831d6e0c5727e59126a875a8cdfdb2e8cfa51bfa",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-construir-avanzado-21",
+      "content_sha256": "c2cab10378519cd9f3462b1252b8849c2e743a5c50e80c48150f39a44b1eab0e",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-construir-avanzado-22",
+      "content_sha256": "1366c815466d3d447bfc5e35199e86c93339ef4fe4a1ff9f695abb407c70c1a3",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-construir-avanzado-23",
+      "content_sha256": "db9a017d4d8cfe1a88be2af1a70df16d205798a078747cc2892d808f5b6bd4a3",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-construir-avanzado-24",
+      "content_sha256": "f909073e677572cbeff5a5e6dfd98afc52c3a273d5b2b5afd27e869c8bc91762",
+      "objective_ids": [
+        "EA-03"
+      ]
+    },
+    {
+      "id": "m3-writing-elision-y-adicion-construir-avanzado-25",
+      "content_sha256": "dcfa92b1c4aff2e486c075535c867a824a30249956a8b0be1460f005a84c34f8",
+      "objective_ids": [
+        "EA-03"
+      ]
+    }
+  ],
+  "batch_id": "ESPANOL-03-Elision-450"
+}

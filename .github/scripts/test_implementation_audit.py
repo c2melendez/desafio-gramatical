@@ -1769,3 +1769,16 @@ class Elisionm1Test(unittest.TestCase):
             with self.subTest(path=path), patch.object(subject, "stem09_bytes", lambda r, p: read(r,p) + (b"x" if str(p)==path else b"")):
                 self.assertEqual(subject.observe_ea_m1(root), "REVIEW")
 
+
+class ElisionE1Test(unittest.TestCase):
+    def test_receipt_and_source_drift(self):
+        from pathlib import Path
+        import implementation_audit as subject
+        root = Path(__file__).resolve().parents[2]
+        read = subject.stem09_bytes
+        self.assertEqual(subject.observe_ea_e1(root), "MATCHED")
+        self.assertEqual(subject.observe_ea_m1(root), "MATCHED")
+        self.assertEqual(subject.observe_ot_e1(root), "MATCHED")
+        for path in ['qa/certification/stem-adm-matrix-2026-12-16.json', 'qa/certification/rdg/evidence/ESPANOL-03-Elision-450-pass.json', 'qa/certification/rdg/continuity-v244.json', 'qa/certification/rdg/ea-admission.mjs', 'src/lib/elision-provider.ts']:
+            with self.subTest(path=path), patch.object(subject, "stem09_bytes", lambda r, p: read(r,p) + (b"x" if str(p)==path else b"")):
+                self.assertEqual(subject.observe_ea_e1(root), "REVIEW")

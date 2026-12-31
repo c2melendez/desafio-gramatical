@@ -1,0 +1,81 @@
+{
+  "scope": {
+    "area": "espanol",
+    "topic": "Redacción",
+    "subtopic": "Elisión y adición"
+  },
+  "checkout": "bf3d09743d85900f3546090e186c7e7843bd0ba1",
+  "native_ci": {
+    "run": 52916809133,
+    "checkout": "bf3d09743d85900f3546090e186c7e7843bd0ba1",
+    "status": "SUCCESS",
+    "job": 163827397447,
+    "artifact": 18310681684,
+    "digest": "8e3d32d817c1150c9a0ce3256fcab42148bf28a34f3a46388f9db89e0dd23328",
+    "report_sha256": "df79ccc34404d8a73ae6466aa8506180aeb433963c7b708f95542f495a291352"
+  },
+  "native_pages": {
+    "run": 52918309717,
+    "checkout": "bf3d09743d85900f3546090e186c7e7843bd0ba1",
+    "marker": "bf3d09743d85900f3546090e186c7e7843bd0ba1",
+    "status": "SUCCESS",
+    "build_job": 163832094154,
+    "deploy_job": 163833265139,
+    "artifact": 18310294525,
+    "digest": "bc48a8c02f7a059aff7c76fc0c571c946b2edff6efa0b61d8136e63b509025ae"
+  },
+  "records": [
+    {
+      "scope": "elision",
+      "engine": "chromium",
+      "profile": "desktop",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "elision",
+      "engine": "chromium",
+      "profile": "mobile",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "elision",
+      "engine": "firefox",
+      "profile": "desktop",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "elision",
+      "engine": "firefox",
+      "profile": "mobile",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    }
+  ],
+  "teacher_status": "PENDING",
+  "empirical_status": "NOT_RUN",
+  "physical_device": "NOT_RUN",
+  "screen_reader": "NOT_RUN"
+}
