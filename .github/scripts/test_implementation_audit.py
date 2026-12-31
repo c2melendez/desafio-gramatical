@@ -1812,3 +1812,13 @@ class Generalizatione1Test(unittest.TestCase):
         for path in ['qa/certification/rdg/continuity-v244.json', 'qa/certification/rdg/contracts/ESPANOL-03-Generalization-R1.json', 'qa/certification/rdg/evidence/ESPANOL-03-Generalization-450-pass.json', 'qa/certification/rdg/evidence/ESPANOL-03-Generalization-R1-pages.json', 'qa/certification/rdg/incremental-index.mjs', 'qa/certification/rdg/gi-admission.mjs', 'qa/certification/rdg/selections/ESPANOL-03-Generalization-450.json', 'qa/certification/rdg/vocabulary-r242.mjs']:
             with patch.object(audit, "stem09_bytes", lambda r,p: b"{}" if str(p)==path else original(r,p)):
                 self.assertEqual(audit.observe_gi_e1(root), "REVIEW", path)
+
+    def test_gi_vocabulary_successor(self):
+        from pathlib import Path
+        root = Path(__file__).resolve().parents[2]
+        read = audit.stem09_bytes
+        self.assertEqual(audit.observe_in_e1(root), "MATCHED")
+        self.assertEqual(audit.observe_gi_e1(root), "MATCHED")
+        with patch.object(audit, "stem09_bytes", lambda r, p: read(r,p) + (b"x" if str(p)=="qa/certification/rdg/vocabulary-r242.mjs" else b"")):
+            self.assertEqual(audit.observe_in_e1(root), "REVIEW")
+            self.assertEqual(audit.observe_gi_e1(root), "REVIEW")
