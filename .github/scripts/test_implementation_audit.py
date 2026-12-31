@@ -1708,3 +1708,17 @@ class McLockReview(unittest.TestCase):
         self.assertEqual(audit.observe_bm_m1(root), "MATCHED")
         with patch.object(audit, "stem09_bytes", side_effect=lambda r,p: b"other" if str(p) == "bun.lock" else read(r,p)):
             self.assertEqual(audit.observe_bm_m1(root), "REVIEW")
+
+
+class Factorse1Test(unittest.TestCase):
+    def test_receipt_and_source_drift(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        import implementation_audit as subject
+        root = Path(__file__).resolve().parents[2]
+        read = subject.stem09_bytes
+        self.assertEqual(subject.observe_mc_e1(root), "MATCHED")
+        self.assertEqual(subject.observe_pt_e1(root), "MATCHED")
+        for path in ['qa/certification/rdg/continuity-v244.json', 'qa/certification/rdg/contracts/MATEMATICAS-01-MCD-MCM-R1.json', 'qa/certification/rdg/evidence/MATEMATICAS-01-MCD-MCM-450-pass.json', 'qa/certification/rdg/evidence/MATEMATICAS-01-MCD-MCM-R1-pages.json', 'qa/certification/rdg/incremental-index.mjs', 'qa/certification/rdg/mc-admission.mjs', 'qa/certification/rdg/selections/MATEMATICAS-01-MCD-MCM-450.json', 'qa/certification/rdg/vocabulary-r242.mjs', 'qa/certification/stem-adm-matrix-2026-12-16.json']:
+            with self.subTest(path=path), patch.object(subject, "stem09_bytes", lambda r, p: read(r,p) + (b"x" if str(p)==path else b"")):
+                self.assertEqual(subject.observe_mc_e1(root), "REVIEW")
