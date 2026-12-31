@@ -33,3 +33,18 @@ it("EA-H-01 · la síntesis conecta los tres objetivos con la transferencia sin 
  expect(screen.queryByRole("region",{name:"Organizador de razonamiento"})).toBeNull();
  cleanup();
 });
+
+import {writingPool} from "@/lib/writing";
+it("EA-E-01 · la explicación distingue el dato nuevo de la repetición y la omisión",()=>{
+ for(const level of ["principiante","intermedio"] as const){
+  const items=writingPool(level,"Elisión y adición","construir");
+  expect(items.length).toBe(level==="principiante"?30:50);
+  for(const item of items){
+   if(!("steps" in item))throw Error(item.id);
+   expect(item.explanation).not.toMatch(/otras opciones|otros tres datos aportan/);
+   const preserved=level==="principiante"?item.steps[1].split("junto con ")[1]:item.steps[2].split("«")[1].split("»")[0];
+   expect(preserved).toBeTruthy();
+   expect(item.explanation).toContain(preserved);
+  }
+ }
+});

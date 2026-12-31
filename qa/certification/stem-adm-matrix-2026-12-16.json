@@ -20444,5 +20444,27 @@
         "cohort": "Elisión y adición"
       }
     }
+  },
+  "ea_feedback_review": {
+    "date": "2026-12-31",
+    "history": "31 dic 2026 · ADM AP · STEM y ADM v2.2 · main 47e36789fea991608e674d960aedd17f3efdf91b · EA-E-01 · H11-10, H14-03, H15-03. Elisión y adición. M4 de #660, artefacto 18307608939. La devolución de Construir mencionaba tres datos nuevos en 30 ID y opciones inexistentes en 50. Corregir E y revalidar H, preservar los ID y claves. Proveedor, contrato M0 y prueba rdg-elision.test.tsx. 7.11 REVIEW_FULL_NATIVE_SCOPE. SAC RECOVER_EVIDENCE sin tiempo comparable. Excepción material de M2. Candidato, sin altas. Esperar CI y Pages del sucesor para E1. Proyección transversal pendiente.",
+    "source_changes": {
+      "src/lib/elision-provider.ts": [
+        "0685b3a98a0aa7a99d042b497823fbf81b7368af479bebfcc82f28184ebc735e",
+        "4d95e09040342e7c9e3745d79e362b07e478d7cd8aa2d91dba71f5df9b48bde4"
+      ],
+      "docs/m0-contract-lock.json": [
+        "5606e8df7c9b545b47c4204d08998f7b30b1f2945e8910d40f6f273d5affd36a",
+        "0fb165d1e0d7754c84b8d8605b1a2ff221c55f79ddb54c6cc3cd872f093a1752"
+      ],
+      "src/test/rdg-elision.test.tsx": [
+        "8332e9f66ed52fde9be2f5ca395b77632cde9a9151edcae48a7f7290c2dd02d2",
+        "95d2f54e8c7876d63ba8956441e363a0a3db37be9db0d2019e5e1ab24366f470"
+      ]
+    },
+    "prior": "ea_m1",
+    "new_pass": 0,
+    "action": "REVIEW",
+    "test": "src/test/rdg-elision.test.tsx"
   }
 }

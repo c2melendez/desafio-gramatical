@@ -1981,6 +1981,15 @@ def ea_m1_pins(pins, blobs=False):
     for path, (previous, current) in changes.items():
         if result.get(path) == previous:
             result[path] = current
+    return ea_feedback_pins(result, blobs)
+
+
+def ea_feedback_pins(pins, blobs=False):
+    changes = {'src/lib/elision-provider.ts': ('34f852dd26758c68d365813edcdbf5a589ca4d9d', '4e6ff1fe7b377ef6479ab9c289ad9a69b3e9f303'), 'docs/m0-contract-lock.json': ('2844c2934fc75ee58e567074d67913c9bb266221', '1f148b1630c255489c72e0845aee7924cd791710'), 'src/test/rdg-elision.test.tsx': ('422cf7019e77f83f768c233845c525e8a9238493', 'f62eaf1a6373a2f811b40323042cf08973d9c81d')} if blobs else {'src/lib/elision-provider.ts': ('0685b3a98a0aa7a99d042b497823fbf81b7368af479bebfcc82f28184ebc735e', '4d95e09040342e7c9e3745d79e362b07e478d7cd8aa2d91dba71f5df9b48bde4'), 'docs/m0-contract-lock.json': ('5606e8df7c9b545b47c4204d08998f7b30b1f2945e8910d40f6f273d5affd36a', '0fb165d1e0d7754c84b8d8605b1a2ff221c55f79ddb54c6cc3cd872f093a1752'), 'src/test/rdg-elision.test.tsx': ('8332e9f66ed52fde9be2f5ca395b77632cde9a9151edcae48a7f7290c2dd02d2', '95d2f54e8c7876d63ba8956441e363a0a3db37be9db0d2019e5e1ab24366f470')}
+    result = dict(pins)
+    for path, (previous, current) in changes.items():
+        if result.get(path) == previous:
+            result[path] = current
     return result
 
 
@@ -1989,7 +1998,7 @@ def observe_ea_m1(root):
         ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["ea_m1"]
         if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "231b10c3e5cf92ac23961831ff3f599afb1212c1fe46ab1b7a23ccb32fcc8fce":
             return "REVIEW"
-        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ea_feedback_pins(ref["sources"]).items()):
             return "REVIEW"
         return "MATCHED"
     except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):

@@ -7,7 +7,9 @@ export function editElision(rows:WritingItem[],level:Level,mode:Mode):WritingIte
   const base={id:old.id,level,subtopic:'Elisión y adición' as const,reviewStatus:'editorial-draft' as const,...('sourceIds' in old?{sourceIds:old.sourceIds}:{})};
   const {hint,steps,options:raw,key,gap,why,bad}=pool[3*i+['clasificar','quiz','construir'].indexOf(mode)]!;
   const options=raw as [string,string,string,string];
-  if(mode==='construir')return {...base,hint,steps:steps as [string,string,string],explanation:why};
+  if(mode==='construir')return {...base,hint,steps:steps as [string,string,string],explanation:level==='principiante'
+   ? key+' ya figura en el aviso. Se elimina la repetición del borrador y se conserva '+steps[1].split('junto con ')[1]
+   : level==='intermedio'?why.replace('Las otras opciones ya aparecen.', 'Los otros tres datos de la ficha ya aparecen en el anuncio.'):why};
   if(mode==='quiz')return {...base,gap,connector:key,options,explanation:why};
   return {...base,title:'Revisar la edición',flawed:gap.replace('___','«'+bad+'»'),correctConnector:key,correctSentence:gap.replace('___',key),options,explanation:why};
  });
