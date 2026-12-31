@@ -20146,5 +20146,303 @@
         "cohort": "Organización textual"
       }
     }
+  },
+  "ea_m1": {
+    "date": "2026-12-30",
+    "repository": "c2melendez/desafio-gramatical",
+    "branch": "main",
+    "project": "ADM",
+    "consumer": "AP",
+    "authority": "ADM 2.2 / STEM 2.2",
+    "criterion": "7.11",
+    "scope": "ESPANOL-03/Elisión y adición",
+    "items": 450,
+    "baseline": 0,
+    "planner": "REVIEW",
+    "history": "30 dic 2026 · ADM AP · c2melendez/desafio-gramatical · main bab6209f270c9cbd5fb18dec573e43a788ba1a60 · ADM y STEM v2.2 · Elisión y adición. PHUMA pp. 6, 14 y 16. EA-01 a 03 · redundancia, omisión y alcance. 7.11 REVIEW_FULL_NATIVE_SCOPE por cambio de proveedor y grafo incompleto. OT-05-01 · comprobar M0 sobre el proveedor y conservar el linaje de los 450 ID. Verificar cada alternativa y las seis permutaciones en construcción. Proyección inicial sin dictamen. Confirmar CI, marcador y contenido de Pages antes de E1. H14-03 · conservar los 21 cierres y las 9450 huellas. Docente y H físico pendientes, sin calibración empírica. Examen desactivado. H15-03 · MEASURE_AND_CONTINUE. Contract QA 52821505860, matriz 18270817288, 40+35 pares. PLAY y SIM en REVIEW, SIM con revisión de contrato. Sin SAC comparable del coordinador, tiempo activo ni ahorro medido. Sin PASS ni REUSE de mecanismo. Sincronización de fichas pendiente del coordinador por divergencia externa.",
+    "checkout": "bab6209f270c9cbd5fb18dec573e43a788ba1a60",
+    "cohort": "7acfb6438d16ff1f85bc0c620162be9a499706a86aa9f31468c592ab2f742240",
+    "individual_decisions": 0,
+    "coordinator": 52821505860,
+    "tests": "src/test/rdg-elision.test.tsx · qa/certification/rdg/ea-games.mjs · scripts/audit-shared-review-browser.mjs",
+    "receipt": "qa/certification/rdg/ea-games.mjs",
+    "sha256": "da31677c8f3082bb9247d7f2c696ba3ee9e5767821e6887360e4b7dd4c39b092",
+    "pace": "MEASURE_AND_CONTINUE",
+    "local_ledger_window": {
+      "line": "ADM",
+      "scope": "ESPANOL-03/Elisión y adición",
+      "criterion": "C09/7.11",
+      "repository": "c2melendez/desafio-gramatical",
+      "source_kind": "REVIEWED_LOCAL_LEDGER",
+      "evidence_ref": "qa/certification/rdg/ea-games.mjs",
+      "before_sha": "bab6209f270c9cbd5fb18dec573e43a788ba1a60",
+      "after_sha": "bab6209f270c9cbd5fb18dec573e43a788ba1a60",
+      "start": "2026-12-31T05:55:54.896262+00:00",
+      "end": "2026-12-31T06:01:04.452101+00:00",
+      "denominator": 450,
+      "accepted_before": [],
+      "accepted_after": [],
+      "cohort_sha256": "7acfb6438d16ff1f85bc0c620162be9a499706a86aa9f31468c592ab2f742240"
+    },
+    "local_diagnostic": {
+      "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE",
+      "members": [
+        {
+          "line": "ADM",
+          "scope": "ESPANOL-03/Elisión y adición",
+          "repository": "c2melendez/desafio-gramatical",
+          "criterion": "C09/7.11",
+          "cohort_sha256": "7acfb6438d16ff1f85bc0c620162be9a499706a86aa9f31468c592ab2f742240",
+          "denominator": 450,
+          "before_sha": "bab6209f270c9cbd5fb18dec573e43a788ba1a60",
+          "after_sha": "bab6209f270c9cbd5fb18dec573e43a788ba1a60",
+          "start": "2026-12-31T05:55:54.896262+00:00",
+          "end": "2026-12-31T06:01:04.452101+00:00",
+          "evidence_ref": "qa/certification/rdg/ea-games.mjs",
+          "added": 0,
+          "revoked": 0,
+          "net": 0,
+          "coverage": 0.0,
+          "wall_hours": 0.08598773305555556,
+          "rate_wall": 0.0,
+          "rate_active": null,
+          "baseline": null,
+          "rate_basis": "rate_wall",
+          "signals": [],
+          "decision": "MEASURE",
+          "comparable_windows": 1,
+          "history_boundary": "START_OF_HISTORY",
+          "accepted_count": 0,
+          "remaining_in_cohort": 450
+        }
+      ],
+      "pairs": [
+        {
+          "line": "ADM",
+          "scope": "ESPANOL-03/Elisión y adición",
+          "criterion": "C09/7.11",
+          "decision": "MEASURE_MISSING_MEMBER"
+        }
+      ],
+      "decision": "REVIEW_SIGNALS",
+      "sac": [
+        {
+          "line": "ADM",
+          "repository": "c2melendez/desafio-gramatical",
+          "scope": "ESPANOL-03/Elisión y adición",
+          "criterion": "C09/7.11",
+          "cohort_sha256": "7acfb6438d16ff1f85bc0c620162be9a499706a86aa9f31468c592ab2f742240",
+          "before_sha": "bab6209f270c9cbd5fb18dec573e43a788ba1a60",
+          "after_sha": "bab6209f270c9cbd5fb18dec573e43a788ba1a60",
+          "start": "2026-12-31T05:55:54.896262+00:00",
+          "end": "2026-12-31T06:01:04.452101+00:00",
+          "evidence_ref": "qa/certification/rdg/ea-games.mjs",
+          "signals": [],
+          "action": "MEASURE_AND_CONTINUE",
+          "continue_independent": null,
+          "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH"
+        }
+      ]
+    },
+    "observation": {
+      "window": {
+        "line": "ADM",
+        "scope": "ESPANOL-03/Elisión y adición",
+        "criterion": "C09/7.11",
+        "repository": "c2melendez/desafio-gramatical",
+        "source_kind": "REVIEWED_LOCAL_LEDGER",
+        "evidence_ref": "qa/certification/rdg/ea-games.mjs",
+        "before_sha": "bab6209f270c9cbd5fb18dec573e43a788ba1a60",
+        "after_sha": "bab6209f270c9cbd5fb18dec573e43a788ba1a60",
+        "start": "2026-12-31T05:55:54.896262+00:00",
+        "end": "2026-12-31T06:01:04.452101+00:00",
+        "denominator": 450,
+        "accepted_before": [],
+        "accepted_after": [],
+        "cohort_sha256": "7acfb6438d16ff1f85bc0c620162be9a499706a86aa9f31468c592ab2f742240"
+      },
+      "diagnostic": {
+        "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE",
+        "members": [
+          {
+            "line": "ADM",
+            "scope": "ESPANOL-03/Elisión y adición",
+            "repository": "c2melendez/desafio-gramatical",
+            "criterion": "C09/7.11",
+            "cohort_sha256": "7acfb6438d16ff1f85bc0c620162be9a499706a86aa9f31468c592ab2f742240",
+            "denominator": 450,
+            "before_sha": "bab6209f270c9cbd5fb18dec573e43a788ba1a60",
+            "after_sha": "bab6209f270c9cbd5fb18dec573e43a788ba1a60",
+            "start": "2026-12-31T05:55:54.896262+00:00",
+            "end": "2026-12-31T06:01:04.452101+00:00",
+            "evidence_ref": "qa/certification/rdg/ea-games.mjs",
+            "added": 0,
+            "revoked": 0,
+            "net": 0,
+            "coverage": 0.0,
+            "wall_hours": 0.08598773305555556,
+            "rate_wall": 0.0,
+            "rate_active": null,
+            "baseline": null,
+            "rate_basis": "rate_wall",
+            "signals": [],
+            "decision": "MEASURE",
+            "comparable_windows": 1,
+            "history_boundary": "START_OF_HISTORY",
+            "accepted_count": 0,
+            "remaining_in_cohort": 450
+          }
+        ],
+        "pairs": [
+          {
+            "line": "ADM",
+            "scope": "ESPANOL-03/Elisión y adición",
+            "criterion": "C09/7.11",
+            "decision": "MEASURE_MISSING_MEMBER"
+          }
+        ],
+        "decision": "REVIEW_SIGNALS",
+        "sac": [
+          {
+            "line": "ADM",
+            "repository": "c2melendez/desafio-gramatical",
+            "scope": "ESPANOL-03/Elisión y adición",
+            "criterion": "C09/7.11",
+            "cohort_sha256": "7acfb6438d16ff1f85bc0c620162be9a499706a86aa9f31468c592ab2f742240",
+            "before_sha": "bab6209f270c9cbd5fb18dec573e43a788ba1a60",
+            "after_sha": "bab6209f270c9cbd5fb18dec573e43a788ba1a60",
+            "start": "2026-12-31T05:55:54.896262+00:00",
+            "end": "2026-12-31T06:01:04.452101+00:00",
+            "evidence_ref": "qa/certification/rdg/ea-games.mjs",
+            "signals": [],
+            "action": "MEASURE_AND_CONTINUE",
+            "continue_independent": null,
+            "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH"
+          }
+        ]
+      }
+    },
+    "product_delta": 0,
+    "new_pass": 0,
+    "sources": {
+      ".github/workflows/pages-docente.yml": "60fc86dbb38a38fc8693ad65184eb605d41fc93f96c1d4fc5e42841adac9db0e",
+      "bun.lock": "48fa33872e88f19902ac80f72c5ddcd41bc0746df9e6b07c961a978151364050",
+      "docs/m0-contract-lock.json": "5606e8df7c9b545b47c4204d08998f7b30b1f2945e8910d40f6f273d5affd36a",
+      "qa/certification/rdg/criterion-impact.mjs": "a0011dd669c2076e82eb646f87cec568c4c59f88a9c2ff5bcbfc85c3fbf1718c",
+      "qa/certification/rdg/ea-games.mjs": "da31677c8f3082bb9247d7f2c696ba3ee9e5767821e6887360e4b7dd4c39b092",
+      "qa/certification/rdg/plans/ESPANOL-03-Elision.json": "6a1eb2b94933c36f1824c24fb813667ee3e10fe65ecec742a6216c16725d0833",
+      "qa/certification/rdg/route-scope-compatibility.mjs": "a42e15dbfa55ac04fab4b576f099b98e52f5223252439d2b6b27ca0cb463d25f",
+      "qa/certification/semantic-lineage.mjs": "088a63797ece354dbe46c29ba3bdf393a7257e7b4761467817fb36bdaec39847",
+      "scripts/audit-shared-review-browser.mjs": "7634387389ec4b6983989c119b88c9553e51b6a6cba11b83ce66481dc0750ee0",
+      "scripts/rdg-shared-review-browser-entry.tsx": "a5a614c10a322c51334a021f52633da142218cb896a08417b7af7a8209549ed2",
+      "src/components/games/TeacherGameReview.tsx": "60bcaf177cd6defdf1c3a1afa92d27487950321c2a919ad0443029bcd15ea969",
+      "src/components/review/ReviewEntry.tsx": "9083ea8593483cb5d41defba9a4db311b94872ba4bc3846996b234611c34602d",
+      "src/lib/elision-provider.ts": "0685b3a98a0aa7a99d042b497823fbf81b7368af479bebfcc82f28184ebc735e",
+      "src/lib/rdg/elision-candidate.ts": "fe2915ef7c3333b67dea8e7aa5e28530516bfeb56dfd5fd4206abcad5410cbaa",
+      "src/lib/teacher-game-scopes.ts": "46136485f6b374e8763f93aeb2722ad0936786b3c767018db047ee1e82e9b281",
+      "src/lib/writing.ts": "b07389a4f6ad76eeb0b206e2de23c08ff467548177bbcc32c34dc65d1c820c16",
+      "src/test/rdg-elision.test.tsx": "8332e9f66ed52fde9be2f5ca395b77632cde9a9151edcae48a7f7290c2dd02d2"
+    },
+    "source_blobs": {
+      ".github/workflows/pages-docente.yml": "59f0064385546445d2b74086be9ee02c58b206de",
+      "bun.lock": "d18063246bb5dca3a6fa67290095c49dccc3b26e",
+      "docs/m0-contract-lock.json": "2844c2934fc75ee58e567074d67913c9bb266221",
+      "qa/certification/rdg/criterion-impact.mjs": "0efbcd3adaa2b1ae7780f98fc9a523eb33f65e35",
+      "qa/certification/rdg/ea-games.mjs": "1ab8353eb262eedda1238e27adc6b55a8ce81312",
+      "qa/certification/rdg/plans/ESPANOL-03-Elision.json": "2325776e0bd497fdeb1724bb831a19e6c34cd4b7",
+      "qa/certification/rdg/route-scope-compatibility.mjs": "d41d92977b7cce7474f192127e02f7ca77335fd5",
+      "qa/certification/semantic-lineage.mjs": "f06601377badd87d6760d8dc5c359f0fd8bb408c",
+      "scripts/audit-shared-review-browser.mjs": "c465ec48d4c11c487eb7c4648654c6654dba95c4",
+      "scripts/rdg-shared-review-browser-entry.tsx": "891804b2ad3c900f30fd139c7cd3e5d6d4196550",
+      "src/components/games/TeacherGameReview.tsx": "496a20ffa3d55c87dca2df75e5bddbb5be843f38",
+      "src/components/review/ReviewEntry.tsx": "02da0c3d3d30a9868f1143dfa1a06ebfd7f5da8b",
+      "src/lib/elision-provider.ts": "34f852dd26758c68d365813edcdbf5a589ca4d9d",
+      "src/lib/rdg/elision-candidate.ts": "432aaeccc58802d94b1dc3c0fd7fbe1871d0690d",
+      "src/lib/teacher-game-scopes.ts": "cd17964906a8addd11636915821910ea67b6496e",
+      "src/lib/writing.ts": "49771e3e5414e188d404744b0b47cce0a0be8e62",
+      "src/test/rdg-elision.test.tsx": "422cf7019e77f83f768c233845c525e8a9238493"
+    },
+    "projection": "PENDING",
+    "ci": null,
+    "pages": null
+  },
+  "stem_revalidation_ea_m1_20261230": {
+    "mechanisms": {
+      "STEM-01": {
+        "decision": "REVIEW",
+        "receipt": "ea_m1",
+        "cohort": "Elisión y adición"
+      },
+      "STEM-02": {
+        "decision": "REVIEW",
+        "receipt": "ea_m1",
+        "cohort": "Elisión y adición"
+      },
+      "STEM-03": {
+        "decision": "REVIEW",
+        "receipt": "ea_m1",
+        "cohort": "Elisión y adición"
+      },
+      "STEM-04": {
+        "decision": "REVIEW",
+        "receipt": "ea_m1",
+        "cohort": "Elisión y adición"
+      },
+      "STEM-05": {
+        "decision": "REVIEW",
+        "receipt": "ea_m1",
+        "cohort": "Elisión y adición"
+      },
+      "STEM-06": {
+        "decision": "REVIEW",
+        "receipt": "ea_m1",
+        "cohort": "Elisión y adición"
+      },
+      "STEM-07": {
+        "decision": "REVIEW",
+        "receipt": "ea_m1",
+        "cohort": "Elisión y adición"
+      },
+      "STEM-08": {
+        "decision": "REVIEW",
+        "receipt": "ea_m1",
+        "cohort": "Elisión y adición"
+      },
+      "STEM-09": {
+        "decision": "REVIEW",
+        "receipt": "ea_m1",
+        "cohort": "Elisión y adición"
+      },
+      "STEM-10": {
+        "decision": "REVIEW",
+        "receipt": "ea_m1",
+        "cohort": "Elisión y adición"
+      },
+      "STEM-11": {
+        "decision": "REVIEW",
+        "receipt": "ea_m1",
+        "cohort": "Elisión y adición"
+      },
+      "STEM-12": {
+        "decision": "REVIEW",
+        "receipt": "ea_m1",
+        "cohort": "Elisión y adición"
+      },
+      "STEM-13": {
+        "decision": "REVIEW",
+        "receipt": "ea_m1",
+        "cohort": "Elisión y adición"
+      },
+      "STEM-14": {
+        "decision": "REVIEW",
+        "receipt": "ea_m1",
+        "cohort": "Elisión y adición"
+      },
+      "STEM-15": {
+        "decision": "REVIEW",
+        "receipt": "ea_m1",
+        "cohort": "Elisión y adición"
+      }
+    }
   }
 }

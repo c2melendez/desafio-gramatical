@@ -1,0 +1,892 @@
+{
+  "schema_version": "7.8",
+  "block_id": "ESPANOL-03",
+  "architecture_sha256": "eb1aa817e7ea491d7014f9666947315b84111c14d3843170977cd052eb37912e",
+  "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+  "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+  "route_scope": {
+    "area": "espanol",
+    "topic": "Redacción",
+    "subtopic": "Elisión y adición"
+  },
+  "route_specs": [
+    {
+      "scope": {
+        "area": "espanol",
+        "topic": "Redacción",
+        "subtopic": "Elisión y adición"
+      },
+      "sources": [
+        {
+          "source_id": "PHUMA-UNAH-2026",
+          "sha256": "cd248afe2a90605b1037f3b2fa6d32f070a6a457a6c4830d24b6c6784eaeabf0",
+          "pages": [
+            6,
+            14,
+            16
+          ],
+          "finding": "Guía impresa p. 5. Coherencia y cohesión en textos literarios y no literarios. Las preguntas de lectura de las páginas físicas 14 y 16 sirven como referencia para decidir entre cuatro alternativas según lo que aporta el texto."
+        },
+        {
+          "source_id": "PAA-CB-PRACTICA",
+          "sha256": "5801f046a0caa7236fc80f4680c511fbb09203c547e979b4d710cc05cd349c86",
+          "pages": [
+            5
+          ],
+          "finding": "Práctica PAA en español, p. física 5. Complementa la contrastación de inferencias con información disponible del pasaje. Conserva el alcance local de PHUMA."
+        }
+      ],
+      "didactic_evidence": [
+        {
+          "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+          "accessed_at": "2026-12-11",
+          "finding": "Evidencia moderada para alternar ejemplos resueltos y problemas a resolver.",
+          "limitations": "Sin estimación propia de comprensión, retención o transferencia."
+        }
+      ],
+      "objectives": [
+        {
+          "id": "EA-01",
+          "statement": "Elimina una repetición si el mismo dato sigue disponible en el texto. Comprueba que no se pierda un detalle único.",
+          "operation": "Elimina una repetición si el mismo dato sigue disponible en el texto. Comprueba que no se pierda un detalle único.",
+          "depth": "Quitar una repetición con evidencia del texto.",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        },
+        {
+          "id": "EA-02",
+          "statement": "Compara la fuente y el aviso dato por dato. Añade solo información respaldada que el lector aún necesita.",
+          "operation": "Compara la fuente y el aviso dato por dato. Añade solo información respaldada que el lector aún necesita.",
+          "depth": "Añadir el dato que falta con evidencia del texto.",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        },
+        {
+          "id": "EA-03",
+          "statement": "Elimina una generalización sin respaldo y añade el grupo y la cantidad observados. Una muestra no representa automáticamente a toda la población.",
+          "operation": "Elimina una generalización sin respaldo y añade el grupo y la cantidad observados. Una muestra no representa automáticamente a toda la población.",
+          "depth": "Corregir sin exagerar con evidencia del texto.",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        }
+      ],
+      "foundations": [
+        "Elimina una repetición si el mismo dato sigue disponible en el texto. Comprueba que no se pierda un detalle único.",
+        "Compara la fuente y el aviso dato por dato. Añade solo información respaldada que el lector aún necesita.",
+        "Elimina una generalización sin respaldo y añade el grupo y la cantidad observados. Una muestra no representa automáticamente a toda la población."
+      ],
+      "bridges": [
+        "Si lo borras, ¿puedes recuperar el mismo dato en otra parte?",
+        "Revisa dónde, cuándo y qué debe llevar el lector.",
+        "Compara el tamaño del grupo con el número de respuestas afirmativas."
+      ],
+      "common_errors": [
+        "Perderías el día. Perderías la hora. La plaza es el único lugar indicado.",
+        "El día ya está incluido. El punto de partida ya figura en el aviso. La hora ya aparece.",
+        "Doce es el total de participantes. Invertiste el sentido de la elección. No se consultó al barrio entero."
+      ],
+      "activities": [
+        {
+          "id": "EA-A1",
+          "objective_ids": [
+            "EA-01"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Elegir una edición entre cuatro opciones y contrastar los datos con la fuente.",
+          "representation": "Organizador textual con regla y ejemplo independiente. Quitar una repetición.",
+          "prompt": "El cartel dice «Entrada gratuita». Debajo se lee «Sin costo, el sábado a las diez en la plaza». ¿Qué sobra si se quiere evitar repeticiones?",
+          "expected_reasoning": "«Entrada gratuita» ya informa que no hay que pagar. Los demás fragmentos precisan cuándo y dónde asistir.",
+          "feedback": "Perderías el día. Perderías la hora. La plaza es el único lugar indicado.",
+          "help": "Si lo borras, ¿puedes recuperar el mismo dato en otra parte?",
+          "acceptance": "Una decisión sustentada, explicación de la causa del error y salida voluntaria."
+        },
+        {
+          "id": "EA-A2",
+          "objective_ids": [
+            "EA-02"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Elegir una edición entre cuatro opciones y contrastar los datos con la fuente.",
+          "representation": "Organizador textual con regla y ejemplo independiente. Añadir el dato que falta.",
+          "prompt": "La ficha anuncia una caminata el jueves a las siete desde la estación, con linterna obligatoria. El aviso ya incluye la hora, el día y el punto de partida. ¿Qué falta añadir?",
+          "expected_reasoning": "La linterna es un requisito de la ficha que el aviso aún no comunica.",
+          "feedback": "El día ya está incluido. El punto de partida ya figura en el aviso. La hora ya aparece.",
+          "help": "Revisa dónde, cuándo y qué debe llevar el lector.",
+          "acceptance": "Una decisión sustentada, explicación de la causa del error y salida voluntaria."
+        },
+        {
+          "id": "EA-A3",
+          "objective_ids": [
+            "EA-03"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Elegir una edición entre cuatro opciones y contrastar los datos con la fuente.",
+          "representation": "Organizador textual con regla y ejemplo independiente. Corregir sin exagerar.",
+          "prompt": "De doce participantes, siete eligieron pintura. Un titular afirma «Todos eligieron pintura». ¿Qué sustitución elimina la exageración y aporta el recuento exacto?",
+          "expected_reasoning": "Siete de doce describe el resultado observado. El titular atribuye esa elección también a los otros cinco.",
+          "feedback": "Doce es el total de participantes. Invertiste el sentido de la elección. No se consultó al barrio entero.",
+          "help": "Compara el tamaño del grupo con el número de respuestas afirmativas.",
+          "acceptance": "Una decisión sustentada, explicación de la causa del error y salida voluntaria."
+        }
+      ],
+      "worked_examples": [
+        "«El lunes habrá cine. La función será el lunes a las ocho». Basta decir «El lunes habrá cine a las ocho».",
+        "La invitación dice «Trae un vaso». Si la ficha exige un vaso reutilizable, añade «reutilizable».",
+        "De diez lectores, ocho pidieron novelas. Sustituye «Todos pidieron novelas» por «Ocho de los diez lectores pidieron novelas»."
+      ],
+      "transfer_tasks": [
+        {
+          "prompt": "El boletín anuncia «Curso para principiantes». Sigue «Para quienes empiezan, los martes en el aula verde con cuaderno». ¿Qué puede suprimirse sin perder datos?",
+          "solution": "Para quienes empiezan",
+          "oracle": "El título ya define a los destinatarios como principiantes. Día, aula y material aparecen una sola vez.",
+          "objective_ids": [
+            "EA-01"
+          ]
+        },
+        {
+          "prompt": "La receta pide hornear el pan durante veinte minutos a 180 grados. El borrador dice «Hornea el pan a 180 grados». ¿Qué añade el único dato omitido?",
+          "solution": "durante veinte minutos",
+          "oracle": "La duración de veinte minutos está en la receta y falta en el borrador.",
+          "objective_ids": [
+            "EA-02"
+          ]
+        },
+        {
+          "prompt": "Se revisaron quince bicicletas. Nueve necesitaban frenos nuevos. El informe dice «Todas requerían frenos». ¿Qué redacción recupera el dato y limita la afirmación?",
+          "solution": "Nueve de las quince revisadas necesitaban frenos nuevos",
+          "oracle": "La revisión detectó la necesidad en nueve bicicletas de las quince examinadas. El dato no describe toda la ciudad.",
+          "objective_ids": [
+            "EA-03"
+          ]
+        }
+      ],
+      "games": [
+        {
+          "mode": "clasificar",
+          "level": "principiante",
+          "objective_ids": [
+            "EA-01"
+          ],
+          "operation": "Revisar la propuesta de edición. Elimina una repetición si el mismo dato sigue disponible en el texto. Comprueba que no se pierda un detalle único."
+        },
+        {
+          "mode": "quiz",
+          "level": "principiante",
+          "objective_ids": [
+            "EA-01"
+          ],
+          "operation": "Elegir el cambio respaldado. Elimina una repetición si el mismo dato sigue disponible en el texto. Comprueba que no se pierda un detalle único."
+        },
+        {
+          "mode": "construir",
+          "level": "principiante",
+          "objective_ids": [
+            "EA-01"
+          ],
+          "operation": "Reconstruir el razonamiento editorial. Elimina una repetición si el mismo dato sigue disponible en el texto. Comprueba que no se pierda un detalle único."
+        },
+        {
+          "mode": "clasificar",
+          "level": "intermedio",
+          "objective_ids": [
+            "EA-02"
+          ],
+          "operation": "Revisar la propuesta de edición. Compara la fuente y el aviso dato por dato. Añade solo información respaldada que el lector aún necesita."
+        },
+        {
+          "mode": "quiz",
+          "level": "intermedio",
+          "objective_ids": [
+            "EA-02"
+          ],
+          "operation": "Elegir el cambio respaldado. Compara la fuente y el aviso dato por dato. Añade solo información respaldada que el lector aún necesita."
+        },
+        {
+          "mode": "construir",
+          "level": "intermedio",
+          "objective_ids": [
+            "EA-02"
+          ],
+          "operation": "Reconstruir el razonamiento editorial. Compara la fuente y el aviso dato por dato. Añade solo información respaldada que el lector aún necesita."
+        },
+        {
+          "mode": "clasificar",
+          "level": "avanzado",
+          "objective_ids": [
+            "EA-03"
+          ],
+          "operation": "Revisar la propuesta de edición. Elimina una generalización sin respaldo y añade el grupo y la cantidad observados. Una muestra no representa automáticamente a toda la población."
+        },
+        {
+          "mode": "quiz",
+          "level": "avanzado",
+          "objective_ids": [
+            "EA-03"
+          ],
+          "operation": "Elegir el cambio respaldado. Elimina una generalización sin respaldo y añade el grupo y la cantidad observados. Una muestra no representa automáticamente a toda la población."
+        },
+        {
+          "mode": "construir",
+          "level": "avanzado",
+          "objective_ids": [
+            "EA-03"
+          ],
+          "operation": "Reconstruir el razonamiento editorial. Elimina una generalización sin respaldo y añade el grupo y la cantidad observados. Una muestra no representa automáticamente a toda la población."
+        }
+      ],
+      "acceptance": [
+        "Comprobar una única solución a partir del estímulo.",
+        "Revisar cada alternativa con una explicación específica.",
+        "Retirar pistas durante la transferencia.",
+        "Validar el regreso al contexto y la navegación con teclado."
+      ],
+      "external_research": {
+        "status": "CALIBRACION_CUALITATIVA",
+        "searches": [
+          {
+            "query": "https://owl.purdue.edu/owl/general_writing/academic_writing/conciseness/eliminating_words.html",
+            "date": "2026-12-30",
+            "channel": "Consulta documental web",
+            "results_reviewed": 1,
+            "finding": "Eliminar expresiones redundantes permite conservar el contenido con menos palabras."
+          },
+          {
+            "query": "https://owl.purdue.edu/owl/general_writing/academic_writing/paragraphs_and_paragraphing/index.html",
+            "date": "2026-12-30",
+            "channel": "Consulta documental web",
+            "results_reviewed": 1,
+            "finding": "La unidad y el desarrollo suficiente orientan la decisión sobre los datos que necesita el texto."
+          },
+          {
+            "query": "Tesis argumentos conclusión texto argumentativo",
+            "date": "2026-12-30",
+            "channel": "Consulta documental web",
+            "results_reviewed": 1,
+            "finding": "Elimina una generalización sin respaldo y añade el grupo y la cantidad observados. Una muestra no representa automáticamente a toda la población."
+          }
+        ],
+        "resources": [
+          {
+            "id": "purdue-1",
+            "url": "https://owl.purdue.edu/owl/general_writing/academic_writing/conciseness/eliminating_words.html",
+            "title": "Eliminating Words",
+            "producer": "Purdue OWL",
+            "lineage": "purdue",
+            "kind": "OTRO",
+            "access": "PARCIAL",
+            "locator": "Omit redundant pairs",
+            "finding": "Eliminar expresiones redundantes permite conservar el contenido con menos palabras.",
+            "quality": "Guía universitaria de escritura, apoyo conceptual.",
+            "limitations": "Principio editorial general sin equivalencia de examen ni de dificultad.",
+            "decision": "REFUERZA",
+            "scope": "DISCIPLINAR"
+          },
+          {
+            "id": "purdue-2",
+            "url": "https://owl.purdue.edu/owl/general_writing/academic_writing/paragraphs_and_paragraphing/index.html",
+            "title": "On Paragraphs",
+            "producer": "Purdue OWL",
+            "lineage": "purdue",
+            "kind": "OTRO",
+            "access": "PARCIAL",
+            "locator": "Elements of a paragraph",
+            "finding": "La unidad y el desarrollo suficiente orientan la decisión sobre los datos que necesita el texto.",
+            "quality": "Guía universitaria de escritura, apoyo conceptual.",
+            "limitations": "Principio editorial general sin equivalencia de examen ni de dificultad.",
+            "decision": "REFUERZA",
+            "scope": "DISCIPLINAR"
+          },
+          {
+            "id": "xunta-arg",
+            "url": "https://centros.edu.xunta.gal/cafi/aulavirtual/pluginfile.php/26651/mod_resource/content/0/Unidad_6/Web_txt_arg_I/estructura_del__texto_argumentativo.html",
+            "title": "Estructura del texto argumentativo",
+            "producer": "Xunta de Galicia",
+            "lineage": "xunta",
+            "kind": "OTRO",
+            "access": "PARCIAL",
+            "locator": "Relación de argumentos y conclusión",
+            "finding": "Elimina una generalización sin respaldo y añade el grupo y la cantidad observados. Una muestra no representa automáticamente a toda la población.",
+            "quality": "Referencia lingüística o guía universitaria de redacción.",
+            "limitations": "Consulta de extracto público. Adaptación original sin calibración empírica.",
+            "decision": "REFUERZA",
+            "scope": "DISCIPLINAR"
+          }
+        ],
+        "coverage_note": "Edición por redundancia, información necesaria y límites de una afirmación. Se conserva la referencia previa al alcance de las inferencias.",
+        "stop_reason": "Tres apoyos documentales para las operaciones y ancla PHUMA de coherencia. No se atribuye equivalencia empírica.",
+        "limitations": "Dificultad cualitativa; sin tiempo ni equivalencia psicométrica. Ejemplos y transferencias propios, sin reutilizar textos de examen.",
+        "profiles": [
+          {
+            "level": "principiante",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "purdue-1"
+            ],
+            "operation": "Elimina una repetición si el mismo dato sigue disponible en el texto. Comprueba que no se pierda un detalle único.",
+            "reasoning_steps": "Quitar una repetición con evidencia del texto.",
+            "prerequisites": "Reconocer que una expresión retoma un elemento previo.",
+            "representations": "Organizador textual con regla y ejemplo independiente. Quitar una repetición.",
+            "reading_load": "Dos o tres segmentos breves de una misma situación.",
+            "distractors": "Perderías el día. Perderías la hora. La plaza es el único lugar indicado.",
+            "format": "Cuatro versiones con elección única y contraste contextual.",
+            "autonomy": "Ejemplo y apoyo voluntario; transferencia distinta sin ayuda.",
+            "time_basis": "Sin medición. Calibración cualitativa.",
+            "phuma_relation": "PREPARATORIO",
+            "original_example": "«El lunes habrá cine. La función será el lunes a las ocho». Basta decir «El lunes habrá cine a las ocho».",
+            "decision": "El orden se justifica por referencias internas en un texto breve. Se mantiene la selección entre cuatro alternativas."
+          },
+          {
+            "level": "intermedio",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "purdue-2"
+            ],
+            "operation": "Compara la fuente y el aviso dato por dato. Añade solo información respaldada que el lector aún necesita.",
+            "reasoning_steps": "Añadir el dato que falta con evidencia del texto.",
+            "prerequisites": "Distinguir qué ocurrió de por qué ocurrió.",
+            "representations": "Organizador textual con regla y ejemplo independiente. Añadir el dato que falta.",
+            "reading_load": "Dos o tres segmentos breves de una misma situación.",
+            "distractors": "El día ya está incluido. El punto de partida ya figura en el aviso. La hora ya aparece.",
+            "format": "Cuatro versiones con elección única y contraste contextual.",
+            "autonomy": "Ejemplo y apoyo voluntario; transferencia distinta sin ayuda.",
+            "time_basis": "Sin medición. Calibración cualitativa.",
+            "phuma_relation": "PREPARATORIO",
+            "original_example": "La invitación dice «Trae un vaso». Si la ficha exige un vaso reutilizable, añade «reutilizable».",
+            "decision": "El orden se justifica por referencias internas en un texto breve. Se mantiene la selección entre cuatro alternativas."
+          },
+          {
+            "level": "avanzado",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "xunta-arg"
+            ],
+            "operation": "Elimina una generalización sin respaldo y añade el grupo y la cantidad observados. Una muestra no representa automáticamente a toda la población.",
+            "reasoning_steps": "Corregir sin exagerar con evidencia del texto.",
+            "prerequisites": "Distinguir la muestra observada del conjunto total.",
+            "representations": "Organizador textual con regla y ejemplo independiente. Corregir sin exagerar.",
+            "reading_load": "Dos o tres segmentos breves de una misma situación.",
+            "distractors": "Doce es el total de participantes. Invertiste el sentido de la elección. No se consultó al barrio entero.",
+            "format": "Cuatro versiones con elección única y contraste contextual.",
+            "autonomy": "Ejemplo y apoyo voluntario; transferencia distinta sin ayuda.",
+            "time_basis": "Sin medición. Calibración cualitativa.",
+            "phuma_relation": "COMPARABLE",
+            "original_example": "De diez lectores, ocho pidieron novelas. Sustituye «Todos pidieron novelas» por «Ocho de los diez lectores pidieron novelas».",
+            "decision": "El orden se justifica por referencias internas en un texto breve. Se mantiene la selección entre cuatro alternativas."
+          }
+        ],
+        "decisions": [
+          {
+            "objective_ids": [
+              "EA-01"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "resource_ids": [
+              "purdue-1"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Quitar una repetición con evidencia del texto."
+          },
+          {
+            "objective_ids": [
+              "EA-02"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "resource_ids": [
+              "purdue-2"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Añadir el dato que falta con evidencia del texto."
+          },
+          {
+            "objective_ids": [
+              "EA-03"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "resource_ids": [
+              "xunta-arg"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Corregir sin exagerar con evidencia del texto."
+          }
+        ]
+      },
+      "uni_review": {
+        "policy": "REPASO-UNI-1.0",
+        "source": {
+          "repository": "c2melendez/Academia_Play",
+          "path": "sistema-maestro/PROMPT_MAESTRO.md",
+          "blob": "af0da7c8785b991053ddbd81dc1025bc33d7107b"
+        },
+        "research": [
+          {
+            "id": "wwc-2007",
+            "status": "CONSULTED",
+            "topic": "Ejemplos resueltos alternados con resolución",
+            "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+            "date": "2026-12-11",
+            "study_type": "Guía de práctica con revisión de evidencia",
+            "population": "Contextos escolares de instrucción con contenidos; sin muestra local.",
+            "context": "Alternancia entre ejemplos resueltos, práctica propia y mayor autonomía.",
+            "findings": "Evidencia moderada para alternar ejemplos resueltos y problemas a resolver.",
+            "contradictions": "La guía no compara los tres diseños de esta ruta de corrección.",
+            "confidence": "Moderada en la recomendación general. Pertinencia local por comprobar.",
+            "decision": "Alternar ejemplo y aplicación guiada con una transferencia sin pista.",
+            "limitations": "Sin estimación propia de comprensión, retención o transferencia."
+          }
+        ],
+        "profiles": [
+          {
+            "id": "EA-01-familia",
+            "objective_ids": [
+              "EA-01"
+            ],
+            "observable": "Elimina una repetición si el mismo dato sigue disponible en el texto. Comprueba que no se pierda un detalle único.",
+            "depth": "Quitar una repetición con evidencia del texto.",
+            "diagnosis": "El cartel dice «Entrada gratuita». Debajo se lee «Sin costo, el sábado a las diez en la plaza». ¿Qué sobra si se quiere evitar repeticiones?",
+            "recovery": "Elimina una repetición si el mismo dato sigue disponible en el texto. Comprueba que no se pierda un detalle único.",
+            "return_path": "Ofrecer retorno voluntario con nivel y modalidad de origen.",
+            "clarity": "Contrastar la opción con el contexto y explicar el cambio.",
+            "feedback": "Perderías el día. Perderías la hora. La plaza es el único lugar indicado.",
+            "worked_example": "«El lunes habrá cine. La función será el lunes a las ocho». Basta decir «El lunes habrá cine a las ocho».",
+            "fading": "Mostrar un ejemplo al inicio. La práctica guiada permite consultar un apoyo; la transferencia nueva retira el apoyo y conserva solo el estímulo.",
+            "independent_oracle": "El título ya define a los destinatarios como principiantes. Día, aula y material aparecen una sola vez.",
+            "transfer": "EA-T1",
+            "review": "Volver a la regla y comprobar su aplicación en un contexto nuevo.",
+            "progress": "Guardar posición por identidad y revisión. Verificar recarga y salida. No usar respuesta persistida para reconstruir la solución.",
+            "hypothesis": "Localizar dependencias antes de ordenar puede reducir inversiones.",
+            "indicator": "Resolver un caso inédito y justificar con hechos del estímulo. Ensayo con alumnos pendiente.",
+            "representation": "Organizador textual con regla y ejemplo independiente. Quitar una repetición.",
+            "representation_limit": "Esquema textual. El mismo contenido deberá ser legible sin color ni animación.",
+            "sequence_rationale": "Reconocer que una expresión retoma un elemento previo. Quitar una repetición con evidencia del texto.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Reconocer que una expresión retoma un elemento previo.",
+                "depth": "Quitar una repetición con evidencia del texto.",
+                "provenance": "PHUMA 2026, página impresa 5",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "foundation",
+                "type": "FUNDAMENTO",
+                "description": "Elimina una repetición si el mismo dato sigue disponible en el texto. Comprueba que no se pierda un detalle único.",
+                "depth": "Quitar una repetición con evidencia del texto.",
+                "provenance": "purdue-1"
+              },
+              {
+                "id": "bridge",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Si lo borras, ¿puedes recuperar el mismo dato en otra parte?",
+                "depth": "Quitar una repetición con evidencia del texto.",
+                "provenance": "EA-A1"
+              },
+              {
+                "id": "objective",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Elimina una repetición si el mismo dato sigue disponible en el texto. Comprueba que no se pierda un detalle único.",
+                "depth": "Quitar una repetición con evidencia del texto.",
+                "provenance": "EA-01"
+              },
+              {
+                "id": "transfer",
+                "type": "TRANSFERENCIA",
+                "description": "El boletín anuncia «Curso para principiantes». Sigue «Para quienes empiezan, los martes en el aula verde con cuaderno». ¿Qué puede suprimirse sin perder datos?",
+                "depth": "Quitar una repetición con evidencia del texto.",
+                "provenance": "EA-T1"
+              }
+            ],
+            "links": [
+              {
+                "to": "foundation",
+                "reason": "Reconocer que una expresión retoma un elemento previo.",
+                "provenance": "EA-01",
+                "from": "pre"
+              },
+              {
+                "to": "bridge",
+                "reason": "Elimina una repetición si el mismo dato sigue disponible en el texto. Comprueba que no se pierda un detalle único.",
+                "provenance": "EA-01",
+                "from": "foundation"
+              },
+              {
+                "to": "objective",
+                "reason": "Quitar una repetición con evidencia del texto.",
+                "provenance": "EA-01",
+                "from": "bridge"
+              },
+              {
+                "to": "transfer",
+                "reason": "El título ya define a los destinatarios como principiantes. Día, aula y material aparecen una sola vez.",
+                "provenance": "EA-01",
+                "from": "objective"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "simulation": false,
+                "design": "Organizador textual con regla y ejemplo independiente. Quitar una repetición.",
+                "learning": "Elimina una repetición si el mismo dato sigue disponible en el texto. Comprueba que no se pierda un detalle único.",
+                "cognitive_load": "Una sola situación y dos unidades etiquetadas durante la enseñanza.",
+                "evidence": "Ejemplo resuelto y práctica alternada, según WWC, con pertinencia local pendiente.",
+                "accessibility": "Texto en orden y botones nativos para consultar cada apoyo.",
+                "cost": "Configurar el organizador textual de SharedReview.",
+                "verifiability": "Comprobar apertura, cierre, foco y desaparición del apoyo en transferencia."
+              },
+              {
+                "id": "D2",
+                "simulation": false,
+                "design": "Contrastar dos borradores anotados e identificar qué significado se pierde.",
+                "learning": "Identificar una alteración del significado atribuible a la edición.",
+                "cognitive_load": "Aumenta la necesidad de revisar el párrafo entero en pantalla pequeña.",
+                "evidence": "Quitar una repetición con evidencia del texto.",
+                "accessibility": "Anotaciones textuales junto a cada opción.",
+                "cost": "Reutilizar las tarjetas de edición y comprobar la transición de foco.",
+                "verifiability": "Comparar una revisión válida y otra que cambie el sentido."
+              },
+              {
+                "id": "D3",
+                "simulation": false,
+                "design": "Ordenar en tres tarjetas el borrador, el diagnóstico y la revisión.",
+                "learning": "Vincular el cambio propuesto con su motivo.",
+                "cognitive_load": "Añade una segunda operación de selección con costo de navegación.",
+                "evidence": "Hipótesis de diseño. No hay estudio local que mida la ventaja de emparejar.",
+                "accessibility": "Botones explícitos con estado seleccionado y sin arrastre obligatorio.",
+                "cost": "Extender el control de emparejamiento y verificar secuencia completa.",
+                "verifiability": "Comprobar un emparejamiento válido y dos cruces incompatibles."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "La regla y el ejemplo pueden consultarse en orden antes de una aplicación independiente.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Completar la ruta con Tab y Enter. Verificar foco tras comprobar y volver.",
+              "screen_reader": "Nombre y orden de controles y alternativas. Prueba con lector pendiente.",
+              "mobile": "A 390 px leer los dos segmentos y las cuatro alternativas antes y después de retirar la ayuda.",
+              "low_bandwidth": "Texto y componentes locales. Sin archivos multimedia necesarios."
+            }
+          },
+          {
+            "id": "EA-02-familia",
+            "objective_ids": [
+              "EA-02"
+            ],
+            "observable": "Compara la fuente y el aviso dato por dato. Añade solo información respaldada que el lector aún necesita.",
+            "depth": "Añadir el dato que falta con evidencia del texto.",
+            "diagnosis": "La ficha anuncia una caminata el jueves a las siete desde la estación, con linterna obligatoria. El aviso ya incluye la hora, el día y el punto de partida. ¿Qué falta añadir?",
+            "recovery": "Compara la fuente y el aviso dato por dato. Añade solo información respaldada que el lector aún necesita.",
+            "return_path": "Ofrecer retorno voluntario con nivel y modalidad de origen.",
+            "clarity": "Contrastar la opción con el contexto y explicar el cambio.",
+            "feedback": "El día ya está incluido. El punto de partida ya figura en el aviso. La hora ya aparece.",
+            "worked_example": "La invitación dice «Trae un vaso». Si la ficha exige un vaso reutilizable, añade «reutilizable».",
+            "fading": "Mostrar un ejemplo al inicio. La práctica guiada permite consultar un apoyo; la transferencia nueva retira el apoyo y conserva solo el estímulo.",
+            "independent_oracle": "La duración de veinte minutos está en la receta y falta en el borrador.",
+            "transfer": "EA-T2",
+            "review": "Volver a la regla y comprobar su aplicación en un contexto nuevo.",
+            "progress": "Guardar posición por identidad y revisión. Verificar recarga y salida. No usar respuesta persistida para reconstruir la solución.",
+            "hypothesis": "Localizar dependencias antes de ordenar puede reducir inversiones.",
+            "indicator": "Resolver un caso inédito y justificar con hechos del estímulo. Ensayo con alumnos pendiente.",
+            "representation": "Organizador textual con regla y ejemplo independiente. Añadir el dato que falta.",
+            "representation_limit": "Esquema textual. El mismo contenido deberá ser legible sin color ni animación.",
+            "sequence_rationale": "Distinguir qué ocurrió de por qué ocurrió. Añadir el dato que falta con evidencia del texto.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Distinguir qué ocurrió de por qué ocurrió.",
+                "depth": "Añadir el dato que falta con evidencia del texto.",
+                "provenance": "PHUMA 2026, página impresa 5",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "foundation",
+                "type": "FUNDAMENTO",
+                "description": "Compara la fuente y el aviso dato por dato. Añade solo información respaldada que el lector aún necesita.",
+                "depth": "Añadir el dato que falta con evidencia del texto.",
+                "provenance": "purdue-2"
+              },
+              {
+                "id": "bridge",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Revisa dónde, cuándo y qué debe llevar el lector.",
+                "depth": "Añadir el dato que falta con evidencia del texto.",
+                "provenance": "EA-A2"
+              },
+              {
+                "id": "objective",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Compara la fuente y el aviso dato por dato. Añade solo información respaldada que el lector aún necesita.",
+                "depth": "Añadir el dato que falta con evidencia del texto.",
+                "provenance": "EA-02"
+              },
+              {
+                "id": "transfer",
+                "type": "TRANSFERENCIA",
+                "description": "La receta pide hornear el pan durante veinte minutos a 180 grados. El borrador dice «Hornea el pan a 180 grados». ¿Qué añade el único dato omitido?",
+                "depth": "Añadir el dato que falta con evidencia del texto.",
+                "provenance": "EA-T2"
+              }
+            ],
+            "links": [
+              {
+                "to": "foundation",
+                "reason": "Distinguir qué ocurrió de por qué ocurrió.",
+                "provenance": "EA-02",
+                "from": "pre"
+              },
+              {
+                "to": "bridge",
+                "reason": "Compara la fuente y el aviso dato por dato. Añade solo información respaldada que el lector aún necesita.",
+                "provenance": "EA-02",
+                "from": "foundation"
+              },
+              {
+                "to": "objective",
+                "reason": "Añadir el dato que falta con evidencia del texto.",
+                "provenance": "EA-02",
+                "from": "bridge"
+              },
+              {
+                "to": "transfer",
+                "reason": "La duración de veinte minutos está en la receta y falta en el borrador.",
+                "provenance": "EA-02",
+                "from": "objective"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "simulation": false,
+                "design": "Organizador textual con regla y ejemplo independiente. Añadir el dato que falta.",
+                "learning": "Compara la fuente y el aviso dato por dato. Añade solo información respaldada que el lector aún necesita.",
+                "cognitive_load": "Una sola situación y dos unidades etiquetadas durante la enseñanza.",
+                "evidence": "Ejemplo resuelto y práctica alternada, según WWC, con pertinencia local pendiente.",
+                "accessibility": "Texto en orden y botones nativos para consultar cada apoyo.",
+                "cost": "Configurar el organizador textual de SharedReview.",
+                "verifiability": "Comprobar apertura, cierre, foco y desaparición del apoyo en transferencia."
+              },
+              {
+                "id": "D2",
+                "simulation": false,
+                "design": "Contrastar dos borradores anotados e identificar qué significado se pierde.",
+                "learning": "Identificar una alteración del significado atribuible a la edición.",
+                "cognitive_load": "Aumenta la necesidad de revisar el párrafo entero en pantalla pequeña.",
+                "evidence": "Añadir el dato que falta con evidencia del texto.",
+                "accessibility": "Anotaciones textuales junto a cada opción.",
+                "cost": "Reutilizar las tarjetas de edición y comprobar la transición de foco.",
+                "verifiability": "Comparar una revisión válida y otra que cambie el sentido."
+              },
+              {
+                "id": "D3",
+                "simulation": false,
+                "design": "Ordenar en tres tarjetas el borrador, el diagnóstico y la revisión.",
+                "learning": "Vincular el cambio propuesto con su motivo.",
+                "cognitive_load": "Añade una segunda operación de selección con costo de navegación.",
+                "evidence": "Hipótesis de diseño. No hay estudio local que mida la ventaja de emparejar.",
+                "accessibility": "Botones explícitos con estado seleccionado y sin arrastre obligatorio.",
+                "cost": "Extender el control de emparejamiento y verificar secuencia completa.",
+                "verifiability": "Comprobar un emparejamiento válido y dos cruces incompatibles."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "La regla y el ejemplo pueden consultarse en orden antes de una aplicación independiente.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Completar la ruta con Tab y Enter. Verificar foco tras comprobar y volver.",
+              "screen_reader": "Nombre y orden de controles y alternativas. Prueba con lector pendiente.",
+              "mobile": "A 390 px leer los dos segmentos y las cuatro alternativas antes y después de retirar la ayuda.",
+              "low_bandwidth": "Texto y componentes locales. Sin archivos multimedia necesarios."
+            }
+          },
+          {
+            "id": "EA-03-familia",
+            "objective_ids": [
+              "EA-03"
+            ],
+            "observable": "Elimina una generalización sin respaldo y añade el grupo y la cantidad observados. Una muestra no representa automáticamente a toda la población.",
+            "depth": "Corregir sin exagerar con evidencia del texto.",
+            "diagnosis": "De doce participantes, siete eligieron pintura. Un titular afirma «Todos eligieron pintura». ¿Qué sustitución elimina la exageración y aporta el recuento exacto?",
+            "recovery": "Elimina una generalización sin respaldo y añade el grupo y la cantidad observados. Una muestra no representa automáticamente a toda la población.",
+            "return_path": "Ofrecer retorno voluntario con nivel y modalidad de origen.",
+            "clarity": "Contrastar la opción con el contexto y explicar el cambio.",
+            "feedback": "Doce es el total de participantes. Invertiste el sentido de la elección. No se consultó al barrio entero.",
+            "worked_example": "De diez lectores, ocho pidieron novelas. Sustituye «Todos pidieron novelas» por «Ocho de los diez lectores pidieron novelas».",
+            "fading": "Mostrar un ejemplo al inicio. La práctica guiada permite consultar un apoyo; la transferencia nueva retira el apoyo y conserva solo el estímulo.",
+            "independent_oracle": "La revisión detectó la necesidad en nueve bicicletas de las quince examinadas. El dato no describe toda la ciudad.",
+            "transfer": "EA-T3",
+            "review": "Volver a la regla y comprobar su aplicación en un contexto nuevo.",
+            "progress": "Guardar posición por identidad y revisión. Verificar recarga y salida. No usar respuesta persistida para reconstruir la solución.",
+            "hypothesis": "Localizar dependencias antes de ordenar puede reducir inversiones.",
+            "indicator": "Resolver un caso inédito y justificar con hechos del estímulo. Ensayo con alumnos pendiente.",
+            "representation": "Organizador textual con regla y ejemplo independiente. Corregir sin exagerar.",
+            "representation_limit": "Esquema textual. El mismo contenido deberá ser legible sin color ni animación.",
+            "sequence_rationale": "Distinguir la muestra observada del conjunto total. Corregir sin exagerar con evidencia del texto.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Distinguir la muestra observada del conjunto total.",
+                "depth": "Corregir sin exagerar con evidencia del texto.",
+                "provenance": "PHUMA 2026, página impresa 5",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "foundation",
+                "type": "FUNDAMENTO",
+                "description": "Elimina una generalización sin respaldo y añade el grupo y la cantidad observados. Una muestra no representa automáticamente a toda la población.",
+                "depth": "Corregir sin exagerar con evidencia del texto.",
+                "provenance": "xunta-arg"
+              },
+              {
+                "id": "bridge",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Compara el tamaño del grupo con el número de respuestas afirmativas.",
+                "depth": "Corregir sin exagerar con evidencia del texto.",
+                "provenance": "EA-A3"
+              },
+              {
+                "id": "objective",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Elimina una generalización sin respaldo y añade el grupo y la cantidad observados. Una muestra no representa automáticamente a toda la población.",
+                "depth": "Corregir sin exagerar con evidencia del texto.",
+                "provenance": "EA-03"
+              },
+              {
+                "id": "transfer",
+                "type": "TRANSFERENCIA",
+                "description": "Se revisaron quince bicicletas. Nueve necesitaban frenos nuevos. El informe dice «Todas requerían frenos». ¿Qué redacción recupera el dato y limita la afirmación?",
+                "depth": "Corregir sin exagerar con evidencia del texto.",
+                "provenance": "EA-T3"
+              }
+            ],
+            "links": [
+              {
+                "to": "foundation",
+                "reason": "Distinguir la muestra observada del conjunto total.",
+                "provenance": "EA-03",
+                "from": "pre"
+              },
+              {
+                "to": "bridge",
+                "reason": "Elimina una generalización sin respaldo y añade el grupo y la cantidad observados. Una muestra no representa automáticamente a toda la población.",
+                "provenance": "EA-03",
+                "from": "foundation"
+              },
+              {
+                "to": "objective",
+                "reason": "Corregir sin exagerar con evidencia del texto.",
+                "provenance": "EA-03",
+                "from": "bridge"
+              },
+              {
+                "to": "transfer",
+                "reason": "La revisión detectó la necesidad en nueve bicicletas de las quince examinadas. El dato no describe toda la ciudad.",
+                "provenance": "EA-03",
+                "from": "objective"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "simulation": false,
+                "design": "Organizador textual con regla y ejemplo independiente. Corregir sin exagerar.",
+                "learning": "Elimina una generalización sin respaldo y añade el grupo y la cantidad observados. Una muestra no representa automáticamente a toda la población.",
+                "cognitive_load": "Una sola situación y dos unidades etiquetadas durante la enseñanza.",
+                "evidence": "Ejemplo resuelto y práctica alternada, según WWC, con pertinencia local pendiente.",
+                "accessibility": "Texto en orden y botones nativos para consultar cada apoyo.",
+                "cost": "Configurar el organizador textual de SharedReview.",
+                "verifiability": "Comprobar apertura, cierre, foco y desaparición del apoyo en transferencia."
+              },
+              {
+                "id": "D2",
+                "simulation": false,
+                "design": "Contrastar dos borradores anotados e identificar qué significado se pierde.",
+                "learning": "Identificar una alteración del significado atribuible a la edición.",
+                "cognitive_load": "Aumenta la necesidad de revisar el párrafo entero en pantalla pequeña.",
+                "evidence": "Corregir sin exagerar con evidencia del texto.",
+                "accessibility": "Anotaciones textuales junto a cada opción.",
+                "cost": "Reutilizar las tarjetas de edición y comprobar la transición de foco.",
+                "verifiability": "Comparar una revisión válida y otra que cambie el sentido."
+              },
+              {
+                "id": "D3",
+                "simulation": false,
+                "design": "Ordenar en tres tarjetas el borrador, el diagnóstico y la revisión.",
+                "learning": "Vincular el cambio propuesto con su motivo.",
+                "cognitive_load": "Añade una segunda operación de selección con costo de navegación.",
+                "evidence": "Hipótesis de diseño. No hay estudio local que mida la ventaja de emparejar.",
+                "accessibility": "Botones explícitos con estado seleccionado y sin arrastre obligatorio.",
+                "cost": "Extender el control de emparejamiento y verificar secuencia completa.",
+                "verifiability": "Comprobar un emparejamiento válido y dos cruces incompatibles."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "La regla y el ejemplo pueden consultarse en orden antes de una aplicación independiente.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Completar la ruta con Tab y Enter. Verificar foco tras comprobar y volver.",
+              "screen_reader": "Nombre y orden de controles y alternativas. Prueba con lector pendiente.",
+              "mobile": "A 390 px leer los dos segmentos y las cuatro alternativas antes y después de retirar la ayuda.",
+              "low_bandwidth": "Texto y componentes locales. Sin archivos multimedia necesarios."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
