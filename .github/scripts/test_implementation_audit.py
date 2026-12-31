@@ -1701,7 +1701,10 @@ class McLockReview(unittest.TestCase):
         root = Path(__file__).resolve().parents[2]
         rec = json.loads(audit.stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["mc_lock_review"]
         for blobs, field in [(True, "blobs"), (False, "sha256")]:
-            old, new = rec[field]
+            old, intermediate = rec[field]
+            prior, new = json.loads(audit.stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["ot_lock_review"][field]
+            self.assertEqual(prior, intermediate)
+            self.assertEqual(audit.ot_m1_pins({"bun.lock": prior}, blobs)["bun.lock"], new)
             self.assertEqual(audit.mc_m1_pins({"bun.lock": old}, blobs)["bun.lock"], new)
             self.assertEqual(audit.mc_m1_pins({"bun.lock": "other"}, blobs)["bun.lock"], "other")
         read = audit.stem09_bytes
@@ -1733,6 +1736,6 @@ class Organizationm1Test(unittest.TestCase):
         read = subject.stem09_bytes
         self.assertEqual(subject.observe_ot_m1(root), "MATCHED")
         self.assertEqual(subject.observe_mc_e1(root), "MATCHED")
-        for path in ['docs/m0-contract-lock.json', '.github/workflows/pages-docente.yml', 'qa/certification/rdg/criterion-impact.mjs', 'qa/certification/rdg/ot-games.mjs', 'qa/certification/rdg/plans/ESPANOL-03-Organizacion.json', 'qa/certification/rdg/route-scope-compatibility.mjs', 'qa/certification/semantic-lineage.mjs', 'scripts/audit-shared-review-browser.mjs', 'scripts/rdg-shared-review-browser-entry.tsx', 'src/components/games/TeacherGameReview.tsx', 'src/components/review/ReviewEntry.tsx', 'src/lib/organization-provider.ts', 'src/lib/rdg/organization-candidate.ts', 'src/lib/teacher-game-scopes.ts', 'src/lib/writing.ts', 'src/test/rdg-organization.test.tsx', 'qa/certification/stem-adm-matrix-2026-12-16.json']:
+        for path in ['bun.lock', 'docs/m0-contract-lock.json', '.github/workflows/pages-docente.yml', 'qa/certification/rdg/criterion-impact.mjs', 'qa/certification/rdg/ot-games.mjs', 'qa/certification/rdg/plans/ESPANOL-03-Organizacion.json', 'qa/certification/rdg/route-scope-compatibility.mjs', 'qa/certification/semantic-lineage.mjs', 'scripts/audit-shared-review-browser.mjs', 'scripts/rdg-shared-review-browser-entry.tsx', 'src/components/games/TeacherGameReview.tsx', 'src/components/review/ReviewEntry.tsx', 'src/lib/organization-provider.ts', 'src/lib/rdg/organization-candidate.ts', 'src/lib/teacher-game-scopes.ts', 'src/lib/writing.ts', 'src/test/rdg-organization.test.tsx', 'qa/certification/stem-adm-matrix-2026-12-16.json']:
             with self.subTest(path=path), patch.object(subject, "stem09_bytes", lambda r, p: read(r,p) + (b"x" if str(p)==path else b"")):
                 self.assertEqual(subject.observe_ot_m1(root), "REVIEW")

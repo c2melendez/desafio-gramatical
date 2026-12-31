@@ -8,3 +8,6 @@ Fixture idéntico a [Academia Play, commit c87be80eba0b89a00a9f702475e40f9c0cd34
 
 
 30 dic 2026 · OT-05-01 · Play adm/ot-m1-2722a374 0ff16bd84162b1876c528023e17084983b50c30c · CI 52886900312 M0 bloqueado. scripts/check_m0_contract_lock.py reproduce deriva única de writing.ts. PR #658 · 450 ID de Organización textual conservados. Sin diferencias en Corrección, Conectores y Elisión y adición. M4 52886900312. Control de secuencia, causa y alcance. Registrar también el proveedor y rechazar deriva de ambos. Revalidar M0 y observadores históricos en CI. Candidato, sin PASS adicional. SAC sin nueva ventana comparable.
+
+
+30 dic 2026 · OT-05-02 · H14-03 · Play adm/ot-m1-2722a374 8d35cdf8c266138205c073a90b4687706409d0ab. CI 52899273862, diagnóstico aislado 52900556379 artefacto 18303761015. Solo dependencias_completas falló. ws de desarrollo 8.23.2 → 8.23.4. Integridad y auditorías 52901487968. Sin cambio de política ni de dependencias de producción. Revalidar sucesión exacta desde MC-03, rechazo de deriva y M0 en integración. Sin PASS adicional. SAC sin nueva ventana comparable.
