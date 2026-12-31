@@ -1,5 +1,5 @@
 {
-  "version": 57,
+  "version": 58,
   "scope": "ADM · Inferencias · Juegos",
   "baseline_main": "6e1296a60c8f9cd825904cc89e3876c09bf796f7",
   "hash_algorithm": "git-blob-sha1",
@@ -28,7 +28,7 @@
     "src/lib/inference-transfer.ts": "c6848adcf09bf7b3b0f54f8753160624e3398922",
     "src/lib/connector-provider.ts": "727bdcb0de56e0641c35d67d0b5157d2c4215a67",
     "src/lib/organization-provider.ts": "521c22560563ba21051291167eb46d59d0b25716",
-    "src/lib/elision-provider.ts": "34f852dd26758c68d365813edcdbf5a589ca4d9d"
+    "src/lib/elision-provider.ts": "4e6ff1fe7b377ef6479ab9c289ad9a69b3e9f303"
   },
   "notes": "Hash de archivo no equivale a comprobación pedagógica ni de compatibilidad de UI. Cambios posteriores exigen actualizar lock tras ejecutar los controles.",
   "change_note": "PR #517 · transferencia y contraste. Control de las tres modalidades. PR #633 · socialIHPool mantiene los demás subtemas. IH-01–03, 450 ID y 4500 recorridos en M4 52577529277, artefacto 18168607318.",
