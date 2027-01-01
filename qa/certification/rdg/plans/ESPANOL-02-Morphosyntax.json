@@ -113,7 +113,7 @@
           "prompt": "El estuche de pinceles contiene dos lápices. ¿Qué grupo es complemento directo?",
           "expected_reasoning": "Podemos decir que el estuche los contiene.",
           "feedback": "Es el sujeto de contiene. Modifica al nombre estuche. Es el núcleo verbal del predicado.",
-          "help": "Reduce el sujeto a su núcleo antes de decidir la concordancia.",
+          "help": "Si te piden concordancia con el núcleo, fíjate en «grupo» en «el grupo de estudiantes». El núcleo es singular aunque el complemento sea plural.",
           "acceptance": "Una decisión sustentada, explicación de la causa del error y salida voluntaria."
         },
         {
@@ -593,7 +593,7 @@
             "fading": "Mostrar un ejemplo al inicio. La práctica guiada permite consultar un apoyo; la transferencia nueva retira el apoyo y conserva solo el estímulo.",
             "independent_oracle": "Vitrina es el núcleo singular. De los trofeos solo lo modifica.",
             "transfer": "MF-T2",
-            "review": "Reduce el sujeto a su núcleo antes de decidir la concordancia.",
+            "review": "Si te piden concordancia con el núcleo, fíjate en «grupo» en «el grupo de estudiantes». El núcleo es singular aunque el complemento sea plural.",
             "progress": "Guardar posición por identidad y revisión. Verificar recarga y salida. No usar respuesta persistida para reconstruir la solución.",
             "hypothesis": "Variar la oración ayudará a distinguir funciones.",
             "indicator": "Resolver el caso nuevo sin apoyo y justificar la clasificación.",
@@ -641,25 +641,25 @@
             "links": [
               {
                 "to": "foundation",
-                "reason": "Reduce el sujeto a su núcleo antes de decidir la concordancia.",
+                "reason": "Si te piden concordancia con el núcleo, fíjate en «grupo» en «el grupo de estudiantes». El núcleo es singular aunque el complemento sea plural.",
                 "provenance": "MF-02",
                 "from": "pre"
               },
               {
                 "to": "bridge",
-                "reason": "Reduce el sujeto a su núcleo antes de decidir la concordancia.",
+                "reason": "Si te piden concordancia con el núcleo, fíjate en «grupo» en «el grupo de estudiantes». El núcleo es singular aunque el complemento sea plural.",
                 "provenance": "MF-02",
                 "from": "foundation"
               },
               {
                 "to": "objective",
-                "reason": "Reduce el sujeto a su núcleo antes de decidir la concordancia.",
+                "reason": "Si te piden concordancia con el núcleo, fíjate en «grupo» en «el grupo de estudiantes». El núcleo es singular aunque el complemento sea plural.",
                 "provenance": "MF-02",
                 "from": "bridge"
               },
               {
                 "to": "transfer",
-                "reason": "Reduce el sujeto a su núcleo antes de decidir la concordancia.",
+                "reason": "Si te piden concordancia con el núcleo, fíjate en «grupo» en «el grupo de estudiantes». El núcleo es singular aunque el complemento sea plural.",
                 "provenance": "MF-02",
                 "from": "objective"
               }

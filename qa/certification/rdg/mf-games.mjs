@@ -17,8 +17,13 @@ const meanings='niñas:estudian|lápiz:están|respuestas:revisan|abuela:escribi�
 const adjectives=new Set('alegres abierta frondoso sanas atento imponente tranquilos hermoso interesante cansado'.split(' '));
 const nouns=new Set('pájaros ventana árbol flores alumno montaña vecinos cuadro idea corredor'.split(' '));
 const postposed=new Set('los arquitectos|los técnicos|las estudiantes|los secretarios|los vecinos|los alumnos|las autoridades|los testigos|los organizadores|los herederos'.split('|'));
-function classify(word,k){
- if(k===0)return nouns.has(word)?'Sustantivo':adjectives.has(word)?'Adjetivo':'Verbo';
+const verbs=new Set('cantan quedó parece crecieron respondió luce estaban resultó llegó'.split(' '));
+export function classify(word,k){
+ if(k===0){
+  const hits=[nouns,adjectives,verbs].map(group=>group.has(word));
+  assert.equal(hits.filter(Boolean).length,1,word);
+  return ['Sustantivo','Adjetivo','Verbo'][hits.indexOf(true)];
+ }
  if(/^a(l)? /i.test(word))return 'Complemento indirecto';
  if(/^[A-Z]/.test(word)||postposed.has(word))return 'Sujeto';
  return word.includes(' ')||word==='ayuda'?'Complemento directo':'Núcleo verbal';
@@ -52,6 +57,7 @@ export function inspectMF(){
    }else{
     if(!base.length){
      const subject=sentence.match(/«([^»]+)»/)[1],plural=/^(Las|Los) /.test(subject);
+     assert(/^(?:El|La|Los|Las|Una) /.test(subject),subject);
      const first=item.tiles.filter(t=>t.text===subject),last=item.tiles.filter(t=>t.text.endsWith('.'));
      const verb=item.tiles.filter(t=>!/[ .]/.test(t.text)&&t.text.endsWith('n')===plural);
      assert.deepEqual([first.length,verb.length,last.length],[1,1,1],item.id);order=[first[0],verb[0],last[0]];
