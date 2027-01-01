@@ -1,0 +1,872 @@
+{
+  "schema_version": "7.8",
+  "block_id": "ESPANOL-02",
+  "architecture_sha256": "eb1aa817e7ea491d7014f9666947315b84111c14d3843170977cd052eb37912e",
+  "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+  "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+  "route_scope": {
+    "area": "espanol",
+    "topic": "Gramática y semántica",
+    "subtopic": "Morfosintaxis"
+  },
+  "route_specs": [
+    {
+      "scope": {
+        "area": "espanol",
+        "topic": "Gramática y semántica",
+        "subtopic": "Morfosintaxis"
+      },
+      "sources": [
+        {
+          "source_id": "PHUMA-UNAH-2026",
+          "sha256": "cd248afe2a90605b1037f3b2fa6d32f070a6a457a6c4830d24b6c6784eaeabf0",
+          "pages": [
+            6
+          ],
+          "finding": "Guía PRE-U UNAH 2026, página física 6. Composición morfosintáctica en diversos textos."
+        }
+      ],
+      "didactic_evidence": [
+        {
+          "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+          "accessed_at": "2026-12-11",
+          "finding": "Evidencia moderada para alternar ejemplos resueltos y problemas a resolver.",
+          "limitations": "Sin estimación propia de comprensión, retención o transferencia."
+        }
+      ],
+      "objectives": [
+        {
+          "id": "MF-01",
+          "statement": "Distinguir clases de palabras y concordancia en una oración.",
+          "operation": "Busca la palabra que cambia de tiempo para identificar el verbo. Localiza el sustantivo y el adjetivo que lo describe. Ajusta el verbo a la persona y el número del sujeto.",
+          "depth": "Distinguir clases de palabras y concordancia",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        },
+        {
+          "id": "MF-02",
+          "statement": "Separar sujeto, verbo principal y objeto en una oración.",
+          "operation": "Localiza el núcleo del sujeto sin dejarte guiar por el nombre más cercano. Separa los modificadores y la subordinada. Prueba a sustituir lo entregado por lo, la, los o las.",
+          "depth": "Separar sujeto, verbo principal y objeto",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        },
+        {
+          "id": "MF-03",
+          "statement": "Analizar funciones con cambios de orden en una oración.",
+          "operation": "Reconstruye el orden sujeto, verbo y complementos. Distingue el objeto del destinatario, que puede retomarse con le o les. Si hay una subordinada, determina su función y luego analiza sus elementos.",
+          "depth": "Analizar funciones con cambios de orden",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        }
+      ],
+      "foundations": [
+        "Busca la palabra que cambia de tiempo para identificar el verbo. Localiza el sustantivo y el adjetivo que lo describe. Ajusta el verbo a la persona y el número del sujeto.",
+        "Localiza el núcleo del sujeto sin dejarte guiar por el nombre más cercano. Separa los modificadores y la subordinada. Prueba a sustituir lo entregado por lo, la, los o las.",
+        "Reconstruye el orden sujeto, verbo y complementos. Distingue el objeto del destinatario, que puede retomarse con le o les. Si hay una subordinada, determina su función y luego analiza sus elementos."
+      ],
+      "bridges": [
+        "Elena canta contenta. Al hablar de dos personas decimos Elena y Luis cantan contentos. El verbo y el adjetivo cambian de forma.",
+        "La caja de botones ocupa un estante. El núcleo caja pide ocupa. Podemos sustituir un estante y decir que la caja lo ocupa.",
+        "Al club le escriben las socias. El grupo «las socias» concuerda con escriben. En Dijo que vendría, la subordinada completa lo dicho y se sustituye por lo."
+      ],
+      "common_errors": [
+        "Es tercera persona singular.",
+        "Se refiere a quien habla en singular.",
+        "Corresponde a la segunda persona singular.",
+        "Es el sujeto de contiene.",
+        "Modifica al nombre estuche.",
+        "Es el núcleo verbal del predicado.",
+        "Designa a quienes reciben el mensaje.",
+        "Retoma a las personas destinatarias.",
+        "Es el verbo conjugado de la oración."
+      ],
+      "activities": [
+        {
+          "id": "MF-A1",
+          "objective_ids": [
+            "MF-01"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Predecir, consultar el ejemplo si hace falta y justificar la categoría.",
+          "representation": "Contraste de funciones en oraciones. Distinguir clases de palabras y concordancia",
+          "prompt": "Las campanas ___ al mediodía. ¿Qué verbo concuerda con el sujeto?",
+          "expected_reasoning": "Campanas exige tercera persona del plural.",
+          "feedback": "Es tercera persona singular. Se refiere a quien habla en singular. Corresponde a la segunda persona singular.",
+          "help": "Pasa el sujeto al plural y observa qué palabras cambian.",
+          "acceptance": "Una decisión sustentada, explicación de la causa del error y salida voluntaria."
+        },
+        {
+          "id": "MF-A2",
+          "objective_ids": [
+            "MF-02"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Predecir, consultar el ejemplo si hace falta y justificar la categoría.",
+          "representation": "Contraste de funciones en oraciones. Separar sujeto, verbo principal y objeto",
+          "prompt": "El estuche de pinceles contiene dos lápices. ¿Qué grupo es complemento directo?",
+          "expected_reasoning": "Podemos decir que el estuche los contiene.",
+          "feedback": "Es el sujeto de contiene. Modifica al nombre estuche. Es el núcleo verbal del predicado.",
+          "help": "Reduce el sujeto a su núcleo antes de decidir la concordancia.",
+          "acceptance": "Una decisión sustentada, explicación de la causa del error y salida voluntaria."
+        },
+        {
+          "id": "MF-A3",
+          "objective_ids": [
+            "MF-03"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Predecir, consultar el ejemplo si hace falta y justificar la categoría.",
+          "representation": "Contraste de funciones en oraciones. Analizar funciones con cambios de orden",
+          "prompt": "A los socios les escribieron las encargadas. ¿Qué grupo es el sujeto?",
+          "expected_reasoning": "Las encargadas realizan la acción. En singular diríamos que les escribió la encargada.",
+          "feedback": "Designa a quienes reciben el mensaje. Retoma a las personas destinatarias. Es el verbo conjugado de la oración.",
+          "help": "Comprueba qué grupo concuerda con el verbo y qué parte puedes sustituir por un pronombre.",
+          "acceptance": "Una decisión sustentada, explicación de la causa del error y salida voluntaria."
+        }
+      ],
+      "worked_examples": [
+        "Elena canta contenta. Al hablar de dos personas decimos Elena y Luis cantan contentos. El verbo y el adjetivo cambian de forma.",
+        "La caja de botones ocupa un estante. El núcleo caja pide ocupa. Podemos sustituir un estante y decir que la caja lo ocupa.",
+        "Al club le escriben las socias. El grupo «las socias» concuerda con escriben. En Dijo que vendría, la subordinada completa lo dicho y se sustituye por lo."
+      ],
+      "transfer_tasks": [
+        {
+          "prompt": "El gato saltó ágil. ¿Qué palabra describe al gato?",
+          "solution": "Ágil.",
+          "oracle": "Ágil expresa una cualidad del gato al saltar.",
+          "objective_ids": [
+            "MF-01"
+          ]
+        },
+        {
+          "prompt": "La vitrina de los trofeos ___ cerrada. ¿Qué verbo concuerda con el núcleo del sujeto?",
+          "solution": "Está.",
+          "oracle": "Vitrina es el núcleo singular. De los trofeos solo lo modifica.",
+          "objective_ids": [
+            "MF-02"
+          ]
+        },
+        {
+          "prompt": "La cronista afirmó que volvería. ¿Qué función cumple «que volvería»?",
+          "solution": "Complemento directo.",
+          "oracle": "La cronista lo afirmó. El pronombre sustituye el contenido afirmado.",
+          "objective_ids": [
+            "MF-03"
+          ]
+        }
+      ],
+      "games": [
+        {
+          "mode": "clasificar",
+          "level": "principiante",
+          "objective_ids": [
+            "MF-01"
+          ],
+          "operation": "Clasificar formas y funciones. Busca la palabra que cambia de tiempo para identificar el verbo. Localiza el sustantivo y el adjetivo que lo describe. Ajusta el verbo a la persona y el número del sujeto."
+        },
+        {
+          "mode": "quiz",
+          "level": "principiante",
+          "objective_ids": [
+            "MF-01"
+          ],
+          "operation": "Identificar concordancia o función. Busca la palabra que cambia de tiempo para identificar el verbo. Localiza el sustantivo y el adjetivo que lo describe. Ajusta el verbo a la persona y el número del sujeto."
+        },
+        {
+          "mode": "construir",
+          "level": "principiante",
+          "objective_ids": [
+            "MF-01"
+          ],
+          "operation": "Construir una oración con concordancia. Busca la palabra que cambia de tiempo para identificar el verbo. Localiza el sustantivo y el adjetivo que lo describe. Ajusta el verbo a la persona y el número del sujeto."
+        },
+        {
+          "mode": "clasificar",
+          "level": "intermedio",
+          "objective_ids": [
+            "MF-02"
+          ],
+          "operation": "Clasificar formas y funciones. Localiza el núcleo del sujeto sin dejarte guiar por el nombre más cercano. Separa los modificadores y la subordinada. Prueba a sustituir lo entregado por lo, la, los o las."
+        },
+        {
+          "mode": "quiz",
+          "level": "intermedio",
+          "objective_ids": [
+            "MF-02"
+          ],
+          "operation": "Identificar concordancia o función. Localiza el núcleo del sujeto sin dejarte guiar por el nombre más cercano. Separa los modificadores y la subordinada. Prueba a sustituir lo entregado por lo, la, los o las."
+        },
+        {
+          "mode": "construir",
+          "level": "intermedio",
+          "objective_ids": [
+            "MF-02"
+          ],
+          "operation": "Construir una oración con concordancia. Localiza el núcleo del sujeto sin dejarte guiar por el nombre más cercano. Separa los modificadores y la subordinada. Prueba a sustituir lo entregado por lo, la, los o las."
+        },
+        {
+          "mode": "clasificar",
+          "level": "avanzado",
+          "objective_ids": [
+            "MF-03"
+          ],
+          "operation": "Clasificar formas y funciones. Reconstruye el orden sujeto, verbo y complementos. Distingue el objeto del destinatario, que puede retomarse con le o les. Si hay una subordinada, determina su función y luego analiza sus elementos."
+        },
+        {
+          "mode": "quiz",
+          "level": "avanzado",
+          "objective_ids": [
+            "MF-03"
+          ],
+          "operation": "Identificar concordancia o función. Reconstruye el orden sujeto, verbo y complementos. Distingue el objeto del destinatario, que puede retomarse con le o les. Si hay una subordinada, determina su función y luego analiza sus elementos."
+        },
+        {
+          "mode": "construir",
+          "level": "avanzado",
+          "objective_ids": [
+            "MF-03"
+          ],
+          "operation": "Construir una oración con concordancia. Reconstruye el orden sujeto, verbo y complementos. Distingue el objeto del destinatario, que puede retomarse con le o les. Si hay una subordinada, determina su función y luego analiza sus elementos."
+        }
+      ],
+      "acceptance": [
+        "Comprobar una única solución a partir del estímulo.",
+        "Revisar cada alternativa con una explicación específica.",
+        "Retirar pistas durante la transferencia.",
+        "Validar el regreso al contexto y la navegación con teclado."
+      ],
+      "external_research": {
+        "status": "CALIBRACION_CUALITATIVA",
+        "searches": [
+          {
+            "query": "INTEF sujeto concordancia",
+            "date": "2027-01-01",
+            "channel": "web",
+            "results_reviewed": 1,
+            "finding": "Localizar el sujeto mediante la concordancia verbal."
+          },
+          {
+            "query": "INTEF complementos pronombres",
+            "date": "2027-01-01",
+            "channel": "web",
+            "results_reviewed": 1,
+            "finding": "Distinguir el objeto y el destinatario mediante sustitución pronominal."
+          }
+        ],
+        "resources": [
+          {
+            "id": "mf-concordancia",
+            "url": "https://descargas.intef.es/recursos_educativos/It_didac/Leng_ESO/2/11/02_sujeto_predicado/el_sujeto.html",
+            "title": "El sujeto",
+            "producer": "INTEF",
+            "lineage": "mf-concordancia",
+            "kind": "GUIA",
+            "scope": "DIDACTICO",
+            "access": "CONSULTADO",
+            "locator": "Concordancia",
+            "finding": "Localizar el sujeto mediante la concordancia verbal.",
+            "quality": "Formación docente",
+            "limitations": "Ejemplos de edades variadas; no calibración PHUMA. No se reprodujeron audios.",
+            "decision": "REFUERZA"
+          },
+          {
+            "id": "mf-complementos",
+            "url": "https://descargas.intef.es/recursos_educativos/It_didac/Leng_ESO/2/12/03_Otras_normas_gramaticales/gramtica_y_verbo.html",
+            "title": "Gramática y verbo",
+            "producer": "INTEF",
+            "lineage": "mf-complementos",
+            "kind": "GUIA",
+            "scope": "DIDACTICO",
+            "access": "CONSULTADO",
+            "locator": "Complementos",
+            "finding": "Distinguir el objeto y el destinatario mediante sustitución pronominal.",
+            "quality": "Recurso universitario de apoyo",
+            "limitations": "No se reprodujo video ni se comprobó dificultad de admisión.",
+            "decision": "REFUERZA"
+          }
+        ],
+        "coverage_note": "Concordancia y funciones sintácticas.",
+        "stop_reason": "La guía delimita el contenido y dos recursos apoyan la secuencia de ejercicios.",
+        "limitations": "Sin estimación de frecuencia oficial ni calibración empírica.",
+        "profiles": [
+          {
+            "level": "principiante",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "mf-concordancia",
+              "mf-complementos"
+            ],
+            "operation": "Distinguir clases de palabras y concordancia",
+            "reasoning_steps": "Busca la palabra que cambia de tiempo para identificar el verbo. Localiza el sustantivo y el adjetivo que lo describe. Ajusta el verbo a la persona y el número del sujeto.",
+            "prerequisites": "Reconocer palabras y límites de una oración.",
+            "representations": "Contraste de funciones en oraciones. Distinguir clases de palabras y concordancia",
+            "reading_load": "Consigna breve con vocabulario cotidiano.",
+            "distractors": "Es tercera persona singular. Se refiere a quien habla en singular. Corresponde a la segunda persona singular.",
+            "format": "Cuatro versiones con elección única y contraste contextual.",
+            "autonomy": "Ejemplo y apoyo voluntario; transferencia distinta sin ayuda.",
+            "time_basis": "Sin medición. Calibración cualitativa.",
+            "phuma_relation": "PREPARATORIO",
+            "original_example": "Elena canta contenta. Al hablar de dos personas decimos Elena y Luis cantan contentos. El verbo y el adjetivo cambian de forma.",
+            "decision": "Contrastar cada lectura con una pista concreta y descartar la afirmación que la excede."
+          },
+          {
+            "level": "intermedio",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "mf-concordancia",
+              "mf-complementos"
+            ],
+            "operation": "Separar sujeto, verbo principal y objeto",
+            "reasoning_steps": "Localiza el núcleo del sujeto sin dejarte guiar por el nombre más cercano. Separa los modificadores y la subordinada. Prueba a sustituir lo entregado por lo, la, los o las.",
+            "prerequisites": "Reconocer palabras y límites de una oración.",
+            "representations": "Contraste de funciones en oraciones. Separar sujeto, verbo principal y objeto",
+            "reading_load": "Consigna breve con vocabulario cotidiano.",
+            "distractors": "Es el sujeto de contiene. Modifica al nombre estuche. Es el núcleo verbal del predicado.",
+            "format": "Cuatro versiones con elección única y contraste contextual.",
+            "autonomy": "Ejemplo y apoyo voluntario; transferencia distinta sin ayuda.",
+            "time_basis": "Sin medición. Calibración cualitativa.",
+            "phuma_relation": "PREPARATORIO",
+            "original_example": "La caja de botones ocupa un estante. El núcleo caja pide ocupa. Podemos sustituir un estante y decir que la caja lo ocupa.",
+            "decision": "Contrastar cada lectura con una pista concreta y descartar la afirmación que la excede."
+          },
+          {
+            "level": "avanzado",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "mf-concordancia",
+              "mf-complementos"
+            ],
+            "operation": "Analizar funciones con cambios de orden",
+            "reasoning_steps": "Reconstruye el orden sujeto, verbo y complementos. Distingue el objeto del destinatario, que puede retomarse con le o les. Si hay una subordinada, determina su función y luego analiza sus elementos.",
+            "prerequisites": "Reconocer palabras y límites de una oración.",
+            "representations": "Contraste de funciones en oraciones. Analizar funciones con cambios de orden",
+            "reading_load": "Consigna breve con vocabulario cotidiano.",
+            "distractors": "Designa a quienes reciben el mensaje. Retoma a las personas destinatarias. Es el verbo conjugado de la oración.",
+            "format": "Cuatro versiones con elección única y contraste contextual.",
+            "autonomy": "Ejemplo y apoyo voluntario; transferencia distinta sin ayuda.",
+            "time_basis": "Sin medición. Calibración cualitativa.",
+            "phuma_relation": "COMPARABLE",
+            "original_example": "Al club le escriben las socias. El grupo «las socias» concuerda con escriben. En Dijo que vendría, la subordinada completa lo dicho y se sustituye por lo.",
+            "decision": "Contrastar cada lectura con una pista concreta y descartar la afirmación que la excede."
+          }
+        ],
+        "decisions": [
+          {
+            "objective_ids": [
+              "MF-01"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "resource_ids": [
+              "mf-concordancia",
+              "mf-complementos"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Busca la palabra que cambia de tiempo para identificar el verbo. Localiza el sustantivo y el adjetivo que lo describe. Ajusta el verbo a la persona y el número del sujeto. Se compara con el contexto."
+          },
+          {
+            "objective_ids": [
+              "MF-02"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "resource_ids": [
+              "mf-concordancia",
+              "mf-complementos"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Localiza el núcleo del sujeto sin dejarte guiar por el nombre más cercano. Separa los modificadores y la subordinada. Prueba a sustituir lo entregado por lo, la, los o las. Se compara con el contexto."
+          },
+          {
+            "objective_ids": [
+              "MF-03"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "resource_ids": [
+              "mf-concordancia",
+              "mf-complementos"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Reconstruye el orden sujeto, verbo y complementos. Distingue el objeto del destinatario, que puede retomarse con le o les. Si hay una subordinada, determina su función y luego analiza sus elementos. Se compara con el contexto."
+          }
+        ]
+      },
+      "uni_review": {
+        "policy": "REPASO-UNI-1.0",
+        "source": {
+          "repository": "c2melendez/Academia_Play",
+          "path": "sistema-maestro/PROMPT_MAESTRO.md",
+          "blob": "af0da7c8785b991053ddbd81dc1025bc33d7107b"
+        },
+        "research": [
+          {
+            "id": "wwc-2007",
+            "status": "CONSULTED",
+            "topic": "Ejemplos resueltos alternados con resolución",
+            "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+            "date": "2026-12-11",
+            "study_type": "Guía de práctica con revisión de evidencia",
+            "population": "Contextos escolares de instrucción con contenidos; sin muestra local.",
+            "context": "Alternancia entre ejemplos resueltos, práctica propia y mayor autonomía.",
+            "findings": "Evidencia moderada para alternar ejemplos resueltos y problemas a resolver.",
+            "contradictions": "La guía no compara los tres diseños de esta ruta de lectura comparada.",
+            "confidence": "Moderada en la recomendación general. Pertinencia local por comprobar.",
+            "decision": "Alternar ejemplo y aplicación guiada con una transferencia sin pista.",
+            "limitations": "Sin estimación propia de comprensión, retención o transferencia."
+          }
+        ],
+        "profiles": [
+          {
+            "id": "MF-01-familia",
+            "objective_ids": [
+              "MF-01"
+            ],
+            "observable": "Distinguir clases de palabras y concordancia en una oración.",
+            "depth": "Busca la palabra que cambia de tiempo para identificar el verbo. Localiza el sustantivo y el adjetivo que lo describe. Ajusta el verbo a la persona y el número del sujeto.",
+            "diagnosis": "Las campanas ___ al mediodía. ¿Qué verbo concuerda con el sujeto?",
+            "recovery": "Busca la palabra que cambia de tiempo para identificar el verbo. Localiza el sustantivo y el adjetivo que lo describe. Ajusta el verbo a la persona y el número del sujeto.",
+            "return_path": "Ofrecer retorno voluntario con nivel y modalidad de origen.",
+            "clarity": "Contrastar la opción con el contexto y explicar el cambio.",
+            "feedback": "Es tercera persona singular. Se refiere a quien habla en singular. Corresponde a la segunda persona singular.",
+            "worked_example": "Elena canta contenta. Al hablar de dos personas decimos Elena y Luis cantan contentos. El verbo y el adjetivo cambian de forma.",
+            "fading": "Mostrar un ejemplo al inicio. La práctica guiada permite consultar un apoyo; la transferencia nueva retira el apoyo y conserva solo el estímulo.",
+            "independent_oracle": "Ágil expresa una cualidad del gato al saltar.",
+            "transfer": "MF-T1",
+            "review": "Pasa el sujeto al plural y observa qué palabras cambian.",
+            "progress": "Guardar posición por identidad y revisión. Verificar recarga y salida. No usar respuesta persistida para reconstruir la solución.",
+            "hypothesis": "Variar la oración ayudará a distinguir funciones.",
+            "indicator": "Resolver el caso nuevo sin apoyo y justificar la clasificación.",
+            "representation": "Contraste de funciones en oraciones. Distinguir clases de palabras y concordancia",
+            "representation_limit": "Solo usos contextualizados del español.",
+            "sequence_rationale": "Pasar del contraste guiado a la clasificación autónoma.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Reconocer palabras y límites de una oración.",
+                "depth": "Distinguir clases de palabras y concordancia",
+                "provenance": "PHUMA 2026, página física 6",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "foundation",
+                "type": "FUNDAMENTO",
+                "description": "Busca la palabra que cambia de tiempo para identificar el verbo. Localiza el sustantivo y el adjetivo que lo describe. Ajusta el verbo a la persona y el número del sujeto.",
+                "depth": "Distinguir clases de palabras y concordancia",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "bridge",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Elena canta contenta. Al hablar de dos personas decimos Elena y Luis cantan contentos. El verbo y el adjetivo cambian de forma.",
+                "depth": "Distinguir clases de palabras y concordancia",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "objective",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Distinguir clases de palabras y concordancia",
+                "depth": "Distinguir clases de palabras y concordancia",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "transfer",
+                "type": "TRANSFERENCIA",
+                "description": "El gato saltó ágil. ¿Qué palabra describe al gato?",
+                "depth": "Distinguir clases de palabras y concordancia",
+                "provenance": "PHUMA 2026, página física 6"
+              }
+            ],
+            "links": [
+              {
+                "to": "foundation",
+                "reason": "Pasa el sujeto al plural y observa qué palabras cambian.",
+                "provenance": "MF-01",
+                "from": "pre"
+              },
+              {
+                "to": "bridge",
+                "reason": "Pasa el sujeto al plural y observa qué palabras cambian.",
+                "provenance": "MF-01",
+                "from": "foundation"
+              },
+              {
+                "to": "objective",
+                "reason": "Pasa el sujeto al plural y observa qué palabras cambian.",
+                "provenance": "MF-01",
+                "from": "bridge"
+              },
+              {
+                "to": "transfer",
+                "reason": "Pasa el sujeto al plural y observa qué palabras cambian.",
+                "provenance": "MF-01",
+                "from": "objective"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "simulation": false,
+                "design": "D1 · Distinguir clases de palabras y concordancia con ejemplo resuelto.",
+                "learning": "Relacionar la categoría con su función en el enunciado.",
+                "cognitive_load": "Una sola situación y dos unidades etiquetadas durante la enseñanza.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Texto en orden y botones nativos para consultar cada apoyo.",
+                "cost": "Configurar el organizador textual de SharedReview.",
+                "verifiability": "Comprobar apertura, cierre, foco y desaparición del apoyo en transferencia."
+              },
+              {
+                "id": "D2",
+                "simulation": false,
+                "design": "D2 · Distinguir clases de palabras y concordancia con ejemplo resuelto.",
+                "learning": "Relacionar la categoría con su función en el enunciado.",
+                "cognitive_load": "Aumenta la necesidad de revisar el párrafo entero en pantalla pequeña.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Anotaciones textuales junto a cada opción.",
+                "cost": "Reutilizar las tarjetas de síntesis y comprobar la transición de foco.",
+                "verifiability": "Comparar una revisión válida y otra que cambie el sentido."
+              },
+              {
+                "id": "D3",
+                "simulation": false,
+                "design": "D3 · Distinguir clases de palabras y concordancia con ejemplo resuelto.",
+                "learning": "Relacionar la categoría con su función en el enunciado.",
+                "cognitive_load": "Añade una segunda operación de selección con costo de navegación.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Botones explícitos con estado seleccionado y sin arrastre obligatorio.",
+                "cost": "Extender el control de emparejamiento y verificar secuencia completa.",
+                "verifiability": "Comprobar un emparejamiento válido y dos cruces incompatibles."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "El texto permite observar la posición de cada palabra.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Completar la ruta con Tab y Enter. Verificar foco tras comprobar y volver.",
+              "screen_reader": "Nombre y orden de controles y alternativas. Prueba con lector pendiente.",
+              "mobile": "A 390 px leer los dos segmentos y las cuatro alternativas antes y después de retirar la ayuda.",
+              "low_bandwidth": "Texto y componentes locales. Sin archivos multimedia necesarios."
+            }
+          },
+          {
+            "id": "MF-02-familia",
+            "objective_ids": [
+              "MF-02"
+            ],
+            "observable": "Separar sujeto, verbo principal y objeto en una oración.",
+            "depth": "Localiza el núcleo del sujeto sin dejarte guiar por el nombre más cercano. Separa los modificadores y la subordinada. Prueba a sustituir lo entregado por lo, la, los o las.",
+            "diagnosis": "El estuche de pinceles contiene dos lápices. ¿Qué grupo es complemento directo?",
+            "recovery": "Localiza el núcleo del sujeto sin dejarte guiar por el nombre más cercano. Separa los modificadores y la subordinada. Prueba a sustituir lo entregado por lo, la, los o las.",
+            "return_path": "Ofrecer retorno voluntario con nivel y modalidad de origen.",
+            "clarity": "Contrastar la opción con el contexto y explicar el cambio.",
+            "feedback": "Es el sujeto de contiene. Modifica al nombre estuche. Es el núcleo verbal del predicado.",
+            "worked_example": "La caja de botones ocupa un estante. El núcleo caja pide ocupa. Podemos sustituir un estante y decir que la caja lo ocupa.",
+            "fading": "Mostrar un ejemplo al inicio. La práctica guiada permite consultar un apoyo; la transferencia nueva retira el apoyo y conserva solo el estímulo.",
+            "independent_oracle": "Vitrina es el núcleo singular. De los trofeos solo lo modifica.",
+            "transfer": "MF-T2",
+            "review": "Reduce el sujeto a su núcleo antes de decidir la concordancia.",
+            "progress": "Guardar posición por identidad y revisión. Verificar recarga y salida. No usar respuesta persistida para reconstruir la solución.",
+            "hypothesis": "Variar la oración ayudará a distinguir funciones.",
+            "indicator": "Resolver el caso nuevo sin apoyo y justificar la clasificación.",
+            "representation": "Contraste de funciones en oraciones. Separar sujeto, verbo principal y objeto",
+            "representation_limit": "Solo usos contextualizados del español.",
+            "sequence_rationale": "Pasar del contraste guiado a la clasificación autónoma.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Reconocer palabras y límites de una oración.",
+                "depth": "Separar sujeto, verbo principal y objeto",
+                "provenance": "PHUMA 2026, página física 6",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "foundation",
+                "type": "FUNDAMENTO",
+                "description": "Localiza el núcleo del sujeto sin dejarte guiar por el nombre más cercano. Separa los modificadores y la subordinada. Prueba a sustituir lo entregado por lo, la, los o las.",
+                "depth": "Separar sujeto, verbo principal y objeto",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "bridge",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "La caja de botones ocupa un estante. El núcleo caja pide ocupa. Podemos sustituir un estante y decir que la caja lo ocupa.",
+                "depth": "Separar sujeto, verbo principal y objeto",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "objective",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Separar sujeto, verbo principal y objeto",
+                "depth": "Separar sujeto, verbo principal y objeto",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "transfer",
+                "type": "TRANSFERENCIA",
+                "description": "La vitrina de los trofeos ___ cerrada. ¿Qué verbo concuerda con el núcleo del sujeto?",
+                "depth": "Separar sujeto, verbo principal y objeto",
+                "provenance": "PHUMA 2026, página física 6"
+              }
+            ],
+            "links": [
+              {
+                "to": "foundation",
+                "reason": "Reduce el sujeto a su núcleo antes de decidir la concordancia.",
+                "provenance": "MF-02",
+                "from": "pre"
+              },
+              {
+                "to": "bridge",
+                "reason": "Reduce el sujeto a su núcleo antes de decidir la concordancia.",
+                "provenance": "MF-02",
+                "from": "foundation"
+              },
+              {
+                "to": "objective",
+                "reason": "Reduce el sujeto a su núcleo antes de decidir la concordancia.",
+                "provenance": "MF-02",
+                "from": "bridge"
+              },
+              {
+                "to": "transfer",
+                "reason": "Reduce el sujeto a su núcleo antes de decidir la concordancia.",
+                "provenance": "MF-02",
+                "from": "objective"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "simulation": false,
+                "design": "D1 · Separar sujeto, verbo principal y objeto con ejemplo resuelto.",
+                "learning": "Relacionar la categoría con su función en el enunciado.",
+                "cognitive_load": "Una sola situación y dos unidades etiquetadas durante la enseñanza.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Texto en orden y botones nativos para consultar cada apoyo.",
+                "cost": "Configurar el organizador textual de SharedReview.",
+                "verifiability": "Comprobar apertura, cierre, foco y desaparición del apoyo en transferencia."
+              },
+              {
+                "id": "D2",
+                "simulation": false,
+                "design": "D2 · Separar sujeto, verbo principal y objeto con ejemplo resuelto.",
+                "learning": "Relacionar la categoría con su función en el enunciado.",
+                "cognitive_load": "Aumenta la necesidad de revisar el párrafo entero en pantalla pequeña.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Anotaciones textuales junto a cada opción.",
+                "cost": "Reutilizar las tarjetas de síntesis y comprobar la transición de foco.",
+                "verifiability": "Comparar una revisión válida y otra que cambie el sentido."
+              },
+              {
+                "id": "D3",
+                "simulation": false,
+                "design": "D3 · Separar sujeto, verbo principal y objeto con ejemplo resuelto.",
+                "learning": "Relacionar la categoría con su función en el enunciado.",
+                "cognitive_load": "Añade una segunda operación de selección con costo de navegación.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Botones explícitos con estado seleccionado y sin arrastre obligatorio.",
+                "cost": "Extender el control de emparejamiento y verificar secuencia completa.",
+                "verifiability": "Comprobar un emparejamiento válido y dos cruces incompatibles."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "El texto permite observar la posición de cada palabra.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Completar la ruta con Tab y Enter. Verificar foco tras comprobar y volver.",
+              "screen_reader": "Nombre y orden de controles y alternativas. Prueba con lector pendiente.",
+              "mobile": "A 390 px leer los dos segmentos y las cuatro alternativas antes y después de retirar la ayuda.",
+              "low_bandwidth": "Texto y componentes locales. Sin archivos multimedia necesarios."
+            }
+          },
+          {
+            "id": "MF-03-familia",
+            "objective_ids": [
+              "MF-03"
+            ],
+            "observable": "Analizar funciones con cambios de orden en una oración.",
+            "depth": "Reconstruye el orden sujeto, verbo y complementos. Distingue el objeto del destinatario, que puede retomarse con le o les. Si hay una subordinada, determina su función y luego analiza sus elementos.",
+            "diagnosis": "A los socios les escribieron las encargadas. ¿Qué grupo es el sujeto?",
+            "recovery": "Reconstruye el orden sujeto, verbo y complementos. Distingue el objeto del destinatario, que puede retomarse con le o les. Si hay una subordinada, determina su función y luego analiza sus elementos.",
+            "return_path": "Ofrecer retorno voluntario con nivel y modalidad de origen.",
+            "clarity": "Contrastar la opción con el contexto y explicar el cambio.",
+            "feedback": "Designa a quienes reciben el mensaje. Retoma a las personas destinatarias. Es el verbo conjugado de la oración.",
+            "worked_example": "Al club le escriben las socias. El grupo «las socias» concuerda con escriben. En Dijo que vendría, la subordinada completa lo dicho y se sustituye por lo.",
+            "fading": "Mostrar un ejemplo al inicio. La práctica guiada permite consultar un apoyo; la transferencia nueva retira el apoyo y conserva solo el estímulo.",
+            "independent_oracle": "La cronista lo afirmó. El pronombre sustituye el contenido afirmado.",
+            "transfer": "MF-T3",
+            "review": "Comprueba qué grupo concuerda con el verbo y qué parte puedes sustituir por un pronombre.",
+            "progress": "Guardar posición por identidad y revisión. Verificar recarga y salida. No usar respuesta persistida para reconstruir la solución.",
+            "hypothesis": "Variar la oración ayudará a distinguir funciones.",
+            "indicator": "Resolver el caso nuevo sin apoyo y justificar la clasificación.",
+            "representation": "Contraste de funciones en oraciones. Analizar funciones con cambios de orden",
+            "representation_limit": "Solo usos contextualizados del español.",
+            "sequence_rationale": "Pasar del contraste guiado a la clasificación autónoma.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Reconocer palabras y límites de una oración.",
+                "depth": "Analizar funciones con cambios de orden",
+                "provenance": "PHUMA 2026, página física 6",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "foundation",
+                "type": "FUNDAMENTO",
+                "description": "Reconstruye el orden sujeto, verbo y complementos. Distingue el objeto del destinatario, que puede retomarse con le o les. Si hay una subordinada, determina su función y luego analiza sus elementos.",
+                "depth": "Analizar funciones con cambios de orden",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "bridge",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Al club le escriben las socias. El grupo «las socias» concuerda con escriben. En Dijo que vendría, la subordinada completa lo dicho y se sustituye por lo.",
+                "depth": "Analizar funciones con cambios de orden",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "objective",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Analizar funciones con cambios de orden",
+                "depth": "Analizar funciones con cambios de orden",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "transfer",
+                "type": "TRANSFERENCIA",
+                "description": "La cronista afirmó que volvería. ¿Qué función cumple «que volvería»?",
+                "depth": "Analizar funciones con cambios de orden",
+                "provenance": "PHUMA 2026, página física 6"
+              }
+            ],
+            "links": [
+              {
+                "to": "foundation",
+                "reason": "Comprueba qué grupo concuerda con el verbo y qué parte puedes sustituir por un pronombre.",
+                "provenance": "MF-03",
+                "from": "pre"
+              },
+              {
+                "to": "bridge",
+                "reason": "Comprueba qué grupo concuerda con el verbo y qué parte puedes sustituir por un pronombre.",
+                "provenance": "MF-03",
+                "from": "foundation"
+              },
+              {
+                "to": "objective",
+                "reason": "Comprueba qué grupo concuerda con el verbo y qué parte puedes sustituir por un pronombre.",
+                "provenance": "MF-03",
+                "from": "bridge"
+              },
+              {
+                "to": "transfer",
+                "reason": "Comprueba qué grupo concuerda con el verbo y qué parte puedes sustituir por un pronombre.",
+                "provenance": "MF-03",
+                "from": "objective"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "simulation": false,
+                "design": "D1 · Analizar funciones con cambios de orden con ejemplo resuelto.",
+                "learning": "Relacionar la categoría con su función en el enunciado.",
+                "cognitive_load": "Una sola situación y dos unidades etiquetadas durante la enseñanza.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Texto en orden y botones nativos para consultar cada apoyo.",
+                "cost": "Configurar el organizador textual de SharedReview.",
+                "verifiability": "Comprobar apertura, cierre, foco y desaparición del apoyo en transferencia."
+              },
+              {
+                "id": "D2",
+                "simulation": false,
+                "design": "D2 · Analizar funciones con cambios de orden con ejemplo resuelto.",
+                "learning": "Relacionar la categoría con su función en el enunciado.",
+                "cognitive_load": "Aumenta la necesidad de revisar el párrafo entero en pantalla pequeña.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Anotaciones textuales junto a cada opción.",
+                "cost": "Reutilizar las tarjetas de síntesis y comprobar la transición de foco.",
+                "verifiability": "Comparar una revisión válida y otra que cambie el sentido."
+              },
+              {
+                "id": "D3",
+                "simulation": false,
+                "design": "D3 · Analizar funciones con cambios de orden con ejemplo resuelto.",
+                "learning": "Relacionar la categoría con su función en el enunciado.",
+                "cognitive_load": "Añade una segunda operación de selección con costo de navegación.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Botones explícitos con estado seleccionado y sin arrastre obligatorio.",
+                "cost": "Extender el control de emparejamiento y verificar secuencia completa.",
+                "verifiability": "Comprobar un emparejamiento válido y dos cruces incompatibles."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "El texto permite observar la posición de cada palabra.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Completar la ruta con Tab y Enter. Verificar foco tras comprobar y volver.",
+              "screen_reader": "Nombre y orden de controles y alternativas. Prueba con lector pendiente.",
+              "mobile": "A 390 px leer los dos segmentos y las cuatro alternativas antes y después de retirar la ayuda.",
+              "low_bandwidth": "Texto y componentes locales. Sin archivos multimedia necesarios."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

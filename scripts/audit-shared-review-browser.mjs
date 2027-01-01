@@ -78,6 +78,11 @@ const correction=JSON.parse(execFileSync(process.execPath,['--import','./scripts
  process.stdout.write(JSON.stringify(inspectCO()));
 `],{encoding:'utf8',maxBuffer:4*1024*1024}));
 const coIds=new Set(correction.map(r=>r.item.id)),coRecords=[];
+const morphosyntax=JSON.parse(execFileSync(process.execPath,['--import','./scripts/ts-resolve.mjs','--input-type=module','-e',`
+ import {inspectMF} from './qa/certification/rdg/mf-games.mjs';
+ process.stdout.write(JSON.stringify(inspectMF()));
+`],{encoding:'utf8',maxBuffer:4*1024*1024}));
+const mfIds=new Set(morphosyntax.map(r=>r.item.id)),mfRecords=[];
 const cohesion=JSON.parse(execFileSync(process.execPath,['--import','./scripts/ts-resolve.mjs','--input-type=module','-e',`
  import {inspectCH} from './qa/certification/rdg/ch-games.mjs';
  process.stdout.write(JSON.stringify(inspectCH()));
@@ -354,6 +359,7 @@ specs.push({"scope": "averages", "title": "Promedios", "prefix": "AV", "guided":
 specs.push({"scope": "biomolecules", "title": "Biomoléculas", "prefix": "BM", "guided": ["El glucógeno de A es un carbohidrato de reserva; los fosfolípidos de B son lípidos de membrana.", "La aceleración de una transformación apoya la función enzimática de R; el refuerzo apoya la función estructural de S.", "Se documenta una diferencia en la secuencia de un ácido nucleico. El efecto sobre un producto celular queda sin observar."], "transfer": ["B es una reserva lipídica y C tiene componentes lipídicos de membrana. La clase química de A queda abierta.", "Los datos respaldan una función enzimática para P y una función estructural para Q.", "Solo coincide el tramo de ADN comparado. Faltan datos sobre otras regiones y las hojas."]});
 specs.push({...genetics,scope:'geneticsNext',transfer:[...genetics.transfer,'17']});
 specs.push({"scope": "organization", "title": "Organización textual", "prefix": "OT", "guided": ["B – C – A", "C – A – B", "C – A – B"], "transfer": ["A – C – B", "A – C – B", "B – C – A"]});
+specs.push({scope:'morphosyntax',title:'Morfosintaxis',prefix:'MF',guided:['Suenan','Dos lápices','Las encargadas'],transfer:['Ágil','Está','Complemento directo']});
 specs.push({scope:'cohesion',title:'Cohesión y coherencia',prefix:'CH',guided:['Por eso','Los cuadernos','Quedan dos pendientes'],transfer:['Sin embargo','El mapa','Predomina esa petición en la mañana']});
 specs.push({scope:'synonyms',title:'Sinónimos y antónimos',prefix:'SY',guided:['Espaciosa','Fuerte','Apunta a una mejora'],transfer:['Pesada','Confusa','Admite esa posibilidad']});
 specs.push({scope:'categories',title:'Categorías gramaticales',prefix:'CG',guided:['Verbo','Adjetivo','Pronombre'],transfer:['Sustantivo','Adverbio','Preposición']});
@@ -551,6 +557,33 @@ try{
     if(engine==='chromium'){
      await page.goto(origin+'/?route=ge-card');
      await page.waitForFunction(()=>!!window.geMount);
+     const mfSeen=await page.evaluate(rows=>rows.map(({item,mode,order,content_sha256})=>{
+      const root=document.getElementById('app'),click=b=>{if(!b||b.disabled)throw Error(item.id+' missing choice');window.geClick(b)};
+      const button=(scope,s)=>[...scope.querySelectorAll('button')].find(b=>b.textContent.trim()===s);
+      const paths=(item.options?[0,1,2,3]:item.items?[-1,...item.items.map((_,i)=>i)]:[-1,0,1,2]).map(choice=>{
+       const outcomes=window.mfMount(item);
+       if(item.options)click(button(root,item.options[choice]));
+       else{
+        if(item.items){
+         for(const [j,q] of item.items.entries()){
+          const field=[...root.querySelectorAll('fieldset')].find(f=>f.querySelector('legend').textContent===q.text);
+          click(button(field,j===choice?item.labels.find(x=>x!==q.label):q.label));
+         }
+        }else{
+         const group=root.querySelector('[aria-label="Fichas disponibles"]');
+         for(const [j,id] of order.entries())click(button(group,item.tiles.find(t=>j===choice?!order.includes(t.id):t.id===id).text));
+        }
+        click(button(root,'Comprobar'));
+       }
+       if(outcomes.length!==1||root.scrollWidth>root.clientWidth+2)throw Error('MF '+item.id);
+       return {choice,outcomes:[...outcomes]};
+      });
+      return {id:item.id,mode,content_sha256,paths};
+     }),morphosyntax);
+     for(const entry of mfSeen){
+      assert.equal(entry.paths.filter(p=>p.outcomes.every(Boolean)).length,1,entry.id);
+      mfRecords.push({...entry,profile,viewport,engine,version:browser.version()});
+     }
      const chSeen=await page.evaluate(rows=>rows.map(({item,mode,order,content_sha256})=>{
       const root=document.getElementById('app'),click=b=>{if(!b||b.disabled)throw Error(item.id+' missing choice');window.geClick(b)};
       const button=(scope,s)=>[...scope.querySelectorAll('button')].find(b=>b.textContent.trim()===s);
@@ -996,6 +1029,8 @@ try{
   assert(reports.every(x=>x.paths.length===(item.steps?6:4)));
  }
  writeFileSync(join(out,'conectores-450.json'),JSON.stringify({checkout,records:cnRecords,new_pass:0}));
+ assert.equal(mfRecords.length,900);
+ writeFileSync(join(out,'morphosyntax-450.json'),JSON.stringify({checkout,records:mfRecords,new_pass:0}));
  assert.equal(chRecords.length,900);
  writeFileSync(join(out,'cohesion-450.json'),JSON.stringify({checkout,records:chRecords,new_pass:0}));
  assert.equal(syRecords.length,900);
@@ -1139,7 +1174,7 @@ try{
  console.log('ADM_VOCABULARY_BASES '+JSON.stringify({checkout,ids:7,paths:56,new_pass:0}));
  console.log('ADM_READING_SUCCESSORS '+JSON.stringify({checkout,ids:51,paths:408,new_pass:0}));
  console.log('ADM_IP03_M2_BROWSER '+JSON.stringify({checkout,ids:55,paths:440,new_pass:0}));
- const paths=['src/lib/rdg/cohesion-candidate.ts','qa/certification/rdg/ch-games.mjs','src/components/games/CohesionCard.tsx','src/lib/grammar-classify-cohesion.ts','src/lib/rdg/synonyms-candidate.ts','src/lib/grammar-m1-activities.ts','qa/certification/rdg/sy-games.mjs','src/components/games/SynonymCard.tsx','src/lib/grammar-activities.ts','src/components/games/GrammarActivities.tsx','src/lib/rdg/categories-candidate.ts','src/lib/categories.ts','qa/certification/rdg/cg-games.mjs','src/components/games/CategoryCard.tsx','src/lib/rdg/factors-candidate.ts','src/lib/factors.ts','qa/certification/rdg/plans/MATEMATICAS-01-MCD-MCM.json','qa/certification/rdg/factors-games.mjs','src/lib/rdg/powers-candidate.ts','src/lib/powers.ts','qa/certification/rdg/plans/MATEMATICAS-01-Potencias.json','qa/certification/rdg/powers-games.mjs','src/lib/rdg/tables-candidate.ts','src/lib/tables.ts','qa/certification/rdg/plans/MATEMATICAS-04-Tables.json','qa/certification/rdg/tables-games.mjs','src/lib/rdg/dispersion-candidate.ts','src/lib/dispersion.ts','qa/certification/rdg/plans/MATEMATICAS-04-Dispersion.json',
+ const paths=['src/lib/rdg/morphosyntax-candidate.ts','qa/certification/rdg/mf-games.mjs','src/components/games/MorphosyntaxCard.tsx','src/lib/rdg/cohesion-candidate.ts','qa/certification/rdg/ch-games.mjs','src/components/games/CohesionCard.tsx','src/lib/grammar-classify-cohesion.ts','src/lib/rdg/synonyms-candidate.ts','src/lib/grammar-m1-activities.ts','qa/certification/rdg/sy-games.mjs','src/components/games/SynonymCard.tsx','src/lib/grammar-activities.ts','src/components/games/GrammarActivities.tsx','src/lib/rdg/categories-candidate.ts','src/lib/categories.ts','qa/certification/rdg/cg-games.mjs','src/components/games/CategoryCard.tsx','src/lib/rdg/factors-candidate.ts','src/lib/factors.ts','qa/certification/rdg/plans/MATEMATICAS-01-MCD-MCM.json','qa/certification/rdg/factors-games.mjs','src/lib/rdg/powers-candidate.ts','src/lib/powers.ts','qa/certification/rdg/plans/MATEMATICAS-01-Potencias.json','qa/certification/rdg/powers-games.mjs','src/lib/rdg/tables-candidate.ts','src/lib/tables.ts','qa/certification/rdg/plans/MATEMATICAS-04-Tables.json','qa/certification/rdg/tables-games.mjs','src/lib/rdg/dispersion-candidate.ts','src/lib/dispersion.ts','qa/certification/rdg/plans/MATEMATICAS-04-Dispersion.json',
  'qa/certification/rdg/dispersion-games.mjs','qa/certification/rdg/vocabulary-r252.mjs','qa/certification/rdg/vocabulary-r252-review.mjs','qa/certification/rdg/main-idea-r244.mjs','src/lib/main-idea-r244.ts','src/lib/main-idea-r188-causal.ts','src/lib/main-idea-r214-reconstruction.ts','src/components/games/ReadingGames.tsx',priceSource,dossierPath,contractPath,...Object.keys(contract.dependency_hashes),
  'qa/certification/rdg/main-idea-r243-remaining.mjs','qa/certification/rdg/main-idea-r243-impact.mjs','src/lib/vocabulary-source-check.ts',
  'qa/certification/rdg/selections/ESPANOL-01-Idea-principal-R205-quiz.json','qa/certification/rdg/selections/ESPANOL-01-Idea-principal-R243-quiz.json',

@@ -170,6 +170,16 @@ export const teacherReviewCandidates = [
     ),
   },
   {
+    id: "morphosyntax",
+    area: "espanol",
+    topic: "Gramática y semántica",
+    title: "Morfosintaxis",
+    Preview: reviewPreview(
+      "morphosyntax",
+      () => import("@/lib/rdg/morphosyntax-candidate").then((m) => m.MORPHOSYNTAX_REVIEW),
+    ),
+  },
+  {
     id: "cohesion",
     area: "espanol",
     topic: "Gramática y semántica",
