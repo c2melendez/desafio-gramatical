@@ -11669,11 +11669,8 @@
             "transfer": "VC-T4",
             "bank_role": "estudio",
             "content_hash": "6223d35d6e75e8380b94b090304cecafc00e1d4
-... 1287002 bytes omitted ...
-t": 18303619766,
-          "artifact_sha256": "sha256:406d568e638147885ed6087c5c37104586995ac949c8a41e49164031a115bc99",
-          "m4": 18304383453,
-          "m4_sha256": "sha256:0fd4334d0cb1399b9b0bb81cc240b974003aa0d7d7d5a24e1e2eadde9aab087d",
+... 1287167 bytes omitted ...
+ha256": "sha256:0fd4334d0cb1399b9b0bb81cc240b974003aa0d7d7d5a24e1e2eadde9aab087d",
           "paths": 4200,
           "rdg_status": "RDG_READY",
           "plan_sha256": "5f55dfd97bcd7d214651362452b4782820c809ad3642b3c6e431eb597676b8cf",
@@ -19685,8 +19682,8 @@ t": 18303619766,
             }
           },
           "receipt": "qa/certification/evidence/ADM-ESPANOL-01-lf-c09-pages-e1.json",
-          "sha256": "54773f3d2fdaaaba797f021f3e412a9d4c050ef49a54b41e4f22f60fdcca5e25",
-          "receipt_commit": "80f7c9dcaeed392aa4056a6e1ed04d932858f569"
+          "sha256": "6cdaa7d63b412e67b2cfd606f9780de3d28571101b3963ad8a69f5c31edfd3b7",
+          "receipt_commit": "f00d8d0ff3a9a34e2e2824bab93c9fe45bd3fee4"
         },
         "exam": [
           {
@@ -22272,7 +22269,7 @@ t": 18303619766,
     "continuity": "Verificar cierre 23 y marcador sucesor. Examen deshabilitado."
   },
   "lf_c09_e1": {
-    "continuity": "31 dic 2026 · ADM AP · c2melendez/desafio-gramatical · main 544c0cc271c0faa180ebfe4fd4420cf6ef666d51 · ADM y STEM v2.2 · Lenguaje figurado LF-01 a LF-03. PHUMA pp. 6 y 62. 7.11 REVIEW_FULL_NATIVE_SCOPE por grafo incompleto. LF-14-02 y LF-01-01 · 450 pasajes únicos. Se verificaron las tres fuentes de las claves compuestas, etiquetas y órdenes. 4500 recorridos Chromium y seis tareas en dos motores y dos perfiles. Vigilar referencias en cada cambio del proveedor. CI 53061392357 y Pages 53062854192 verificados con marcador y contenido. A–H con B independiente. 0 → 450 decisiones locales. Confirmar E1 tras integración. H14-03 · conservar 23 cierres y 10350 huellas. H15-03 · CONTINUE. Coordinador 52926246330, matriz 18313004154, 40+35. PLAY y SIM REVIEW por revisiones anteriores. SIM requiere revisión de contrato. Sin SAC comparable del coordinador, tiempo activo ni ahorro. Sin PASS de mecanismo. Pendiente sincronizar cinco fuentes por divergencia externa y conciliar STEM-02 UNI. Docente, H físico y calibración pendientes. Examen desactivado.",
+    "continuity": "31 dic 2026 · ADM AP · c2melendez/desafio-gramatical · main 544c0cc271c0faa180ebfe4fd4420cf6ef666d51 · ADM y STEM v2.2 · Lenguaje figurado LF-01 a LF-03. PHUMA pp. 6 y 62. 7.11 REVIEW_FULL_NATIVE_SCOPE por grafo incompleto. LF-14-03 · PR 667, ejecución 53064950094, JSON truncado en continuidad y matriz de la rama. Transferir por bloques, cotejar blobs y revalidar CI sin alterar main. LF-14-02 y LF-01-01 · 450 pasajes únicos. Se verificaron las tres fuentes de las claves compuestas, etiquetas y órdenes. 4500 recorridos Chromium y seis tareas en dos motores y dos perfiles. Vigilar referencias en cada cambio del proveedor. CI 53061392357 y Pages 53062854192 verificados con marcador y contenido. A–H con B independiente. 0 → 450 decisiones locales. Confirmar E1 tras integración. H14-03 · conservar 23 cierres y 10350 huellas. H15-03 · CONTINUE. Coordinador 52926246330, matriz 18313004154, 40+35. PLAY y SIM REVIEW por revisiones anteriores. SIM requiere revisión de contrato. Sin SAC comparable del coordinador, tiempo activo ni ahorro. Sin PASS de mecanismo. Pendiente sincronizar cinco fuentes por divergencia externa y conciliar STEM-02 UNI. Docente, H físico y calibración pendientes. Examen desactivado.",
     "receipt": "qa/certification/rdg/evidence/ESPANOL-01-Figurative-450-pass.json"
   }
 }

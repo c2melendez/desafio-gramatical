@@ -1997,7 +1997,7 @@ def observe_gi_m1(root):
 
 
 def lf_e1_pins(pins, blobs=False):
-    changes = {'qa/certification/rdg/continuity-v244.json': ('0a8d1108646f4b43a90037bb0648ad5f82d82004', 'b06c0e7a9f6e28380e65c990a383f6020599843b'), 'qa/certification/rdg/incremental-index.mjs': ('b244ed52fe251ed01ff769c233b1aa2ae93afc7a', '09bc26541d3bf08e8ddc88ba939920057460b4ec'), 'qa/certification/rdg/vocabulary-r242.mjs': ('301e30fa21de3d6ade229e99bce447c171922fe8', 'e12abf3a8db8025ceb77175804326cc990340f92')} if blobs else {'qa/certification/rdg/continuity-v244.json': ('2f6a80d8cbbcccd81dd49dc97a2b7281595ee49cea52a3ebf1de87169a11a655', 'f622f301b54a042925cedfa017d3f552f20dde76339028c47c6de246cc7b9b0f'), 'qa/certification/rdg/incremental-index.mjs': ('24fb7a3fb777c3667a82d00274043ad0608b8be178e41db4ccce60641f91c29e', '58571b70982aa847d39732a18ee298a2e9e3509355ac1fe2adc83a583ef71081'), 'qa/certification/rdg/vocabulary-r242.mjs': ('63203956fd356174fee365728d1efb91e5f29591e0e2792118b6bb22aff9e9fb', '8ca98a25d2b6cbfb8c23a9947ec0683e9568cd74831d6e1f5fdc646f554f6136')}
+    changes = {'qa/certification/rdg/continuity-v244.json': ('0a8d1108646f4b43a90037bb0648ad5f82d82004', 'bb594897ca9938c0f38e2723b2938c51889fe51f'), 'qa/certification/rdg/incremental-index.mjs': ('b244ed52fe251ed01ff769c233b1aa2ae93afc7a', '09bc26541d3bf08e8ddc88ba939920057460b4ec'), 'qa/certification/rdg/vocabulary-r242.mjs': ('301e30fa21de3d6ade229e99bce447c171922fe8', 'e12abf3a8db8025ceb77175804326cc990340f92')} if blobs else {'qa/certification/rdg/continuity-v244.json': ('2f6a80d8cbbcccd81dd49dc97a2b7281595ee49cea52a3ebf1de87169a11a655', 'ac6609ced4940f865672663d3a801a3ae1512f8914d7d59f72f0260087eb441b'), 'qa/certification/rdg/incremental-index.mjs': ('24fb7a3fb777c3667a82d00274043ad0608b8be178e41db4ccce60641f91c29e', '58571b70982aa847d39732a18ee298a2e9e3509355ac1fe2adc83a583ef71081'), 'qa/certification/rdg/vocabulary-r242.mjs': ('63203956fd356174fee365728d1efb91e5f29591e0e2792118b6bb22aff9e9fb', '8ca98a25d2b6cbfb8c23a9947ec0683e9568cd74831d6e1f5fdc646f554f6136')}
     result = dict(pins)
     for path, (previous, current) in changes.items():
         if result.get(path) == previous:
@@ -2008,7 +2008,7 @@ def lf_e1_pins(pins, blobs=False):
 def observe_lf_e1(root):
     try:
         ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["lf_e1"]
-        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "40bcf58b48fdde54440dcf71265ddc9b175d1e0fd858a60ce39b319ddb693823":
+        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "df5f9134bcc7ca24850422bcfd45302959dfc066d4a2b741c3b3a21507799dee":
             return "REVIEW"
         if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
             return "REVIEW"
