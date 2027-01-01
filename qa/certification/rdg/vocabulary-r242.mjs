@@ -15,7 +15,7 @@ export async function prepareVocabulary(){
 }
 
 export async function assembleVocabulary(front,successor=null,profile=VOCABULARY_REVIEW){
- const inference=['Inferencias','Lectura crítica','Lenguaje figurado','Genética','Biomoléculas','Independencia','Conectores','Corrección','Organización textual','Elisión y adición','Generalización e integración','Promedios','Probabilidad','Dispersión de datos','Tablas y gráficas','Potencias','MCD y MCM'].includes(front.scope.subtopic);
+ const inference=['Inferencias','Lectura crítica','Lenguaje figurado','Lectura comparada','Genética','Biomoléculas','Independencia','Conectores','Corrección','Organización textual','Elisión y adición','Generalización e integración','Promedios','Probabilidad','Dispersión de datos','Tablas y gráficas','Potencias','MCD y MCM'].includes(front.scope.subtopic);
  if(inference)assert.ok(successor&&profile!==VOCABULARY_REVIEW);
  const contract=read(front.contract_path),dependencies=contract.dependency_hashes;
  const {current:context}=currentAdjudicationContexts(front.block_id,dependencies);
