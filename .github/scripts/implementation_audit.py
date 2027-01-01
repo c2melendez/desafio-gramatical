@@ -1996,8 +1996,8 @@ def observe_gi_m1(root):
         return "REVIEW"
 
 
-def mf_m1_pins(pins, blobs=False):
-    changes = {'.github/workflows/pages-docente.yml': ('bd881410ad4639783db813571474860325e31d5b', '17369474853e28b573d952a460c77a6f6d2708cc'), 'qa/certification/rdg/criterion-impact.mjs': ('397e35940de8e76498c4a20533a5b3b5cf6d2a6a', 'f5eebf808370bbc90ef7e5fa5d34de96b62ce6db'), 'qa/certification/rdg/route-scope-compatibility.mjs': ('c3cfec12e5fd02e12d3df82b8c27f83bf4677437', 'e0f8f6d1a1a2d2e4830cfbdfca9d16545f0b69b2'), 'scripts/audit-shared-review-browser.mjs': ('f4ddc10f1f73e7d69e82e347a96e653e871df4d1', 'a2e0be65ab49821904598406b71614b9e5aa5d1c'), 'scripts/rdg-shared-review-browser-entry.tsx': ('4b8661b010d7d273106c9c05f31cc8f1de6d6be5', '84374d570b952d9a0df468f7b83bcc220f19a1b0'), 'src/components/games/TeacherGameReview.tsx': ('bd681e43a1a4fa9652f47751092e8ac9e8d19628', '80fd27d76e4d662a39a1f5d4151228f45fadff1c'), 'src/components/review/ReviewEntry.tsx': ('4b80d0a5fd418df44f4eb40f0b498569038bdfb4', '8f17d1e682f6ce38b98f333b2bd50ec8a32e2faf')} if blobs else {'.github/workflows/pages-docente.yml': ('f88d0038b56c00cd2eac05c6a9d81ecd3c133b57ef9ec0f21f10e4345a908a57', 'fdefaa8bdc473cf42992656be774b8d936722673a6ce92e746a58e45313b43ab'), 'qa/certification/rdg/criterion-impact.mjs': ('78e2d46a71182172637dc11a3f1a6edc8980a6dbf94c03f3c8f4c2fb488d48f7', 'a2938d572a16ae133149679937d2e874a4efb84216b76b976f74bf7b66aa6950'), 'qa/certification/rdg/route-scope-compatibility.mjs': ('abf778a107abb513a471fe8d8186edfcee12b1fc6ff2c3b660d256512cfa7bf5', 'b3af7aed1c24e926d0fa1d10f9397bd741d308b6fc156f868535060123f7bf7c'), 'scripts/audit-shared-review-browser.mjs': ('4e6c0acc3086d829fc6bbf96b5519e349ca7ff287efe71ca76acff812de2f5f3', 'ee03173048b60948cea6f407bd5f75573a23d80dbd5a46c2e7edc7295d47ae09'), 'scripts/rdg-shared-review-browser-entry.tsx': ('2d2951d1562f817be2f0f7c334cdade1ee3e1edfb1659ac15e1eff98e66ef218', 'a56db0c74c0dba1186951d8d7482a764f74e611358bab316f329f8075486b381'), 'src/components/games/TeacherGameReview.tsx': ('d9f194476a31dd4030dfa15b58641ea08089f127824773c03962182ef3fa0ca2', '3d8b62b27c052d7f725708ecd4dc5f437f3a9567c315b0f5329277c73d3ec4e4'), 'src/components/review/ReviewEntry.tsx': ('5a353ee6a6ab81faa56b2e9fb67fbaa42048508cde55a9a700f298fa0bab0ca7', 'fec5924a1c0f1dc10e856f1507de3466699ecc2032e826cbb7a332ae11581957')}
+def mf_m1r_pins(pins, blobs=False):
+    changes = {'qa/certification/rdg/mf-games.mjs': ('ddb68ea52b15ae7771b9aac4b68476caa21a4839', '2dcfa253ea9fb12e901976b4d90a7c655de1d06e'), 'qa/certification/rdg/plans/ESPANOL-02-Morphosyntax.json': ('7b219c6d515a21acd287c99259727cd351b7e37c', '7240c2da3495867b20e824973c8874fe191c1af7'), 'scripts/audit-shared-review-browser.mjs': ('a2e0be65ab49821904598406b71614b9e5aa5d1c', 'd4b69293669c52c25c6ebef9fe5d0c0f07935b7d'), 'src/lib/rdg/morphosyntax-candidate.ts': ('bd6c430f643b09c5af758d578dc23ec74139bfcd', 'a49b369f97ecdf2c3c36abcfddca0e653cb27bf4')} if blobs else {'qa/certification/rdg/mf-games.mjs': ('bf8102d010bd3154bc77fa1e67425b9a55573808fb78bf0ba3375701c1c94522', 'd5f7b6bd5af1ffaeec7df1e8cefbddacc8164fe3daf8709a4a682292fab9b009'), 'qa/certification/rdg/plans/ESPANOL-02-Morphosyntax.json': ('31d46f5e6b3de97cf0435e0b76b58fcc8ee82efbe86239abdd9013fa3c27ea70', '5bb0e59feb0d9b91cc11ffa12d7aca83c7bfd5e454046fdc758e8cafd2a18fb5'), 'scripts/audit-shared-review-browser.mjs': ('ee03173048b60948cea6f407bd5f75573a23d80dbd5a46c2e7edc7295d47ae09', 'eed52c95d2c318c73cef2a3114c4ccea11bfad1f0a7aa009dec99f9eb04cf4e6'), 'src/lib/rdg/morphosyntax-candidate.ts': ('612c65ef1f0c300ea3578d64120f409ab023c0233382f6a6cb24fb066febba13', 'e2de76d7e5baae08e5052218f02c29c919192e941de5202521e35267d0eb93ed')}
     result = dict(pins)
     for path, (previous, current) in changes.items():
         if result.get(path) == previous:
@@ -2005,12 +2005,33 @@ def mf_m1_pins(pins, blobs=False):
     return result
 
 
+def observe_mf_m1r(root):
+    try:
+        ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["mf_m1r"]
+        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "922fcf29bb4b2ad347b20fe5801572b67e2c66e0da3193bfa39e4ea8133c3957":
+            return "REVIEW"
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
+            return "REVIEW"
+        return "MATCHED"
+    except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
+        return "REVIEW"
+
+
+def mf_m1_pins(pins, blobs=False):
+    changes = {'.github/workflows/pages-docente.yml': ('bd881410ad4639783db813571474860325e31d5b', '17369474853e28b573d952a460c77a6f6d2708cc'), 'qa/certification/rdg/criterion-impact.mjs': ('397e35940de8e76498c4a20533a5b3b5cf6d2a6a', 'f5eebf808370bbc90ef7e5fa5d34de96b62ce6db'), 'qa/certification/rdg/route-scope-compatibility.mjs': ('c3cfec12e5fd02e12d3df82b8c27f83bf4677437', 'e0f8f6d1a1a2d2e4830cfbdfca9d16545f0b69b2'), 'scripts/audit-shared-review-browser.mjs': ('f4ddc10f1f73e7d69e82e347a96e653e871df4d1', 'a2e0be65ab49821904598406b71614b9e5aa5d1c'), 'scripts/rdg-shared-review-browser-entry.tsx': ('4b8661b010d7d273106c9c05f31cc8f1de6d6be5', '84374d570b952d9a0df468f7b83bcc220f19a1b0'), 'src/components/games/TeacherGameReview.tsx': ('bd681e43a1a4fa9652f47751092e8ac9e8d19628', '80fd27d76e4d662a39a1f5d4151228f45fadff1c'), 'src/components/review/ReviewEntry.tsx': ('4b80d0a5fd418df44f4eb40f0b498569038bdfb4', '8f17d1e682f6ce38b98f333b2bd50ec8a32e2faf')} if blobs else {'.github/workflows/pages-docente.yml': ('f88d0038b56c00cd2eac05c6a9d81ecd3c133b57ef9ec0f21f10e4345a908a57', 'fdefaa8bdc473cf42992656be774b8d936722673a6ce92e746a58e45313b43ab'), 'qa/certification/rdg/criterion-impact.mjs': ('78e2d46a71182172637dc11a3f1a6edc8980a6dbf94c03f3c8f4c2fb488d48f7', 'a2938d572a16ae133149679937d2e874a4efb84216b76b976f74bf7b66aa6950'), 'qa/certification/rdg/route-scope-compatibility.mjs': ('abf778a107abb513a471fe8d8186edfcee12b1fc6ff2c3b660d256512cfa7bf5', 'b3af7aed1c24e926d0fa1d10f9397bd741d308b6fc156f868535060123f7bf7c'), 'scripts/audit-shared-review-browser.mjs': ('4e6c0acc3086d829fc6bbf96b5519e349ca7ff287efe71ca76acff812de2f5f3', 'ee03173048b60948cea6f407bd5f75573a23d80dbd5a46c2e7edc7295d47ae09'), 'scripts/rdg-shared-review-browser-entry.tsx': ('2d2951d1562f817be2f0f7c334cdade1ee3e1edfb1659ac15e1eff98e66ef218', 'a56db0c74c0dba1186951d8d7482a764f74e611358bab316f329f8075486b381'), 'src/components/games/TeacherGameReview.tsx': ('d9f194476a31dd4030dfa15b58641ea08089f127824773c03962182ef3fa0ca2', '3d8b62b27c052d7f725708ecd4dc5f437f3a9567c315b0f5329277c73d3ec4e4'), 'src/components/review/ReviewEntry.tsx': ('5a353ee6a6ab81faa56b2e9fb67fbaa42048508cde55a9a700f298fa0bab0ca7', 'fec5924a1c0f1dc10e856f1507de3466699ecc2032e826cbb7a332ae11581957')}
+    result = dict(pins)
+    for path, (previous, current) in changes.items():
+        if result.get(path) == previous:
+            result[path] = current
+    return mf_m1r_pins(result, blobs)
+
+
 def observe_mf_m1(root):
     try:
         ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["mf_m1"]
         if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "5f419c9aaa32b5ebbe2283ef02bd81df5e7163e5b5fb9cbe57fc21038eb314eb":
             return "REVIEW"
-        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in mf_m1r_pins(ref["sources"]).items()):
             return "REVIEW"
         return "MATCHED"
     except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
@@ -3251,6 +3272,7 @@ def main():
     stem15_lines.append("H15-03 · Cohesión y coherencia m1 · " + observe_ch_m1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Cohesión y coherencia e1 · " + observe_ch_e1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Morfosintaxis m1 · " + observe_mf_m1(Path(".")) + " · trazabilidad.")
+    stem15_lines.append("H15-03 · Morfosintaxis m1r · " + observe_mf_m1r(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Análisis de textos e1 · " + observe_ax_e1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Lectura comparada e1 · " + observe_cm_e1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Lectura comparada m1 · " + observe_cm_m1(Path(".")) + " · trazabilidad.")

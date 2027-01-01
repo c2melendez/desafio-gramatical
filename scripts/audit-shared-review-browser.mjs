@@ -79,7 +79,10 @@ const correction=JSON.parse(execFileSync(process.execPath,['--import','./scripts
 `],{encoding:'utf8',maxBuffer:4*1024*1024}));
 const coIds=new Set(correction.map(r=>r.item.id)),coRecords=[];
 const morphosyntax=JSON.parse(execFileSync(process.execPath,['--import','./scripts/ts-resolve.mjs','--input-type=module','-e',`
- import {inspectMF} from './qa/certification/rdg/mf-games.mjs';
+ import {inspectMF,classify} from './qa/certification/rdg/mf-games.mjs';
+ import assert from 'node:assert/strict';
+ assert.equal(classify('cantan',0),'Verbo');
+ assert.throws(()=>classify('rápidamente',0));
  process.stdout.write(JSON.stringify(inspectMF()));
 `],{encoding:'utf8',maxBuffer:4*1024*1024}));
 const mfIds=new Set(morphosyntax.map(r=>r.item.id)),mfRecords=[];

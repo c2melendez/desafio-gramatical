@@ -56,7 +56,7 @@ export const MORPHOSYNTAX_REVIEW: ReviewRoute = {
         "Contiene": "Es el núcleo verbal del predicado."
       },
       "explanation": "Podemos decir que el estuche los contiene.",
-      "hint": "Reduce el sujeto a su núcleo antes de decidir la concordancia.",
+      "hint": "Si te piden concordancia con el núcleo, fíjate en «grupo» en «el grupo de estudiantes». El núcleo es singular aunque el complemento sea plural.",
       "bridge": [
         {
           "label": "Criterio",
