@@ -1,0 +1,52 @@
+{
+  "schema_version": "7.8",
+  "block_id": "ESPANOL-02",
+  "revision": "1",
+  "status": "RDG_READY",
+  "subtopic_scope": {
+    "area": "espanol",
+    "topic": "Gramática y semántica",
+    "subtopic": "Cohesión y coherencia"
+  },
+  "route_path": "src/routes/index.tsx",
+  "route_sha256": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+  "plan_path": "qa/certification/rdg/plans/ESPANOL-02-Cohesion.json",
+  "plan_sha256": "ec671ad9d091220741a620d63c051c095079824365c4532d8b4182457566ceb7",
+  "data_path": "src/lib/rdg/cohesion-candidate.ts",
+  "data_sha256": "b542d26716596c547d42fd2f872bb8607049a638d4fdb451fcf2939b8af2fa70",
+  "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+  "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+  "dependency_hashes": {
+    "src/routes/index.tsx": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+    "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+    "src/components/review/ReviewEntry.tsx": "5a353ee6a6ab81faa56b2e9fb67fbaa42048508cde55a9a700f298fa0bab0ca7",
+    "src/components/review/SharedReview.tsx": "cf9948e30e10a36742364fc74462cd6a46a0e5550fa25828acd1d96116dba8c2",
+    "src/pages-client.tsx": "eefd5fe623f82ed71e438c4a8caec80417f5410b7d40b8655a92a27e91de06ae",
+    "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+    "qa/certification/rdg/plans/ESPANOL-02-Cohesion.json": "ec671ad9d091220741a620d63c051c095079824365c4532d8b4182457566ceb7",
+    "src/lib/rdg/cohesion-candidate.ts": "b542d26716596c547d42fd2f872bb8607049a638d4fdb451fcf2939b8af2fa70"
+  },
+  "objective_ids": [
+    "CH-01",
+    "CH-02",
+    "CH-03"
+  ],
+  "evidence_ref": "qa/certification/rdg/evidence/ESPANOL-02-Cohesion-R1-pages.json",
+  "readiness_limit": "Cobertura LIMITADA de la guía. Repaso verificado en dos navegadores y dos anchos. CH-01 relaciones entre ideas, CH-02 referencia en contexto, CH-03 coherencia global. Sin inferir admisión de bancos ni aprobación docente.",
+  "teacher_status": "PENDING",
+  "empirical_status": "NOT_RUN",
+  "gate_evidence": {
+    "ci_run": 53202680961,
+    "ci": "SUCCESS",
+    "tested_sha": "ee2dbe193e2cd54de07927182185032272735538",
+    "head_sha": "ee2dbe193e2cd54de07927182185032272735538",
+    "event": "push",
+    "browser_artifact": 18427721818,
+    "browser_artifact_sha256": "90156b839d65bbcb139a024d0e286d1f6e37a906849b04227c6461c92f488b5a",
+    "pages_run": 53204246473,
+    "pages_deploy_job": 164759231967,
+    "pages": "LIVE_WHEN_OBSERVED",
+    "pages_sha": "ee2dbe193e2cd54de07927182185032272735538",
+    "observed_browser_evidence_sha256": "0bc8f49f9a4b38c837cb1876ff1115217696d75dc4a1d0a0b927b0f25be7e7f1"
+  }
+}
