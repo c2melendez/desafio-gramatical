@@ -1,0 +1,3214 @@
+{
+  "schema_version": "7.8",
+  "block_id": "ESPANOL-01",
+  "subtopic_scope": {
+    "area": "espanol",
+    "topic": "Comprensión lectora",
+    "subtopic": "Análisis de textos"
+  },
+  "rdg_contract": {
+    "schema_version": "7.8",
+    "block_id": "ESPANOL-01",
+    "revision": "1",
+    "status": "RDG_READY",
+    "subtopic_scope": {
+      "area": "espanol",
+      "topic": "Comprensión lectora",
+      "subtopic": "Análisis de textos"
+    },
+    "route_path": "src/routes/index.tsx",
+    "route_sha256": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+    "plan_path": "qa/certification/rdg/plans/ESPANOL-01-TextAnalysis.json",
+    "plan_sha256": "f30da91cfbe6acb18df34dfd551e51d84f673b1dd98498706d459284e16599a8",
+    "data_path": "src/lib/rdg/textanalysis-candidate.ts",
+    "data_sha256": "3038d7002d189fdb903540f80579f57830fcb1c73e8ab0c9634125559bb764c2",
+    "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+    "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+    "dependency_hashes": {
+      "src/routes/index.tsx": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+      "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+      "src/components/review/ReviewEntry.tsx": "98ff0ea9979a3985fa42af26ee5f1158d173b9f2421953aff0405dc5c44ebc3a",
+      "src/components/review/SharedReview.tsx": "cf9948e30e10a36742364fc74462cd6a46a0e5550fa25828acd1d96116dba8c2",
+      "src/pages-client.tsx": "eefd5fe623f82ed71e438c4a8caec80417f5410b7d40b8655a92a27e91de06ae",
+      "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+      "qa/certification/rdg/plans/ESPANOL-01-TextAnalysis.json": "f30da91cfbe6acb18df34dfd551e51d84f673b1dd98498706d459284e16599a8",
+      "src/lib/rdg/textanalysis-candidate.ts": "3038d7002d189fdb903540f80579f57830fcb1c73e8ab0c9634125559bb764c2"
+    },
+    "objective_ids": [
+      "AX-01",
+      "AX-02",
+      "AX-03"
+    ],
+    "evidence_ref": "qa/certification/rdg/evidence/ESPANOL-01-TextAnalysis-R1-pages.json",
+    "readiness_limit": "Tres objetivos y tres transferencias sin pistas. Evidencia de ruta y consumo. No concede admisión, dictamen docente ni equivalencia psicométrica.",
+    "teacher_status": "PENDING",
+    "empirical_status": "NOT_RUN",
+    "gate_evidence": {
+      "ci_run": 53093494687,
+      "ci": "SUCCESS",
+      "tested_sha": "3fd9133abf6faa21d3417a1784d00500d88128d0",
+      "head_sha": "3fd9133abf6faa21d3417a1784d00500d88128d0",
+      "event": "push",
+      "browser_artifact": 18383472105,
+      "browser_artifact_sha256": "b674ad462974bafe408d1657f01d69e449203ed916e1afca92e91b2c2f63d514",
+      "pages_run": 53094968199,
+      "pages_deploy_job": 164415649308,
+      "pages": "LIVE_WHEN_OBSERVED",
+      "pages_sha": "3fd9133abf6faa21d3417a1784d00500d88128d0",
+      "observed_browser_evidence_sha256": "c0722ffe15484d286f1f8fda9fbeea34d7d0fdf5b51463b8e8e5dd2e08dcc014"
+    }
+  },
+  "items": [
+    {
+      "id": "reading-principiante-0-4--clasificar",
+      "content_sha256": "23dbfaafa073c5ca13d81e4ce7d3f86e0f7f4d79b795083881a14a6d2b9866ed",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "reading-principiante-1-4--clasificar",
+      "content_sha256": "24bbf27f9ccae49d4460104542bba517ba361d09b2eb756de8f4209ed3d580c7",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "reading-principiante-2-4--clasificar",
+      "content_sha256": "7b4c7114a4ff6fdbf8baf54991f6cbb1f90e44a0726bd01e9d18c1419fac0513",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "analysis-det-0",
+      "content_sha256": "4c313231978d25b5847d746404d763ad1d5e6183dd7b24a7356ef6a23da5a0b9",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "analysis-det-1",
+      "content_sha256": "f63faa9b57f563bee0c0ab904346a79c3e24bc7726b80369eb10dd634aa36d31",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "analysis-det-2",
+      "content_sha256": "a9126f6d826497d1b313e836101a2fb57b2635a6e497208ba9b13a198812a05f",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "analysis-det-3",
+      "content_sha256": "baf8cc9ee6dd347f98c63b92c2c9904b5fdd7d1f3e5ee445d51c27a2f2e5427a",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "analysis-det-4",
+      "content_sha256": "6ca58dd12b5088efca36d710a177001243e56ddc560083258e45b92cbcdf0cc7",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "analysis-det-5",
+      "content_sha256": "9c4a0628364a03466b5376ee3ca6b0946bf3711d2deb4125a6b223c88bc68c50",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "analysis-det-6",
+      "content_sha256": "99ea1a00e6c98bfec3745e917137bbd7d272247957ade0e5a959278818ffaad2",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-principiante-1",
+      "content_sha256": "5255bedaa45992df5cf1a36cc6dba3046cbc3482beb9f965e091cf3432001f30",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-principiante-2",
+      "content_sha256": "3540371b47bbb10313db94b4453a3a27ec62d04e1c699cab6abe90d6c0ad2895",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-principiante-3",
+      "content_sha256": "86e0dec358c21eae471edc3256e06c83cd62b7df1e0eb61cdfd1130b81bdee9e",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-principiante-4",
+      "content_sha256": "764a0c9e116ff75edb7f9781dd17a396072a5340d85ac9c9004ccc8a3a10e433",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-principiante-5",
+      "content_sha256": "eb6b51baa8433516b7e92f154d88d23d70b2982c805d84436a4c162426e826e8",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-principiante-6",
+      "content_sha256": "11f327e5d65e0b9ceaf7f146eb943dcde9f5ad0b18cd64d83e69ff9ddf858fc6",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-principiante-7",
+      "content_sha256": "f0fe2def22477b5dfc2f16a270d11d3cef64bfac78165f6732b47e92c23783dd",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-principiante-8",
+      "content_sha256": "9f10dc6823b17f31e5a4d0f9c253ad74c1932084dfae083723a955f7e7598152",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-principiante-9",
+      "content_sha256": "14502a80e5d249709338dfb8a2af3264dd233ec9eb0ca82d8e2bfcbd406f1301",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-principiante-10",
+      "content_sha256": "259c15a33d28a37b19d927fac9fbb59abe1b5a7074922d00b749421e64d230c7",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-clasificar-principiante-1",
+      "content_sha256": "896396d8c114249f832be70f4ae72fc75d647c2e8d5aa1e13ec066cfead06af1",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-clasificar-principiante-2",
+      "content_sha256": "e9af623e63428a0b6e92f0a3d87df7bc2afc2b074067338517df2a14f54f00c0",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-clasificar-principiante-3",
+      "content_sha256": "c42fc2b282e42d9de08a35fc1e5a49c48c97595ca1827b2be8befd961357ee1d",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-clasificar-principiante-4",
+      "content_sha256": "22b307818f5dfb136a72699f401ff683b66c238b1b40b03cf21d07e41dac45d0",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-clasificar-principiante-5",
+      "content_sha256": "2c0ce8a96ab49908a610ad2c475f298371aa11d6c7bfa6997291e848a6071f4c",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-clasificar-principiante-6",
+      "content_sha256": "24418ca63c08af64fb77dba36336d710816fc69dc01b7b66f81243e4ab426be3",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-clasificar-principiante-7",
+      "content_sha256": "f5e644ccbff259f09c5838e2898bb365985c582eff97cb76d7bd54e68aa57194",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-clasificar-principiante-8",
+      "content_sha256": "abf52bfaafb1c1c98f82d88f02f077a21dee345de83ce3e9e27a55275eced2db",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-clasificar-principiante-9",
+      "content_sha256": "a7a6a2dbe45e3ce53c9a0f315f9795e3de91d1dae2312d7db9aa252537b54173",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-clasificar-principiante-10",
+      "content_sha256": "82b3a671fd63ab5ebdc2632686ce51459f38ecc6635694221e1cf1bf690c0876",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "reading-principiante-0-4--quiz",
+      "content_sha256": "81f9d9856f13c9496ff93a44e8898c154429356679bff1ba256d4ad501eb903a",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "reading-principiante-1-4--quiz",
+      "content_sha256": "9fe87b5c25413aec23bced34b1043fb05de98aca361ac78048cb23e0e7b113ce",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "reading-principiante-2-4--quiz",
+      "content_sha256": "f30d48f1348d60293dd25637f85773257b135cf4c4a3c75e011b6b1f09d20a1d",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "analysis-quiz-0",
+      "content_sha256": "c53699b4001bb91bc900ace0327fc8c564661c2ce8c2b973e963d1f1205ad1da",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "analysis-quiz-1",
+      "content_sha256": "e7a31c46cd68eb219afea006df7ea99d03c69e19317fbfd4b804064e208ca546",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "analysis-quiz-2",
+      "content_sha256": "4cd9d8d808e2a93e302b1477685dda1e937e4a615139ee34e5241318468c6ab3",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "analysis-quiz-3",
+      "content_sha256": "9af04cbe4357ebc3f32c656c2cbfc8add352b3db0e7e098aed15af1fb9dc3853",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "analysis-quiz-4",
+      "content_sha256": "c2503962a74bd964041f98d12782710b52891a1eefa3305dc335369a3b4cf5f3",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "analysis-quiz-5",
+      "content_sha256": "a5843a5ebf4885b0d5daf7ddd52a61848f868ac2cff66b98765a8fb8ff353f83",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "analysis-quiz-6",
+      "content_sha256": "f0edf3fa34f41df1b008f4b71099a058fecd14717c9ce5df082ad729240a5b92",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-principiante-1",
+      "content_sha256": "e79222f6b757502dc0e54c5d5c2d14ef4b9c337c776477a6fe5769ef74e75ab5",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-principiante-2",
+      "content_sha256": "5295374fc6a3713074523002813e14840e249bd35b61626a00c4e4ddaadac54c",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-principiante-3",
+      "content_sha256": "cb93ef06247e9b26a4ad6106d58a1256171a778ae3a2ef9e390681f2d02720cf",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-principiante-4",
+      "content_sha256": "9dcc6b6cff2dd895774850a48b8c68301f7ca44dd700cf1cbaf85042b31f6d6b",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-principiante-5",
+      "content_sha256": "75c15373bd8dbddd964e591a4a90b4e72bbfbffde675c6fde7675dd8f156e638",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-principiante-6",
+      "content_sha256": "f0900b3ef7bc86fc11f87dae8c8288b703cfc12fffc7128cf7e9dd1dad645a9e",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-principiante-7",
+      "content_sha256": "278acc202f698ad07f3eeaa29196b3d95d7acd33e943c417ac89d0e08a2e1150",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-principiante-8",
+      "content_sha256": "c2da5eea403c30af17deda9725eeb462ceea64262a029b26eb7aa9dce60ce4c3",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-principiante-9",
+      "content_sha256": "91770308eb0943711d1e152149f63dff44c863733087b3f8f09bf2274d87a1dc",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-principiante-10",
+      "content_sha256": "c9091810f7c65d9ccf68172f2fde40a397a7c786ecba482b3d5e7d3137995b4c",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-quiz-principiante-1",
+      "content_sha256": "522f4dd0b3eb9465f7a67a9273a0253c7a62563fb967bb6b502fb562335d9424",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-quiz-principiante-2",
+      "content_sha256": "ba39ec29ec999b32815c0453c4e5aedef9d419ee0d245ff2e5a7b7375a2d4bb3",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-quiz-principiante-3",
+      "content_sha256": "45970131a84a22f9cbd8746863fcc0ec15cffabea4281163fa86f81d9c3ca151",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-quiz-principiante-4",
+      "content_sha256": "e13111aa54ce16be36a6cc0023255bdf4c42c280330c250290eed9c9021af33a",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-quiz-principiante-5",
+      "content_sha256": "c01856255602a4f88fd420630f2202f66347eeed59edf805c3dff9bfe12014a5",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-quiz-principiante-6",
+      "content_sha256": "269a1dbddfa634a06c4cd124ccbc5ec8a964f6f4cb40554954e8e613ea674c21",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-quiz-principiante-7",
+      "content_sha256": "9eeea17012216585a8b643f5d6df23824da29696fc4ce868737711c6c307bdc9",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-quiz-principiante-8",
+      "content_sha256": "739c29d11beff8230fa39510ff4388b1af37adf59c4c67c6df3d5dd78481ad6a",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-quiz-principiante-9",
+      "content_sha256": "8ba696128833090d4c61ee07a9c380b1492c4890c8d47a2fb1b3c936f9a17ae6",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-quiz-principiante-10",
+      "content_sha256": "119aea9f1f65eb2d8f3d6cfa691431e508f412bc10968055f44292436db8f630",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "reading-principiante-0-4--construir",
+      "content_sha256": "37c5262e0bb76b4b8d74e9d03d10c20dbd32e140a79e23d8b117e986b8390d79",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "reading-principiante-1-4--construir",
+      "content_sha256": "333cf915fb9dd0bd944839d728189bcbfefc170f5e2f7818a94add0feaa6143d",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "reading-principiante-2-4--construir",
+      "content_sha256": "a45ea3be3877cf01401753dbf8dfcf818a214dd56933c5993ec8f13ca7d5e2b6",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "analysis-recon-0",
+      "content_sha256": "cbc3f395dfc73eceed5ac14fbaee2e15917861a4d7518cf86cc5e17cd540d5ca",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "analysis-recon-1",
+      "content_sha256": "6a56fe7de6ce31e68dc1d830ec782cf1c69710ee5352083c894b1808f73fe264",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "analysis-recon-2",
+      "content_sha256": "e80ca478c17df4e006c29d1e02f14d7e460711ae152b4eddb833823377ebc680",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "analysis-recon-3",
+      "content_sha256": "e1776c3d2004a653fb0c33c350c8cb1903baf67e2afc3fccb87b5e9bdea29b95",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "analysis-recon-4",
+      "content_sha256": "773f998446b0dbf54fe60b524ce99b1d8ff40da72008e0cdbabae72b1c6b57d3",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "analysis-recon-5",
+      "content_sha256": "bd7cca3e8d2d83bb94ba15701d9f3d4e7674ead68e1fdaeb46c8d86c53ee5d5e",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "analysis-recon-6",
+      "content_sha256": "c9d77a7cc88bee09f0c80dfbd0bf2fea4f34e63d22eaa647277be1002fe0cf98",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-principiante-1",
+      "content_sha256": "9eb2531da76ade399d9e7bf2dee523b58be5d0187df346f0c8e99686fd2dfa2d",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-principiante-2",
+      "content_sha256": "eb94ec12746bad6dd7283b496724516f2601212331c84c2bb793e2ebef23c5d9",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-principiante-3",
+      "content_sha256": "95ef5012df545386617e2e800c557861e52c85505782cd5d51a85af57f926f85",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-principiante-4",
+      "content_sha256": "23c230affef06b0c869b22f926a38afab51c89a6bfbdc7593b9026687de70b5e",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-principiante-5",
+      "content_sha256": "6f12eca48c27feeb6079aa1a0163bbb554d04bd1eeea5d6194c9e0fdc3e2e0ca",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-principiante-6",
+      "content_sha256": "ff60bde3dfd314c2edc1e58237c019794e0d1dfb4341ddf0c9b402d320751701",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-principiante-7",
+      "content_sha256": "13478e70d6ec86829994fd1dcb02a65d04ec7f1cc449a984dc918136e2aaf85c",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-principiante-8",
+      "content_sha256": "195f0feb9532d612aca27a638acacec36d09f7d031343d6006156095d09637a7",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-principiante-9",
+      "content_sha256": "c08dc482b17faf89adac56d4912bad8018212803afaec7c0d5e01e3225c687c5",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-principiante-10",
+      "content_sha256": "4d356edf9a7fb6f0a77bf73856a82818eb2f4df8d259daf94bf3b72bb24204f2",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-construir-principiante-1",
+      "content_sha256": "e02c83e989e6d1989be471f3c6a58088eea075ee064ef9c6f993a540abbe5d01",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-construir-principiante-2",
+      "content_sha256": "37b835f5a3c4facb959037d620ce067249acf356e441ef3ab5dab6d7ba068c14",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-construir-principiante-3",
+      "content_sha256": "e97b8a7ca0464f75738446c85f588017ebc380bbe716f18aa3662c0101798eaa",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-construir-principiante-4",
+      "content_sha256": "340ed48a0d274ca15b8602730b50d452898a6004f677a6d19a70e24069569beb",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-construir-principiante-5",
+      "content_sha256": "0ed37f19ea1195cbee97966ba2d1b4e5f7509b1c64774fd8729b41e0a54d4712",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-construir-principiante-6",
+      "content_sha256": "82883f2edfb74f7ba0dfb09c64482e61c4c9e52250124f958424f635824ab426",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-construir-principiante-7",
+      "content_sha256": "d6c78eb0b06b34f96374b6ee2e31b829b670636890cd2d409a756f282b82065b",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-construir-principiante-8",
+      "content_sha256": "45d214fa5b68f1bf587ee04a682ccaed814acb5f4da885f160f2a6d7caed83f7",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-construir-principiante-9",
+      "content_sha256": "f1cd8fb1bdee1df051a22c15e478777a59b377247a8df94fd99506ed40d2b7f5",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-construir-principiante-10",
+      "content_sha256": "1f9f9b12e0f7480a03d2ca73ec3330d43df1374ec940ed872a3dcdec7cae002c",
+      "objective_ids": [
+        "AX-01"
+      ]
+    },
+    {
+      "id": "reading-intermedio-3-4--clasificar",
+      "content_sha256": "7a6740becb2e6701498c20928c3294f841be10b38eee3cb4b86af6b72169d634",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "reading-intermedio-4-4--clasificar",
+      "content_sha256": "88c518f77ff7336db5b7019d7e1e7fd9f6ef3b37ed12677029fcdd4965a3261d",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "reading-intermedio-5-4--clasificar",
+      "content_sha256": "734e193e3bb4b753626776a04c061e602d0ee4dc293349dd0fc4c2a14afb09b9",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "analysis-det-7",
+      "content_sha256": "a24fb4f751f324b8f61aa22382422594515a8ccaf2abfdfe6b4beca2a86ff016",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "analysis-det-8",
+      "content_sha256": "2613a49892dbd74e4c0cc84c221790ed01fbe02834d4349dd5d9e689e9cd0648",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "analysis-det-9",
+      "content_sha256": "d5048cb0b1559eba0b42ce46749149d18848f0a7f4e17ec59a034915ee9a07c9",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "analysis-det-10",
+      "content_sha256": "64a60e29ca68b3536fbe419eff75c5bd3ddacf76988f86f64d1bf92d523336d4",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "analysis-det-11",
+      "content_sha256": "7defea406fdb79bbc9ec096d61b14684428fed8bf4ed7676de91b541b92e9c8d",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "analysis-det-12",
+      "content_sha256": "b0a2c9e73e8c1dc98a061a833c94c7902ab17277544e75c3979a05a6f897b7a6",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "analysis-det-13",
+      "content_sha256": "ac302d2ea007e6f1bcde9ce820b36de8205cf1cf9cd67d7cf88bc286eb107b04",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "analysis-det-14",
+      "content_sha256": "96bcc57a66266dfc3d3aa12a38712c0bc4780fa6afc89ec5c882b64016346f0c",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "analysis-det-15",
+      "content_sha256": "561945e207ce12003d3adedc717f7dfdcf52a5ee8a78cc06f27f19c6e0251468",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "analysis-det-16",
+      "content_sha256": "3c61b39d0a8c72c76caa75848f46cf5e4953a5c1baeb3b33a5caaa4c1fd94dc9",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "analysis-det-17",
+      "content_sha256": "f87742c443a04067d8fe5d7553bddd49b7acaf0b30870b296406d215a5bd61a0",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "analysis-det-18",
+      "content_sha256": "6f49c042582b2cffd454f1df5ea381ff2436284036cbee36ce8e9f6bd1be2f20",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-intermedio-1",
+      "content_sha256": "89f495f9b07c89d163c7b42dfdeedfdf0e53eb8e06a687eebec2465b7eb79351",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-intermedio-2",
+      "content_sha256": "5dede27852256c88e956ac6df6dc147e2b8356deb5facb18073730c487f5ce46",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-intermedio-3",
+      "content_sha256": "ed7a64e825e9ead1c9c92b6c44bb3c3f8fd303a94c4718c115f1390120ceefdb",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-intermedio-4",
+      "content_sha256": "8595df6b86b97171fcd70f9ea002d64d9cbc7306a4a05eb6503ef1e12bc44686",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-intermedio-5",
+      "content_sha256": "4c1965e9289444ac5df23299923c6204046c2b6aa433bc03dbcd925ee61814eb",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-intermedio-6",
+      "content_sha256": "7d7a996dcff6a7cfd37769c82322f8f3ceb7c32eb9b43b1e84bfd3c9aecb0818",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-intermedio-7",
+      "content_sha256": "547afb47578e0797d726b1762e5609eebce6b98dc91775073135d21c58c8eec0",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-intermedio-8",
+      "content_sha256": "566e3147db032d2949fd3dea0a99a5cd38ef2755f0385764274eec8d3d77411b",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-intermedio-9",
+      "content_sha256": "cf8ce3945f22246e8320e46fa72be42146ab5c898a5990d961083225c5fddb48",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-intermedio-10",
+      "content_sha256": "f316bfc1cd817981cf67cd1c393b0f51c4bdbc70ba3e261d308b05e802b3d3d1",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-intermedio-11",
+      "content_sha256": "1ec60286a5645c57cec5f877ffe88c91330316b9fbfbc4777eb1ea58d898f169",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-intermedio-12",
+      "content_sha256": "892e7047042eaac709eb5c0d349f825ed283b38765b751195262c848ea65fcab",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-intermedio-13",
+      "content_sha256": "dff87d031a3a0cc2c343fc705e8e4e4e6a5a7d2a319af6eb34310ce33588d534",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-intermedio-14",
+      "content_sha256": "0443a0eda3dd687c17c4711b0d3d817103e9f4f37795852794f784ec823968ca",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-intermedio-15",
+      "content_sha256": "d7c1f5a566c09eb6c66fb433b1cb3720e668161129e6d915870a726d4a4e5335",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-intermedio-16",
+      "content_sha256": "2780f323e323903a4893aa4bf443cdbe68373d707df0fb7b4bda920d76689e45",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-intermedio-17",
+      "content_sha256": "32364db89c4512f9067b074d0b78326429edfa5162a27604a420fdda0598b19f",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-intermedio-18",
+      "content_sha256": "c6aeb816e99c267da37c17cd7e2e9a37dd4f48cb64b6da5848b180c5f12fa338",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-intermedio-19",
+      "content_sha256": "c0053fb7bcfea1eaa7d40ac725e34df566d790528a6e443d891c42a96cce9f8f",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-intermedio-20",
+      "content_sha256": "d2be678c7d35bf5594a8e437d6d9b250a4c726fe14d84f27405ef444336b4be4",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-clasificar-intermedio-1",
+      "content_sha256": "92ef6174a4bb324d2a12953aa2c81696da2e0c7aace5aa9d484576faedd32aa5",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-clasificar-intermedio-2",
+      "content_sha256": "108fc48405ef8b1f3b73ab70cfb1975f6d94a10ad0203af3d2ef77aca19e8681",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-clasificar-intermedio-3",
+      "content_sha256": "33166609d010279585d2888e4052dd446a5a948ecc93b4ce5f70a6e194e60f78",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-clasificar-intermedio-4",
+      "content_sha256": "1694c55d783ae65f688531fda6e68f34a84fae3237e0532074d4e65920a40a68",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-clasificar-intermedio-5",
+      "content_sha256": "9ac3d1d3fab94983169893b4b43b1e5da67d43dd3ff5f56b53b6f88833f6d698",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-clasificar-intermedio-6",
+      "content_sha256": "2bd3f28c07b6a20bda58e19458fab1fc7a64d48bd8181dc20f07373f703e32e8",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-clasificar-intermedio-7",
+      "content_sha256": "8d14b397110bfb9f932d3485982dc9df67ca0aba1ef80a2e00cc7e7a857e3d32",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-clasificar-intermedio-8",
+      "content_sha256": "fcef92db3a78c79a3304604d9065b7edee683286a07ec30a6d3bfb3158562252",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-clasificar-intermedio-9",
+      "content_sha256": "c6dc83933a1a8c3c490d8f03f206bb5f4ccaa77799310d829aef60237f8f9f7d",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-clasificar-intermedio-10",
+      "content_sha256": "9457c399fd15652d5402b835d571e8ffded19c5e3b1fec05b6386d6875fec882",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-clasificar-intermedio-11",
+      "content_sha256": "c805fe4031bb81db656cf8afa04025bfd6dacdb36985948f2ad60fbe7b9b4263",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-clasificar-intermedio-12",
+      "content_sha256": "7e56a4a517db2c13da9238a965395748b6b502f4875f8a49b5f608c377203650",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-clasificar-intermedio-13",
+      "content_sha256": "341c6e23860d5629a5ac4e7f67226549d99dbd8ab0017102830e9fb30e60f32f",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-clasificar-intermedio-14",
+      "content_sha256": "f2484945810ee270df4a4990ae0fdcd622c03d14ae0b41c5256dde7429b09f68",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-clasificar-intermedio-15",
+      "content_sha256": "07c3ac3a9fdce54a78954dba14e1c16746411fd781104c0986d71181fa2c5191",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "reading-intermedio-3-4--quiz",
+      "content_sha256": "e82bba97dd7490b3ed811a44cbf679c55b130213bdc4a0f9fa8099e26a8818dc",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "reading-intermedio-4-4--quiz",
+      "content_sha256": "79d02b73bf4ac4f440942561d9d9a99ded02e48854e07f25e29972e6718b0178",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "reading-intermedio-5-4--quiz",
+      "content_sha256": "d599af551da833a1b35fdb1ea36714e127ce5f2ed4a17392c264fb0fba9b1b62",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "analysis-quiz-7",
+      "content_sha256": "9f0a7a91af3775bacc9d662889f9bea05673ef9fd061a7e12f85c3c18924a214",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "analysis-quiz-8",
+      "content_sha256": "2c1cdd574850c7008f1dba32a9319ff9c9107995a1108d19bf7f32272e6e3501",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "analysis-quiz-9",
+      "content_sha256": "25da165e9404343f872b6b1f1f5abbabe4e7fb8d66564eeccd7e982216367429",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "analysis-quiz-10",
+      "content_sha256": "eece4316addf5a699aeb54960d59f8602cb5e1467c5a211f8dcc1d8036cd05c3",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "analysis-quiz-11",
+      "content_sha256": "a6dd65a0b92afc434ac6c95cdf9cf8d8d40a6f9f146258bf87b910aed97c1d68",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "analysis-quiz-12",
+      "content_sha256": "04f5f470c2287b0b237824d57cd4b4578cdf7bb272b2ef9c1e60bbb8ffe22aac",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "analysis-quiz-13",
+      "content_sha256": "4d474426ff9201df6ae9baeab3335ae95d24e6a9e5f34ba49d212e028be08b4a",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "analysis-quiz-14",
+      "content_sha256": "7771e5ccf39d89102affbd59fa21c936976cc719890b0600f1d7c890c61f4663",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "analysis-quiz-15",
+      "content_sha256": "f52eb9c686a9b87315ede5a94670e6535a09a59642ebff1129cb38962bd34a2d",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "analysis-quiz-16",
+      "content_sha256": "ada554b8f11fa5bebfe5b2a8857f82114da199f535f33e381b8c5fb98843674b",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "analysis-quiz-17",
+      "content_sha256": "68fb3890dc07dd4f33d3ae0d8791fcbc6968697ebb4b4bf6d5edd6c0c5fc5f7f",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "analysis-quiz-18",
+      "content_sha256": "88e8f38a02562a5f9db43393a0b2a578684070400d658f64d343c633119171d2",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-intermedio-1",
+      "content_sha256": "e084f4592d1f99c83de28bdd32baf47c5cc6fdc7752d91ec5fefa65e9812457a",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-intermedio-2",
+      "content_sha256": "0aea150753622dac4a382e15cd801db7f9d94c22e373452f44d2af95a801cb21",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-intermedio-3",
+      "content_sha256": "caec3c18eec3268082b26e41b08a9249e7b4bf5c2595d7e311c02f1d4c6a853c",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-intermedio-4",
+      "content_sha256": "de4d2f921b7935a20e3331fc489547262682387a3330f68230de65f31e4f4ed5",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-intermedio-5",
+      "content_sha256": "a0584b04288996ec8e44c2e68817df229b675e9509bb59a7f2e8103103e6da98",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-intermedio-6",
+      "content_sha256": "6dacfe9f8f0300e7657de44c4b1e4e2764241ebb2e26ecbab4d091ab99dbe3d4",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-intermedio-7",
+      "content_sha256": "7a76131b9f979002c60b752b1c750915685fe3e009ed0d728cae542a2de2bef8",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-intermedio-8",
+      "content_sha256": "41289cb57b0ae93e5d51226ee8b1d1f885e6fb33188abb51ea55917fb6af8ac5",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-intermedio-9",
+      "content_sha256": "49a70871e8cbf478129682bed6937175f08c3b6f34dd2ca5c245677172d6f87a",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-intermedio-10",
+      "content_sha256": "2705d5d8643d3435c19215f48e620562e8ffe85537bdc17e2acc77e323950365",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-intermedio-11",
+      "content_sha256": "6e57fd6355ee1261f3e92aa1fd9d5a199e649f320fcd32a7d56eb8d5069af7f0",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-intermedio-12",
+      "content_sha256": "1fea14372be32d7533d1f725d707958b08e7557e177b19bd6d7d4bc0d2c19d34",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-intermedio-13",
+      "content_sha256": "a7a0888195eff20fd2f260ae91c49efe0d8a336d79896ae42d6c9e394d7f1b8b",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-intermedio-14",
+      "content_sha256": "89caa1690339aaa629e6a1f2053027de7fafff05a86916926dccb9515b8e1f0e",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-intermedio-15",
+      "content_sha256": "ca374c39a57f515b00899cb988040c790677a1305e338464d761682060f79a6d",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-intermedio-16",
+      "content_sha256": "12d559eebebee45057b933eceddb0d9039781d8d18ee55e51b0af903b7eee191",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-intermedio-17",
+      "content_sha256": "d4b7a2e6369ea5d9eec66913ebef45df4fc444c5e9f757f8bcf1a30521d465a0",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-intermedio-18",
+      "content_sha256": "be64c9acab6dec5e24d99748d8017ee4ae4b7f57a05bb32652e24197eba3c5ed",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-intermedio-19",
+      "content_sha256": "62211f2a65971d6db7d5ff0732e3f11295ecc03f52bf8f3730510168ccc40ecb",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-intermedio-20",
+      "content_sha256": "dc831392bdc949aeab0c0daeb41ed3fc0ac81f4f3552bc0c9bc91687ad0173c5",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-quiz-intermedio-1",
+      "content_sha256": "82d67eca64cdd5fef2ddc630a946306a394f56dfb35702ae8c190dd329c2a44c",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-quiz-intermedio-2",
+      "content_sha256": "c15c80c6cf3d6a4d6b2c82f7463f64000bd5f8124291ce307b550fdd6ac8bb0a",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-quiz-intermedio-3",
+      "content_sha256": "360ed14e06af3e084debb0928243076334c8d41699ee05283aa7a65cf1c2bfec",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-quiz-intermedio-4",
+      "content_sha256": "c36cdacff3a38d941c0f2e5b7c6d545946a888deec9f0b5a24252ffa782211b6",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-quiz-intermedio-5",
+      "content_sha256": "5c5f0630e4e680dcc006ff0d1a1e54d17e0daaa685d838520c14eff31f4c2ac0",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-quiz-intermedio-6",
+      "content_sha256": "cdb31688940f66cee6505fee4bcec9b616ba52fe92d92c1796167a5c56d1c98e",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-quiz-intermedio-7",
+      "content_sha256": "0d6b1e057cc9ee166f256ed0a9a11d96cc560ab93bdd4b867aed55f327d329a7",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-quiz-intermedio-8",
+      "content_sha256": "b8dbff5cfc10024415da1575832ab2a373628dc95fccb5931ba097145605baa8",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-quiz-intermedio-9",
+      "content_sha256": "7f2092994df01cc6726571529537115eb44a93d804197494ebf8d5a3cad01e70",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-quiz-intermedio-10",
+      "content_sha256": "8da665860f570d71814c2ef07782aefc3d213d078307490bf01818eedc17289b",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-quiz-intermedio-11",
+      "content_sha256": "80586087198a7c1b4b84845d5591c8cf7843b1464d673a090af96814efd3040f",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-quiz-intermedio-12",
+      "content_sha256": "92988894b872bdba691fdf8fbb45845a26e2a8f01d9151e4cac83648d4ec692f",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-quiz-intermedio-13",
+      "content_sha256": "1072a6669e37b910c3760ec99d197d2d3785e6a3465af732e41d6a45347c231e",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-quiz-intermedio-14",
+      "content_sha256": "130bfbfe18a26612cb7bd07f2aa91dd9be0a44fc8329095a81a348cef4a5e833",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-quiz-intermedio-15",
+      "content_sha256": "d2935815b6dda40af96d5ce08a4d2e0858463bb6bf62045f4496e80428a73221",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "reading-intermedio-3-4--construir",
+      "content_sha256": "ba7bc4c1472e54b4bc647cfbbb5ed21ae725da2eeb63ddf75f42ec647b09838f",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "reading-intermedio-4-4--construir",
+      "content_sha256": "3dd461d25b6e4dae4c5039b94e869033f753431a7bc47e92930ad76822c2c83b",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "reading-intermedio-5-4--construir",
+      "content_sha256": "a9123f68e527e2d193a3910da6cf36783aa3d53830eb6eec101de1c8e82da412",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "analysis-recon-7",
+      "content_sha256": "af1139efda24b4aea85efa64f4afb83a0e9c5735c737e6d5a74a26198806a96f",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "analysis-recon-8",
+      "content_sha256": "eb2e7e4d23faaf234c8f178a0b60bed88b496d85c1b2c57a0eaef0f7dab8f335",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "analysis-recon-9",
+      "content_sha256": "1db3ce3d5f4484e894146e2ac9220647d21c56585b303d801e5670a3a6e15d56",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "analysis-recon-10",
+      "content_sha256": "6221bb222a869905379ed580911f7ee77695749d35cfce051c079e2c7661f523",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "analysis-recon-11",
+      "content_sha256": "32f01d74d457e00283f14940a339992da013a2bb622b01338a56c8202be51121",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "analysis-recon-12",
+      "content_sha256": "46a471c30f4cdccd6d15dd1c7e94ef8701f86e2f3316ae2dc61d83b0f6ddc0d1",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "analysis-recon-13",
+      "content_sha256": "cb1acb9291db29889726a5893f4927202281911123e41ca845f2c18b406e1c1d",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "analysis-recon-14",
+      "content_sha256": "137f87ff40db3993d2126c19b3ed593f282d57c2a838f5988bd8568b7599513c",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "analysis-recon-15",
+      "content_sha256": "f0a7880dc5e9bb87dbfc7634e06bae6b493896c0a4cb1fc55ce376e01a252765",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "analysis-recon-16",
+      "content_sha256": "e8bd5f80d09950bafc6ff1c482cf24fcbf98f340f0fc708af2289958dff76200",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "analysis-recon-17",
+      "content_sha256": "90521bd7ac6d695fa51352e6e30cd280628a869f519bf13479527c96c70adb1d",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "analysis-recon-18",
+      "content_sha256": "a88e94bf6988588e4ff62ed51a2fc6f3b81a67dd3165401eac5e46416fb53aa3",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-intermedio-1",
+      "content_sha256": "2b161891d6ec88c504c07c90be233cd5c5feadb66c965bccfd2967e0651c176b",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-intermedio-2",
+      "content_sha256": "d33a428d5d7d7da7c06647efc3ec9a414ea0a4e65e683c1e6257b998c138b544",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-intermedio-3",
+      "content_sha256": "e795bd0fc3b4e4c841ef9f0ec3f35ce95eb921b328ee814020d148abedefb485",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-intermedio-4",
+      "content_sha256": "43c589227df2daa879ebcc18e68322d9a854bc3cf63c9bba7ec3a09d1ff56704",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-intermedio-5",
+      "content_sha256": "be73ec8c67eb5e80507e728e9b882212cbefe0af20a1988cc3cc78ef514fe222",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-intermedio-6",
+      "content_sha256": "029253cb7ac2892dd1e3efb18c10b6e32594384c4055d4c744dafe126fa1aca5",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-intermedio-7",
+      "content_sha256": "aef03b6310a2f5518cb5fbb0994268875198401aefd78b54ca39b16eb947e4ba",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-intermedio-8",
+      "content_sha256": "e27e585e54cad8090038368af25ee01c2968c06a9f079fad24529347d0c44fac",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-intermedio-9",
+      "content_sha256": "f67b55c818ea32fa6c17b6dd649f5104eb6c6d317115cdd45cb23d21f694e2f8",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-intermedio-10",
+      "content_sha256": "c8d00378f02801c1e95e82051ba3b38f9ca1d3af66438f8e9c7bd3e279622b84",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-intermedio-11",
+      "content_sha256": "618d24cbe1182d8ee9f0c3ee67fe9f963275d524be5efb9883147b37d65be56d",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-intermedio-12",
+      "content_sha256": "efc6fe3aabd14da736d57e70894b31cfca7b4f7a629944e21132dc749e099f65",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-intermedio-13",
+      "content_sha256": "7013118223b0d38447a82cf90c80503b0985f59d504e1777fb8b5ef5e5a2849f",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-intermedio-14",
+      "content_sha256": "895e7928cd021ce6cd4abbce79dffea143ea2304f2c73eaf001e47272351c1ea",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-intermedio-15",
+      "content_sha256": "45ec256b4827e0bead3d75a4e5112d868e8661ae796d3db26112441736f23361",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-intermedio-16",
+      "content_sha256": "060639018a61bb648533d62f9838ab836ebc0bc49cc9ba7dd55d8ee4b78ee136",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-intermedio-17",
+      "content_sha256": "971499a2c179050d4670bb4c72b4820353448551aba04a4740fb53b953476349",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-intermedio-18",
+      "content_sha256": "901d90370deb6b5ded19d928d3795eac0853dfb7ff1188fea676091a2646e0b5",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-intermedio-19",
+      "content_sha256": "2bcd8b3c5b3c5a83a9dd3b5f6561178400a62830ff396370bce6426ce2b78755",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-intermedio-20",
+      "content_sha256": "8d6b988f6e0f31e8b1cf2c39c57e831b291a4147c86f1ebf108ed40a530d8848",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-construir-intermedio-1",
+      "content_sha256": "71e3fc4885f57b9fe2f114884411d674e0a5d25e85e3a915693905f017ae124e",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-construir-intermedio-2",
+      "content_sha256": "2e9e3f96562313a9eebb2fc20486e9027b1b1d3be63e13570829aa2a3bc41869",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-construir-intermedio-3",
+      "content_sha256": "315ba00f44168b05ab12bc8abe7766ad9a62c550cab99d9b47fff4ade4654520",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-construir-intermedio-4",
+      "content_sha256": "011447398ceb9074de40303fe62ad74f02ad75e23ffd343ad585e38b3b2b8794",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-construir-intermedio-5",
+      "content_sha256": "cbbbcdea27d479d52f23bd8e6fd04bf0d496d66beff531edcf1482369e0d89f9",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-construir-intermedio-6",
+      "content_sha256": "40e0ca4fe6db07f0dac54cba2a07cff45aa8daedac837078ffea88be413a7493",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-construir-intermedio-7",
+      "content_sha256": "1ac91628eaf8e6dfe4776607c406a33e5352f78abec025ed4d11a46620a6faf2",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-construir-intermedio-8",
+      "content_sha256": "260e7d352de21bfa6cd29d3cc4b003cb6986de39eb6841c3934c42537772d6af",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-construir-intermedio-9",
+      "content_sha256": "b95bcbfeebbe28556052231d7535c444fe11d6a02a13c0f463d376903c469fda",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-construir-intermedio-10",
+      "content_sha256": "1c11ddb1580998d80bc8b1e4d11e5ef2ededc84a70024b927961a5ab93ffda26",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-construir-intermedio-11",
+      "content_sha256": "7bbdcc4b4483a7059ef282eb29a66200c50267470b836785084d1733107b0a55",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-construir-intermedio-12",
+      "content_sha256": "f2079c606b2d95b71ad747e603af39b3704f8c1d179c733b1a43919ebc351f4c",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-construir-intermedio-13",
+      "content_sha256": "b17cc32be4c35ec1de480a07fa1318ac0da7545c268908e89a0bc2aeaa5eba16",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-construir-intermedio-14",
+      "content_sha256": "bdae7d9f05a7b6961ac13889d6891e340fe1a93cb08399a70528c882a370907f",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-construir-intermedio-15",
+      "content_sha256": "bef5d2ce0809e480d33b6cc3f5573a4bc65a63728c7c165c0fd3f0b88ef853ce",
+      "objective_ids": [
+        "AX-02"
+      ]
+    },
+    {
+      "id": "reading-avanzado-6-4--clasificar",
+      "content_sha256": "c5e14a28ef3413ec01a062141c916b133dc6e6ad14c48136a5b2a09ce93858f3",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "reading-avanzado-7-4--clasificar",
+      "content_sha256": "f024f19b356db245d27f22a408478cb51a46ae9f8245ff2cdbf903a315e7400d",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "reading-avanzado-8-4--clasificar",
+      "content_sha256": "f537ab0a73caec9e0a6c2097c0494fbfddc0d1e4cc73fc04cc2a156d0f7a3027",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-det-19",
+      "content_sha256": "116bc0a771e9461d2a7c3480d5f7f1136bfad2ce19a05f9683cc2ca01f119315",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-det-20",
+      "content_sha256": "25a3dde85ae22844c4001f207b4bbb90f02ca21e7d852f75dd0c9aae3b8e37e0",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-det-21",
+      "content_sha256": "916d16853355f8a484fd3bfcb7011b275b84dee7aa896fddc5d818843f6c7c77",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-det-22",
+      "content_sha256": "79925d380680975389b8bb1d51cb28352f856d1cfad437af40f4e95a76a8f4d2",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-det-23",
+      "content_sha256": "4f06c30e54a4d2bd57e14ba7d901efc1ddc276044de44236a0c329a62703d953",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-det-24",
+      "content_sha256": "84f6f69dd724f749cba7db8c6fa2ae39a197cfabcde766dafdba2e5f77aed645",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-det-25",
+      "content_sha256": "552cf9b401d04d5c0bcf1516931ff9e5f8855f7adbf9c5f0173a46082a1cc8b0",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-det-26",
+      "content_sha256": "fa87d8b3fd661cba9d1530b5a149291c536ccfb16cbb00f2fdac540eb415b492",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-det-27",
+      "content_sha256": "2f7fd2bd104819257702de3bf7d6d15e11f9841fab7bb6189343c8272263058c",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-det-28",
+      "content_sha256": "4219105b2d9b2d2e2b575254a17437f071986708c4090e7b3088995d745e39a3",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-det-29",
+      "content_sha256": "f3e4e937d6393db6fea85460d2e4a42dca79d7d44d0749057b914d44e6981ee1",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-det-30",
+      "content_sha256": "5c55d1730ef8904ed1c550bdff5e11b07bf9d6757f0ed8c6f099b7de8cd9858d",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-det-31",
+      "content_sha256": "21be3f6f8c865c9ba3aaa62dc079458b11630c2c4f5bf8b40421bc437999fa20",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-det-32",
+      "content_sha256": "f6d99bedeb7357ef683a0945ecbf112afaac15ff388dd0fc21b6fffd3cefddc5",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-det-33",
+      "content_sha256": "5b9f6a96c5c27f9e95315207b7a303ec2dcda2d0f0f9e74ea1e0b32a750ac5e3",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-det-34",
+      "content_sha256": "92785203cb82c389f4cda57d1b15e2c545149514638a3c084bd665681015530d",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-det-35",
+      "content_sha256": "958ad5e12190bef5ac539824ab2470cd91932c759b35786be3c8a45acf09ded6",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-avanzado-1",
+      "content_sha256": "4d9c5850fa47ed2e93b60814f8b10b808f9f831098c62d8be903583b90ec3612",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-avanzado-2",
+      "content_sha256": "58e602498db1581d786b4b35ab1d40115f86112405c6844fc8cf74a17fd560e1",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-avanzado-3",
+      "content_sha256": "df392812c6b82891dfb3f3bdf6b2ac6c8862403036e5baab13b73c402cdcf18f",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-avanzado-4",
+      "content_sha256": "95e26130093348b0237c6b40e3fafb7d33ca23f7110aa8c9f4efb4553b8418f6",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-avanzado-5",
+      "content_sha256": "1318fa266a0a7288244f91260219fb51ea42a76e692f48022311ad35c93aedef",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-avanzado-6",
+      "content_sha256": "cf3d866021851e9f1eb1b9b5c72837d8bec5429d7d7bfe90822b5cc2d9de2265",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-avanzado-7",
+      "content_sha256": "e9e5b81bd504fa9f5151c36563af970e41a994dcf6ba12ace851b2c8300fd3c2",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-avanzado-8",
+      "content_sha256": "24100b30142363bc266d96f0c39839107c2d5d7aa000c5eaa9437d7a6211e046",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-avanzado-9",
+      "content_sha256": "7a681f240e50c72c88249460a8dc0a81b14ae2d6e7729711cb29d8de836fb34a",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-avanzado-10",
+      "content_sha256": "cef32634d55974ebee3f334327b9af805f4f4ad944ae628f96ab70b72ba0c5b3",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-avanzado-11",
+      "content_sha256": "7356a68ff7ed7135e73bf29f3cce776d38a4935a269a98bcbfeb78fdd2589fed",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-avanzado-12",
+      "content_sha256": "28711588fe63f10d443dae44051366851eb2c36ea22f5273a80126f144b9b29d",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-avanzado-13",
+      "content_sha256": "4f485daa9dafcf6f4b7acd768dd4dff6c2f39bb7987ce2ff1f193505a0697e91",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-avanzado-14",
+      "content_sha256": "cad7a23e391300ea8f4283d07817001f6fadfd2a053edeee204c455f22b56555",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-avanzado-15",
+      "content_sha256": "e4bb4986240ca2b452ba9fdce505713ad25a1739e8094ceef167ccd58c59f117",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-avanzado-16",
+      "content_sha256": "a0c408e128a06097d8b756dbcd47bda4c0911fd0a4104c34d99ee3f5d2dde299",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-avanzado-17",
+      "content_sha256": "9d9bc0b5b8b059fac23fefc147148cba8bc79e7ebe5539dbffcb5d390d6b6eac",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-avanzado-18",
+      "content_sha256": "9436a58520b3eb3bce0fd9cac21eca5c3a0500d1e94a90365d3258cb07f63445",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-avanzado-19",
+      "content_sha256": "9f2b33b6fd797a3c114e8ca0cdbec53c40c80a1cd52712ce7bf0ab92249b85f2",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-avanzado-20",
+      "content_sha256": "d8e66f5ee6d0e3b73a405bff7099dd39c13ee749e434866ba6201d54d5415675",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-avanzado-21",
+      "content_sha256": "9b463203730b84e688660424421013570c4ffa21564e1bdc9df6d763205a9aa6",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-avanzado-22",
+      "content_sha256": "5259d7c543b5abd1784d50dc893d2d8c0939567304906c8fdb4b1479a7387e91",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-avanzado-23",
+      "content_sha256": "7644748265b5fec75e93f5e741dbc836f776e938cc1712d0825dd5405dfe0bf2",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-avanzado-24",
+      "content_sha256": "f47550f07da742e9d225016ba7da5ee85615c035129bc5d9fb12ed1d5ec98425",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-clasificar-avanzado-25",
+      "content_sha256": "3075759dce40ef362db7fb8587d77b4024da833e5fefe7b28ad6d877569ac445",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-clasificar-avanzado-1",
+      "content_sha256": "94e2bd33b460ecd48aaacbfa7c6bf5688ed8c905bec5ecb7629018e7c9b927e5",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-clasificar-avanzado-2",
+      "content_sha256": "f5e71a71c116090fbe1ff9f55503c5e7cccdefaf17794c030c816c12f422f00e",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-clasificar-avanzado-3",
+      "content_sha256": "2cb930d7f155c8a2c7d9fba82dccd6266f466e3f6bd50cb0f5c17cc93dc6d291",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-clasificar-avanzado-4",
+      "content_sha256": "7c440c3ab53a79393be292437ccc1def14a5262e3f42c41d81bf0619c527cb73",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-clasificar-avanzado-5",
+      "content_sha256": "754a8664264be4c5f909a035922d3934cc179cfd2b6dce2d4a08dde5b612e6b0",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-clasificar-avanzado-6",
+      "content_sha256": "b5739cc930ad39961c78343cddec353a606fe6bda01557feaec93d302e977fc2",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-clasificar-avanzado-7",
+      "content_sha256": "b7bf6a158c703dfff150571a2f2a892e8fcdb3e10a0d0467857bd20e966619c4",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-clasificar-avanzado-8",
+      "content_sha256": "ac69fe1ede7c337de67b1ce82eeddf57f38cdd20ba6996cfffc563ebf5eb3246",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-clasificar-avanzado-9",
+      "content_sha256": "0792ac07dc2ae837c6647d94bdd120718d05296b2d5ce43773913f7c2678ef61",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-clasificar-avanzado-10",
+      "content_sha256": "25879d99b89ed97cfa43a74f5098b443751d9c3658671ac38b5d39c783106fc5",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-clasificar-avanzado-11",
+      "content_sha256": "fa9946545b1acc0b375268c6c3458189e170fddfb31c07cfe88835fcec3ed990",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-clasificar-avanzado-12",
+      "content_sha256": "42a7c1610b27db12f22bbc89b92bcbd496f172bc49d36c5820e63e9d8011b8f8",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-clasificar-avanzado-13",
+      "content_sha256": "ddc825be127440135971dbe73f781957f8dc40b37ad2a4543b7f9c75dbb98276",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-clasificar-avanzado-14",
+      "content_sha256": "7cb986a6d821625ee8cddd2f84db4f1cbd1103417bd5c5f30e8c85ee86902872",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-clasificar-avanzado-15",
+      "content_sha256": "9995e44dd89de960500352074da85066b0a777a2aa79f437ab9352db2c4c2ea9",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-clasificar-avanzado-16",
+      "content_sha256": "b71bbe74a7cc0a77b88bfda29953bc63c1e16364935bf7227e56ffe0562266c3",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-clasificar-avanzado-17",
+      "content_sha256": "259c2bea248a9615968b1e2ad90a8a4254fcfa47a6a5684180b5fdc4f0148af6",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-clasificar-avanzado-18",
+      "content_sha256": "fa9622e6dfe23acb6bd98d540f56c6787ceacc1de00f9b81be4e7a9c5a61d147",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-clasificar-avanzado-19",
+      "content_sha256": "ffe160c6fc03999e6c006f4e9cd4cfb17ae6a7b0955d9bbf6dd2bbc41bec6bc8",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-clasificar-avanzado-20",
+      "content_sha256": "679ec8d0eae4567791bf7700e17db59c183be8fd0c625ced680e421a42635259",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-clasificar-avanzado-21",
+      "content_sha256": "095afbb700ac2d4251f294974357119c25c2c85e15013cf7e8c9a213e69a4ac7",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-clasificar-avanzado-22",
+      "content_sha256": "73d24f4393196b83f0fc1c8bd43ff10e6393f9c2cb72bb8f8db417f7770053aa",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-clasificar-avanzado-23",
+      "content_sha256": "72aa60c1793cf4ac85395825808c7ededb11731e3f108d69215f8abc771e35c8",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-clasificar-avanzado-24",
+      "content_sha256": "6175cbda0bb8224ec077c94d9c418495e3576bddcbff07093684e1b3961a5f30",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-clasificar-avanzado-25",
+      "content_sha256": "18aa2235a611bb8282afe4a262919caaefcebe30fc3a065f91b970c36315e214",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "reading-avanzado-6-4--quiz",
+      "content_sha256": "b8bf5542851fcad872e2a7d6ddc84a6e6c80111cabe9394c76858aaab1f3e800",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "reading-avanzado-7-4--quiz",
+      "content_sha256": "72da6dd8cbfc90d1a3ab729c51c0f3c3de125c36169e163f8f02a8642487f0b7",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "reading-avanzado-8-4--quiz",
+      "content_sha256": "c98a6b58050a1c67118b2c94861ceb5b828719dcd8dc60f523f99933a793cd3e",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-quiz-19",
+      "content_sha256": "68966177ebabbc2666f26f8c28d8c80970987bf1aca46d57d632702801ec047a",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-quiz-20",
+      "content_sha256": "87ebab0ce6f00423e9e5950847c50c2613c64f7a9fdd69fda6bb3273c716c6df",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-quiz-21",
+      "content_sha256": "bf65d4bc6053b928206611981c70c0f3c760f42e7a1fbb82c1fabebf4a32c8be",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-quiz-22",
+      "content_sha256": "480d2af11515573b2fdaac40e313c5137e7c9e5d364e8f3ccf55f32b4a2b3248",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-quiz-23",
+      "content_sha256": "076287a2578e78e85ce250c2101daa75866d4129128fe083f8e98117e471e6e9",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-quiz-24",
+      "content_sha256": "9985d9044dbc0968b7e6ed46c3cc026a62df5c39d95abbcfed7cb3ae722f0d26",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-quiz-25",
+      "content_sha256": "7e3cf61652ca8cf2f6108c3f2c5b49fd616e6b2ed08b71e9949179c1a94a9a10",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-quiz-26",
+      "content_sha256": "f347a10536ab839aff4d5306a9659b363f313f1588991870e8c3c30f008c808e",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-quiz-27",
+      "content_sha256": "eff4e7c7614d8341b1715674168bf7ff5cf3164c9d4f1c513869fa1e9039624d",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-quiz-28",
+      "content_sha256": "4793aa6b713eeedbd037087bba90d5bbd2c9f5d4242db7af7a0cd8130d90942f",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-quiz-29",
+      "content_sha256": "e56f1d4a3bba2f1b6e4e7954207a0bee23962c52c6097d39271bfb31a5edd835",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-quiz-30",
+      "content_sha256": "3a294f91a33b599620393b2a80f9201e0dc53dfa644f50a8acb26e2741139edc",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-quiz-31",
+      "content_sha256": "9f0d57b8f50797544b34e7e6dae87215f4bbeafb011e31b8812eb6482b2730f9",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-quiz-32",
+      "content_sha256": "f3fb9c6c138a6cc1df13444fbde5cb03f431a626827dc7961a6e8ce3bff7b1b3",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-quiz-33",
+      "content_sha256": "ae0b3a04bd0803e1d8309a3a064c072b8c849f38f1d134c048f1571d73a2b9ab",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-quiz-34",
+      "content_sha256": "6e2d21789266e7090b25db7656dbae989a208940d374bd08bc73ea93c19888e2",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-quiz-35",
+      "content_sha256": "4bee4f3c39a63a3c13d7eadd83a394ea0729294089791a846bd4ad0802771687",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-avanzado-1",
+      "content_sha256": "2ed1abf904bebcf996af547b9a369a68d9ef3710ecd8ef6f2ad8d9f0e880bd54",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-avanzado-2",
+      "content_sha256": "9f332071be2105ae77bbb9dc32d274782eee82d9cf6269263c17ff02fb3fae6f",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-avanzado-3",
+      "content_sha256": "013c6d86b7a51c2d06aa8337757cc71bcd1a697d6bf32bc96f732feb8ced20a2",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-avanzado-4",
+      "content_sha256": "76e90861fe7f85b56968fc6020225057f8ecc7b457f82a19d6dababa7bc4ccc3",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-avanzado-5",
+      "content_sha256": "5ec89058cd978b4541c7645f92dd74ee301f90dae4f04e598def97f590dd74f8",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-avanzado-6",
+      "content_sha256": "6d2963925f1c78266c81a30031bce57815c4a0eb827bdd1b1304417e96b34d1c",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-avanzado-7",
+      "content_sha256": "d0da691c12c0af70a99eda46c852c65a156ddc3a9d4e5f25d9fe9ca479c84e9a",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-avanzado-8",
+      "content_sha256": "d637a47d26a18688dbe5cbf09475cb4654483c68503dac5fd4d431bf057bdcd1",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-avanzado-9",
+      "content_sha256": "9d7be143907126096a6952bad3dd9b1db3beff6fb246254458436cf617a5ddcc",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-avanzado-10",
+      "content_sha256": "4c8a8e8a519031ddee19933df20e3f7d592ab5edb1a70d0f4771b052c169e099",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-avanzado-11",
+      "content_sha256": "0461f9f0fd816fd9736acceea95b94ad7a923f11e3d99af0ee7516ba8eaebb44",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-avanzado-12",
+      "content_sha256": "cf47d3ca9d31f7ec2e8b506aa91ab5ce1b95ebdb7c84e108e21a8f77e8af7a2d",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-avanzado-13",
+      "content_sha256": "4d8d04ce8beee57f033bcdf5f82572d9b9e5e0f9d51358fcedc078a30c13f442",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-avanzado-14",
+      "content_sha256": "5a078978db6c58d40bfeb47f446d054bc0bd17783b4774552465eeef5a86bdbd",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-avanzado-15",
+      "content_sha256": "40ed9a312358000e29ab6ede591be80d1c7bc858c2809723c796fc2b38895c40",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-avanzado-16",
+      "content_sha256": "6c5b030fb259830e62388f9a4576ea074003101296f2e77b2a74183383548623",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-avanzado-17",
+      "content_sha256": "5fb3c8c87cdacfd074cf590250d5ef65944b6b8d75d0c19f64c6b369a5db820e",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-avanzado-18",
+      "content_sha256": "e2599cb9cd156e28c001c19985816fbeb5793538853bad4130dafe61ce84a884",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-avanzado-19",
+      "content_sha256": "9362efe63ab768fe5f0c66db078df0ce1a65933df6cd3a28a54dde1b83164faf",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-avanzado-20",
+      "content_sha256": "e8baa9b4682c7ef8486d798cac1e33ccd829203577d721bd925609f413cbd1ca",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-avanzado-21",
+      "content_sha256": "4fcd44c1c2991b3020cbd83bd5aee27a731534d0462468234d0328f5062d9c29",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-avanzado-22",
+      "content_sha256": "0f4a5bd6490532162bed14fd954f5d70085d3fcee3f9767afc6fe65e68dd3a3c",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-avanzado-23",
+      "content_sha256": "a02d8e7975b869b90739a1d795274aa11d8fd202081e58d6ae0d12c884efc851",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-avanzado-24",
+      "content_sha256": "46e3f08c4b574085e47fc3970d2d13ce07f1d13b050a4a11e7eac602c84640b6",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-quiz-avanzado-25",
+      "content_sha256": "49c687b2732daa0776948265148470e609c0db4336f9eac1de11b262ade1455d",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-quiz-avanzado-1",
+      "content_sha256": "6bc7b45e25f9af4fcb2c8613a157b7acafe23527b9eca7888b39d3630c963607",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-quiz-avanzado-2",
+      "content_sha256": "c36cb128594817427fa8caf73a11f3fd00b27a81c6ef2d46a051233c7974f0c1",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-quiz-avanzado-3",
+      "content_sha256": "41f56c050b7bb5619937b569b44379b50a751f662ac886d891e9d007f9fdbe4f",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-quiz-avanzado-4",
+      "content_sha256": "b1acb48c9356d1dc7d780bdf770575cb215913ce6a064c344fcaca5590bca6e9",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-quiz-avanzado-5",
+      "content_sha256": "6919b7538e73afc013199307c6924e948252a0d749388fb3e2da1240868fb11c",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-quiz-avanzado-6",
+      "content_sha256": "2a3a547161a9030bb2f4cff952036379c481fd7ca63e27b8dfff8d86f5a43a1e",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-quiz-avanzado-7",
+      "content_sha256": "6aaf5562aece8e3cccf5d8025329d86319127a78362a665bce4f6aa01a911adb",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-quiz-avanzado-8",
+      "content_sha256": "a287d33ab699329731404fa02b61cac36ee0a3bda4cac9b1b109ede59144668c",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-quiz-avanzado-9",
+      "content_sha256": "4ad2142cec9b58b5c519ecee415b82b0c6ca9e9276e90469b96ec006a2dec3aa",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-quiz-avanzado-10",
+      "content_sha256": "9cd5e68187aa86fdbf29591cca6032bbb3f055602f2abcace87ab3fdd0cbde9e",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-quiz-avanzado-11",
+      "content_sha256": "9c541180d87325e895491ca5d1ff980ce50e4e0884346ebbe334d6ae76f55e2e",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-quiz-avanzado-12",
+      "content_sha256": "edbecaf9ac987ba1418843908aff24def6fe66877da5d422eb1a9156955e7481",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-quiz-avanzado-13",
+      "content_sha256": "27686aa75e6dc4f90e4f2f325eb4df05504abd08f459eb9d2dd8c5c844cc9b89",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-quiz-avanzado-14",
+      "content_sha256": "7b57be3ab33abaacfddac7a4240319ba10958b962ad18302f48ab3d2a1ceda47",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-quiz-avanzado-15",
+      "content_sha256": "84623b55ad1b24c2d83ac1ee0ffdb3e15485971b2d665b9f112ab09776b4d758",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-quiz-avanzado-16",
+      "content_sha256": "b16639c840dbfcdf30dda03f78d69cb85c1f9aef4307957e8be3fe53c1494207",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-quiz-avanzado-17",
+      "content_sha256": "2db18ac40dbc3b70b31d1df06e0570f45965a0203dcfb883c4ce622cd8167367",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-quiz-avanzado-18",
+      "content_sha256": "fbd085c302b74b6ab18cc676415f910e27494ac3fc39f5c95c32592c22876ea0",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-quiz-avanzado-19",
+      "content_sha256": "cad98926cf009a9f48de63485109859e33196977f9b79905eab5f92df49a943a",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-quiz-avanzado-20",
+      "content_sha256": "612f9d244928eb1d7f6f262407cc88b43d0ef7bc5769e30f34990a25d783900a",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-quiz-avanzado-21",
+      "content_sha256": "96f49a9f5a18527998d66c750a436e57757938cbf99b855babbdceb6a70ffdcb",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-quiz-avanzado-22",
+      "content_sha256": "9a2abb3d1e9d22afdec31f35272ec1ce809a4f49a617c4d3001a4dcb586c329d",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-quiz-avanzado-23",
+      "content_sha256": "9bf7b1bad7ddc36b5b8dca8c47a99afc495889cd88a3c806e4f76e6658af7750",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-quiz-avanzado-24",
+      "content_sha256": "b398ed013569990981f2ff01c6ae50d56019a9b5399654dd9c8393c22c400aaf",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-quiz-avanzado-25",
+      "content_sha256": "8d6dcd205ba687e4609dc704ab3caa91ed272a8889c316c89459c64ccdc9cdd6",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "reading-avanzado-6-4--construir",
+      "content_sha256": "0462a6b013490905833d814ece110f51ca832397e208c118b0f86dfc6bfdbe93",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "reading-avanzado-7-4--construir",
+      "content_sha256": "24f5cde539e0754089c059b4ff88bdd6c581839e5144528c3bdee9cbfe7615c9",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "reading-avanzado-8-4--construir",
+      "content_sha256": "4354ac55223aab3839d2c33626800c0d255da3fb96a3f29963f793bfe8f274ea",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-recon-19",
+      "content_sha256": "c41140081705102778e7c7c4e9035f6568582bfd9eebe319033a87c9319ab556",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-recon-20",
+      "content_sha256": "c192a06a3261966a60da6cd5ecb8229e2bea44b893f0a120c45fb51c69cf70a2",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-recon-21",
+      "content_sha256": "566dc76fb3a2939033a87092f631fe23e8595ce42e4f7cb51c49d28cf59bdea9",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-recon-22",
+      "content_sha256": "9a8442cf4f547e6ae8a076db29a9a2cd0760f5c192a94311585443d73747009b",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-recon-23",
+      "content_sha256": "8cd9106cf868b70f311b4eee2429b97ed1b4d1600e15fe47ce81274f26c6877c",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-recon-24",
+      "content_sha256": "91209e86a0d3967ce409631fde95bd22a76fe7d058dd7066523d97b40e8710ff",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-recon-25",
+      "content_sha256": "e5187f0eb88821b2c57ac243c3e4773522e033ef1c6af0265a484d226d878a59",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-recon-26",
+      "content_sha256": "1a334f871dc2d627b04027ca1c71716de5af9ee9478461ab6dd1081f4e605f75",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-recon-27",
+      "content_sha256": "2296e78f9827585b9051f4bf0133cc0cf8c46ec4a3ef3a4f3f3982ff95a5501e",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-recon-28",
+      "content_sha256": "f22b31bdb59e728c94c5294f713830d57676c5df92673e4addcba2790acb2304",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-recon-29",
+      "content_sha256": "e2ada107f6f7fc617fe78eda62eae199298988cb4b17acdba54fca095e1de280",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-recon-30",
+      "content_sha256": "fe51a8f66e88c3f6ef5cd684377bf5b56816023e51d59ff5f1525ae41aa4dc89",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-recon-31",
+      "content_sha256": "f2cfefa45050dde088586ef0e83e68cc235f95dfa7d487585f056de1e6dd35eb",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-recon-32",
+      "content_sha256": "93857eb95b8ad19dedb2bb72845011dedc0a10ff9f936a635b30a6a1632a8db5",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-recon-33",
+      "content_sha256": "6f196619c65b20cb3b78bce4c2d2e362b4f57ca124a49afcf0d90c03515a44db",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-recon-34",
+      "content_sha256": "b4ecc5bb54aba08bdec1cc8931a001d74fc4c582feb327c46fbecb129ccefd05",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "analysis-recon-35",
+      "content_sha256": "357e45155d39e8bb3a96e4aff22d49c6833f69b03b52d37162885c5adca4e8b8",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-avanzado-1",
+      "content_sha256": "d5c1af3d8f95b0e3c169bfe48516b408d90832da6a5d9d947914d28217127522",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-avanzado-2",
+      "content_sha256": "c9ff969ea52b83193a310af80fae7b374c1725dba21f3235d2f90a691d346bf6",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-avanzado-3",
+      "content_sha256": "754fa0471d7393765dc83280ba173ab2c2b1e814378d6763cac2762341fdcd8c",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-avanzado-4",
+      "content_sha256": "28254c41339b7bdcbda3d776a970fe0bc2de69ca677db0979bc76a0262b8a7de",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-avanzado-5",
+      "content_sha256": "333b90c06d8e08702fec49660c6ca3c20dfbfb935577a0a9a7d9d07baf39c91e",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-avanzado-6",
+      "content_sha256": "a69444f91e2dcdb65df9ece6ac0d815da2642b6c032c75b06aa8c7a184b65450",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-avanzado-7",
+      "content_sha256": "202ece9b76a454995e5f62f2c3b1efec824708148e1e57abd9384b168a840af6",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-avanzado-8",
+      "content_sha256": "d19e2a83b428b896475399f44d7aacdc453be2f772fbec36ee42468a8edec5f7",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-avanzado-9",
+      "content_sha256": "1b4ad3c4e4634c14d7b79a587741ce0aef67effa15d14a16387ba1151afbb5db",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-avanzado-10",
+      "content_sha256": "6c9616c7cf6db60d0ce3e4aaada6d8a7474d701a62f1941d5e1744af31b1ce7a",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-avanzado-11",
+      "content_sha256": "4de21bd374b4d953508b5138f02c314c18e8b360774ca359817deb29f21afb57",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-avanzado-12",
+      "content_sha256": "16c24303ea5768ee8025636eaaecfdf1db9259bee904b3faf601f15ac3a19427",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-avanzado-13",
+      "content_sha256": "7a00cb8287af5d4a353328ec64e21b0faa5864948d5c0cf0409607a74df9c05c",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-avanzado-14",
+      "content_sha256": "676c5baae19f4ffe9fcb518fda405019e0e9b8cf87591381696154778b9f98dc",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-avanzado-15",
+      "content_sha256": "4818b5334d812e95c858de628956aec59bb05d8a227725f470ef605955f878e4",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-avanzado-16",
+      "content_sha256": "3a2f728c1414bc27bd94a50d335580300019c3332a2a55aa1342d7628ef087c7",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-avanzado-17",
+      "content_sha256": "5192e90e7a459d546edda18e5d753fb16b600b9959f294ed90ae91caa5da6dc5",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-avanzado-18",
+      "content_sha256": "2ea5998930161632ff0ce93e4a4611edc43c0af86c3ed0160aedfb05f1631d11",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-avanzado-19",
+      "content_sha256": "586562f457d1d9165af8118a538c971dd3d4278b8d3bb35fa1b93e302fc1539c",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-avanzado-20",
+      "content_sha256": "a99dd7a4ad6ae4216207fe649ebf3353a9b67a001ea48762a5ea8943532be3aa",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-avanzado-21",
+      "content_sha256": "fef48200ae0f730d15eb8230c746f9894e1285a2507158abfe9bc55a22971f63",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-avanzado-22",
+      "content_sha256": "983e93a8570d5fd0a8159e3683e7ee75df3dbaf42ade270af1dea50b6e8083a8",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-avanzado-23",
+      "content_sha256": "2c8ff1055013e94244d33ac02257471c45b5245ba9e107cdbf6eafd58716856f",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-avanzado-24",
+      "content_sha256": "ecd1a613d5c314a5575e5f31308dd8d44cb1e940fd9edeb084e2b728adc05a3b",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m2-reading-analisis-de-textos-construir-avanzado-25",
+      "content_sha256": "aeaf8025e100001ee09aacef5f008df27c6375476c22e5a5a57018c46dde2c7e",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-construir-avanzado-1",
+      "content_sha256": "c86931cbac7ad741757974b8fb38796eb99406b0d1d6c7a08cf528c07cb6c2d4",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-construir-avanzado-2",
+      "content_sha256": "5b439e344cacc20415603c3886e7cc4df49d1f82801746dd8fbae7ce7a24de32",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-construir-avanzado-3",
+      "content_sha256": "2503cb4d14e9a703e75d69c50a442443368644a921935698488a6e57cdfd2ce8",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-construir-avanzado-4",
+      "content_sha256": "4750aca800a1c153f66a33908443d4a21fc4dba8b27bce95d4eb507fcdc2ddc0",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-construir-avanzado-5",
+      "content_sha256": "93346c2c4d2bb376a973087edc8578b0fc868a2129d732986a7536b465056b7c",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-construir-avanzado-6",
+      "content_sha256": "1a66bd6d57b9cb130396b22f75f906e4649d084b3a7912fb041b810c713a32e9",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-construir-avanzado-7",
+      "content_sha256": "178e0f8af1a96bdd8bdf788b116e69f604dcd52d391f8e29bc864467816aaea6",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-construir-avanzado-8",
+      "content_sha256": "c9c1ae5d0ba014ae36f30acb853660db3fa0fa6be03b9ca2161c66ac9f215d74",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-construir-avanzado-9",
+      "content_sha256": "6c8a4eb12e62b4b986e757dac90851d427d3ce374c47d7e1a162f0f0b29eebdf",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-construir-avanzado-10",
+      "content_sha256": "f02e7c35ff6a764ad324ce40a599246d93e94e438592973405e19d26a75f151f",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-construir-avanzado-11",
+      "content_sha256": "89af339909b15c808379c22fdbbbe5b1bad4e459e9e5140caa7275b533e70b85",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-construir-avanzado-12",
+      "content_sha256": "62967fb96b60be1f02f54be287b735c47e30a9081831bc90d1f163bb963e04f4",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-construir-avanzado-13",
+      "content_sha256": "004d6ad6bd4c024606bb93dd0c55893a722e74e1d0ed5ca861df6864f1ab6865",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-construir-avanzado-14",
+      "content_sha256": "f37869d2f4eb5269f6658f7ea2a033ed5fe4a6e0f3d986401d3ef958f6c8e257",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-construir-avanzado-15",
+      "content_sha256": "d447b4d3a806069b28adf06b431b42fac7fc6462b741ab22d40ca2178b790d38",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-construir-avanzado-16",
+      "content_sha256": "c5ca7e0e43937080ee301b78f784f1ef68bcf3b5b17e9354950be95f91dd4fa0",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-construir-avanzado-17",
+      "content_sha256": "152da08ba95a6f4d9f74318590fe55c876e8980cbabfeb3293b50a1a1a09b942",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-construir-avanzado-18",
+      "content_sha256": "ea2f575e041a6461628c8c2824b185a7faf0a137cdf8a00226b1110d8fc23eb5",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-construir-avanzado-19",
+      "content_sha256": "29e47713955c232ca50732895dee0f9934c8e0e4715b647c3df15c5358b2c220",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-construir-avanzado-20",
+      "content_sha256": "b6c8bd698dd1d126d96396ce980e9c9920ddaeb1077f31ec0aba243c30d218eb",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-construir-avanzado-21",
+      "content_sha256": "4f32b9ba4be855366776ea53b9f049d10b6ffa444c97806f94096c70a4b86dd7",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-construir-avanzado-22",
+      "content_sha256": "086aea70e92b59a8518ae0a314f89fbfe101e0e5f17b11079484cbc12aab24ea",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-construir-avanzado-23",
+      "content_sha256": "530b3ac1f9bb3716f7ad33b05a8508eb6114f8009e5a846125018987969c958c",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-construir-avanzado-24",
+      "content_sha256": "6c5142ec4d12fd62471ff13325e0105100b5ebdf2db816581ea386637ba8f47f",
+      "objective_ids": [
+        "AX-03"
+      ]
+    },
+    {
+      "id": "m3-reading-analisis-de-textos-construir-avanzado-25",
+      "content_sha256": "4343fa51f502159134d27dab60e64709a4a77d8d7796e96cf31355dfccf8eccf",
+      "objective_ids": [
+        "AX-03"
+      ]
+    }
+  ],
+  "batch_id": "ESPANOL-01-TextAnalysis-450"
+}
