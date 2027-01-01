@@ -170,6 +170,16 @@ export const teacherReviewCandidates = [
     ),
   },
   {
+    id: "comparative",
+    area: "espanol",
+    topic: "Comprensión lectora",
+    title: "Lectura comparada",
+    Preview: reviewPreview(
+      "comparative",
+      () => import("@/lib/rdg/comparative-candidate").then((m) => m.COMPARATIVE_REVIEW),
+    ),
+  },
+  {
     id: "figurative",
     area: "espanol",
     topic: "Comprensión lectora",
