@@ -63,3 +63,5 @@ AX-H-02 · 31 dic 2026 · PR #670, 170ec0c. STEM 53091408596 detectó la diferen
 2027-01-01 · H11-10 · Play PR 673 revisión 728fa7d1 · CI 53112861490 bloqueó C02–C04 por 27 anclajes del banco anterior. Actualizadas reglas por contexto para qp1–9, qi1–9 y qa1–9. original-spanish-review.mjs superó 42 positivos y 84 mutaciones de clave o duplicado. Candidata pendiente de CI conjunta.
 
 2027-01-01 · H11-10 / H14-03 · Play PR 673 cd8d3fbd · CI 53114410158 superó anclajes y detectó 100 falsos duplicados en M3. contentFingerprint omitía q. Se incorpora el estímulo y se controla cambio de pregunta, compatibilidad question y copia con ID distinto. M1, M2 y M3 locales sin déficit. Revalidar en CI.
+
+2027-01-01 · H14-03 · PR 673 2586d12f · CI 53115780448 M3 resuelto y puerta M0 bloqueada. check_m0_contract_lock.py reprodujo la divergencia de jugar.tsx al centralizar categoryPool. Sucesión acotada del contrato de ruta, conserva los restantes 24 pines y controles de mutación. Revalidar en CI.
