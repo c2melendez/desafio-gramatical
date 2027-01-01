@@ -1,0 +1,26 @@
+name: ADM LF-14 · diagnóstico del paso 14
+on:
+  push:
+    branches: ['adm/lf-rdg-diagnostic-caba0d4f']
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: caba0d4f8d1eb21459acf48003205d8741d85023
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - name: Reproducir exclusivamente el paso 14
+        run: |
+          python3 qa/certification/verify_sources.py
+          node --import ./scripts/ts-resolve.mjs --test qa/certification/test-select-frozen.mjs qa/certification/rdg/test-validate.mjs qa/certification/rdg/test-incremental-index.mjs qa/certification/rdg/test-main-idea-r243-contrast-candidates.mjs > /tmp/tests 2>&1 || { grep -A14 -E '✖|not ok|Error:' /tmp/tests | cut -c1-350 | tail -150; exit 1; }
+          python3 -m unittest discover -s qa/certification -p 'test_guard_avance_phuma_v7_6.py'
+          node --import ./scripts/ts-resolve.mjs qa/certification/rdg/incremental-index.mjs > /tmp/queue
