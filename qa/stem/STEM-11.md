@@ -439,3 +439,5 @@ AP · Promedios · 30 dic 2026 · main 3eb6f09bb72d669bd4889edf9bf6a3eb1dd8c6fc 
 **Hallazgo · STEM-11 · Categorías gramaticales m1**
 
 1 ene 2027 · ADM/STEM v2.2 · c2melendez/desafio-gramatical main 53852d7f3a40c29cf89e981223d7317570352959 · adm/cg-m1-53852d7f · 7.11 REVIEW_FULL_NATIVE_SCOPE · Categorías gramaticales. H11-10/H14-03/H15-03. 450 ID, tres modalidades de gramática. Variación y oráculo por modalidad. Cola previa 11700 reutilizables (53098097685/18385826059). Sin admisión en M1. Verificar CI, marcador, H web y adjudicar por ID. SAC MEASURE_AND_CONTINUE. Sin tasa activa comparable. Corte 53095121034 anterior al consumidor. Proyección programada pendiente. Sin aval docente ni prueba física. [Recibo cg_m1](../certification/stem-adm-matrix-2026-12-16.json).
+
+2027-01-01 · H11-10 · Play PR 673 revisión 728fa7d1 · CI 53112861490 bloqueó C02–C04 por 27 anclajes del banco anterior. Actualizadas reglas por contexto para qp1–9, qi1–9 y qa1–9. original-spanish-review.mjs superó 42 positivos y 84 mutaciones de clave o duplicado. Candidata pendiente de CI conjunta.
