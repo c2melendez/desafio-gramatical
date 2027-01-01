@@ -151,6 +151,24 @@ export function scopedReviewDependency(scope,path,expected,read=readFileSync){
   },
 `;
   let src=actual.toString("utf8");
+  const synonyms = `  {
+    id: "synonyms",
+    area: "espanol",
+    topic: "Gramática y semántica",
+    title: "Sinónimos y antónimos",
+    Preview: reviewPreview(
+      "synonyms",
+      () => import("@/lib/rdg/synonyms-candidate").then((m) => m.SYNONYMS_REVIEW),
+    ),
+  },
+`;
+  if(src.split(synonyms).length===2){
+   const prior=Buffer.from(src.replace(synonyms,""));
+   if(hash(prior)==="b4aa3d60b06e2a52c5dd9b96f85373d32fda5d41554184bcb87a88cee6e6d55c"){
+    if(hash(prior)===expected)return prior;
+    src=prior.toString("utf8");
+   }
+  }
   const categories = `  {
     id: "categories",
     area: "espanol",

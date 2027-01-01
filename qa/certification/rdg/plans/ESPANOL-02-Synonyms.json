@@ -1,0 +1,872 @@
+{
+  "schema_version": "7.8",
+  "block_id": "ESPANOL-02",
+  "architecture_sha256": "eb1aa817e7ea491d7014f9666947315b84111c14d3843170977cd052eb37912e",
+  "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+  "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+  "route_scope": {
+    "area": "espanol",
+    "topic": "Gramática y semántica",
+    "subtopic": "Sinónimos y antónimos"
+  },
+  "route_specs": [
+    {
+      "scope": {
+        "area": "espanol",
+        "topic": "Gramática y semántica",
+        "subtopic": "Sinónimos y antónimos"
+      },
+      "sources": [
+        {
+          "source_id": "PHUMA-UNAH-2026",
+          "sha256": "cd248afe2a90605b1037f3b2fa6d32f070a6a457a6c4830d24b6c6784eaeabf0",
+          "pages": [
+            6
+          ],
+          "finding": "Guía PRE-U UNAH 2026, página física 6. Relaciones semánticas, sinonimia y antonimia."
+        }
+      ],
+      "didactic_evidence": [
+        {
+          "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+          "accessed_at": "2026-12-11",
+          "finding": "Evidencia moderada para alternar ejemplos resueltos y problemas a resolver.",
+          "limitations": "Sin estimación propia de comprensión, retención o transferencia."
+        }
+      ],
+      "objectives": [
+        {
+          "id": "SY-01",
+          "statement": "Reconocer semejanza y oposición en una oración.",
+          "operation": "Sustituye una palabra por otra y relee la oración. Si se conserva la idea son sinónimos en ese uso. Si se invierte el mismo rasgo son antónimos.",
+          "depth": "Reconocer semejanza y oposición",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        },
+        {
+          "id": "SY-02",
+          "statement": "Distinguir sentidos según el contexto en una oración.",
+          "operation": "Localiza la pista que fija el significado. Una palabra cercana en otro contexto puede dejar de ser equivalente aquí. Compara cada par por separado.",
+          "depth": "Distinguir sentidos según el contexto",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        },
+        {
+          "id": "SY-03",
+          "statement": "Conservar matices al reformular en una oración.",
+          "operation": "Compara la afirmación con cada paráfrasis. Conserva la negación, la intensidad y los límites de la afirmación. Rechaza lo que añada certeza o cambie el alcance.",
+          "depth": "Conservar matices al reformular",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        }
+      ],
+      "foundations": [
+        "Sustituye una palabra por otra y relee la oración. Si se conserva la idea son sinónimos en ese uso. Si se invierte el mismo rasgo son antónimos.",
+        "Localiza la pista que fija el significado. Una palabra cercana en otro contexto puede dejar de ser equivalente aquí. Compara cada par por separado.",
+        "Compara la afirmación con cada paráfrasis. Conserva la negación, la intensidad y los límites de la afirmación. Rechaza lo que añada certeza o cambie el alcance."
+      ],
+      "bridges": [
+        "Un aviso corto es breve. Un aviso largo expresa lo contrario en cuanto a extensión.",
+        "Una voz grave es profunda. Un error grave es serio. La voz y el error activan sentidos distintos.",
+        "Una medida podría ayudar expresa posibilidad. Una medida ayudará afirma un resultado y pierde el matiz."
+      ],
+      "common_errors": [
+        "Invierte la idea de espacio disponible.",
+        "Describe el sonido, no el tamaño.",
+        "Se refiere a la luz y no a la capacidad.",
+        "El peso corresponde a otro uso de cargado.",
+        "No hay indicios de azúcar en el café.",
+        "La cantidad de grano no determina la temperatura.",
+        "Convierte el indicio en certeza.",
+        "Niega la posibilidad planteada.",
+        "Invierte el resultado y además lo da por seguro."
+      ],
+      "activities": [
+        {
+          "id": "SY-A1",
+          "objective_ids": [
+            "SY-01"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Predecir, consultar el ejemplo si hace falta y justificar la relación.",
+          "representation": "Contraste de sentidos en oraciones. Reconocer semejanza y oposición",
+          "prompt": "El aula es amplia y caben dos grupos. ¿Qué palabra sustituye a amplia?",
+          "expected_reasoning": "El espacio permite acomodar a ambos grupos.",
+          "feedback": "Invierte la idea de espacio disponible. Describe el sonido, no el tamaño. Se refiere a la luz y no a la capacidad.",
+          "help": "Busca el rasgo que se compara.",
+          "acceptance": "Una decisión sustentada, explicación de la causa del error y salida voluntaria."
+        },
+        {
+          "id": "SY-A2",
+          "objective_ids": [
+            "SY-02"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Predecir, consultar el ejemplo si hace falta y justificar la relación.",
+          "representation": "Contraste de sentidos en oraciones. Distinguir sentidos según el contexto",
+          "prompt": "El café está cargado porque usaron mucho grano. ¿Qué significa cargado?",
+          "expected_reasoning": "La cantidad de grano indica intensidad del sabor.",
+          "feedback": "El peso corresponde a otro uso de cargado. No hay indicios de azúcar en el café. La cantidad de grano no determina la temperatura.",
+          "help": "Sustituye la palabra en la oración completa.",
+          "acceptance": "Una decisión sustentada, explicación de la causa del error y salida voluntaria."
+        },
+        {
+          "id": "SY-A3",
+          "objective_ids": [
+            "SY-03"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Predecir, consultar el ejemplo si hace falta y justificar la relación.",
+          "representation": "Contraste de sentidos en oraciones. Conservar matices al reformular",
+          "prompt": "La prueba sugiere una mejora, aunque faltan datos. ¿Qué reformulación conserva la cautela?",
+          "expected_reasoning": "Apuntar a una posibilidad mantiene la incertidumbre de sugerir.",
+          "feedback": "Convierte el indicio en certeza. Niega la posibilidad planteada. Invierte el resultado y además lo da por seguro.",
+          "help": "Comprueba si la segunda expresión asegura más que la primera.",
+          "acceptance": "Una decisión sustentada, explicación de la causa del error y salida voluntaria."
+        }
+      ],
+      "worked_examples": [
+        "Un aviso corto es breve. Un aviso largo expresa lo contrario en cuanto a extensión.",
+        "Una voz grave es profunda. Un error grave es serio. La voz y el error activan sentidos distintos.",
+        "Una medida podría ayudar expresa posibilidad. Una medida ayudará afirma un resultado y pierde el matiz."
+      ],
+      "transfer_tasks": [
+        {
+          "prompt": "La maleta pesa poco. ¿Qué término expresa lo contrario de ligera en este caso?",
+          "solution": "Pesada.",
+          "oracle": "La oposición se refiere al peso.",
+          "objective_ids": [
+            "SY-01"
+          ]
+        },
+        {
+          "prompt": "La explicación fue clara y todos la entendieron. ¿Qué adjetivo se opone a clara en esta oración?",
+          "solution": "Confusa.",
+          "oracle": "Entender el mensaje indica claridad de ideas. Una explicación confusa dificulta la comprensión.",
+          "objective_ids": [
+            "SY-02"
+          ]
+        },
+        {
+          "prompt": "El informe no descarta que el río crezca. ¿Qué expresión mantiene ese alcance?",
+          "solution": "Admite esa posibilidad.",
+          "oracle": "No descartar deja abierta la posibilidad sin asegurar el hecho.",
+          "objective_ids": [
+            "SY-03"
+          ]
+        }
+      ],
+      "games": [
+        {
+          "mode": "clasificar",
+          "level": "principiante",
+          "objective_ids": [
+            "SY-01"
+          ],
+          "operation": "Clasificar relaciones. Sustituye una palabra por otra y relee la oración. Si se conserva la idea son sinónimos en ese uso. Si se invierte el mismo rasgo son antónimos."
+        },
+        {
+          "mode": "quiz",
+          "level": "principiante",
+          "objective_ids": [
+            "SY-01"
+          ],
+          "operation": "Identificar equivalencia u oposición. Sustituye una palabra por otra y relee la oración. Si se conserva la idea son sinónimos en ese uso. Si se invierte el mismo rasgo son antónimos."
+        },
+        {
+          "mode": "construir",
+          "level": "principiante",
+          "objective_ids": [
+            "SY-01"
+          ],
+          "operation": "Ordenar una reformulación fiel. Sustituye una palabra por otra y relee la oración. Si se conserva la idea son sinónimos en ese uso. Si se invierte el mismo rasgo son antónimos."
+        },
+        {
+          "mode": "clasificar",
+          "level": "intermedio",
+          "objective_ids": [
+            "SY-02"
+          ],
+          "operation": "Clasificar relaciones. Localiza la pista que fija el significado. Una palabra cercana en otro contexto puede dejar de ser equivalente aquí. Compara cada par por separado."
+        },
+        {
+          "mode": "quiz",
+          "level": "intermedio",
+          "objective_ids": [
+            "SY-02"
+          ],
+          "operation": "Identificar equivalencia u oposición. Localiza la pista que fija el significado. Una palabra cercana en otro contexto puede dejar de ser equivalente aquí. Compara cada par por separado."
+        },
+        {
+          "mode": "construir",
+          "level": "intermedio",
+          "objective_ids": [
+            "SY-02"
+          ],
+          "operation": "Ordenar una reformulación fiel. Localiza la pista que fija el significado. Una palabra cercana en otro contexto puede dejar de ser equivalente aquí. Compara cada par por separado."
+        },
+        {
+          "mode": "clasificar",
+          "level": "avanzado",
+          "objective_ids": [
+            "SY-03"
+          ],
+          "operation": "Clasificar relaciones. Compara la afirmación con cada paráfrasis. Conserva la negación, la intensidad y los límites de la afirmación. Rechaza lo que añada certeza o cambie el alcance."
+        },
+        {
+          "mode": "quiz",
+          "level": "avanzado",
+          "objective_ids": [
+            "SY-03"
+          ],
+          "operation": "Identificar equivalencia u oposición. Compara la afirmación con cada paráfrasis. Conserva la negación, la intensidad y los límites de la afirmación. Rechaza lo que añada certeza o cambie el alcance."
+        },
+        {
+          "mode": "construir",
+          "level": "avanzado",
+          "objective_ids": [
+            "SY-03"
+          ],
+          "operation": "Ordenar una reformulación fiel. Compara la afirmación con cada paráfrasis. Conserva la negación, la intensidad y los límites de la afirmación. Rechaza lo que añada certeza o cambie el alcance."
+        }
+      ],
+      "acceptance": [
+        "Comprobar una única solución a partir del estímulo.",
+        "Revisar cada alternativa con una explicación específica.",
+        "Retirar pistas durante la transferencia.",
+        "Validar el regreso al contexto y la navegación con teclado."
+      ],
+      "external_research": {
+        "status": "CALIBRACION_CUALITATIVA",
+        "searches": [
+          {
+            "query": "sinónimos contexto UNAM",
+            "date": "2027-01-01",
+            "channel": "web",
+            "results_reviewed": 1,
+            "finding": "La sustitución depende del contexto en que aparece cada término."
+          },
+          {
+            "query": "sinónimos antónimos ejemplos INTEF",
+            "date": "2027-01-01",
+            "channel": "web",
+            "results_reviewed": 1,
+            "finding": "Comparar palabras por semejanza y oposición."
+          }
+        ],
+        "resources": [
+          {
+            "id": "sy-unam",
+            "url": "https://uapa.bunam.unam.mx/u/humanidades/sinonimos/",
+            "title": "Sinónimos",
+            "producer": "UNAM",
+            "lineage": "sy-unam",
+            "kind": "GUIA",
+            "scope": "DIDACTICO",
+            "access": "CONSULTADO",
+            "locator": "Sinonimia parcial",
+            "finding": "La sustitución depende del contexto en que aparece cada término.",
+            "quality": "Formación docente",
+            "limitations": "Ejemplos de edades variadas; no calibración PHUMA. No se reprodujeron audios.",
+            "decision": "REFUERZA"
+          },
+          {
+            "id": "sy-intef",
+            "url": "https://descargas.intef.es/recursos_educativos/It_didac/Leng_Pri/3/04/01_Palabras_sinonimas_antonimas/sinnimos_y_antnimos.html",
+            "title": "Palabras sinónimas y antónimas",
+            "producer": "INTEF",
+            "lineage": "sy-intef",
+            "kind": "GUIA",
+            "scope": "DIDACTICO",
+            "access": "CONSULTADO",
+            "locator": "Sinónimos y antónimos",
+            "finding": "Comparar palabras por semejanza y oposición.",
+            "quality": "Recurso universitario de apoyo",
+            "limitations": "No se reprodujo video ni se comprobó dificultad de admisión.",
+            "decision": "REFUERZA"
+          }
+        ],
+        "coverage_note": "Sustitución contextual, oposición y paráfrasis.",
+        "stop_reason": "La guía delimita el contenido y dos recursos apoyan la secuencia de ejercicios.",
+        "limitations": "Sin estimación de frecuencia oficial ni calibración empírica.",
+        "profiles": [
+          {
+            "level": "principiante",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "sy-unam",
+              "sy-intef"
+            ],
+            "operation": "Reconocer semejanza y oposición",
+            "reasoning_steps": "Sustituye una palabra por otra y relee la oración. Si se conserva la idea son sinónimos en ese uso. Si se invierte el mismo rasgo son antónimos.",
+            "prerequisites": "Reconocer palabras y límites de una oración.",
+            "representations": "Contraste de sentidos en oraciones. Reconocer semejanza y oposición",
+            "reading_load": "Consigna breve con vocabulario cotidiano.",
+            "distractors": "Invierte la idea de espacio disponible. Describe el sonido, no el tamaño. Se refiere a la luz y no a la capacidad.",
+            "format": "Cuatro versiones con elección única y contraste contextual.",
+            "autonomy": "Ejemplo y apoyo voluntario; transferencia distinta sin ayuda.",
+            "time_basis": "Sin medición. Calibración cualitativa.",
+            "phuma_relation": "PREPARATORIO",
+            "original_example": "Un aviso corto es breve. Un aviso largo expresa lo contrario en cuanto a extensión.",
+            "decision": "Contrastar cada lectura con una pista concreta y descartar la afirmación que la excede."
+          },
+          {
+            "level": "intermedio",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "sy-unam",
+              "sy-intef"
+            ],
+            "operation": "Distinguir sentidos según el contexto",
+            "reasoning_steps": "Localiza la pista que fija el significado. Una palabra cercana en otro contexto puede dejar de ser equivalente aquí. Compara cada par por separado.",
+            "prerequisites": "Reconocer palabras y límites de una oración.",
+            "representations": "Contraste de sentidos en oraciones. Distinguir sentidos según el contexto",
+            "reading_load": "Consigna breve con vocabulario cotidiano.",
+            "distractors": "El peso corresponde a otro uso de cargado. No hay indicios de azúcar en el café. La cantidad de grano no determina la temperatura.",
+            "format": "Cuatro versiones con elección única y contraste contextual.",
+            "autonomy": "Ejemplo y apoyo voluntario; transferencia distinta sin ayuda.",
+            "time_basis": "Sin medición. Calibración cualitativa.",
+            "phuma_relation": "PREPARATORIO",
+            "original_example": "Una voz grave es profunda. Un error grave es serio. La voz y el error activan sentidos distintos.",
+            "decision": "Contrastar cada lectura con una pista concreta y descartar la afirmación que la excede."
+          },
+          {
+            "level": "avanzado",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "sy-unam",
+              "sy-intef"
+            ],
+            "operation": "Conservar matices al reformular",
+            "reasoning_steps": "Compara la afirmación con cada paráfrasis. Conserva la negación, la intensidad y los límites de la afirmación. Rechaza lo que añada certeza o cambie el alcance.",
+            "prerequisites": "Reconocer palabras y límites de una oración.",
+            "representations": "Contraste de sentidos en oraciones. Conservar matices al reformular",
+            "reading_load": "Consigna breve con vocabulario cotidiano.",
+            "distractors": "Convierte el indicio en certeza. Niega la posibilidad planteada. Invierte el resultado y además lo da por seguro.",
+            "format": "Cuatro versiones con elección única y contraste contextual.",
+            "autonomy": "Ejemplo y apoyo voluntario; transferencia distinta sin ayuda.",
+            "time_basis": "Sin medición. Calibración cualitativa.",
+            "phuma_relation": "COMPARABLE",
+            "original_example": "Una medida podría ayudar expresa posibilidad. Una medida ayudará afirma un resultado y pierde el matiz.",
+            "decision": "Contrastar cada lectura con una pista concreta y descartar la afirmación que la excede."
+          }
+        ],
+        "decisions": [
+          {
+            "objective_ids": [
+              "SY-01"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "resource_ids": [
+              "sy-unam",
+              "sy-intef"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Sustituye una palabra por otra y relee la oración. Si se conserva la idea son sinónimos en ese uso. Si se invierte el mismo rasgo son antónimos. Se compara con el contexto."
+          },
+          {
+            "objective_ids": [
+              "SY-02"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "resource_ids": [
+              "sy-unam",
+              "sy-intef"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Localiza la pista que fija el significado. Una palabra cercana en otro contexto puede dejar de ser equivalente aquí. Compara cada par por separado. Se compara con el contexto."
+          },
+          {
+            "objective_ids": [
+              "SY-03"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "resource_ids": [
+              "sy-unam",
+              "sy-intef"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Compara la afirmación con cada paráfrasis. Conserva la negación, la intensidad y los límites de la afirmación. Rechaza lo que añada certeza o cambie el alcance. Se compara con el contexto."
+          }
+        ]
+      },
+      "uni_review": {
+        "policy": "REPASO-UNI-1.0",
+        "source": {
+          "repository": "c2melendez/Academia_Play",
+          "path": "sistema-maestro/PROMPT_MAESTRO.md",
+          "blob": "af0da7c8785b991053ddbd81dc1025bc33d7107b"
+        },
+        "research": [
+          {
+            "id": "wwc-2007",
+            "status": "CONSULTED",
+            "topic": "Ejemplos resueltos alternados con resolución",
+            "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+            "date": "2026-12-11",
+            "study_type": "Guía de práctica con revisión de evidencia",
+            "population": "Contextos escolares de instrucción con contenidos; sin muestra local.",
+            "context": "Alternancia entre ejemplos resueltos, práctica propia y mayor autonomía.",
+            "findings": "Evidencia moderada para alternar ejemplos resueltos y problemas a resolver.",
+            "contradictions": "La guía no compara los tres diseños de esta ruta de lectura comparada.",
+            "confidence": "Moderada en la recomendación general. Pertinencia local por comprobar.",
+            "decision": "Alternar ejemplo y aplicación guiada con una transferencia sin pista.",
+            "limitations": "Sin estimación propia de comprensión, retención o transferencia."
+          }
+        ],
+        "profiles": [
+          {
+            "id": "SY-01-familia",
+            "objective_ids": [
+              "SY-01"
+            ],
+            "observable": "Reconocer semejanza y oposición en una oración.",
+            "depth": "Sustituye una palabra por otra y relee la oración. Si se conserva la idea son sinónimos en ese uso. Si se invierte el mismo rasgo son antónimos.",
+            "diagnosis": "El aula es amplia y caben dos grupos. ¿Qué palabra sustituye a amplia?",
+            "recovery": "Sustituye una palabra por otra y relee la oración. Si se conserva la idea son sinónimos en ese uso. Si se invierte el mismo rasgo son antónimos.",
+            "return_path": "Ofrecer retorno voluntario con nivel y modalidad de origen.",
+            "clarity": "Contrastar la opción con el contexto y explicar el cambio.",
+            "feedback": "Invierte la idea de espacio disponible. Describe el sonido, no el tamaño. Se refiere a la luz y no a la capacidad.",
+            "worked_example": "Un aviso corto es breve. Un aviso largo expresa lo contrario en cuanto a extensión.",
+            "fading": "Mostrar un ejemplo al inicio. La práctica guiada permite consultar un apoyo; la transferencia nueva retira el apoyo y conserva solo el estímulo.",
+            "independent_oracle": "La oposición se refiere al peso.",
+            "transfer": "SY-T1",
+            "review": "Busca el rasgo que se compara.",
+            "progress": "Guardar posición por identidad y revisión. Verificar recarga y salida. No usar respuesta persistida para reconstruir la solución.",
+            "hypothesis": "Variar la oración ayudará a distinguir sentidos.",
+            "indicator": "Resolver el caso nuevo sin apoyo y justificar la clasificación.",
+            "representation": "Contraste de sentidos en oraciones. Reconocer semejanza y oposición",
+            "representation_limit": "Solo usos contextualizados del español.",
+            "sequence_rationale": "Pasar del contraste guiado a la clasificación autónoma.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Reconocer palabras y límites de una oración.",
+                "depth": "Reconocer semejanza y oposición",
+                "provenance": "PHUMA 2026, página física 6",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "foundation",
+                "type": "FUNDAMENTO",
+                "description": "Sustituye una palabra por otra y relee la oración. Si se conserva la idea son sinónimos en ese uso. Si se invierte el mismo rasgo son antónimos.",
+                "depth": "Reconocer semejanza y oposición",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "bridge",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Un aviso corto es breve. Un aviso largo expresa lo contrario en cuanto a extensión.",
+                "depth": "Reconocer semejanza y oposición",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "objective",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Reconocer semejanza y oposición",
+                "depth": "Reconocer semejanza y oposición",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "transfer",
+                "type": "TRANSFERENCIA",
+                "description": "La maleta pesa poco. ¿Qué término expresa lo contrario de ligera en este caso?",
+                "depth": "Reconocer semejanza y oposición",
+                "provenance": "PHUMA 2026, página física 6"
+              }
+            ],
+            "links": [
+              {
+                "to": "foundation",
+                "reason": "Busca el rasgo que se compara.",
+                "provenance": "SY-01",
+                "from": "pre"
+              },
+              {
+                "to": "bridge",
+                "reason": "Busca el rasgo que se compara.",
+                "provenance": "SY-01",
+                "from": "foundation"
+              },
+              {
+                "to": "objective",
+                "reason": "Busca el rasgo que se compara.",
+                "provenance": "SY-01",
+                "from": "bridge"
+              },
+              {
+                "to": "transfer",
+                "reason": "Busca el rasgo que se compara.",
+                "provenance": "SY-01",
+                "from": "objective"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "simulation": false,
+                "design": "D1 · Reconocer semejanza y oposición con ejemplo resuelto.",
+                "learning": "Relacionar la relación con su sentido en el enunciado.",
+                "cognitive_load": "Una sola situación y dos unidades etiquetadas durante la enseñanza.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Texto en orden y botones nativos para consultar cada apoyo.",
+                "cost": "Configurar el organizador textual de SharedReview.",
+                "verifiability": "Comprobar apertura, cierre, foco y desaparición del apoyo en transferencia."
+              },
+              {
+                "id": "D2",
+                "simulation": false,
+                "design": "D2 · Reconocer semejanza y oposición con ejemplo resuelto.",
+                "learning": "Relacionar la relación con su sentido en el enunciado.",
+                "cognitive_load": "Aumenta la necesidad de revisar el párrafo entero en pantalla pequeña.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Anotaciones textuales junto a cada opción.",
+                "cost": "Reutilizar las tarjetas de síntesis y comprobar la transición de foco.",
+                "verifiability": "Comparar una revisión válida y otra que cambie el sentido."
+              },
+              {
+                "id": "D3",
+                "simulation": false,
+                "design": "D3 · Reconocer semejanza y oposición con ejemplo resuelto.",
+                "learning": "Relacionar la relación con su sentido en el enunciado.",
+                "cognitive_load": "Añade una segunda operación de selección con costo de navegación.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Botones explícitos con estado seleccionado y sin arrastre obligatorio.",
+                "cost": "Extender el control de emparejamiento y verificar secuencia completa.",
+                "verifiability": "Comprobar un emparejamiento válido y dos cruces incompatibles."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "El texto permite observar la posición de cada palabra.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Completar la ruta con Tab y Enter. Verificar foco tras comprobar y volver.",
+              "screen_reader": "Nombre y orden de controles y alternativas. Prueba con lector pendiente.",
+              "mobile": "A 390 px leer los dos segmentos y las cuatro alternativas antes y después de retirar la ayuda.",
+              "low_bandwidth": "Texto y componentes locales. Sin archivos multimedia necesarios."
+            }
+          },
+          {
+            "id": "SY-02-familia",
+            "objective_ids": [
+              "SY-02"
+            ],
+            "observable": "Distinguir sentidos según el contexto en una oración.",
+            "depth": "Localiza la pista que fija el significado. Una palabra cercana en otro contexto puede dejar de ser equivalente aquí. Compara cada par por separado.",
+            "diagnosis": "El café está cargado porque usaron mucho grano. ¿Qué significa cargado?",
+            "recovery": "Localiza la pista que fija el significado. Una palabra cercana en otro contexto puede dejar de ser equivalente aquí. Compara cada par por separado.",
+            "return_path": "Ofrecer retorno voluntario con nivel y modalidad de origen.",
+            "clarity": "Contrastar la opción con el contexto y explicar el cambio.",
+            "feedback": "El peso corresponde a otro uso de cargado. No hay indicios de azúcar en el café. La cantidad de grano no determina la temperatura.",
+            "worked_example": "Una voz grave es profunda. Un error grave es serio. La voz y el error activan sentidos distintos.",
+            "fading": "Mostrar un ejemplo al inicio. La práctica guiada permite consultar un apoyo; la transferencia nueva retira el apoyo y conserva solo el estímulo.",
+            "independent_oracle": "Entender el mensaje indica claridad de ideas. Una explicación confusa dificulta la comprensión.",
+            "transfer": "SY-T2",
+            "review": "Sustituye la palabra en la oración completa.",
+            "progress": "Guardar posición por identidad y revisión. Verificar recarga y salida. No usar respuesta persistida para reconstruir la solución.",
+            "hypothesis": "Variar la oración ayudará a distinguir sentidos.",
+            "indicator": "Resolver el caso nuevo sin apoyo y justificar la clasificación.",
+            "representation": "Contraste de sentidos en oraciones. Distinguir sentidos según el contexto",
+            "representation_limit": "Solo usos contextualizados del español.",
+            "sequence_rationale": "Pasar del contraste guiado a la clasificación autónoma.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Reconocer palabras y límites de una oración.",
+                "depth": "Distinguir sentidos según el contexto",
+                "provenance": "PHUMA 2026, página física 6",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "foundation",
+                "type": "FUNDAMENTO",
+                "description": "Localiza la pista que fija el significado. Una palabra cercana en otro contexto puede dejar de ser equivalente aquí. Compara cada par por separado.",
+                "depth": "Distinguir sentidos según el contexto",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "bridge",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Una voz grave es profunda. Un error grave es serio. La voz y el error activan sentidos distintos.",
+                "depth": "Distinguir sentidos según el contexto",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "objective",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Distinguir sentidos según el contexto",
+                "depth": "Distinguir sentidos según el contexto",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "transfer",
+                "type": "TRANSFERENCIA",
+                "description": "La explicación fue clara y todos la entendieron. ¿Qué adjetivo se opone a clara en esta oración?",
+                "depth": "Distinguir sentidos según el contexto",
+                "provenance": "PHUMA 2026, página física 6"
+              }
+            ],
+            "links": [
+              {
+                "to": "foundation",
+                "reason": "Sustituye la palabra en la oración completa.",
+                "provenance": "SY-02",
+                "from": "pre"
+              },
+              {
+                "to": "bridge",
+                "reason": "Sustituye la palabra en la oración completa.",
+                "provenance": "SY-02",
+                "from": "foundation"
+              },
+              {
+                "to": "objective",
+                "reason": "Sustituye la palabra en la oración completa.",
+                "provenance": "SY-02",
+                "from": "bridge"
+              },
+              {
+                "to": "transfer",
+                "reason": "Sustituye la palabra en la oración completa.",
+                "provenance": "SY-02",
+                "from": "objective"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "simulation": false,
+                "design": "D1 · Distinguir sentidos según el contexto con ejemplo resuelto.",
+                "learning": "Relacionar la relación con su sentido en el enunciado.",
+                "cognitive_load": "Una sola situación y dos unidades etiquetadas durante la enseñanza.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Texto en orden y botones nativos para consultar cada apoyo.",
+                "cost": "Configurar el organizador textual de SharedReview.",
+                "verifiability": "Comprobar apertura, cierre, foco y desaparición del apoyo en transferencia."
+              },
+              {
+                "id": "D2",
+                "simulation": false,
+                "design": "D2 · Distinguir sentidos según el contexto con ejemplo resuelto.",
+                "learning": "Relacionar la relación con su sentido en el enunciado.",
+                "cognitive_load": "Aumenta la necesidad de revisar el párrafo entero en pantalla pequeña.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Anotaciones textuales junto a cada opción.",
+                "cost": "Reutilizar las tarjetas de síntesis y comprobar la transición de foco.",
+                "verifiability": "Comparar una revisión válida y otra que cambie el sentido."
+              },
+              {
+                "id": "D3",
+                "simulation": false,
+                "design": "D3 · Distinguir sentidos según el contexto con ejemplo resuelto.",
+                "learning": "Relacionar la relación con su sentido en el enunciado.",
+                "cognitive_load": "Añade una segunda operación de selección con costo de navegación.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Botones explícitos con estado seleccionado y sin arrastre obligatorio.",
+                "cost": "Extender el control de emparejamiento y verificar secuencia completa.",
+                "verifiability": "Comprobar un emparejamiento válido y dos cruces incompatibles."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "El texto permite observar la posición de cada palabra.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Completar la ruta con Tab y Enter. Verificar foco tras comprobar y volver.",
+              "screen_reader": "Nombre y orden de controles y alternativas. Prueba con lector pendiente.",
+              "mobile": "A 390 px leer los dos segmentos y las cuatro alternativas antes y después de retirar la ayuda.",
+              "low_bandwidth": "Texto y componentes locales. Sin archivos multimedia necesarios."
+            }
+          },
+          {
+            "id": "SY-03-familia",
+            "objective_ids": [
+              "SY-03"
+            ],
+            "observable": "Conservar matices al reformular en una oración.",
+            "depth": "Compara la afirmación con cada paráfrasis. Conserva la negación, la intensidad y los límites de la afirmación. Rechaza lo que añada certeza o cambie el alcance.",
+            "diagnosis": "La prueba sugiere una mejora, aunque faltan datos. ¿Qué reformulación conserva la cautela?",
+            "recovery": "Compara la afirmación con cada paráfrasis. Conserva la negación, la intensidad y los límites de la afirmación. Rechaza lo que añada certeza o cambie el alcance.",
+            "return_path": "Ofrecer retorno voluntario con nivel y modalidad de origen.",
+            "clarity": "Contrastar la opción con el contexto y explicar el cambio.",
+            "feedback": "Convierte el indicio en certeza. Niega la posibilidad planteada. Invierte el resultado y además lo da por seguro.",
+            "worked_example": "Una medida podría ayudar expresa posibilidad. Una medida ayudará afirma un resultado y pierde el matiz.",
+            "fading": "Mostrar un ejemplo al inicio. La práctica guiada permite consultar un apoyo; la transferencia nueva retira el apoyo y conserva solo el estímulo.",
+            "independent_oracle": "No descartar deja abierta la posibilidad sin asegurar el hecho.",
+            "transfer": "SY-T3",
+            "review": "Comprueba si la segunda expresión asegura más que la primera.",
+            "progress": "Guardar posición por identidad y revisión. Verificar recarga y salida. No usar respuesta persistida para reconstruir la solución.",
+            "hypothesis": "Variar la oración ayudará a distinguir sentidos.",
+            "indicator": "Resolver el caso nuevo sin apoyo y justificar la clasificación.",
+            "representation": "Contraste de sentidos en oraciones. Conservar matices al reformular",
+            "representation_limit": "Solo usos contextualizados del español.",
+            "sequence_rationale": "Pasar del contraste guiado a la clasificación autónoma.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Reconocer palabras y límites de una oración.",
+                "depth": "Conservar matices al reformular",
+                "provenance": "PHUMA 2026, página física 6",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "foundation",
+                "type": "FUNDAMENTO",
+                "description": "Compara la afirmación con cada paráfrasis. Conserva la negación, la intensidad y los límites de la afirmación. Rechaza lo que añada certeza o cambie el alcance.",
+                "depth": "Conservar matices al reformular",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "bridge",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Una medida podría ayudar expresa posibilidad. Una medida ayudará afirma un resultado y pierde el matiz.",
+                "depth": "Conservar matices al reformular",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "objective",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Conservar matices al reformular",
+                "depth": "Conservar matices al reformular",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "transfer",
+                "type": "TRANSFERENCIA",
+                "description": "El informe no descarta que el río crezca. ¿Qué expresión mantiene ese alcance?",
+                "depth": "Conservar matices al reformular",
+                "provenance": "PHUMA 2026, página física 6"
+              }
+            ],
+            "links": [
+              {
+                "to": "foundation",
+                "reason": "Comprueba si la segunda expresión asegura más que la primera.",
+                "provenance": "SY-03",
+                "from": "pre"
+              },
+              {
+                "to": "bridge",
+                "reason": "Comprueba si la segunda expresión asegura más que la primera.",
+                "provenance": "SY-03",
+                "from": "foundation"
+              },
+              {
+                "to": "objective",
+                "reason": "Comprueba si la segunda expresión asegura más que la primera.",
+                "provenance": "SY-03",
+                "from": "bridge"
+              },
+              {
+                "to": "transfer",
+                "reason": "Comprueba si la segunda expresión asegura más que la primera.",
+                "provenance": "SY-03",
+                "from": "objective"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "simulation": false,
+                "design": "D1 · Conservar matices al reformular con ejemplo resuelto.",
+                "learning": "Relacionar la relación con su sentido en el enunciado.",
+                "cognitive_load": "Una sola situación y dos unidades etiquetadas durante la enseñanza.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Texto en orden y botones nativos para consultar cada apoyo.",
+                "cost": "Configurar el organizador textual de SharedReview.",
+                "verifiability": "Comprobar apertura, cierre, foco y desaparición del apoyo en transferencia."
+              },
+              {
+                "id": "D2",
+                "simulation": false,
+                "design": "D2 · Conservar matices al reformular con ejemplo resuelto.",
+                "learning": "Relacionar la relación con su sentido en el enunciado.",
+                "cognitive_load": "Aumenta la necesidad de revisar el párrafo entero en pantalla pequeña.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Anotaciones textuales junto a cada opción.",
+                "cost": "Reutilizar las tarjetas de síntesis y comprobar la transición de foco.",
+                "verifiability": "Comparar una revisión válida y otra que cambie el sentido."
+              },
+              {
+                "id": "D3",
+                "simulation": false,
+                "design": "D3 · Conservar matices al reformular con ejemplo resuelto.",
+                "learning": "Relacionar la relación con su sentido en el enunciado.",
+                "cognitive_load": "Añade una segunda operación de selección con costo de navegación.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Botones explícitos con estado seleccionado y sin arrastre obligatorio.",
+                "cost": "Extender el control de emparejamiento y verificar secuencia completa.",
+                "verifiability": "Comprobar un emparejamiento válido y dos cruces incompatibles."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "El texto permite observar la posición de cada palabra.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Completar la ruta con Tab y Enter. Verificar foco tras comprobar y volver.",
+              "screen_reader": "Nombre y orden de controles y alternativas. Prueba con lector pendiente.",
+              "mobile": "A 390 px leer los dos segmentos y las cuatro alternativas antes y después de retirar la ayuda.",
+              "low_bandwidth": "Texto y componentes locales. Sin archivos multimedia necesarios."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
