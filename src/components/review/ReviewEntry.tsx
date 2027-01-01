@@ -170,6 +170,16 @@ export const teacherReviewCandidates = [
     ),
   },
   {
+    id: "synonyms",
+    area: "espanol",
+    topic: "Gramática y semántica",
+    title: "Sinónimos y antónimos",
+    Preview: reviewPreview(
+      "synonyms",
+      () => import("@/lib/rdg/synonyms-candidate").then((m) => m.SYNONYMS_REVIEW),
+    ),
+  },
+  {
     id: "categories",
     area: "espanol",
     topic: "Gramática y semántica",

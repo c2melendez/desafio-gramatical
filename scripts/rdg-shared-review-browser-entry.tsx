@@ -1,3 +1,4 @@
+import {SynonymCard} from "../src/components/games/SynonymCard";
 import {CategoryCard} from "../src/components/games/CategoryCard";
 import type {ComponentProps as CGProps} from "react";
 import {ErrorHunter,ConnectorGame,ExpertEditor} from "../src/components/games/WritingGames";
@@ -17,6 +18,7 @@ import {VOCABULARY_REVIEW} from "../src/lib/rdg/vocabulary-candidate";
 declare const ADM_PROPORTIONS_GAME_MODELS: readonly ProportionsGameCandidate[];
 import {INDEPENDENCE_REVIEW} from "../src/lib/rdg/independence-candidate";
 import {CORRECTION_REVIEW} from "../src/lib/rdg/correction-candidate";
+import {SYNONYMS_REVIEW} from "../src/lib/rdg/synonyms-candidate";
 import {CATEGORIES_REVIEW} from "../src/lib/rdg/categories-candidate";
 import {TEXT_ANALYSIS_REVIEW} from "../src/lib/rdg/textanalysis-candidate";
 import {COMPARATIVE_REVIEW} from "../src/lib/rdg/comparative-candidate";
@@ -33,7 +35,7 @@ import {TABLES_REVIEW} from "../src/lib/rdg/tables-candidate";
 import {DISPERSION_REVIEW} from "../src/lib/rdg/dispersion-candidate";
 import {PROBABILITY_REVIEW} from "../src/lib/rdg/probability-candidate";
 import {AVERAGES_REVIEW} from "../src/lib/rdg/averages-candidate";
-const routes={categories:CATEGORIES_REVIEW,textanalysis:TEXT_ANALYSIS_REVIEW,comparative:COMPARATIVE_REVIEW,figurative:FIGURATIVE_REVIEW,factors:FACTORS_REVIEW,powers:POWERS_REVIEW,tables:TABLES_REVIEW,dispersion:DISPERSION_REVIEW,probability:PROBABILITY_REVIEW,averages:AVERAGES_REVIEW,biomolecules:BIOMOLECULES_REVIEW,geneticsNext:GENETICS_TRANSFER_CANDIDATE,independence:INDEPENDENCE_REVIEW,correction:CORRECTION_REVIEW,generalization:GENERALIZATION_REVIEW,elision:ELISION_REVIEW,organization:ORGANIZATION_REVIEW,connectors:CONNECTORS_REVIEW,proportions:PROPORTIONS_REVIEW,inference:INFERENCE_REVIEW,critical:CRITICAL_REVIEW,genetics:GENETICS_REVIEW,vocabulary:VOCABULARY_REVIEW} as const;
+const routes={synonyms:SYNONYMS_REVIEW,categories:CATEGORIES_REVIEW,textanalysis:TEXT_ANALYSIS_REVIEW,comparative:COMPARATIVE_REVIEW,figurative:FIGURATIVE_REVIEW,factors:FACTORS_REVIEW,powers:POWERS_REVIEW,tables:TABLES_REVIEW,dispersion:DISPERSION_REVIEW,probability:PROBABILITY_REVIEW,averages:AVERAGES_REVIEW,biomolecules:BIOMOLECULES_REVIEW,geneticsNext:GENETICS_TRANSFER_CANDIDATE,independence:INDEPENDENCE_REVIEW,correction:CORRECTION_REVIEW,generalization:GENERALIZATION_REVIEW,elision:ELISION_REVIEW,organization:ORGANIZATION_REVIEW,connectors:CONNECTORS_REVIEW,proportions:PROPORTIONS_REVIEW,inference:INFERENCE_REVIEW,critical:CRITICAL_REVIEW,genetics:GENETICS_REVIEW,vocabulary:VOCABULARY_REVIEW} as const;
 const q=new URLSearchParams(location.search),scope=q.get("route")??"";
 const app=createRoot(document.getElementById("app")!);
 
@@ -43,6 +45,11 @@ import {flushSync} from "react-dom";
 if(scope==="ge-card"){
  let serial=0;
  Object.assign(window,{
+  syMount(item:CGProps<typeof SynonymCard>['item']){
+   const outcomes:boolean[]=[];
+   flushSync(()=>app.render(<SynonymCard key={++serial} item={item} report={ok=>outcomes.push(ok)} next={()=>{}}/>));
+   return outcomes;
+  },
   cgMount(item:CGProps<typeof CategoryCard>['item']){
    const outcomes:boolean[]=[];
    flushSync(()=>app.render(<CategoryCard key={++serial} item={item} report={ok=>outcomes.push(ok)} next={()=>{}} isLast/>));
