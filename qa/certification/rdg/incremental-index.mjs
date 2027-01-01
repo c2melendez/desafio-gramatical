@@ -256,6 +256,11 @@ export async function readNativeLedger(path,read=path=>readFileSync(path)){
   const {materializeCM}=await import('./cm-admission.mjs');
   return materializeCM(data);
  }
+ if(path==='qa/certification/rdg/evidence/ESPANOL-02-Categories-450-pass.json'){
+  need(hash(bytes)==='1ff33fd71e1f71cb0cd836c2636ce4332b15b2ecca4a921716bf21749565d0cd','CG decision drift');
+  const {materializeCG}=await import('./cg-admission.mjs');
+  return materializeCG(data);
+ }
  if(path==='qa/certification/rdg/evidence/ESPANOL-01-Inferencias-450-pass.json'){
   need(hash(bytes)==='bd476843bf8ddc447f1ac38e7a696c86e81b6724d61bfe425952a9e11d0b7089','Inferencias decision drift');
   const {materializeIN}=await import('./inference-admission.mjs');
@@ -357,16 +362,16 @@ async function materializeCellR230(data,read){
 // The historical admission module is pinned by CE01 and accepts Render only.
 // This scoped adapter consumes the same native dossiers and materialized rows.
 export function admitVocabularyPages(index,dossiers,records,publication,context,rows=null,subtopic='Vocabulario en contexto'){
- const mc=subtopic==='MCD y MCM',pt=mc||subtopic==='Potencias',tg=pt||subtopic==='Tablas y gráficas',dd=tg||subtopic==='Dispersión de datos',pb=dd||subtopic==='Probabilidad',av=pb||subtopic==='Promedios',co=subtopic==='Corrección',ot=subtopic==='Organización textual',gi=subtopic==='Generalización e integración',ea=gi||subtopic==='Elisión y adición',cn=ea||ot||subtopic==='Conectores',ih=subtopic==='Independencia',bm=subtopic==='Biomoléculas',ge=bm||subtopic==='Genética',ax=subtopic==='Análisis de textos',cm=ax||subtopic==='Lectura comparada',lf=cm||subtopic==='Lenguaje figurado',critical=lf||subtopic==='Lectura crítica',inference=av||co||cn||ih||ge||critical||subtopic==='Inferencias';
+ const cg=subtopic==='Categorías gramaticales',mc=subtopic==='MCD y MCM',pt=mc||subtopic==='Potencias',tg=pt||subtopic==='Tablas y gráficas',dd=tg||subtopic==='Dispersión de datos',pb=dd||subtopic==='Probabilidad',av=pb||subtopic==='Promedios',co=subtopic==='Corrección',ot=subtopic==='Organización textual',gi=subtopic==='Generalización e integración',ea=gi||subtopic==='Elisión y adición',cn=ea||ot||subtopic==='Conectores',ih=subtopic==='Independencia',bm=subtopic==='Biomoléculas',ge=bm||subtopic==='Genética',ax=subtopic==='Análisis de textos',cm=ax||subtopic==='Lectura comparada',lf=cm||subtopic==='Lenguaje figurado',critical=lf||subtopic==='Lectura crítica',inference=cg||av||co||cn||ih||ge||critical||subtopic==='Inferencias';
  need(inference?rows?.size===450:subtopic==='Vocabulario en contexto','invalid reading profile');
  const matches=r=>{
   const item=rows.get(r.id);
-  return item&&r.content_hash===item.content_sha256&&r.level===item.item.level&&r.mode===item.mode&&
+  return item&&r.content_hash===item.content_sha256&&r.level===(cg?item.level:item.item.level)&&r.mode===item.mode&&
    JSON.stringify(r.objective_ids)===JSON.stringify(item.objectives)&&r.PF==='NO_APLICA_JUEGOS'&&
-   r.evidence_refs.includes(mc?'qa/certification/rdg/factors-games.mjs':pt?'qa/certification/rdg/powers-games.mjs':tg?'qa/certification/rdg/tables-games.mjs':dd?'qa/certification/rdg/dispersion-games.mjs':pb?'qa/certification/rdg/probability-games.mjs':av?'qa/certification/rdg/averages-games.mjs':co?'qa/certification/rdg/co-games.mjs':gi?'qa/certification/rdg/gi-games.mjs':ea?'qa/certification/rdg/ea-games.mjs':ot?'qa/certification/rdg/ot-games.mjs':cn?'qa/certification/rdg/cn-games.mjs':ih?'qa/certification/rdg/ih-games.mjs':bm?'qa/certification/rdg/bm-review.mjs':ge?'qa/certification/rdg/ge-review.mjs':ax?'qa/certification/rdg/ax-games.mjs':cm?'qa/certification/rdg/cm-games.mjs':lf?'qa/certification/rdg/lf-games.mjs':critical?'qa/certification/rdg/lc-review.mjs':inference?'qa/certification/rdg/inference-450-certification.mjs':'qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R252.json');
+   r.evidence_refs.includes(cg?'qa/certification/rdg/cg-games.mjs':mc?'qa/certification/rdg/factors-games.mjs':pt?'qa/certification/rdg/powers-games.mjs':tg?'qa/certification/rdg/tables-games.mjs':dd?'qa/certification/rdg/dispersion-games.mjs':pb?'qa/certification/rdg/probability-games.mjs':av?'qa/certification/rdg/averages-games.mjs':co?'qa/certification/rdg/co-games.mjs':gi?'qa/certification/rdg/gi-games.mjs':ea?'qa/certification/rdg/ea-games.mjs':ot?'qa/certification/rdg/ot-games.mjs':cn?'qa/certification/rdg/cn-games.mjs':ih?'qa/certification/rdg/ih-games.mjs':bm?'qa/certification/rdg/bm-review.mjs':ge?'qa/certification/rdg/ge-review.mjs':ax?'qa/certification/rdg/ax-games.mjs':cm?'qa/certification/rdg/cm-games.mjs':lf?'qa/certification/rdg/lf-games.mjs':critical?'qa/certification/rdg/lc-review.mjs':inference?'qa/certification/rdg/inference-450-certification.mjs':'qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R252.json');
  };
   const p=publication;
-  need(context.scope===(pt?'MATEMATICAS-01':av?'MATEMATICAS-04':(co||cn)?'ESPANOL-03':ih?'SOCIALES-01':ge?'NATURALES-01':'ESPANOL-01')&&context.repository==='c2melendez/desafio-gramatical'&&context.criteria_revision==='7.11'&&
+  need(context.scope===(cg?'ESPANOL-02':pt?'MATEMATICAS-01':av?'MATEMATICAS-04':(co||cn)?'ESPANOL-03':ih?'SOCIALES-01':ge?'NATURALES-01':'ESPANOL-01')&&context.repository==='c2melendez/desafio-gramatical'&&context.criteria_revision==='7.11'&&
    records.length>0&&records.every(r=>r.subtema===subtopic&&(rows?matches(r):/^m[23]-reading-vocabulario-en-contexto-quiz-/.test(r.id)))&&
    [p.pr_ci,p.production_ci,p.production_ci_job,p.browser_job,p.pages_run,p.pages_build,p.pages_deploy,p.artifact].every(n=>Number.isSafeInteger(n)&&n>0)&&
    p.pr_ci_status==='SUCCESS'&&p.production_ci_status==='SUCCESS'&&p.build_status==='SUCCESS'&&p.deploy_status==='SUCCESS'&&
@@ -379,7 +384,7 @@ export function admitVocabularyPages(index,dossiers,records,publication,context,
    const d=byId.get(r.id),e=entries.get(r.id);
    need(e?.queue==='REVISION_SEMANTICA'&&e.content_sha256===r.content_hash&&e.live_content_sha256===r.content_hash&&d?.content_sha256===r.content_hash&&d.live_current,'Pages identity '+r.id);
    need(d.decision==='SUBMIT_NATIVE_ADJUDICATION'&&[d.pending,d.insufficient,d.conflicts,d.blockers].every(xs=>xs.length===0),'Pages incomplete dossier '+r.id);
-   need(r.area===(av?'matematicas':ih?'sociales':ge?'naturales':'espanol')&&r.tema===(pt?'Aritmética':av?'Estadística y probabilidad':(co||cn)?'Redacción':ih?'Historia de Honduras':ge?'Biología':'Comprensión lectora')&&(rows?matches(r):r.mode==='quiz')&&r.PC&&r.criteria_revision==='7.11'&&d.criteria.B.oracle_status==='VERIFIED'&&r.oraculo_independiente.status==='VERIFIED'&&r.oraculo_independiente.mismatches===0,'Pages oracle '+r.id);
+   need(r.area===(av?'matematicas':ih?'sociales':ge?'naturales':'espanol')&&r.tema===(cg?'Gramática y semántica':pt?'Aritmética':av?'Estadística y probabilidad':(co||cn)?'Redacción':ih?'Historia de Honduras':ge?'Biología':'Comprensión lectora')&&(rows?matches(r):r.mode==='quiz')&&r.PC&&r.criteria_revision==='7.11'&&d.criteria.B.oracle_status==='VERIFIED'&&r.oraculo_independiente.status==='VERIFIED'&&r.oraculo_independiente.mismatches===0,'Pages oracle '+r.id);
    need(Object.keys(r.rubric).sort().join('')==='ABCDEFGH'&&Object.entries(r.rubric).every(([k,v])=>{
     const c=d.criteria[k];
     return c.status==='ASSESSED_SUFFICIENT'&&c.score===v.score&&c.score>=3&&c.score<=4&&c.reason===v.reason&&v.reason.trim()&&r.criterion_revisions[k]===c.criteria_revision;

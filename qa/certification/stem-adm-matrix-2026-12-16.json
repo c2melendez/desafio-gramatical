@@ -27158,5 +27158,239 @@
         "cohort": "a03b7d9f40bace6cd3670365facd7530b0664032794deaa9eb33d664a623d9bd"
       }
     }
+  },
+  "cg_e1": {
+    "project": "ADM",
+    "repository": "c2melendez/desafio-gramatical",
+    "branch": "adm/cg-e1-3a6578cb",
+    "observed_sha": "3a6578cbb473faaac60b251aaddd47de8fec3696",
+    "date": "2027-01-01",
+    "consumer": "AP",
+    "authority": "ADM y STEM v2.2",
+    "scope": "Categorías gramaticales",
+    "planner": "REVIEW_FULL_NATIVE_SCOPE",
+    "sources": {
+      "qa/certification/rdg/cg-admission.mjs": "d7baaec7233b7ce2b45d36235a35d202c8b884899a1cb1533cde79dce2c57028",
+      "qa/certification/rdg/continuity-v244.json": "bb90cefaacccb325c7bfe922e145cb208b109aa452c1eb8cc65a333faf59075d",
+      "qa/certification/rdg/contracts/ESPANOL-02-Categories-R1.json": "b39016b7b4f61f41dafe5a47e657d346f68b7aeba2a65355801de1d3c6ffb389",
+      "qa/certification/rdg/evidence/ESPANOL-02-Categories-450-pass.json": "1ff33fd71e1f71cb0cd836c2636ce4332b15b2ecca4a921716bf21749565d0cd",
+      "qa/certification/rdg/evidence/ESPANOL-02-Categories-R1-pages.json": "b451b19b6ed0107b77fa18b90192250451f71b378aef48d40590d87be30099a9",
+      "qa/certification/rdg/incremental-index.mjs": "72c9d90ace0a379302f994e4950b5a17c10eb5ee7718d7386fe17d6a017544ce",
+      "qa/certification/rdg/selections/ESPANOL-02-Categories-450.json": "51a3578001e94fad57544a4251beec8e21f184bea26b53b609f0cf85fb04b447",
+      "qa/certification/rdg/vocabulary-r242.mjs": "d92b8b344183832030c2bd1289f89bd3b93ccc6454bb1f81f89a6bceef706f79",
+      "src/test/categories-c09.test.ts": "61f3a566574319bcd7fe694ef3dfd5b90e01164274edadc14802a575bf584df8",
+      "qa/certification/rdg/validate.mjs": "6c1d73bade05e887e61f532dd7dc0e370ab03f4605497ca678fbc518821a0330",
+      "qa/certification/rdg/architecture.json": "eb1aa817e7ea491d7014f9666947315b84111c14d3843170977cd052eb37912e",
+      "src/lib/phuma-catalog.ts": "35e32f3f0335297365432965a1e84ace22395c76dd54376d3ae6bd506e49a777"
+    },
+    "dependencies": {
+      "qa/certification/rdg/continuity-v244.json": [
+        "7328c6ec78f530c2e2f3c8bc7cea82e0c8850b2def433cacc56689b166b314c4",
+        "bb90cefaacccb325c7bfe922e145cb208b109aa452c1eb8cc65a333faf59075d"
+      ],
+      "qa/certification/rdg/incremental-index.mjs": [
+        "423d9781161c1221a88e3f095b06c49ca0b9494993ac1780da8914e289612c14",
+        "72c9d90ace0a379302f994e4950b5a17c10eb5ee7718d7386fe17d6a017544ce"
+      ],
+      "qa/certification/rdg/vocabulary-r242.mjs": [
+        "fcd32f623d92ae7832b3db1094cccd02982efb048e4d92526f6221625be88100",
+        "d92b8b344183832030c2bd1289f89bd3b93ccc6454bb1f81f89a6bceef706f79"
+      ]
+    },
+    "measurement": {
+      "line": "ADM",
+      "scope": "Categorías gramaticales",
+      "repository": "c2melendez/desafio-gramatical",
+      "criterion": "Juegos A-H 7.11",
+      "cohort_sha256": "a03b7d9f40bace6cd3670365facd7530b0664032794deaa9eb33d664a623d9bd",
+      "denominator": 450,
+      "before_sha": "53852d7f3a40c29cf89e981223d7317570352959",
+      "after_sha": "3a6578cbb473faaac60b251aaddd47de8fec3696",
+      "start": "2027-01-01T08:15:55+00:00",
+      "end": "2027-01-01T09:39:09.867075+00:00",
+      "evidence_ref": "src/lib/grammar.ts",
+      "added": 0,
+      "revoked": 0,
+      "net": 0,
+      "coverage": 0.0,
+      "wall_hours": 1.3874630763888889,
+      "rate_wall": 0.0,
+      "rate_active": null,
+      "baseline": null,
+      "rate_basis": "rate_wall",
+      "signals": [],
+      "decision": "MEASURE",
+      "comparable_windows": 1,
+      "history_boundary": "START_OF_HISTORY",
+      "accepted_count": 0,
+      "remaining_in_cohort": 450
+    },
+    "sac": {
+      "line": "ADM",
+      "repository": "c2melendez/desafio-gramatical",
+      "scope": "Categorías gramaticales",
+      "criterion": "Juegos A-H 7.11",
+      "cohort_sha256": "a03b7d9f40bace6cd3670365facd7530b0664032794deaa9eb33d664a623d9bd",
+      "before_sha": "53852d7f3a40c29cf89e981223d7317570352959",
+      "after_sha": "3a6578cbb473faaac60b251aaddd47de8fec3696",
+      "start": "2027-01-01T08:15:55+00:00",
+      "end": "2027-01-01T09:39:09.867075+00:00",
+      "evidence_ref": "src/lib/grammar.ts",
+      "signals": [],
+      "action": "MEASURE_AND_CONTINUE",
+      "continue_independent": null,
+      "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH"
+    },
+    "cohort": "a03b7d9f40bace6cd3670365facd7530b0664032794deaa9eb33d664a623d9bd",
+    "new_pass": 450,
+    "coordinator": {
+      "run": 53095121034,
+      "artifact": 18383477790,
+      "flow": {
+        "coverage_status": "COMPLETE_SAMPLE",
+        "observed_runs": 5,
+        "unobserved_runs": 0,
+        "distinct_heads": 5,
+        "failed_runs": 1,
+        "run_outcomes": {
+          "success": 4,
+          "failure": 1
+        },
+        "job_runner_seconds_by_outcome": {
+          "success": 6182.0,
+          "failure": 412.0
+        },
+        "runner_seconds": 6594.0,
+        "failed_job_seconds": 412.0,
+        "non_success_run_runner_seconds": 1179.0,
+        "active_academic_hours": null
+      },
+      "heads": {
+        "LITE": "b0ddeeca7f81eba774d55f477bb60aee7ddafd7d",
+        "PLUS": "8072230ac2ee02d4fd493f865681db8eb2c9dc3f",
+        "AP": "4edf89f674b26a2af7baefa0eb22751ed2613b47",
+        "PLAY": "3fd9133abf6faa21d3417a1784d00500d88128d0",
+        "SIM": "e6f087cbc324984cd59b67f879bdeda8b88b1574",
+        "UNI": "350c19849954935868920acf330b7dc45e060cfd"
+      },
+      "policy_signals": 94,
+      "vigence": {
+        "STEM-01": "REVALIDACIÓN PENDIENTE",
+        "STEM-02": "PARCIAL",
+        "STEM-03": "PARCIAL",
+        "STEM-04": "REVALIDACIÓN PENDIENTE",
+        "STEM-05": "PARCIAL",
+        "STEM-06": "PARCIAL",
+        "STEM-07": "PARCIAL",
+        "STEM-08": "PARCIAL",
+        "STEM-09": "PARCIAL",
+        "STEM-10": "PARCIAL",
+        "STEM-11": "PARCIAL",
+        "STEM-12": "PARCIAL",
+        "STEM-13": "PARCIAL",
+        "STEM-14": "PARCIAL",
+        "STEM-15": "PARCIAL"
+      }
+    },
+    "finding": "1 ene 2027 · ADM/STEM v2.2 · c2melendez/desafio-gramatical main 3a6578cbb473faaac60b251aaddd47de8fec3696 · adm/cg-e1-3a6578cb · 7.11 REVIEW_FULL_NATIVE_SCOPE · Categorías gramaticales. H11-10/H14-03/H15-03. 450 ID, tres modalidades de gramática. Variación y oráculo por modalidad. Cola previa 11700 reutilizables (53098097685/18385826059). Adjudicación por ID tras M1. Verificar integración bilateral y despliegue final. SAC MEASURE_AND_CONTINUE. Sin tasa activa comparable. Corte 53095121034 anterior al consumidor. Proyección programada pendiente. Sin aval docente ni prueba física. H14-03 · M0 y M3 resueltos en 53118748235. Contrato 59, 27 anclajes y huella q verificados. Se añade el perfil Gramática y semántica al lector incremental tras rechazo en p1. Sucesión acotada de vocabulary-r242.mjs. Revalidar 450 y conservar 11700.",
+    "projection": "PENDING",
+    "receipt": "qa/certification/evidence/ADM-ESPANOL-02-cg-c09-pages-e1.json",
+    "sha256": "65b5bf5c197ca2e42288886dac0e10f3fb0d95f70263a8d88caa9b17faf92b50",
+    "ci": 53118748235,
+    "pages": 53120184862,
+    "pair_sha256": "f3e5dd4b575a40f7b42ca0ddd7e3dbd5fe9a4e221c726149df8d61aa6526271b",
+    "source_blobs": {
+      "qa/certification/rdg/cg-admission.mjs": "b12b94c3dec3be7eaf337321cf1aaae9e19ec10b",
+      "qa/certification/rdg/continuity-v244.json": "116acf7b2aa020e95f83683f9e38d23fb640346b",
+      "qa/certification/rdg/contracts/ESPANOL-02-Categories-R1.json": "677da3e6ed01f6dc444113cdc9e7079956b6ba5f",
+      "qa/certification/rdg/evidence/ESPANOL-02-Categories-450-pass.json": "209ef364826909e88cee9a9a258f3ad433ade7a3",
+      "qa/certification/rdg/evidence/ESPANOL-02-Categories-R1-pages.json": "0096437163808b6a05b5b4ab62b093dc280f0407",
+      "qa/certification/rdg/incremental-index.mjs": "5202a55e343b1622f1a70fbb21532977fb5c8ea9",
+      "qa/certification/rdg/selections/ESPANOL-02-Categories-450.json": "0f193f109680989ed0693569c623e2b14d8fb522",
+      "qa/certification/rdg/vocabulary-r242.mjs": "7cc2b85bb22d9710d78568b3c7325e43bf06ad45",
+      "src/test/categories-c09.test.ts": "ec883ee930cd97a7f0920c6b6b3d5b5b5b0e1d64",
+      "qa/certification/rdg/validate.mjs": "edb17ed102ca22d2b93520e669c9918f0f14fd6d",
+      "qa/certification/rdg/architecture.json": "d18e8ee378c5f22274d83a216917339cea9caad6",
+      "src/lib/phuma-catalog.ts": "059cc139787d59d6342f4a5bd3a9214fc8b338ac"
+    }
+  },
+  "stem_revalidation_cg_e1_3a6578cb": {
+    "mechanisms": {
+      "STEM-01": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "cg_e1",
+        "cohort": "a03b7d9f40bace6cd3670365facd7530b0664032794deaa9eb33d664a623d9bd"
+      },
+      "STEM-02": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "cg_e1",
+        "cohort": "a03b7d9f40bace6cd3670365facd7530b0664032794deaa9eb33d664a623d9bd"
+      },
+      "STEM-03": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "cg_e1",
+        "cohort": "a03b7d9f40bace6cd3670365facd7530b0664032794deaa9eb33d664a623d9bd"
+      },
+      "STEM-04": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "cg_e1",
+        "cohort": "a03b7d9f40bace6cd3670365facd7530b0664032794deaa9eb33d664a623d9bd"
+      },
+      "STEM-05": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "cg_e1",
+        "cohort": "a03b7d9f40bace6cd3670365facd7530b0664032794deaa9eb33d664a623d9bd"
+      },
+      "STEM-06": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "cg_e1",
+        "cohort": "a03b7d9f40bace6cd3670365facd7530b0664032794deaa9eb33d664a623d9bd"
+      },
+      "STEM-07": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "cg_e1",
+        "cohort": "a03b7d9f40bace6cd3670365facd7530b0664032794deaa9eb33d664a623d9bd"
+      },
+      "STEM-08": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "cg_e1",
+        "cohort": "a03b7d9f40bace6cd3670365facd7530b0664032794deaa9eb33d664a623d9bd"
+      },
+      "STEM-09": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "cg_e1",
+        "cohort": "a03b7d9f40bace6cd3670365facd7530b0664032794deaa9eb33d664a623d9bd"
+      },
+      "STEM-10": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "cg_e1",
+        "cohort": "a03b7d9f40bace6cd3670365facd7530b0664032794deaa9eb33d664a623d9bd"
+      },
+      "STEM-11": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "cg_e1",
+        "cohort": "a03b7d9f40bace6cd3670365facd7530b0664032794deaa9eb33d664a623d9bd"
+      },
+      "STEM-12": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "cg_e1",
+        "cohort": "a03b7d9f40bace6cd3670365facd7530b0664032794deaa9eb33d664a623d9bd"
+      },
+      "STEM-13": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "cg_e1",
+        "cohort": "a03b7d9f40bace6cd3670365facd7530b0664032794deaa9eb33d664a623d9bd"
+      },
+      "STEM-14": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "cg_e1",
+        "cohort": "a03b7d9f40bace6cd3670365facd7530b0664032794deaa9eb33d664a623d9bd"
+      },
+      "STEM-15": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "cg_e1",
+        "cohort": "a03b7d9f40bace6cd3670365facd7530b0664032794deaa9eb33d664a623d9bd"
+      }
+    }
   }
 }

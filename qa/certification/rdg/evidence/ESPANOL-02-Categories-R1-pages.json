@@ -1,0 +1,163 @@
+{
+  "authority": "OBSERVED_PUBLISHED_REVIEW_WITH_NATIVE_M4_AND_BILATERAL_VISIBLE_SCREEN_NO_PASS",
+  "checkout": "3a6578cbb473faaac60b251aaddd47de8fec3696",
+  "publication": {
+    "run": 53120184862,
+    "build_job": 164493447024,
+    "deploy_job": 164494350938,
+    "marker": "3a6578cbb473faaac60b251aaddd47de8fec3696",
+    "pages_artifact": 18394156207,
+    "pages_artifact_sha256": "cda7d11dbedc9838ea60751cd14f5d016c14b1b3623af874fe4f7b49b7c2a852"
+  },
+  "M4": {
+    "run": 53118748235,
+    "job": 164489210251,
+    "artifact": 18393871078,
+    "artifact_sha256": "410f588c4fa7d9c24310fd95b3f064f1e40e40ddec3637d27b5f2f6178d101e8",
+    "report_path": "m4-rdg-shared-candidate-evidence/report.json",
+    "report_sha256": "d1c167eed9577a582ec0cbace53dbed2452565546874d9cb5513d92c8962fa8b",
+    "records": [
+      {
+        "scope": "categories",
+        "engine": "chromium",
+        "profile": "desktop",
+        "guided": 3,
+        "transfer": 3,
+        "retries": 1,
+        "optional": 2,
+        "resume": true,
+        "answerPersistence": false,
+        "new_pass": 0
+      },
+      {
+        "scope": "categories",
+        "engine": "chromium",
+        "profile": "mobile",
+        "guided": 3,
+        "transfer": 3,
+        "retries": 1,
+        "optional": 2,
+        "resume": true,
+        "answerPersistence": false,
+        "new_pass": 0
+      },
+      {
+        "scope": "categories",
+        "engine": "firefox",
+        "profile": "desktop",
+        "guided": 3,
+        "transfer": 3,
+        "retries": 1,
+        "optional": 2,
+        "resume": true,
+        "answerPersistence": false,
+        "new_pass": 0
+      },
+      {
+        "scope": "categories",
+        "engine": "firefox",
+        "profile": "mobile",
+        "guided": 3,
+        "transfer": 3,
+        "retries": 1,
+        "optional": 2,
+        "resume": true,
+        "answerPersistence": false,
+        "new_pass": 0
+      }
+    ],
+    "physical_device": false,
+    "screen_reader": false
+  },
+  "G": {
+    "method": "Estímulo normalizado sin alternativas. Identidades de Juegos contrastadas con el proveedor de inventario. Comparación con ambos bancos PAA y panel docente.",
+    "positions": 40500,
+    "bank": 1042,
+    "game": 270,
+    "teacher": 4620,
+    "unique_texts": 42668,
+    "sha256": "60e7dfc22ebd293e2e1a6583579e070c8957c5ae9e19e0b38d8900fe881e94f8",
+    "signals": [],
+    "records": [
+      {
+        "id": "CG-A1",
+        "content_sha256": "743183ccb26bc1323bfc85e27379d3d310a7152f87b0292bc18ebae9f92aca32"
+      },
+      {
+        "id": "CG-A2",
+        "content_sha256": "3529dae9396ef032d9e2e0c4bebd2af035c15008202f750d4734bdaf06ff15ed"
+      },
+      {
+        "id": "CG-A3",
+        "content_sha256": "799beb187c4ad0ffa71192c445a535a3e6fc409bacb88598701ce85f30d2c1b7"
+      },
+      {
+        "id": "CG-T1",
+        "content_sha256": "cb20ef113ecd763a4b19aa5d76356c4922334fde6b0d9474c170720ab35666ac"
+      },
+      {
+        "id": "CG-T2",
+        "content_sha256": "68992f01c84a10d48bf99e3f3619f0b0529888f5ede40c4324fe5c5000a543ee"
+      },
+      {
+        "id": "CG-T3",
+        "content_sha256": "822e76c7ad301ffef093cb15cfba411f80bb03ae7cb50a28ee5f2640475965c3"
+      }
+    ]
+  },
+  "new_pass": 0,
+  "native_pages": {
+    "marker": "3a6578cbb473faaac60b251aaddd47de8fec3696",
+    "digest": "cda7d11dbedc9838ea60751cd14f5d016c14b1b3623af874fe4f7b49b7c2a852"
+  },
+  "records": [
+    {
+      "scope": "categories",
+      "engine": "chromium",
+      "profile": "desktop",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "categories",
+      "engine": "chromium",
+      "profile": "mobile",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "categories",
+      "engine": "firefox",
+      "profile": "desktop",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "categories",
+      "engine": "firefox",
+      "profile": "mobile",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    }
+  ]
+}

@@ -15,7 +15,7 @@ export async function prepareVocabulary(){
 }
 
 export async function assembleVocabulary(front,successor=null,profile=VOCABULARY_REVIEW){
- const inference=['Inferencias','Lectura crítica','Lenguaje figurado','Lectura comparada','Análisis de textos','Genética','Biomoléculas','Independencia','Conectores','Corrección','Organización textual','Elisión y adición','Generalización e integración','Promedios','Probabilidad','Dispersión de datos','Tablas y gráficas','Potencias','MCD y MCM'].includes(front.scope.subtopic);
+ const inference=['Categorías gramaticales','Inferencias','Lectura crítica','Lenguaje figurado','Lectura comparada','Análisis de textos','Genética','Biomoléculas','Independencia','Conectores','Corrección','Organización textual','Elisión y adición','Generalización e integración','Promedios','Probabilidad','Dispersión de datos','Tablas y gráficas','Potencias','MCD y MCM'].includes(front.scope.subtopic);
  if(inference)assert.ok(successor&&profile!==VOCABULARY_REVIEW);
  const contract=read(front.contract_path),dependencies=contract.dependency_hashes;
  const {current:context}=currentAdjudicationContexts(front.block_id,dependencies);
@@ -25,8 +25,9 @@ export async function assembleVocabulary(front,successor=null,profile=VOCABULARY
   const bytes=readFileSync(path),source_sha256=hash(bytes);
   for(const r of successor?.records??JSON.parse(bytes).records){
    const {id,content_hash,objective_ids,sourceIds,PC,rubric,oracle_status}=r;
-   const q=models.get(id),c=q.sourceContrast;
-   assert.equal(hash(JSON.stringify(q)),content_hash,id);
+   const original=models.get(id),c=original.sourceContrast;
+   const q=front.scope.subtopic==='Categorías gramaticales'?{...original,prompt:r.prompt,level:r.level,subtopic:front.scope.subtopic}:original;
+   assert.equal(hash(JSON.stringify(original)),content_hash,id);
    assert.deepEqual(sourceIds,q.sourceIds);
    assert.equal(r.decision,'APTO');
    const selection=index.entries.find(e=>e.id===id);
