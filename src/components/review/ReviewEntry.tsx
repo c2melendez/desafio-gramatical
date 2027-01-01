@@ -170,6 +170,16 @@ export const teacherReviewCandidates = [
     ),
   },
   {
+    id: "textanalysis",
+    area: "espanol",
+    topic: "Comprensión lectora",
+    title: "Análisis de textos",
+    Preview: reviewPreview(
+      "textanalysis",
+      () => import("@/lib/rdg/textanalysis-candidate").then((m) => m.TEXT_ANALYSIS_REVIEW),
+    ),
+  },
+  {
     id: "comparative",
     area: "espanol",
     topic: "Comprensión lectora",

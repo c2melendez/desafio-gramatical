@@ -78,6 +78,11 @@ const correction=JSON.parse(execFileSync(process.execPath,['--import','./scripts
  process.stdout.write(JSON.stringify(inspectCO()));
 `],{encoding:'utf8',maxBuffer:4*1024*1024}));
 const coIds=new Set(correction.map(r=>r.item.id)),coRecords=[];
+const textanalysis=JSON.parse(execFileSync(process.execPath,['--import','./scripts/ts-resolve.mjs','--input-type=module','-e',`
+ import {inspectAX} from './qa/certification/rdg/ax-games.mjs';
+ process.stdout.write(JSON.stringify(inspectAX()));
+`],{encoding:'utf8',maxBuffer:4*1024*1024}));
+const axIds=new Set(textanalysis.map(r=>r.item.id)),axRecords=[];
 const comparative=JSON.parse(execFileSync(process.execPath,['--import','./scripts/ts-resolve.mjs','--input-type=module','-e',`
  import {inspectCM} from './qa/certification/rdg/cm-games.mjs';
  process.stdout.write(JSON.stringify(inspectCM()));
@@ -103,7 +108,7 @@ const organization=JSON.parse(execFileSync(process.execPath,['--import','./scrip
  process.stdout.write(JSON.stringify(inspectOT()));
 `],{encoding:'utf8',maxBuffer:4*1024*1024}));
 const otIds=new Set(organization.map(r=>r.item.id)),otRecords=[];
-const remainingRows=[...comparative,...figurative,...generalization,...elision,...organization,...correction,...connectors,...critical,...remainder,...inference.filter(r=>!triple(r)),...vocabulary.filter(r=>!r.item.sourceContrast)];
+const remainingRows=[...textanalysis,...comparative,...figurative,...generalization,...elision,...organization,...correction,...connectors,...critical,...remainder,...inference.filter(r=>!triple(r)),...vocabulary.filter(r=>!r.item.sourceContrast)];
 const vcIds=new Set(vocabulary.map(x=>x.item.id));
 assert.equal(vcIds.size,414);
 
@@ -334,6 +339,7 @@ specs.push({"scope": "averages", "title": "Promedios", "prefix": "AV", "guided":
 specs.push({"scope": "biomolecules", "title": "Biomoléculas", "prefix": "BM", "guided": ["El glucógeno de A es un carbohidrato de reserva; los fosfolípidos de B son lípidos de membrana.", "La aceleración de una transformación apoya la función enzimática de R; el refuerzo apoya la función estructural de S.", "Se documenta una diferencia en la secuencia de un ácido nucleico. El efecto sobre un producto celular queda sin observar."], "transfer": ["B es una reserva lipídica y C tiene componentes lipídicos de membrana. La clase química de A queda abierta.", "Los datos respaldan una función enzimática para P y una función estructural para Q.", "Solo coincide el tramo de ADN comparado. Faltan datos sobre otras regiones y las hojas."]});
 specs.push({...genetics,scope:'geneticsNext',transfer:[...genetics.transfer,'17']});
 specs.push({"scope": "organization", "title": "Organización textual", "prefix": "OT", "guided": ["B – C – A", "C – A – B", "C – A – B"], "transfer": ["A – C – B", "A – C – B", "B – C – A"]});
+specs.push({"scope": "textanalysis", "title": "Análisis de textos", "prefix": "AX", "guided": ["Proteger la salud visual", "Construir el puente", "Hubo más visitas, sin aislar la causa"], "transfer": ["Mejorar el acceso al centro", "Conservar el mercado", "Hubo una caída de causa incierta"]});
 specs.push({"scope": "comparative", "title": "Lectura comparada", "prefix": "CM", "guided": ["Dar sombra al alumnado", "A elige la radio y B el cartel", "A registra más apoyo en su grupo"], "transfer": ["Facilitar la llegada a la escuela", "A usará mensajes y B folletos", "B recibió más solicitudes entre los asistentes"]});
 specs.push({"scope":"figurative","title":"Lenguaje figurado","prefix":"LF","guided":["Hacía mucho calor","El sigilo del gato","La noticia la decepcionó"],"transfer":["No supe qué responder","El dolor que causó el comentario","Superaron la reserva inicial"]});
 specs.push({"scope":"generalization","title":"Generalización e integración","prefix":"GI","guided":["Útiles escolares","Ocho de las veinte familias encuestadas pidieron un parque","La sala abrió el lunes y los préstamos aumentaron el martes"],"transfer":["Formas poéticas","Cinco tiendas visitadas ofrecen envases retornables","Menos lluvia en la costa y estabilidad en el valle"]});
@@ -735,7 +741,7 @@ try{
      },remainingRows);
      for(const [i,row] of observed.entries()){
       assert.equal(row.id,remainingRows[i].item.id);
-      (cmIds.has(row.id)?cmRecords:lfIds.has(row.id)?lfRecords:giIds.has(row.id)?giRecords:eaIds.has(row.id)?eaRecords:otIds.has(row.id)?otRecords:coIds.has(row.id)?coRecords:cnIds.has(row.id)?cnRecords:lcIds.has(row.id)?lcRecords:inIds.has(row.id)?inRecords:vcIds.has(row.id)?vcRecords:remainderRecords).push({...row,content_sha256:sha(JSON.stringify(remainingRows[i].item)),engine,version:browser.version(),profile,viewport});
+      (axIds.has(row.id)?axRecords:cmIds.has(row.id)?cmRecords:lfIds.has(row.id)?lfRecords:giIds.has(row.id)?giRecords:eaIds.has(row.id)?eaRecords:otIds.has(row.id)?otRecords:coIds.has(row.id)?coRecords:cnIds.has(row.id)?cnRecords:lcIds.has(row.id)?lcRecords:inIds.has(row.id)?inRecords:vcIds.has(row.id)?vcRecords:remainderRecords).push({...row,content_sha256:sha(JSON.stringify(remainingRows[i].item)),engine,version:browser.version(),profile,viewport});
      }
      writeFileSync(join(out,'idea-r244.json'),JSON.stringify({checkout,records:remainderRecords,new_pass:0}));
 
@@ -893,6 +899,13 @@ try{
   assert(reports.every(x=>x.paths.length===(item.steps?6:4)));
  }
  writeFileSync(join(out,'conectores-450.json'),JSON.stringify({checkout,records:cnRecords,new_pass:0}));
+ assert.equal(axRecords.length,900);
+ for(const {item,content_sha256,mode} of textanalysis){
+  const reports=axRecords.filter(x=>x.id===item.id&&x.content_sha256===content_sha256);
+  assert.deepEqual(reports.map(x=>x.profile).sort(),['desktop','mobile']);
+  assert(reports.every(x=>x.paths.length===(mode==='clasificar'?7:4)));
+ }
+ writeFileSync(join(out,'textanalysis-450.json'),JSON.stringify({checkout,records:axRecords,new_pass:0}));
  assert.equal(cmRecords.length,900);
  for(const {item,content_sha256,mode} of comparative){
   const reports=cmRecords.filter(x=>x.id===item.id&&x.content_sha256===content_sha256);
@@ -1034,7 +1047,7 @@ try{
  'qa/certification/rdg/vocabulary-r251.mjs','qa/certification/rdg/vocabulary-r251-impact.mjs','qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R251-length.json',
  'qa/certification/rdg/vocabulary-r237.mjs','qa/certification/rdg/vocabulary-r236.mjs',
  'qa/certification/rdg/vocabulary-quiz-ce.ts','qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R236.json',
- 'src/lib/m3-reading.ts','src/lib/reading-vocabulary-block.ts','src/lib/rdg/independence-candidate.ts','src/lib/rdg/connectors-candidate.ts','src/lib/rdg/biomolecules-candidate.ts','src/lib/biomolecules.ts','src/lib/rdg/generalization-candidate.ts','src/lib/generalization-provider.ts','src/lib/comparative-provider.ts','src/lib/figurative-provider.ts','src/lib/rdg/comparative-candidate.ts','src/lib/rdg/figurative-candidate.ts','qa/certification/rdg/gi-games.mjs','qa/certification/rdg/plans/ESPANOL-03-Generalization.json','src/lib/rdg/elision-candidate.ts','src/lib/elision-provider.ts','qa/certification/rdg/ea-games.mjs','qa/certification/rdg/plans/ESPANOL-03-Elision.json','src/lib/rdg/organization-candidate.ts','src/lib/organization-provider.ts','qa/certification/rdg/ot-games.mjs','qa/certification/rdg/plans/ESPANOL-03-Organizacion.json','src/lib/rdg/correction-candidate.ts','src/lib/correction-provider.ts','qa/certification/rdg/co-games.mjs','qa/certification/rdg/plans/ESPANOL-03-Conectores-R1.json','qa/certification/rdg/plans/SOCIALES-01-Independencia.json',entry,'qa/certification/rdg/reading-composition-review.mjs','qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-composiciones.json','src/components/games/ReadingGames.tsx','src/components/games/Feedback.tsx','src/components/games/LearningFeedback.tsx','src/lib/reading.ts','src/lib/m2-reading.ts','scripts/audit-shared-review-browser.mjs','src/components/review/SharedReview.tsx','src/lib/rdg/proportions-candidate.ts','src/lib/rdg/inference-candidate.ts','src/lib/rdg/critical-candidate.ts','src/lib/rdg/genetics-candidate.ts','src/lib/rdg/vocabulary-candidate.ts','src/routes/matematicas.tsx','qa/certification/rdg/proportions-game-preview.tsx','qa/certification/rdg/proportions-game-candidates.mjs'];
+ 'src/lib/m3-reading.ts','src/lib/reading-vocabulary-block.ts','src/lib/rdg/independence-candidate.ts','src/lib/rdg/connectors-candidate.ts','src/lib/rdg/biomolecules-candidate.ts','src/lib/biomolecules.ts','src/lib/rdg/generalization-candidate.ts','src/lib/generalization-provider.ts','src/lib/textanalysis-provider.ts','src/lib/comparative-provider.ts','src/lib/figurative-provider.ts','src/lib/rdg/textanalysis-candidate.ts','src/lib/rdg/comparative-candidate.ts','src/lib/rdg/figurative-candidate.ts','qa/certification/rdg/gi-games.mjs','qa/certification/rdg/plans/ESPANOL-03-Generalization.json','src/lib/rdg/elision-candidate.ts','src/lib/elision-provider.ts','qa/certification/rdg/ea-games.mjs','qa/certification/rdg/plans/ESPANOL-03-Elision.json','src/lib/rdg/organization-candidate.ts','src/lib/organization-provider.ts','qa/certification/rdg/ot-games.mjs','qa/certification/rdg/plans/ESPANOL-03-Organizacion.json','src/lib/rdg/correction-candidate.ts','src/lib/correction-provider.ts','qa/certification/rdg/co-games.mjs','qa/certification/rdg/plans/ESPANOL-03-Conectores-R1.json','qa/certification/rdg/plans/SOCIALES-01-Independencia.json',entry,'qa/certification/rdg/reading-composition-review.mjs','qa/certification/rdg/evidence/ESPANOL-01-Idea-principal-composiciones.json','src/components/games/ReadingGames.tsx','src/components/games/Feedback.tsx','src/components/games/LearningFeedback.tsx','src/lib/reading.ts','src/lib/m2-reading.ts','scripts/audit-shared-review-browser.mjs','src/components/review/SharedReview.tsx','src/lib/rdg/proportions-candidate.ts','src/lib/rdg/inference-candidate.ts','src/lib/rdg/critical-candidate.ts','src/lib/rdg/genetics-candidate.ts','src/lib/rdg/vocabulary-candidate.ts','src/routes/matematicas.tsx','qa/certification/rdg/proportions-game-preview.tsx','qa/certification/rdg/proportions-game-candidates.mjs'];
  writeFileSync(join(out,'report.json'),JSON.stringify({authority:'ISOLATED_SHARED_REVIEW_BROWSER_NO_RDG_READY',checkout:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),dependencies:Object.fromEntries(paths.map(p=>[p,sha(readFileSync(p))])),stylesheet_sha256:sha(css),records,game_preview:gameRecords,card_h:cardRecords,physical_device:false,screen_reader:false,new_pass:0},null,2)+'\n');
 }finally{if(server)await new Promise(r=>server.close(r));rmSync(tmp,{recursive:true,force:true});}
 await import('./audit-adm92-browser.mjs');

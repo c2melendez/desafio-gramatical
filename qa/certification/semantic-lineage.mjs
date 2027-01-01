@@ -50,6 +50,11 @@ if(createHash('sha256').update(JSON.stringify(elisionEdges)).digest('hex')!=='48
 const organizationEdges=inspectOT().map(({item})=>[item.id,item.sourceIds??[]]).sort(([a],[b])=>a<b?-1:a>b?1:0);
 if(createHash('sha256').update(JSON.stringify(organizationEdges)).digest('hex')!=='2bd1edd68785e65b8c4b9ceef3533de7d505273d26573b320b5e6a9a4f455b3d')
  findings.push({kind:'OT_SOURCE_ID_DRIFT'});
+import {inspectAX,solveAX} from './rdg/ax-games.mjs';
+// Retain rotation ancestry while recomputing meaning from the new visible texts.
+const textanalysisEdges=inspectAX().map(({item})=>[item.id,item.sourceIds??[]]).sort(([a],[b])=>a<b?-1:a>b?1:0);
+if(createHash('sha256').update(JSON.stringify(textanalysisEdges)).digest('hex')!=='0ae52f2fcede9988125aba349cd1c3ee25bd010616d27d8bb009c1a670e85d2e')
+ findings.push({kind:'AX_SOURCE_ID_DRIFT'});
 import {inspectCM,solveCM} from './rdg/cm-games.mjs';
 // Retain rotation ancestry while recomputing meaning from the new visible texts.
 const comparativeEdges=inspectCM().map(({item})=>[item.id,item.sourceIds??[]]).sort(([a],[b])=>a<b?-1:a>b?1:0);
@@ -66,6 +71,12 @@ const derive=(row,item)=>{
  counts.source_linked++;
  let sources=ids.map(source);
  if(sources.some(s=>!s)){counts.unresolved_sources++;add('SOURCE_UNRESOLVED',row,item,ids.filter(id=>!source(id)).join(', '));return null;}
+ if(row.subtopic==='Análisis de textos'){
+  const expected=solveAX(item.passage,item.options);
+  const actual=row.mode==='quiz'?item.options[item.answer]:row.mode==='clasificar'?
+   item.claims.find(c=>c.tag==='inference')?.text.split('siguiente: ')[1]?.slice(0,-1):item.order.parts[2].split('siguiente: ')[1]?.slice(0,-1);
+  return {expected,actual,sourceIds:ids};
+ }
  if(row.subtopic==='Lectura comparada'){
   const expected=solveCM(item.passage,item.options);
   const actual=row.mode==='quiz'?item.options[item.answer]:row.mode==='clasificar'?
