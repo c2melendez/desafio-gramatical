@@ -1996,8 +1996,8 @@ def observe_gi_m1(root):
         return "REVIEW"
 
 
-def ch_m1_pins(pins, blobs=False):
-    changes = {'.github/workflows/pages-docente.yml': ('3ee4039e2b84b91e5f63f04036b257eab3f5c95e', 'bd881410ad4639783db813571474860325e31d5b'), 'qa/certification/rdg/criterion-impact.mjs': ('f28893ae3147ed8f4c40ac2161fe1d8951c12a82', '397e35940de8e76498c4a20533a5b3b5cf6d2a6a'), 'qa/certification/rdg/route-scope-compatibility.mjs': ('7a61bfb2db75c4e390a760a481ca6ecb682ea3d7', 'c3cfec12e5fd02e12d3df82b8c27f83bf4677437'), 'scripts/audit-shared-review-browser.mjs': ('fe8157baf34cf5051d99a2b7240b013db42fad4d', 'f4ddc10f1f73e7d69e82e347a96e653e871df4d1'), 'scripts/rdg-shared-review-browser-entry.tsx': ('277c75889fb792689f5fb7275d4ddedc2e43f730', '4b8661b010d7d273106c9c05f31cc8f1de6d6be5'), 'src/components/games/TeacherGameReview.tsx': ('ea94c7e28a5cf674f8c9540569cb190537964fc5', 'bd681e43a1a4fa9652f47751092e8ac9e8d19628'), 'src/components/review/ReviewEntry.tsx': ('fa16e59684fe7f653fceb04e1cde7a512812547b', '4b80d0a5fd418df44f4eb40f0b498569038bdfb4')} if blobs else {'.github/workflows/pages-docente.yml': ('12c7d508ddaef378e1e1c752640af40a8665b4b8db9c17e8a1d711d15a3ac6f2', 'f88d0038b56c00cd2eac05c6a9d81ecd3c133b57ef9ec0f21f10e4345a908a57'), 'qa/certification/rdg/criterion-impact.mjs': ('4be262e72ac534b2fac8a086358900f0c0ac5ce3157337b95e5a26d02e872c98', '78e2d46a71182172637dc11a3f1a6edc8980a6dbf94c03f3c8f4c2fb488d48f7'), 'qa/certification/rdg/route-scope-compatibility.mjs': ('74207db620d418f65507676342838e279497429815a510b2f6ef7572be67219f', 'abf778a107abb513a471fe8d8186edfcee12b1fc6ff2c3b660d256512cfa7bf5'), 'scripts/audit-shared-review-browser.mjs': ('47f154db131e04fe5b0c8e20d2b02e543eb38abe3144e48d05eb0b0bc80f6d4c', '4e6c0acc3086d829fc6bbf96b5519e349ca7ff287efe71ca76acff812de2f5f3'), 'scripts/rdg-shared-review-browser-entry.tsx': ('a5d8fe230a80b9dcbd2d9e0e6aaae073e71d1c61149dfb89723761675bf181d5', '2d2951d1562f817be2f0f7c334cdade1ee3e1edfb1659ac15e1eff98e66ef218'), 'src/components/games/TeacherGameReview.tsx': ('ca2cec9abbc692ba66a1bcc85d634c1d21ada28424dd6f5ef26fa3192f5bb219', 'd9f194476a31dd4030dfa15b58641ea08089f127824773c03962182ef3fa0ca2'), 'src/components/review/ReviewEntry.tsx': ('be28dbaa3b62ba1e3741f9d13cd11d9f10238439174d9ca7539d4088ede35389', '5a353ee6a6ab81faa56b2e9fb67fbaa42048508cde55a9a700f298fa0bab0ca7')}
+def ch_e1_pins(pins, blobs=False):
+    changes = {'qa/certification/rdg/continuity-v244.json': ('d2083e79e330cfedeadeb9f82891db4340d02250', '0269a9ee214cdba5a5d8a80ca13accdfa3cd1ed4'), 'qa/certification/rdg/incremental-index.mjs': ('b13cfc9066c40252496557c918bf18c4420365f9', '9ad39b3d5df2b1c51adda1725670dc9605cc8316'), 'qa/certification/rdg/vocabulary-r242.mjs': ('bfda983ba0c86572a00e0b1e6fa6143298dab85c', '6d63662575dd2ce5ffab28338f651b3792a13a92')} if blobs else {'qa/certification/rdg/continuity-v244.json': ('505cdbd95e2dd24d08a450e95225e952338330f7bc350118539c5a3d5e13d506', 'b75bda3b877561ab492595fba66d3e4fe655e89597a8321ebae9bdc40d89bf8b'), 'qa/certification/rdg/incremental-index.mjs': ('3aea1e3bcf83579cc78087179a2b803876a8aee47f0ab2a94f2e727cba027bec', '6cd465951b03505386d1fb14ee2e1b620237126b1573231aca7b695e06350a05'), 'qa/certification/rdg/vocabulary-r242.mjs': ('546d3b83cb252d6f69b339bb405dd3bde5fdbd710901db8baf18c2b0b9054c70', '39a81b334265c73c1d0a51b36436600a7f7d93a221bf5960035ee26a6c3614b0')}
     result = dict(pins)
     for path, (previous, current) in changes.items():
         if result.get(path) == previous:
@@ -2005,12 +2005,33 @@ def ch_m1_pins(pins, blobs=False):
     return result
 
 
+def observe_ch_e1(root):
+    try:
+        ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["ch_e1"]
+        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "0315b966a836859fe54f686493e4e99a3bb885b131babc31a0e22a57e75d6143":
+            return "REVIEW"
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
+            return "REVIEW"
+        return observe_reading_e1(root, "Cohesión y coherencia", "ch_e1", 27)
+    except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
+        return "REVIEW"
+
+
+def ch_m1_pins(pins, blobs=False):
+    changes = {'.github/workflows/pages-docente.yml': ('3ee4039e2b84b91e5f63f04036b257eab3f5c95e', 'bd881410ad4639783db813571474860325e31d5b'), 'qa/certification/rdg/criterion-impact.mjs': ('f28893ae3147ed8f4c40ac2161fe1d8951c12a82', '397e35940de8e76498c4a20533a5b3b5cf6d2a6a'), 'qa/certification/rdg/route-scope-compatibility.mjs': ('7a61bfb2db75c4e390a760a481ca6ecb682ea3d7', 'c3cfec12e5fd02e12d3df82b8c27f83bf4677437'), 'scripts/audit-shared-review-browser.mjs': ('fe8157baf34cf5051d99a2b7240b013db42fad4d', 'f4ddc10f1f73e7d69e82e347a96e653e871df4d1'), 'scripts/rdg-shared-review-browser-entry.tsx': ('277c75889fb792689f5fb7275d4ddedc2e43f730', '4b8661b010d7d273106c9c05f31cc8f1de6d6be5'), 'src/components/games/TeacherGameReview.tsx': ('ea94c7e28a5cf674f8c9540569cb190537964fc5', 'bd681e43a1a4fa9652f47751092e8ac9e8d19628'), 'src/components/review/ReviewEntry.tsx': ('fa16e59684fe7f653fceb04e1cde7a512812547b', '4b80d0a5fd418df44f4eb40f0b498569038bdfb4')} if blobs else {'.github/workflows/pages-docente.yml': ('12c7d508ddaef378e1e1c752640af40a8665b4b8db9c17e8a1d711d15a3ac6f2', 'f88d0038b56c00cd2eac05c6a9d81ecd3c133b57ef9ec0f21f10e4345a908a57'), 'qa/certification/rdg/criterion-impact.mjs': ('4be262e72ac534b2fac8a086358900f0c0ac5ce3157337b95e5a26d02e872c98', '78e2d46a71182172637dc11a3f1a6edc8980a6dbf94c03f3c8f4c2fb488d48f7'), 'qa/certification/rdg/route-scope-compatibility.mjs': ('74207db620d418f65507676342838e279497429815a510b2f6ef7572be67219f', 'abf778a107abb513a471fe8d8186edfcee12b1fc6ff2c3b660d256512cfa7bf5'), 'scripts/audit-shared-review-browser.mjs': ('47f154db131e04fe5b0c8e20d2b02e543eb38abe3144e48d05eb0b0bc80f6d4c', '4e6c0acc3086d829fc6bbf96b5519e349ca7ff287efe71ca76acff812de2f5f3'), 'scripts/rdg-shared-review-browser-entry.tsx': ('a5d8fe230a80b9dcbd2d9e0e6aaae073e71d1c61149dfb89723761675bf181d5', '2d2951d1562f817be2f0f7c334cdade1ee3e1edfb1659ac15e1eff98e66ef218'), 'src/components/games/TeacherGameReview.tsx': ('ca2cec9abbc692ba66a1bcc85d634c1d21ada28424dd6f5ef26fa3192f5bb219', 'd9f194476a31dd4030dfa15b58641ea08089f127824773c03962182ef3fa0ca2'), 'src/components/review/ReviewEntry.tsx': ('be28dbaa3b62ba1e3741f9d13cd11d9f10238439174d9ca7539d4088ede35389', '5a353ee6a6ab81faa56b2e9fb67fbaa42048508cde55a9a700f298fa0bab0ca7')}
+    result = dict(pins)
+    for path, (previous, current) in changes.items():
+        if result.get(path) == previous:
+            result[path] = current
+    return ch_e1_pins(result, blobs)
+
+
 def observe_ch_m1(root):
     try:
         ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["ch_m1"]
         if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "38b4a6d167f5a91b607223f16e9ff3690def53e8b05d2c34fcb4b8f73c4c70be":
             return "REVIEW"
-        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ch_e1_pins(ref["sources"]).items()):
             return "REVIEW"
         return "MATCHED"
     except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
@@ -2886,7 +2907,7 @@ def observe_reading_e1(root, subtopic, key, quota):
             pins[index] = "6a714b31d22d865780d279943759b4e32c2af80c"
         if pins.get("qa/certification/rdg/incremental-index.mjs") == "6a714b31d22d865780d279943759b4e32c2af80c":
             pins["qa/certification/rdg/incremental-index.mjs"] = "a8cfadf7b6def20abffd8722dba098b4e1181a01"
-        if pins.get("qa/certification/rdg/vocabulary-r242.mjs") == "3537a28271c8b2aec0e5d6115925da783d0ac408" and stem09_blob(root, "qa/certification/rdg/vocabulary-r242.mjs") in ("ff2869ba04415bd9ca82fce9cdbde6dca5a068df", "0deb463c237762a114dcfa64ae123f9bd42cd157",  "0490e6e870f1f14028410df617e7f211b7bc6e09", "e86488d242219f982da38c7cb39104cc991029a7", "185adda0a628c6ebf7a253c3847187073a53a009", "b96fc2e37d5ad82f76ef922f382e010e38c65f3c", "e82dd7bfc5786886830696f1b303438a1bd4c6ee", "02f355020779b4878bae0aaabc8bf7433638a294", "6f7824560708cc219ddaaed4919071d5a9038d1a", "97d0aea76c7671eaf0c3535892c4257cec9eef4c", "e4f4e803b28c5d580c48a4f9280fc0c06263c18c", "ffb92c2989b549d3cbf4aa42f6106ed76f53701c", "fb900a72c3d9eb23243821e3abbbb6f9e584bcd4", "31fcc5326eb2536645e7510b993f065307e952d7", "301e30fa21de3d6ade229e99bce447c171922fe8", "e12abf3a8db8025ceb77175804326cc990340f92", "f320ab37d8bf82135d5df33bf4531abcd342ecf9", "ba97e93b2a26d4508cf12abfea3afdfd92d53b73", "7cc2b85bb22d9710d78568b3c7325e43bf06ad45", "bfda983ba0c86572a00e0b1e6fa6143298dab85c"):
+        if pins.get("qa/certification/rdg/vocabulary-r242.mjs") == "3537a28271c8b2aec0e5d6115925da783d0ac408" and stem09_blob(root, "qa/certification/rdg/vocabulary-r242.mjs") in ("ff2869ba04415bd9ca82fce9cdbde6dca5a068df", "0deb463c237762a114dcfa64ae123f9bd42cd157",  "0490e6e870f1f14028410df617e7f211b7bc6e09", "e86488d242219f982da38c7cb39104cc991029a7", "185adda0a628c6ebf7a253c3847187073a53a009", "b96fc2e37d5ad82f76ef922f382e010e38c65f3c", "e82dd7bfc5786886830696f1b303438a1bd4c6ee", "02f355020779b4878bae0aaabc8bf7433638a294", "6f7824560708cc219ddaaed4919071d5a9038d1a", "97d0aea76c7671eaf0c3535892c4257cec9eef4c", "e4f4e803b28c5d580c48a4f9280fc0c06263c18c", "ffb92c2989b549d3cbf4aa42f6106ed76f53701c", "fb900a72c3d9eb23243821e3abbbb6f9e584bcd4", "31fcc5326eb2536645e7510b993f065307e952d7", "301e30fa21de3d6ade229e99bce447c171922fe8", "e12abf3a8db8025ceb77175804326cc990340f92", "f320ab37d8bf82135d5df33bf4531abcd342ecf9", "ba97e93b2a26d4508cf12abfea3afdfd92d53b73", "7cc2b85bb22d9710d78568b3c7325e43bf06ad45", "bfda983ba0c86572a00e0b1e6fa6143298dab85c", "6d63662575dd2ce5ffab28338f651b3792a13a92"):
             pins["qa/certification/rdg/vocabulary-r242.mjs"] = "ff2869ba04415bd9ca82fce9cdbde6dca5a068df"
         if pins.get("qa/certification/rdg/main-idea-r244.mjs") == "c85c2be3918858eda1c7e876c3b3c4bc3f77d24a" and stem09_blob(root, "qa/certification/rdg/main-idea-r244.mjs") == "b09181a9b66163f241553e8de40625926d90b195":
             pins["qa/certification/rdg/main-idea-r244.mjs"] = "b09181a9b66163f241553e8de40625926d90b195"
@@ -3207,6 +3228,7 @@ def main():
     stem15_lines.append("H15-03 · Sinónimos y antónimos m1 · " + observe_sy_m1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Sinónimos y antónimos e1 · " + observe_sy_e1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Cohesión y coherencia m1 · " + observe_ch_m1(Path(".")) + " · trazabilidad.")
+    stem15_lines.append("H15-03 · Cohesión y coherencia e1 · " + observe_ch_e1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Análisis de textos e1 · " + observe_ax_e1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Lectura comparada e1 · " + observe_cm_e1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Lectura comparada m1 · " + observe_cm_m1(Path(".")) + " · trazabilidad.")
