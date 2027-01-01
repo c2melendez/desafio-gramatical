@@ -27865,5 +27865,239 @@
         "cohort": "302b9fcf3b88b9796d388b2cc1582337c27f9a3d5d745b71aff87875377dd904"
       }
     }
+  },
+  "ch_m1": {
+    "project": "ADM",
+    "repository": "c2melendez/desafio-gramatical",
+    "branch": "adm/ch-m1-6e726c72",
+    "observed_sha": "6e726c721dd81f04cff47ae660554ac9fd308266",
+    "date": "2027-01-01",
+    "consumer": "AP",
+    "authority": "ADM y STEM v2.2",
+    "scope": "Cohesión y coherencia",
+    "planner": "REVIEW_FULL_NATIVE_SCOPE",
+    "sources": {
+      ".github/workflows/pages-docente.yml": "f88d0038b56c00cd2eac05c6a9d81ecd3c133b57ef9ec0f21f10e4345a908a57",
+      "qa/certification/rdg/ch-games.mjs": "6377ed70df70878a2be8bd823816ef97d55ec8a386a66f982aed893c2249ee92",
+      "qa/certification/rdg/criterion-impact.mjs": "78e2d46a71182172637dc11a3f1a6edc8980a6dbf94c03f3c8f4c2fb488d48f7",
+      "qa/certification/rdg/plans/ESPANOL-02-Cohesion.json": "ec671ad9d091220741a620d63c051c095079824365c4532d8b4182457566ceb7",
+      "qa/certification/rdg/route-scope-compatibility.mjs": "abf778a107abb513a471fe8d8186edfcee12b1fc6ff2c3b660d256512cfa7bf5",
+      "scripts/audit-shared-review-browser.mjs": "4e6c0acc3086d829fc6bbf96b5519e349ca7ff287efe71ca76acff812de2f5f3",
+      "scripts/rdg-shared-review-browser-entry.tsx": "2d2951d1562f817be2f0f7c334cdade1ee3e1edfb1659ac15e1eff98e66ef218",
+      "src/components/games/CohesionCard.tsx": "b6eb989bdbf331c2a1a5a232f53cf2f761348f93e60a0f0bb437ab15afb43f75",
+      "src/components/games/TeacherGameReview.tsx": "d9f194476a31dd4030dfa15b58641ea08089f127824773c03962182ef3fa0ca2",
+      "src/components/review/ReviewEntry.tsx": "5a353ee6a6ab81faa56b2e9fb67fbaa42048508cde55a9a700f298fa0bab0ca7",
+      "src/lib/rdg/cohesion-candidate.ts": "b542d26716596c547d42fd2f872bb8607049a638d4fdb451fcf2939b8af2fa70",
+      "src/test/rdg-cohesion.test.ts": "76db366199a4de77aee6d47a64720ad81f0bec2ced1f56ab8cdcb108aa94143a",
+      "qa/certification/rdg/validate.mjs": "6c1d73bade05e887e61f532dd7dc0e370ab03f4605497ca678fbc518821a0330",
+      "qa/certification/rdg/architecture.json": "eb1aa817e7ea491d7014f9666947315b84111c14d3843170977cd052eb37912e",
+      "src/lib/phuma-catalog.ts": "35e32f3f0335297365432965a1e84ace22395c76dd54376d3ae6bd506e49a777"
+    },
+    "dependencies": {
+      ".github/workflows/pages-docente.yml": [
+        "12c7d508ddaef378e1e1c752640af40a8665b4b8db9c17e8a1d711d15a3ac6f2",
+        "f88d0038b56c00cd2eac05c6a9d81ecd3c133b57ef9ec0f21f10e4345a908a57"
+      ],
+      "qa/certification/rdg/criterion-impact.mjs": [
+        "4be262e72ac534b2fac8a086358900f0c0ac5ce3157337b95e5a26d02e872c98",
+        "78e2d46a71182172637dc11a3f1a6edc8980a6dbf94c03f3c8f4c2fb488d48f7"
+      ],
+      "qa/certification/rdg/route-scope-compatibility.mjs": [
+        "74207db620d418f65507676342838e279497429815a510b2f6ef7572be67219f",
+        "abf778a107abb513a471fe8d8186edfcee12b1fc6ff2c3b660d256512cfa7bf5"
+      ],
+      "scripts/audit-shared-review-browser.mjs": [
+        "47f154db131e04fe5b0c8e20d2b02e543eb38abe3144e48d05eb0b0bc80f6d4c",
+        "4e6c0acc3086d829fc6bbf96b5519e349ca7ff287efe71ca76acff812de2f5f3"
+      ],
+      "scripts/rdg-shared-review-browser-entry.tsx": [
+        "a5d8fe230a80b9dcbd2d9e0e6aaae073e71d1c61149dfb89723761675bf181d5",
+        "2d2951d1562f817be2f0f7c334cdade1ee3e1edfb1659ac15e1eff98e66ef218"
+      ],
+      "src/components/games/TeacherGameReview.tsx": [
+        "ca2cec9abbc692ba66a1bcc85d634c1d21ada28424dd6f5ef26fa3192f5bb219",
+        "d9f194476a31dd4030dfa15b58641ea08089f127824773c03962182ef3fa0ca2"
+      ],
+      "src/components/review/ReviewEntry.tsx": [
+        "be28dbaa3b62ba1e3741f9d13cd11d9f10238439174d9ca7539d4088ede35389",
+        "5a353ee6a6ab81faa56b2e9fb67fbaa42048508cde55a9a700f298fa0bab0ca7"
+      ]
+    },
+    "measurement": {
+      "line": "ADM",
+      "scope": "Cohesión y coherencia",
+      "repository": "c2melendez/desafio-gramatical",
+      "criterion": "Juegos A-H 7.11",
+      "cohort_sha256": "d36b96ad271991b3239baac24cca7820963ee105141e47a3118cbf66e4299728",
+      "denominator": 450,
+      "before_sha": "6e726c721dd81f04cff47ae660554ac9fd308266",
+      "after_sha": "6e726c721dd81f04cff47ae660554ac9fd308266",
+      "start": "2027-01-01T21:09:35+00:00",
+      "end": "2027-01-01T21:11:50.055784+00:00",
+      "evidence_ref": "scripts/inventory-items.mjs",
+      "added": 0,
+      "revoked": 0,
+      "net": 0,
+      "coverage": 0.0,
+      "wall_hours": 0.037515495555555556,
+      "rate_wall": 0.0,
+      "rate_active": null,
+      "baseline": null,
+      "rate_basis": "rate_wall",
+      "signals": [],
+      "decision": "MEASURE",
+      "comparable_windows": 1,
+      "history_boundary": "START_OF_HISTORY",
+      "accepted_count": 0,
+      "remaining_in_cohort": 450
+    },
+    "sac": {
+      "line": "ADM",
+      "repository": "c2melendez/desafio-gramatical",
+      "scope": "Cohesión y coherencia",
+      "criterion": "Juegos A-H 7.11",
+      "cohort_sha256": "d36b96ad271991b3239baac24cca7820963ee105141e47a3118cbf66e4299728",
+      "before_sha": "6e726c721dd81f04cff47ae660554ac9fd308266",
+      "after_sha": "6e726c721dd81f04cff47ae660554ac9fd308266",
+      "start": "2027-01-01T21:09:35+00:00",
+      "end": "2027-01-01T21:11:50.055784+00:00",
+      "evidence_ref": "scripts/inventory-items.mjs",
+      "signals": [],
+      "action": "MEASURE_AND_CONTINUE",
+      "continue_independent": null,
+      "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH"
+    },
+    "cohort": "d36b96ad271991b3239baac24cca7820963ee105141e47a3118cbf66e4299728",
+    "new_pass": 0,
+    "coordinator": {
+      "run": 53172907796,
+      "artifact": 18415068132,
+      "flow": {
+        "coverage_status": "COMPLETE_SAMPLE",
+        "observed_runs": 5,
+        "unobserved_runs": 0,
+        "distinct_heads": 5,
+        "failed_runs": 1,
+        "run_outcomes": {
+          "success": 4,
+          "failure": 1
+        },
+        "job_runner_seconds_by_outcome": {
+          "success": 5822.0,
+          "failure": 359.0
+        },
+        "runner_seconds": 6181.0,
+        "failed_job_seconds": 359.0,
+        "non_success_run_runner_seconds": 1185.0,
+        "active_academic_hours": null
+      },
+      "heads": {
+        "LITE": "b0ddeeca7f81eba774d55f477bb60aee7ddafd7d",
+        "PLUS": "8072230ac2ee02d4fd493f865681db8eb2c9dc3f",
+        "AP": "cd15c0acd980d4c34896739afff1150c3d3c598e",
+        "PLAY": "79c180c01172420f385cb9229cf7d3a6ad61ef35",
+        "SIM": "a8e05f67bb6ec2d070eb50ddc90f8beb2fb85ac6",
+        "UNI": "ed43668a84b3883aaf052da4954b891ba2a7415f"
+      },
+      "policy_signals": 94,
+      "vigence": {
+        "STEM-01": "REVALIDACIÓN PENDIENTE",
+        "STEM-02": "PARCIAL",
+        "STEM-03": "PARCIAL",
+        "STEM-04": "REVALIDACIÓN PENDIENTE",
+        "STEM-05": "PARCIAL",
+        "STEM-06": "PARCIAL",
+        "STEM-07": "PARCIAL",
+        "STEM-08": "PARCIAL",
+        "STEM-09": "PARCIAL",
+        "STEM-10": "PARCIAL",
+        "STEM-11": "PARCIAL",
+        "STEM-12": "PARCIAL",
+        "STEM-13": "PARCIAL",
+        "STEM-14": "PARCIAL",
+        "STEM-15": "PARCIAL"
+      }
+    },
+    "finding": "1 ene 2027 · ADM/STEM v2.2 · c2melendez/desafio-gramatical main 6e726c721dd81f04cff47ae660554ac9fd308266 · adm/ch-m1-6e726c72 · 7.11 REVIEW_FULL_NATIVE_SCOPE · Cohesión y coherencia. H11-10/H14-03/H15-03. 450 ID, tres modalidades. Oráculo por relación, referente y secuencia. Cola previa 12600 reutilizables (53180826372/18418127563). Sin admisión en M1. Verificar CI, marcador, H web y adjudicar por ID. SAC MEASURE_AND_CONTINUE. Sin tasa activa comparable. Corte 53172907796 anterior al consumidor. Proyección programada pendiente. Sin aval docente ni prueba física.",
+    "projection": "PENDING"
+  },
+  "stem_revalidation_ch_m1_6e726c72": {
+    "mechanisms": {
+      "STEM-01": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "ch_m1",
+        "cohort": "d36b96ad271991b3239baac24cca7820963ee105141e47a3118cbf66e4299728"
+      },
+      "STEM-02": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "ch_m1",
+        "cohort": "d36b96ad271991b3239baac24cca7820963ee105141e47a3118cbf66e4299728"
+      },
+      "STEM-03": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "ch_m1",
+        "cohort": "d36b96ad271991b3239baac24cca7820963ee105141e47a3118cbf66e4299728"
+      },
+      "STEM-04": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "ch_m1",
+        "cohort": "d36b96ad271991b3239baac24cca7820963ee105141e47a3118cbf66e4299728"
+      },
+      "STEM-05": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "ch_m1",
+        "cohort": "d36b96ad271991b3239baac24cca7820963ee105141e47a3118cbf66e4299728"
+      },
+      "STEM-06": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "ch_m1",
+        "cohort": "d36b96ad271991b3239baac24cca7820963ee105141e47a3118cbf66e4299728"
+      },
+      "STEM-07": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "ch_m1",
+        "cohort": "d36b96ad271991b3239baac24cca7820963ee105141e47a3118cbf66e4299728"
+      },
+      "STEM-08": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "ch_m1",
+        "cohort": "d36b96ad271991b3239baac24cca7820963ee105141e47a3118cbf66e4299728"
+      },
+      "STEM-09": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "ch_m1",
+        "cohort": "d36b96ad271991b3239baac24cca7820963ee105141e47a3118cbf66e4299728"
+      },
+      "STEM-10": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "ch_m1",
+        "cohort": "d36b96ad271991b3239baac24cca7820963ee105141e47a3118cbf66e4299728"
+      },
+      "STEM-11": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "ch_m1",
+        "cohort": "d36b96ad271991b3239baac24cca7820963ee105141e47a3118cbf66e4299728"
+      },
+      "STEM-12": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "ch_m1",
+        "cohort": "d36b96ad271991b3239baac24cca7820963ee105141e47a3118cbf66e4299728"
+      },
+      "STEM-13": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "ch_m1",
+        "cohort": "d36b96ad271991b3239baac24cca7820963ee105141e47a3118cbf66e4299728"
+      },
+      "STEM-14": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "ch_m1",
+        "cohort": "d36b96ad271991b3239baac24cca7820963ee105141e47a3118cbf66e4299728"
+      },
+      "STEM-15": {
+        "decision": "REVIEW_FULL_NATIVE_SCOPE",
+        "receipt": "ch_m1",
+        "cohort": "d36b96ad271991b3239baac24cca7820963ee105141e47a3118cbf66e4299728"
+      }
+    }
   }
 }

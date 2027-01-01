@@ -170,6 +170,16 @@ export const teacherReviewCandidates = [
     ),
   },
   {
+    id: "cohesion",
+    area: "espanol",
+    topic: "Gramática y semántica",
+    title: "Cohesión y coherencia",
+    Preview: reviewPreview(
+      "cohesion",
+      () => import("@/lib/rdg/cohesion-candidate").then((m) => m.COHESION_REVIEW),
+    ),
+  },
+  {
     id: "synonyms",
     area: "espanol",
     topic: "Gramática y semántica",

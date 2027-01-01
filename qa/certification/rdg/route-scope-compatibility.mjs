@@ -151,6 +151,24 @@ export function scopedReviewDependency(scope,path,expected,read=readFileSync){
   },
 `;
   let src=actual.toString("utf8");
+  const cohesion = `  {
+    id: "cohesion",
+    area: "espanol",
+    topic: "Gramática y semántica",
+    title: "Cohesión y coherencia",
+    Preview: reviewPreview(
+      "cohesion",
+      () => import("@/lib/rdg/cohesion-candidate").then((m) => m.COHESION_REVIEW),
+    ),
+  },
+`;
+  if(src.split(cohesion).length===2){
+   const prior=Buffer.from(src.replace(cohesion,""));
+   if(hash(prior)==="be28dbaa3b62ba1e3741f9d13cd11d9f10238439174d9ca7539d4088ede35389"){
+    if(hash(prior)===expected)return prior;
+    src=prior.toString("utf8");
+   }
+  }
   const synonyms = `  {
     id: "synonyms",
     area: "espanol",
