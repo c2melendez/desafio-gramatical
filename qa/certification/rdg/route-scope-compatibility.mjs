@@ -151,6 +151,24 @@ export function scopedReviewDependency(scope,path,expected,read=readFileSync){
   },
 `;
   let src=actual.toString("utf8");
+  const categories = `  {
+    id: "categories",
+    area: "espanol",
+    topic: "Gramática y semántica",
+    title: "Categorías gramaticales",
+    Preview: reviewPreview(
+      "categories",
+      () => import("@/lib/rdg/categories-candidate").then((m) => m.CATEGORIES_REVIEW),
+    ),
+  },
+`;
+  if(src.split(categories).length===2){
+   const prior=Buffer.from(src.replace(categories,""));
+   if(hash(prior)==="98ff0ea9979a3985fa42af26ee5f1158d173b9f2421953aff0405dc5c44ebc3a"){
+    if(hash(prior)===expected)return prior;
+    src=prior.toString("utf8");
+   }
+  }
   const textanalysis = `  {
     id: "textanalysis",
     area: "espanol",
@@ -491,6 +509,10 @@ export function scopedReviewDependency(scope,path,expected,read=readFileSync){
 /** Reconstruct only the exact R229 provider binding and inventory bytes. The
  * current candidate has nine replacements; historical evidence is not current admission. */
 export function beforeGenetics(path,actual,read=readFileSync){
+ if(path==='scripts/inventory-items.mjs'&&cellBlob(actual)==='9ed913341653e63acfbff6abeedc6a27df7addaa'){
+  const prior=Buffer.from(actual.toString().replace("import {categories} from '../src/lib/categories.ts';\n",'').replace("    const wrap=rows=>!historical&&revision==='current'?categories(rows,level,mode):rows;\n    if(mode==='clasificar')return wrap([...SENTENCES[level],...EXTRA_SENTENCES[level],...(level==='avanzado'?GRAMMAR_ADVANCED_SENTENCES:[]),...M2_CATEGORY_SENTENCES[level],...M3_CATEGORY_SENTENCES[level]]);\n    if(mode==='quiz')return wrap([...QUIZ[level],...EXTRA_QUIZ[level],...M2_CATEGORY_QUIZ[level],...M3_CATEGORY_QUIZ[level]]);\n    return wrap([...BUILD[level],...EXTRA_BUILD[level],...GRAMMAR_NUCLEUS_BUILD[level],...M2_CATEGORY_BUILD[level],...M3_CATEGORY_BUILD[level]]);","    if(mode==='clasificar')return [...SENTENCES[level],...EXTRA_SENTENCES[level],...(level==='avanzado'?GRAMMAR_ADVANCED_SENTENCES:[]),...M2_CATEGORY_SENTENCES[level],...M3_CATEGORY_SENTENCES[level]];\n    if(mode==='quiz')return [...QUIZ[level],...EXTRA_QUIZ[level],...M2_CATEGORY_QUIZ[level],...M3_CATEGORY_QUIZ[level]];\n    return [...BUILD[level],...EXTRA_BUILD[level],...GRAMMAR_NUCLEUS_BUILD[level],...M2_CATEGORY_BUILD[level],...M3_CATEGORY_BUILD[level]];"));
+  if(cellBlob(prior)==='592c21d4558ca9222d13edccc528a6b95a82b940')actual=prior;
+ }
  if(path==='scripts/inventory-items.mjs'&&cellBlob(actual)==='592c21d4558ca9222d13edccc528a6b95a82b940'&&cellBlob(read('src/lib/social-ih-provider.ts'))==='e0cb1b273ebc55f80330302928c48b327dd1cc16'){
   const prior=Buffer.from(actual.toString().replaceAll('socialIHPool','socialM3Pool').replace('social-ih-provider','social-m3'));
   if(cellBlob(prior)==='97162fa2975da882613a61318bda68a3f264eb29')actual=prior;

@@ -1,0 +1,872 @@
+{
+  "schema_version": "7.8",
+  "block_id": "ESPANOL-02",
+  "architecture_sha256": "eb1aa817e7ea491d7014f9666947315b84111c14d3843170977cd052eb37912e",
+  "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+  "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+  "route_scope": {
+    "area": "espanol",
+    "topic": "Gramática y semántica",
+    "subtopic": "Categorías gramaticales"
+  },
+  "route_specs": [
+    {
+      "scope": {
+        "area": "espanol",
+        "topic": "Gramática y semántica",
+        "subtopic": "Categorías gramaticales"
+      },
+      "sources": [
+        {
+          "source_id": "PHUMA-UNAH-2026",
+          "sha256": "cd248afe2a90605b1037f3b2fa6d32f070a6a457a6c4830d24b6c6784eaeabf0",
+          "pages": [
+            6
+          ],
+          "finding": "Guía PRE-U UNAH 2026, página física 6. Morfología y uso de categorías gramaticales en la redacción de textos."
+        }
+      ],
+      "didactic_evidence": [
+        {
+          "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+          "accessed_at": "2026-12-11",
+          "finding": "Evidencia moderada para alternar ejemplos resueltos y problemas a resolver.",
+          "limitations": "Sin estimación propia de comprensión, retención o transferencia."
+        }
+      ],
+      "objectives": [
+        {
+          "id": "CG-01",
+          "statement": "Reconocer el núcleo y la acción en una oración.",
+          "operation": "El sustantivo nombra y puede llevar un determinante. El verbo conjugado varía con el tiempo. Comprueba qué palabra cambia si pasas la oración al pasado.",
+          "depth": "Reconocer el núcleo y la acción",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        },
+        {
+          "id": "CG-02",
+          "statement": "Distinguir cualidad y circunstancia en una oración.",
+          "operation": "El adjetivo concuerda con el sustantivo. El adverbio puede modificar al verbo y permanece invariable cuando cambia el número del sujeto.",
+          "depth": "Distinguir cualidad y circunstancia",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        },
+        {
+          "id": "CG-03",
+          "statement": "Interpretar la función en contexto en una oración.",
+          "operation": "Un pronombre ocupa el puesto de un grupo nominal. Un determinante acompaña al sustantivo. Una preposición introduce un término y una conjunción enlaza. Compara las funciones antes de decidir.",
+          "depth": "Interpretar la función en contexto",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        }
+      ],
+      "foundations": [
+        "El sustantivo nombra y puede llevar un determinante. El verbo conjugado varía con el tiempo. Comprueba qué palabra cambia si pasas la oración al pasado.",
+        "El adjetivo concuerda con el sustantivo. El adverbio puede modificar al verbo y permanece invariable cuando cambia el número del sujeto.",
+        "Un pronombre ocupa el puesto de un grupo nominal. Un determinante acompaña al sustantivo. Una preposición introduce un término y una conjunción enlaza. Compara las funciones antes de decidir."
+      ],
+      "bridges": [
+        "En «El panadero amasa», el presenta a panadero, que nombra a la persona. Amasa cambia a amasó.",
+        "En «Las alumnas tranquilas leen despacio», tranquilas concuerda con alumnas. Despacio indica cómo leen y no cambia en singular.",
+        "En «La guía la conoce», la primera la presenta el nombre guía. La segunda sustituye al objeto de conoce. En «Vino con Ana pero se fue», con introduce a Ana y pero enlaza dos ideas."
+      ],
+      "common_errors": [
+        "El sustantivo es músico, que nombra a la persona.",
+        "No atribuye una propiedad al músico.",
+        "El determinante que presenta al músico es El.",
+        "Diariamente modifica al verbo, mientras veloz cambia en plural.",
+        "La forma que cambia de tiempo es entrena.",
+        "Corredora nombra a la persona.",
+        "La primera presenta el nombre vecina.",
+        "No introduce un término, representa a una persona.",
+        "No enlaza dos unidades."
+      ],
+      "activities": [
+        {
+          "id": "CG-A1",
+          "objective_ids": [
+            "CG-01"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Predecir, consultar el ejemplo si hace falta y justificar la categoría.",
+          "representation": "Contraste de funciones en oraciones. Reconocer el núcleo y la acción",
+          "prompt": "En «El músico practica», ¿qué categoría tiene «practica»?",
+          "expected_reasoning": "Practica pasa a practicó al cambiar el tiempo. Expresa la acción del músico.",
+          "feedback": "El sustantivo es músico, que nombra a la persona. No atribuye una propiedad al músico. El determinante que presenta al músico es El.",
+          "help": "Cambia el tiempo de la oración y observa qué palabra cambia.",
+          "acceptance": "Una decisión sustentada, explicación de la causa del error y salida voluntaria."
+        },
+        {
+          "id": "CG-A2",
+          "objective_ids": [
+            "CG-02"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Predecir, consultar el ejemplo si hace falta y justificar la categoría.",
+          "representation": "Contraste de funciones en oraciones. Distinguir cualidad y circunstancia",
+          "prompt": "En «La corredora veloz entrena diariamente», ¿qué categoría tiene «veloz»?",
+          "expected_reasoning": "En plural decimos corredoras veloces. La concordancia revela una cualidad del nombre.",
+          "feedback": "Diariamente modifica al verbo, mientras veloz cambia en plural. La forma que cambia de tiempo es entrena. Corredora nombra a la persona.",
+          "help": "Prueba el plural. ¿La palabra describe a alguien o indica cómo ocurre la acción?",
+          "acceptance": "Una decisión sustentada, explicación de la causa del error y salida voluntaria."
+        },
+        {
+          "id": "CG-A3",
+          "objective_ids": [
+            "CG-03"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Predecir, consultar el ejemplo si hace falta y justificar la categoría.",
+          "representation": "Contraste de funciones en oraciones. Interpretar la función en contexto",
+          "prompt": "En «La vecina la llamó», ¿qué categoría tiene la segunda «la»?",
+          "expected_reasoning": "La segunda la sustituye a la persona llamada y aparece delante del verbo.",
+          "feedback": "La primera presenta el nombre vecina. No introduce un término, representa a una persona. No enlaza dos unidades.",
+          "help": "Identifica qué acompaña a la palabra marcada. ¿Introduce un nombre, enlaza o sustituye?",
+          "acceptance": "Una decisión sustentada, explicación de la causa del error y salida voluntaria."
+        }
+      ],
+      "worked_examples": [
+        "En «El panadero amasa», el presenta a panadero, que nombra a la persona. Amasa cambia a amasó.",
+        "En «Las alumnas tranquilas leen despacio», tranquilas concuerda con alumnas. Despacio indica cómo leen y no cambia en singular.",
+        "En «La guía la conoce», la primera la presenta el nombre guía. La segunda sustituye al objeto de conoce. En «Vino con Ana pero se fue», con introduce a Ana y pero enlaza dos ideas."
+      ],
+      "transfer_tasks": [
+        {
+          "prompt": "Un cartel dice «Los talleres abren». ¿Qué categoría tiene «talleres»?",
+          "solution": "Sustantivo.",
+          "oracle": "Nombra las actividades y admite el determinante los. En singular queda el taller.",
+          "objective_ids": [
+            "CG-01"
+          ]
+        },
+        {
+          "prompt": "En «Los trenes nuevos avanzan lentamente», ¿qué categoría tiene «lentamente»?",
+          "solution": "Adverbio.",
+          "oracle": "Expresa cómo avanzan y no cambia en el tren avanza lentamente.",
+          "objective_ids": [
+            "CG-02"
+          ]
+        },
+        {
+          "prompt": "En «Bajo el toldo hay un banco bajo», ¿qué categoría tiene el primer «Bajo»?",
+          "solution": "Preposición.",
+          "oracle": "Introduce el grupo el toldo para situar el banco. El segundo bajo sí describe al banco.",
+          "objective_ids": [
+            "CG-03"
+          ]
+        }
+      ],
+      "games": [
+        {
+          "mode": "clasificar",
+          "level": "principiante",
+          "objective_ids": [
+            "CG-01"
+          ],
+          "operation": "Clasificar las palabras. El sustantivo nombra y puede llevar un determinante. El verbo conjugado varía con el tiempo. Comprueba qué palabra cambia si pasas la oración al pasado."
+        },
+        {
+          "mode": "quiz",
+          "level": "principiante",
+          "objective_ids": [
+            "CG-01"
+          ],
+          "operation": "Identificar una categoría. El sustantivo nombra y puede llevar un determinante. El verbo conjugado varía con el tiempo. Comprueba qué palabra cambia si pasas la oración al pasado."
+        },
+        {
+          "mode": "construir",
+          "level": "principiante",
+          "objective_ids": [
+            "CG-01"
+          ],
+          "operation": "Construir una oración con el patrón indicado. El sustantivo nombra y puede llevar un determinante. El verbo conjugado varía con el tiempo. Comprueba qué palabra cambia si pasas la oración al pasado."
+        },
+        {
+          "mode": "clasificar",
+          "level": "intermedio",
+          "objective_ids": [
+            "CG-02"
+          ],
+          "operation": "Clasificar las palabras. El adjetivo concuerda con el sustantivo. El adverbio puede modificar al verbo y permanece invariable cuando cambia el número del sujeto."
+        },
+        {
+          "mode": "quiz",
+          "level": "intermedio",
+          "objective_ids": [
+            "CG-02"
+          ],
+          "operation": "Identificar una categoría. El adjetivo concuerda con el sustantivo. El adverbio puede modificar al verbo y permanece invariable cuando cambia el número del sujeto."
+        },
+        {
+          "mode": "construir",
+          "level": "intermedio",
+          "objective_ids": [
+            "CG-02"
+          ],
+          "operation": "Construir una oración con el patrón indicado. El adjetivo concuerda con el sustantivo. El adverbio puede modificar al verbo y permanece invariable cuando cambia el número del sujeto."
+        },
+        {
+          "mode": "clasificar",
+          "level": "avanzado",
+          "objective_ids": [
+            "CG-03"
+          ],
+          "operation": "Clasificar las palabras. Un pronombre ocupa el puesto de un grupo nominal. Un determinante acompaña al sustantivo. Una preposición introduce un término y una conjunción enlaza. Compara las funciones antes de decidir."
+        },
+        {
+          "mode": "quiz",
+          "level": "avanzado",
+          "objective_ids": [
+            "CG-03"
+          ],
+          "operation": "Identificar una categoría. Un pronombre ocupa el puesto de un grupo nominal. Un determinante acompaña al sustantivo. Una preposición introduce un término y una conjunción enlaza. Compara las funciones antes de decidir."
+        },
+        {
+          "mode": "construir",
+          "level": "avanzado",
+          "objective_ids": [
+            "CG-03"
+          ],
+          "operation": "Construir una oración con el patrón indicado. Un pronombre ocupa el puesto de un grupo nominal. Un determinante acompaña al sustantivo. Una preposición introduce un término y una conjunción enlaza. Compara las funciones antes de decidir."
+        }
+      ],
+      "acceptance": [
+        "Comprobar una única solución a partir del estímulo.",
+        "Revisar cada alternativa con una explicación específica.",
+        "Retirar pistas durante la transferencia.",
+        "Validar el regreso al contexto y la navegación con teclado."
+      ],
+      "external_research": {
+        "status": "CALIBRACION_CUALITATIVA",
+        "searches": [
+          {
+            "query": "clases de palabras determinantes adverbio pronombre site:edu.xunta.gal categorías",
+            "date": "2027-01-01",
+            "channel": "web",
+            "results_reviewed": 1,
+            "finding": "Clasificación a partir de la función y ejemplos breves."
+          },
+          {
+            "query": "site:educacionfpydeportes.gob.es categorías gramaticales clases de palabras sustantivo adjetivo adverbio",
+            "date": "2027-01-01",
+            "channel": "web",
+            "results_reviewed": 1,
+            "finding": "Marco curricular complementario para el análisis de palabras."
+          }
+        ],
+        "resources": [
+          {
+            "id": "cg-xunta",
+            "url": "https://www.edu.xunta.gal/centros/iesillaons/system/files/CLASES%20DE%20PALABRAS.%20%28T%29.pdf",
+            "title": "Clases de palabras",
+            "producer": "IES Illa de Ons",
+            "lineage": "cg-xunta",
+            "kind": "GUIA",
+            "scope": "DIDACTICO",
+            "access": "CONSULTADO",
+            "locator": "p. 1",
+            "finding": "Clasificación a partir de la función y ejemplos breves.",
+            "quality": "Formación docente",
+            "limitations": "Ejemplos de edades variadas; no calibración PHUMA. No se reprodujeron audios.",
+            "decision": "REFUERZA"
+          },
+          {
+            "id": "cg-mec",
+            "url": "https://www.educacionfpydeportes.gob.es/rusia/dam/jcr%3A92b55736-1f7d-499c-b1f6-d13bc0c936a6/curriculo-lengua-y-literatura-2009.pdf",
+            "title": "Currículo de Lengua y Literatura",
+            "producer": "Ministerio de Educación",
+            "lineage": "cg-mec",
+            "kind": "GUIA",
+            "scope": "DIDACTICO",
+            "access": "CONSULTADO",
+            "locator": "p. 23",
+            "finding": "Marco curricular complementario para el análisis de palabras.",
+            "quality": "Recurso universitario de apoyo",
+            "limitations": "No se reprodujo video ni se comprobó dificultad de admisión.",
+            "decision": "REFUERZA"
+          }
+        ],
+        "coverage_note": "Clasificación en contexto y producción de oraciones breves.",
+        "stop_reason": "La guía delimita el contenido y dos recursos apoyan la secuencia de ejercicios.",
+        "limitations": "Sin estimación de frecuencia oficial ni calibración empírica.",
+        "profiles": [
+          {
+            "level": "principiante",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "cg-xunta",
+              "cg-mec"
+            ],
+            "operation": "Reconocer el núcleo y la acción",
+            "reasoning_steps": "El sustantivo nombra y puede llevar un determinante. El verbo conjugado varía con el tiempo. Comprueba qué palabra cambia si pasas la oración al pasado.",
+            "prerequisites": "Reconocer palabras y límites de una oración.",
+            "representations": "Contraste de funciones en oraciones. Reconocer el núcleo y la acción",
+            "reading_load": "Consigna breve con vocabulario cotidiano.",
+            "distractors": "El sustantivo es músico, que nombra a la persona. No atribuye una propiedad al músico. El determinante que presenta al músico es El.",
+            "format": "Cuatro versiones con elección única y contraste contextual.",
+            "autonomy": "Ejemplo y apoyo voluntario; transferencia distinta sin ayuda.",
+            "time_basis": "Sin medición. Calibración cualitativa.",
+            "phuma_relation": "PREPARATORIO",
+            "original_example": "En «El panadero amasa», el presenta a panadero, que nombra a la persona. Amasa cambia a amasó.",
+            "decision": "Relacionar la función de cada palabra con su contexto y descartar otras clases."
+          },
+          {
+            "level": "intermedio",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "cg-xunta",
+              "cg-mec"
+            ],
+            "operation": "Distinguir cualidad y circunstancia",
+            "reasoning_steps": "El adjetivo concuerda con el sustantivo. El adverbio puede modificar al verbo y permanece invariable cuando cambia el número del sujeto.",
+            "prerequisites": "Reconocer palabras y límites de una oración.",
+            "representations": "Contraste de funciones en oraciones. Distinguir cualidad y circunstancia",
+            "reading_load": "Consigna breve con vocabulario cotidiano.",
+            "distractors": "Diariamente modifica al verbo, mientras veloz cambia en plural. La forma que cambia de tiempo es entrena. Corredora nombra a la persona.",
+            "format": "Cuatro versiones con elección única y contraste contextual.",
+            "autonomy": "Ejemplo y apoyo voluntario; transferencia distinta sin ayuda.",
+            "time_basis": "Sin medición. Calibración cualitativa.",
+            "phuma_relation": "PREPARATORIO",
+            "original_example": "En «Las alumnas tranquilas leen despacio», tranquilas concuerda con alumnas. Despacio indica cómo leen y no cambia en singular.",
+            "decision": "Relacionar la función de cada palabra con su contexto y descartar otras clases."
+          },
+          {
+            "level": "avanzado",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "cg-xunta",
+              "cg-mec"
+            ],
+            "operation": "Interpretar la función en contexto",
+            "reasoning_steps": "Un pronombre ocupa el puesto de un grupo nominal. Un determinante acompaña al sustantivo. Una preposición introduce un término y una conjunción enlaza. Compara las funciones antes de decidir.",
+            "prerequisites": "Reconocer palabras y límites de una oración.",
+            "representations": "Contraste de funciones en oraciones. Interpretar la función en contexto",
+            "reading_load": "Consigna breve con vocabulario cotidiano.",
+            "distractors": "La primera presenta el nombre vecina. No introduce un término, representa a una persona. No enlaza dos unidades.",
+            "format": "Cuatro versiones con elección única y contraste contextual.",
+            "autonomy": "Ejemplo y apoyo voluntario; transferencia distinta sin ayuda.",
+            "time_basis": "Sin medición. Calibración cualitativa.",
+            "phuma_relation": "COMPARABLE",
+            "original_example": "En «La guía la conoce», la primera la presenta el nombre guía. La segunda sustituye al objeto de conoce. En «Vino con Ana pero se fue», con introduce a Ana y pero enlaza dos ideas.",
+            "decision": "Relacionar la función de cada palabra con su contexto y descartar otras clases."
+          }
+        ],
+        "decisions": [
+          {
+            "objective_ids": [
+              "CG-01"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "resource_ids": [
+              "cg-xunta",
+              "cg-mec"
+            ],
+            "action": "REFUERZA",
+            "rationale": "El sustantivo nombra y puede llevar un determinante. El verbo conjugado varía con el tiempo. Comprueba qué palabra cambia si pasas la oración al pasado. Se compara con el contexto."
+          },
+          {
+            "objective_ids": [
+              "CG-02"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "resource_ids": [
+              "cg-xunta",
+              "cg-mec"
+            ],
+            "action": "REFUERZA",
+            "rationale": "El adjetivo concuerda con el sustantivo. El adverbio puede modificar al verbo y permanece invariable cuando cambia el número del sujeto. Se compara con el contexto."
+          },
+          {
+            "objective_ids": [
+              "CG-03"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "resource_ids": [
+              "cg-xunta",
+              "cg-mec"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Un pronombre ocupa el puesto de un grupo nominal. Un determinante acompaña al sustantivo. Una preposición introduce un término y una conjunción enlaza. Compara las funciones antes de decidir. Se compara con el contexto."
+          }
+        ]
+      },
+      "uni_review": {
+        "policy": "REPASO-UNI-1.0",
+        "source": {
+          "repository": "c2melendez/Academia_Play",
+          "path": "sistema-maestro/PROMPT_MAESTRO.md",
+          "blob": "af0da7c8785b991053ddbd81dc1025bc33d7107b"
+        },
+        "research": [
+          {
+            "id": "wwc-2007",
+            "status": "CONSULTED",
+            "topic": "Ejemplos resueltos alternados con resolución",
+            "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+            "date": "2026-12-11",
+            "study_type": "Guía de práctica con revisión de evidencia",
+            "population": "Contextos escolares de instrucción con contenidos; sin muestra local.",
+            "context": "Alternancia entre ejemplos resueltos, práctica propia y mayor autonomía.",
+            "findings": "Evidencia moderada para alternar ejemplos resueltos y problemas a resolver.",
+            "contradictions": "La guía no compara los tres diseños de esta ruta de gramática.",
+            "confidence": "Moderada en la recomendación general. Pertinencia local por comprobar.",
+            "decision": "Alternar ejemplo y aplicación guiada con una transferencia sin pista.",
+            "limitations": "Sin estimación propia de comprensión, retención o transferencia."
+          }
+        ],
+        "profiles": [
+          {
+            "id": "CG-01-familia",
+            "objective_ids": [
+              "CG-01"
+            ],
+            "observable": "Reconocer el núcleo y la acción en una oración.",
+            "depth": "El sustantivo nombra y puede llevar un determinante. El verbo conjugado varía con el tiempo. Comprueba qué palabra cambia si pasas la oración al pasado.",
+            "diagnosis": "En «El músico practica», ¿qué categoría tiene «practica»?",
+            "recovery": "El sustantivo nombra y puede llevar un determinante. El verbo conjugado varía con el tiempo. Comprueba qué palabra cambia si pasas la oración al pasado.",
+            "return_path": "Ofrecer retorno voluntario con nivel y modalidad de origen.",
+            "clarity": "Contrastar la opción con el contexto y explicar el cambio.",
+            "feedback": "El sustantivo es músico, que nombra a la persona. No atribuye una propiedad al músico. El determinante que presenta al músico es El.",
+            "worked_example": "En «El panadero amasa», el presenta a panadero, que nombra a la persona. Amasa cambia a amasó.",
+            "fading": "Mostrar un ejemplo al inicio. La práctica guiada permite consultar un apoyo; la transferencia nueva retira el apoyo y conserva solo el estímulo.",
+            "independent_oracle": "Nombra las actividades y admite el determinante los. En singular queda el taller.",
+            "transfer": "CG-T1",
+            "review": "Cambia el tiempo de la oración y observa qué palabra cambia.",
+            "progress": "Guardar posición por identidad y revisión. Verificar recarga y salida. No usar respuesta persistida para reconstruir la solución.",
+            "hypothesis": "Variar la oración ayudará a distinguir funciones.",
+            "indicator": "Resolver el caso nuevo sin apoyo y justificar la clasificación.",
+            "representation": "Contraste de funciones en oraciones. Reconocer el núcleo y la acción",
+            "representation_limit": "Solo usos contextualizados del español.",
+            "sequence_rationale": "Pasar del contraste guiado a la clasificación autónoma.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Reconocer palabras y límites de una oración.",
+                "depth": "Reconocer el núcleo y la acción",
+                "provenance": "PHUMA 2026, página física 6",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "foundation",
+                "type": "FUNDAMENTO",
+                "description": "El sustantivo nombra y puede llevar un determinante. El verbo conjugado varía con el tiempo. Comprueba qué palabra cambia si pasas la oración al pasado.",
+                "depth": "Reconocer el núcleo y la acción",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "bridge",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "En «El panadero amasa», el presenta a panadero, que nombra a la persona. Amasa cambia a amasó.",
+                "depth": "Reconocer el núcleo y la acción",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "objective",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Reconocer el núcleo y la acción",
+                "depth": "Reconocer el núcleo y la acción",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "transfer",
+                "type": "TRANSFERENCIA",
+                "description": "Un cartel dice «Los talleres abren». ¿Qué categoría tiene «talleres»?",
+                "depth": "Reconocer el núcleo y la acción",
+                "provenance": "PHUMA 2026, página física 6"
+              }
+            ],
+            "links": [
+              {
+                "to": "foundation",
+                "reason": "Cambia el tiempo de la oración y observa qué palabra cambia.",
+                "provenance": "CG-01",
+                "from": "pre"
+              },
+              {
+                "to": "bridge",
+                "reason": "Cambia el tiempo de la oración y observa qué palabra cambia.",
+                "provenance": "CG-01",
+                "from": "foundation"
+              },
+              {
+                "to": "objective",
+                "reason": "Cambia el tiempo de la oración y observa qué palabra cambia.",
+                "provenance": "CG-01",
+                "from": "bridge"
+              },
+              {
+                "to": "transfer",
+                "reason": "Cambia el tiempo de la oración y observa qué palabra cambia.",
+                "provenance": "CG-01",
+                "from": "objective"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "simulation": false,
+                "design": "D1 · Reconocer el núcleo y la acción con ejemplo resuelto.",
+                "learning": "Relacionar la categoría con su función en el enunciado.",
+                "cognitive_load": "Una sola situación y dos unidades etiquetadas durante la enseñanza.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Texto en orden y botones nativos para consultar cada apoyo.",
+                "cost": "Configurar el organizador textual de SharedReview.",
+                "verifiability": "Comprobar apertura, cierre, foco y desaparición del apoyo en transferencia."
+              },
+              {
+                "id": "D2",
+                "simulation": false,
+                "design": "D2 · Reconocer el núcleo y la acción con ejemplo resuelto.",
+                "learning": "Relacionar la categoría con su función en el enunciado.",
+                "cognitive_load": "Aumenta la necesidad de revisar el párrafo entero en pantalla pequeña.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Anotaciones textuales junto a cada opción.",
+                "cost": "Reutilizar las tarjetas de síntesis y comprobar la transición de foco.",
+                "verifiability": "Comparar una revisión válida y otra que cambie el sentido."
+              },
+              {
+                "id": "D3",
+                "simulation": false,
+                "design": "D3 · Reconocer el núcleo y la acción con ejemplo resuelto.",
+                "learning": "Relacionar la categoría con su función en el enunciado.",
+                "cognitive_load": "Añade una segunda operación de selección con costo de navegación.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Botones explícitos con estado seleccionado y sin arrastre obligatorio.",
+                "cost": "Extender el control de emparejamiento y verificar secuencia completa.",
+                "verifiability": "Comprobar un emparejamiento válido y dos cruces incompatibles."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "El texto permite observar la posición de cada palabra.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Completar la ruta con Tab y Enter. Verificar foco tras comprobar y volver.",
+              "screen_reader": "Nombre y orden de controles y alternativas. Prueba con lector pendiente.",
+              "mobile": "A 390 px leer los dos segmentos y las cuatro alternativas antes y después de retirar la ayuda.",
+              "low_bandwidth": "Texto y componentes locales. Sin archivos multimedia necesarios."
+            }
+          },
+          {
+            "id": "CG-02-familia",
+            "objective_ids": [
+              "CG-02"
+            ],
+            "observable": "Distinguir cualidad y circunstancia en una oración.",
+            "depth": "El adjetivo concuerda con el sustantivo. El adverbio puede modificar al verbo y permanece invariable cuando cambia el número del sujeto.",
+            "diagnosis": "En «La corredora veloz entrena diariamente», ¿qué categoría tiene «veloz»?",
+            "recovery": "El adjetivo concuerda con el sustantivo. El adverbio puede modificar al verbo y permanece invariable cuando cambia el número del sujeto.",
+            "return_path": "Ofrecer retorno voluntario con nivel y modalidad de origen.",
+            "clarity": "Contrastar la opción con el contexto y explicar el cambio.",
+            "feedback": "Diariamente modifica al verbo, mientras veloz cambia en plural. La forma que cambia de tiempo es entrena. Corredora nombra a la persona.",
+            "worked_example": "En «Las alumnas tranquilas leen despacio», tranquilas concuerda con alumnas. Despacio indica cómo leen y no cambia en singular.",
+            "fading": "Mostrar un ejemplo al inicio. La práctica guiada permite consultar un apoyo; la transferencia nueva retira el apoyo y conserva solo el estímulo.",
+            "independent_oracle": "Expresa cómo avanzan y no cambia en el tren avanza lentamente.",
+            "transfer": "CG-T2",
+            "review": "Prueba el plural. ¿La palabra describe a alguien o indica cómo ocurre la acción?",
+            "progress": "Guardar posición por identidad y revisión. Verificar recarga y salida. No usar respuesta persistida para reconstruir la solución.",
+            "hypothesis": "Variar la oración ayudará a distinguir funciones.",
+            "indicator": "Resolver el caso nuevo sin apoyo y justificar la clasificación.",
+            "representation": "Contraste de funciones en oraciones. Distinguir cualidad y circunstancia",
+            "representation_limit": "Solo usos contextualizados del español.",
+            "sequence_rationale": "Pasar del contraste guiado a la clasificación autónoma.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Reconocer palabras y límites de una oración.",
+                "depth": "Distinguir cualidad y circunstancia",
+                "provenance": "PHUMA 2026, página física 6",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "foundation",
+                "type": "FUNDAMENTO",
+                "description": "El adjetivo concuerda con el sustantivo. El adverbio puede modificar al verbo y permanece invariable cuando cambia el número del sujeto.",
+                "depth": "Distinguir cualidad y circunstancia",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "bridge",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "En «Las alumnas tranquilas leen despacio», tranquilas concuerda con alumnas. Despacio indica cómo leen y no cambia en singular.",
+                "depth": "Distinguir cualidad y circunstancia",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "objective",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Distinguir cualidad y circunstancia",
+                "depth": "Distinguir cualidad y circunstancia",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "transfer",
+                "type": "TRANSFERENCIA",
+                "description": "En «Los trenes nuevos avanzan lentamente», ¿qué categoría tiene «lentamente»?",
+                "depth": "Distinguir cualidad y circunstancia",
+                "provenance": "PHUMA 2026, página física 6"
+              }
+            ],
+            "links": [
+              {
+                "to": "foundation",
+                "reason": "Prueba el plural. ¿La palabra describe a alguien o indica cómo ocurre la acción?",
+                "provenance": "CG-02",
+                "from": "pre"
+              },
+              {
+                "to": "bridge",
+                "reason": "Prueba el plural. ¿La palabra describe a alguien o indica cómo ocurre la acción?",
+                "provenance": "CG-02",
+                "from": "foundation"
+              },
+              {
+                "to": "objective",
+                "reason": "Prueba el plural. ¿La palabra describe a alguien o indica cómo ocurre la acción?",
+                "provenance": "CG-02",
+                "from": "bridge"
+              },
+              {
+                "to": "transfer",
+                "reason": "Prueba el plural. ¿La palabra describe a alguien o indica cómo ocurre la acción?",
+                "provenance": "CG-02",
+                "from": "objective"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "simulation": false,
+                "design": "D1 · Distinguir cualidad y circunstancia con ejemplo resuelto.",
+                "learning": "Relacionar la categoría con su función en el enunciado.",
+                "cognitive_load": "Una sola situación y dos unidades etiquetadas durante la enseñanza.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Texto en orden y botones nativos para consultar cada apoyo.",
+                "cost": "Configurar el organizador textual de SharedReview.",
+                "verifiability": "Comprobar apertura, cierre, foco y desaparición del apoyo en transferencia."
+              },
+              {
+                "id": "D2",
+                "simulation": false,
+                "design": "D2 · Distinguir cualidad y circunstancia con ejemplo resuelto.",
+                "learning": "Relacionar la categoría con su función en el enunciado.",
+                "cognitive_load": "Aumenta la necesidad de revisar el párrafo entero en pantalla pequeña.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Anotaciones textuales junto a cada opción.",
+                "cost": "Reutilizar las tarjetas de síntesis y comprobar la transición de foco.",
+                "verifiability": "Comparar una revisión válida y otra que cambie el sentido."
+              },
+              {
+                "id": "D3",
+                "simulation": false,
+                "design": "D3 · Distinguir cualidad y circunstancia con ejemplo resuelto.",
+                "learning": "Relacionar la categoría con su función en el enunciado.",
+                "cognitive_load": "Añade una segunda operación de selección con costo de navegación.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Botones explícitos con estado seleccionado y sin arrastre obligatorio.",
+                "cost": "Extender el control de emparejamiento y verificar secuencia completa.",
+                "verifiability": "Comprobar un emparejamiento válido y dos cruces incompatibles."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "El texto permite observar la posición de cada palabra.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Completar la ruta con Tab y Enter. Verificar foco tras comprobar y volver.",
+              "screen_reader": "Nombre y orden de controles y alternativas. Prueba con lector pendiente.",
+              "mobile": "A 390 px leer los dos segmentos y las cuatro alternativas antes y después de retirar la ayuda.",
+              "low_bandwidth": "Texto y componentes locales. Sin archivos multimedia necesarios."
+            }
+          },
+          {
+            "id": "CG-03-familia",
+            "objective_ids": [
+              "CG-03"
+            ],
+            "observable": "Interpretar la función en contexto en una oración.",
+            "depth": "Un pronombre ocupa el puesto de un grupo nominal. Un determinante acompaña al sustantivo. Una preposición introduce un término y una conjunción enlaza. Compara las funciones antes de decidir.",
+            "diagnosis": "En «La vecina la llamó», ¿qué categoría tiene la segunda «la»?",
+            "recovery": "Un pronombre ocupa el puesto de un grupo nominal. Un determinante acompaña al sustantivo. Una preposición introduce un término y una conjunción enlaza. Compara las funciones antes de decidir.",
+            "return_path": "Ofrecer retorno voluntario con nivel y modalidad de origen.",
+            "clarity": "Contrastar la opción con el contexto y explicar el cambio.",
+            "feedback": "La primera presenta el nombre vecina. No introduce un término, representa a una persona. No enlaza dos unidades.",
+            "worked_example": "En «La guía la conoce», la primera la presenta el nombre guía. La segunda sustituye al objeto de conoce. En «Vino con Ana pero se fue», con introduce a Ana y pero enlaza dos ideas.",
+            "fading": "Mostrar un ejemplo al inicio. La práctica guiada permite consultar un apoyo; la transferencia nueva retira el apoyo y conserva solo el estímulo.",
+            "independent_oracle": "Introduce el grupo el toldo para situar el banco. El segundo bajo sí describe al banco.",
+            "transfer": "CG-T3",
+            "review": "Identifica qué acompaña a la palabra marcada. ¿Introduce un nombre, enlaza o sustituye?",
+            "progress": "Guardar posición por identidad y revisión. Verificar recarga y salida. No usar respuesta persistida para reconstruir la solución.",
+            "hypothesis": "Variar la oración ayudará a distinguir funciones.",
+            "indicator": "Resolver el caso nuevo sin apoyo y justificar la clasificación.",
+            "representation": "Contraste de funciones en oraciones. Interpretar la función en contexto",
+            "representation_limit": "Solo usos contextualizados del español.",
+            "sequence_rationale": "Pasar del contraste guiado a la clasificación autónoma.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Reconocer palabras y límites de una oración.",
+                "depth": "Interpretar la función en contexto",
+                "provenance": "PHUMA 2026, página física 6",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "foundation",
+                "type": "FUNDAMENTO",
+                "description": "Un pronombre ocupa el puesto de un grupo nominal. Un determinante acompaña al sustantivo. Una preposición introduce un término y una conjunción enlaza. Compara las funciones antes de decidir.",
+                "depth": "Interpretar la función en contexto",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "bridge",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "En «La guía la conoce», la primera la presenta el nombre guía. La segunda sustituye al objeto de conoce. En «Vino con Ana pero se fue», con introduce a Ana y pero enlaza dos ideas.",
+                "depth": "Interpretar la función en contexto",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "objective",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Interpretar la función en contexto",
+                "depth": "Interpretar la función en contexto",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "transfer",
+                "type": "TRANSFERENCIA",
+                "description": "En «Bajo el toldo hay un banco bajo», ¿qué categoría tiene el primer «Bajo»?",
+                "depth": "Interpretar la función en contexto",
+                "provenance": "PHUMA 2026, página física 6"
+              }
+            ],
+            "links": [
+              {
+                "to": "foundation",
+                "reason": "Identifica qué acompaña a la palabra marcada. ¿Introduce un nombre, enlaza o sustituye?",
+                "provenance": "CG-03",
+                "from": "pre"
+              },
+              {
+                "to": "bridge",
+                "reason": "Identifica qué acompaña a la palabra marcada. ¿Introduce un nombre, enlaza o sustituye?",
+                "provenance": "CG-03",
+                "from": "foundation"
+              },
+              {
+                "to": "objective",
+                "reason": "Identifica qué acompaña a la palabra marcada. ¿Introduce un nombre, enlaza o sustituye?",
+                "provenance": "CG-03",
+                "from": "bridge"
+              },
+              {
+                "to": "transfer",
+                "reason": "Identifica qué acompaña a la palabra marcada. ¿Introduce un nombre, enlaza o sustituye?",
+                "provenance": "CG-03",
+                "from": "objective"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "simulation": false,
+                "design": "D1 · Interpretar la función en contexto con ejemplo resuelto.",
+                "learning": "Relacionar la categoría con su función en el enunciado.",
+                "cognitive_load": "Una sola situación y dos unidades etiquetadas durante la enseñanza.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Texto en orden y botones nativos para consultar cada apoyo.",
+                "cost": "Configurar el organizador textual de SharedReview.",
+                "verifiability": "Comprobar apertura, cierre, foco y desaparición del apoyo en transferencia."
+              },
+              {
+                "id": "D2",
+                "simulation": false,
+                "design": "D2 · Interpretar la función en contexto con ejemplo resuelto.",
+                "learning": "Relacionar la categoría con su función en el enunciado.",
+                "cognitive_load": "Aumenta la necesidad de revisar el párrafo entero en pantalla pequeña.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Anotaciones textuales junto a cada opción.",
+                "cost": "Reutilizar las tarjetas de síntesis y comprobar la transición de foco.",
+                "verifiability": "Comparar una revisión válida y otra que cambie el sentido."
+              },
+              {
+                "id": "D3",
+                "simulation": false,
+                "design": "D3 · Interpretar la función en contexto con ejemplo resuelto.",
+                "learning": "Relacionar la categoría con su función en el enunciado.",
+                "cognitive_load": "Añade una segunda operación de selección con costo de navegación.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Botones explícitos con estado seleccionado y sin arrastre obligatorio.",
+                "cost": "Extender el control de emparejamiento y verificar secuencia completa.",
+                "verifiability": "Comprobar un emparejamiento válido y dos cruces incompatibles."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "El texto permite observar la posición de cada palabra.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Completar la ruta con Tab y Enter. Verificar foco tras comprobar y volver.",
+              "screen_reader": "Nombre y orden de controles y alternativas. Prueba con lector pendiente.",
+              "mobile": "A 390 px leer los dos segmentos y las cuatro alternativas antes y después de retirar la ayuda.",
+              "low_bandwidth": "Texto y componentes locales. Sin archivos multimedia necesarios."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import {categories} from '../src/lib/categories.ts';
 import {M2_CATEGORY_SENTENCES,M2_CATEGORY_QUIZ,M2_CATEGORY_BUILD,M2_GRAMMAR_ACTIVITIES} from "../src/lib/m2-grammar.ts";
 import {M3_CATEGORY_SENTENCES,M3_CATEGORY_QUIZ,M3_CATEGORY_BUILD,M3_GRAMMAR_ACTIVITIES} from "../src/lib/m3-grammar.ts";
 /** Inventario técnico por ID, sin atribuir calidad ni independencia. */
@@ -32,9 +33,10 @@ export function pool(row,historical=false,revision='current') {
   if(area==='blandas')return softM3Pool(topic,subtopic,level,mode);
   if(area!=='espanol')return [];
   if(topic==='Gramática y semántica'&&subtopic==='Categorías gramaticales'){
-    if(mode==='clasificar')return [...SENTENCES[level],...EXTRA_SENTENCES[level],...(level==='avanzado'?GRAMMAR_ADVANCED_SENTENCES:[]),...M2_CATEGORY_SENTENCES[level],...M3_CATEGORY_SENTENCES[level]];
-    if(mode==='quiz')return [...QUIZ[level],...EXTRA_QUIZ[level],...M2_CATEGORY_QUIZ[level],...M3_CATEGORY_QUIZ[level]];
-    return [...BUILD[level],...EXTRA_BUILD[level],...GRAMMAR_NUCLEUS_BUILD[level],...M2_CATEGORY_BUILD[level],...M3_CATEGORY_BUILD[level]];
+    const wrap=rows=>!historical&&revision==='current'?categories(rows,level,mode):rows;
+    if(mode==='clasificar')return wrap([...SENTENCES[level],...EXTRA_SENTENCES[level],...(level==='avanzado'?GRAMMAR_ADVANCED_SENTENCES:[]),...M2_CATEGORY_SENTENCES[level],...M3_CATEGORY_SENTENCES[level]]);
+    if(mode==='quiz')return wrap([...QUIZ[level],...EXTRA_QUIZ[level],...M2_CATEGORY_QUIZ[level],...M3_CATEGORY_QUIZ[level]]);
+    return wrap([...BUILD[level],...EXTRA_BUILD[level],...GRAMMAR_NUCLEUS_BUILD[level],...M2_CATEGORY_BUILD[level],...M3_CATEGORY_BUILD[level]]);
   }
   if(topic==='Gramática y semántica'&&subtopic==='Sinónimos y antónimos'&&mode==='clasificar')
     return [...SYNONYM_CLASSIFICATION.filter(x=>x.level===level),...[...M2_GRAMMAR_ACTIVITIES,...M3_GRAMMAR_ACTIVITIES].filter(x=>x.subtopic===subtopic&&x.level===level&&x.kind==="classification")];

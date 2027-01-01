@@ -1911,3 +1911,16 @@ class TextAnalysisE1Test(unittest.TestCase):
             with self.subTest(path=path), patch.object(subject, "stem09_bytes", lambda r, p: read(r,p) + (b"x" if str(p)==path else b"")):
                 self.assertEqual(subject.observe_ax_e1(root), "REVIEW")
 
+
+class CategoriesM1Test(unittest.TestCase):
+    def test_cg_m1(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        import implementation_audit as subject
+        root = Path(__file__).resolve().parents[2]
+        self.assertEqual(subject.observe_cg_m1(root), "MATCHED")
+        self.assertEqual(subject.observe_ax_e1(root), "MATCHED")
+        original = subject.stem09_bytes
+        for path in ['.github/workflows/pages-docente.yml', 'qa/certification/rdg/cg-games.mjs', 'qa/certification/rdg/criterion-impact.mjs', 'qa/certification/rdg/plans/ESPANOL-02-Categories.json', 'qa/certification/rdg/route-scope-compatibility.mjs', 'scripts/audit-shared-review-browser.mjs', 'scripts/inventory-items.mjs', 'scripts/rdg-shared-review-browser-entry.tsx', 'src/components/games/CategoryCard.tsx', 'src/components/games/TeacherGameReview.tsx', 'src/components/review/ReviewEntry.tsx', 'src/lib/categories.ts', 'src/lib/category-pool.ts', 'src/lib/rdg/categories-candidate.ts', 'src/routes/jugar.tsx', 'src/test/rdg-categories.test.tsx', 'qa/certification/rdg/validate.mjs', 'qa/certification/rdg/architecture.json', 'src/lib/phuma-catalog.ts']:
+            with patch.object(subject, "stem09_bytes", lambda r, p: b"{}" if str(p)==path else original(r, p)):
+                self.assertEqual(subject.observe_cg_m1(root), "REVIEW", path)

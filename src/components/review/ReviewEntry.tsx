@@ -170,6 +170,16 @@ export const teacherReviewCandidates = [
     ),
   },
   {
+    id: "categories",
+    area: "espanol",
+    topic: "Gramática y semántica",
+    title: "Categorías gramaticales",
+    Preview: reviewPreview(
+      "categories",
+      () => import("@/lib/rdg/categories-candidate").then((m) => m.CATEGORIES_REVIEW),
+    ),
+  },
+  {
     id: "textanalysis",
     area: "espanol",
     topic: "Comprensión lectora",

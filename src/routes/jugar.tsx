@@ -1,3 +1,4 @@
+import {categoryPool} from "@/lib/category-pool";
 import {savePerfect,newAttemptId} from "@/lib/perfect-achievements";
 import {PerfectBadge} from "@/components/games/PerfectBadge";
 import {M2_CATEGORY_SENTENCES,M2_CATEGORY_QUIZ,M2_CATEGORY_BUILD} from "@/lib/m2-grammar";
@@ -46,7 +47,7 @@ export const Route = createFileRoute("/jugar")({
 // Solo se vuelve a barajar cuando se ha agotado todo el banco.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function buildItems(modo: Mode, nivel: Level): any[] {
-  const source = modo === "clasificar" ? [...SENTENCES[nivel], ...EXTRA_SENTENCES[nivel], ...(nivel === "avanzado" ? GRAMMAR_ADVANCED_SENTENCES : []),...M2_CATEGORY_SENTENCES[nivel],...M3_CATEGORY_SENTENCES[nivel]] : modo === "quiz" ? [...QUIZ[nivel], ...EXTRA_QUIZ[nivel],...M2_CATEGORY_QUIZ[nivel],...M3_CATEGORY_QUIZ[nivel]] : [...BUILD[nivel], ...EXTRA_BUILD[nivel], ...GRAMMAR_NUCLEUS_BUILD[nivel],...M2_CATEGORY_BUILD[nivel],...M3_CATEGORY_BUILD[nivel]];
+  const source = categoryPool(nivel,modo);
   const key = `desafio-gramatical:cola:${modo}:${nivel}`;
   const ids = new Set(source.map((x) => x.id));
   let queue: string[] = [];
