@@ -1,0 +1,52 @@
+{
+  "schema_version": "7.8",
+  "block_id": "ESPANOL-01",
+  "revision": "1",
+  "status": "RDG_READY",
+  "subtopic_scope": {
+    "area": "espanol",
+    "topic": "Comprensión lectora",
+    "subtopic": "Lectura comparada"
+  },
+  "route_path": "src/routes/index.tsx",
+  "route_sha256": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+  "plan_path": "qa/certification/rdg/plans/ESPANOL-01-Comparative.json",
+  "plan_sha256": "8928a55e42f1ef5ba4d0d6aecd68ab121c1f1da011206ba0a222a26d2fe50b1b",
+  "data_path": "src/lib/rdg/comparative-candidate.ts",
+  "data_sha256": "a6ff75f5b509d5f6aa28042bf28ff8755fd0621cfc131052c2c36f41ea7d488e",
+  "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+  "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+  "dependency_hashes": {
+    "src/routes/index.tsx": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+    "qa/certification/rdg/plans/ESPANOL-01-Comparative.json": "8928a55e42f1ef5ba4d0d6aecd68ab121c1f1da011206ba0a222a26d2fe50b1b",
+    "src/lib/rdg/comparative-candidate.ts": "a6ff75f5b509d5f6aa28042bf28ff8755fd0621cfc131052c2c36f41ea7d488e",
+    "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+    "src/components/review/ReviewEntry.tsx": "f4791f6a8cf82870b632299641a731d17ce9c8276bb3071fa44add982a7d1877",
+    "src/components/review/SharedReview.tsx": "cf9948e30e10a36742364fc74462cd6a46a0e5550fa25828acd1d96116dba8c2",
+    "src/pages-client.tsx": "eefd5fe623f82ed71e438c4a8caec80417f5410b7d40b8655a92a27e91de06ae",
+    "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1"
+  },
+  "objective_ids": [
+    "CM-01",
+    "CM-02",
+    "CM-03"
+  ],
+  "evidence_ref": "qa/certification/rdg/evidence/ESPANOL-01-Comparative-R1-pages.json",
+  "readiness_limit": "Tres objetivos y tres transferencias sin pistas. Evidencia de ruta y consumo. No concede admisión, dictamen docente ni equivalencia psicométrica.",
+  "teacher_status": "PENDING",
+  "empirical_status": "NOT_RUN",
+  "gate_evidence": {
+    "ci_run": 53076204167,
+    "ci": "SUCCESS",
+    "tested_sha": "2d2ea882703afefce965003765112a9a61e5abf4",
+    "head_sha": "2d2ea882703afefce965003765112a9a61e5abf4",
+    "event": "push",
+    "browser_artifact": 18376737103,
+    "browser_artifact_sha256": "3b03d72e589041233ea67d02eef0d883d0b5e576eaae2e5cb824b41d0a6dec04",
+    "pages_run": 53077519582,
+    "pages_deploy_job": 164360143418,
+    "pages": "LIVE_WHEN_OBSERVED",
+    "pages_sha": "2d2ea882703afefce965003765112a9a61e5abf4",
+    "observed_browser_evidence_sha256": "f6479ea99c13fb6a7a046564afd460e6a2bf633c8968e0ea383a7542ac80a30c"
+  }
+}
