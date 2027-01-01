@@ -1,0 +1,81 @@
+{
+  "scope": {
+    "area": "espanol",
+    "topic": "Comprensión lectora",
+    "subtopic": "Análisis de textos"
+  },
+  "checkout": "3fd9133abf6faa21d3417a1784d00500d88128d0",
+  "native_ci": {
+    "run": 53093494687,
+    "checkout": "3fd9133abf6faa21d3417a1784d00500d88128d0",
+    "status": "SUCCESS",
+    "job": 164410446803,
+    "artifact": 18383472105,
+    "digest": "b674ad462974bafe408d1657f01d69e449203ed916e1afca92e91b2c2f63d514",
+    "report_sha256": "7d1644d7cd441ced15a7a4765660b96dc1b76687f85020b172e5df42428fc2f3"
+  },
+  "native_pages": {
+    "run": 53094968199,
+    "checkout": "3fd9133abf6faa21d3417a1784d00500d88128d0",
+    "marker": "3fd9133abf6faa21d3417a1784d00500d88128d0",
+    "status": "SUCCESS",
+    "build_job": 164414776791,
+    "deploy_job": 164415649308,
+    "artifact": 18382799134,
+    "digest": "2561977a23ddc75432ee23ee38a320dc9681cd3f9bb94140f63af2ce17052066"
+  },
+  "records": [
+    {
+      "scope": "textanalysis",
+      "engine": "chromium",
+      "profile": "desktop",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "textanalysis",
+      "engine": "chromium",
+      "profile": "mobile",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "textanalysis",
+      "engine": "firefox",
+      "profile": "desktop",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "textanalysis",
+      "engine": "firefox",
+      "profile": "mobile",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    }
+  ],
+  "teacher_status": "PENDING",
+  "empirical_status": "NOT_RUN",
+  "physical_device": "NOT_RUN",
+  "screen_reader": "NOT_RUN"
+}
