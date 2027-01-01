@@ -49,3 +49,5 @@ Fixture idéntico a [Academia Play, commit c87be80eba0b89a00a9f702475e40f9c0cd34
 
 
 31 dic 2026 · ADM AP · AX-H-02 · PR #670, 3a644f1215e5c7fb8f132d090d3705713a5c8b1b. M0 53087385767, regresion_suite_existente fallida. src/test/clarity-competency-audit.test.ts exige título comparativo en M3. 150 discrepancias → 0 en proveedor corregido. Control local con 450 ID del artefacto M4 18381656039, 4500 recorridos previos, oráculo AX y alternativas negativas. Conservar etiquetas y fuentes. Corrección candidata, revalidar M0 y M4 antes de admitir. H15-03 · 7.11 REVIEW_FULL_NATIVE_SCOPE, RECOVER_EVIDENCE, sin ventana AX comparable. Contratos 53089672970, matriz 18382231034, 75 pares, PLAY e7a5e827, SIM f4b39aa8. Proyección del corte pendiente. Sin altas.
+
+AX-H-02 · 31 dic 2026 · PR #670, 170ec0c. STEM 53091408596 detectó la diferencia de tipos entre 0.0 y 0 al serializar coverage y rate_wall. Se conserva el recibo original y se calcula el pin desde sus bytes con json.dumps(sort_keys=True) en Python. Revalidar TextAnalysism1Test positivo y mutaciones. Sin cambios en el banco ni nuevas admisiones.
