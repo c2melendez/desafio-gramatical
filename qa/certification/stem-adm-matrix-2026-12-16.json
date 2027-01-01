@@ -25272,7 +25272,7 @@
     "items": 450,
     "baseline": 0,
     "planner": "REVIEW",
-    "history": "31 dic 2026 · ADM AP · c2melendez/desafio-gramatical · main e7a5e827a243c855ef3b03789da41d21438a8329 · ADM y STEM v2.2 · Análisis de textos AX-01 a AX-03 · finalidad, concesión y evidencia causal. PHUMA p. 6. 7.11 REVIEW_FULL_NATIVE_SCOPE por cambio de proveedor y grafo incompleto. AX-01-01 · 426 pasajes distintos para 450 ID en readingPool. Renovación del proveedor con linaje conservado. CM-05-01 · control de tres fuentes y columnas equilibradas en M3. Verificar unicidad, M0 y M4 en main. Proyección de revisión sin admisión. Exigir evidencia por ID y despliegue antes de adjudicar. H14-03 · conservar 25 cierres y 11250 huellas. H15-03 · MEASURE_AND_CONTINUE. Contract QA 53077601531, matriz 18375783401, 40+35. PLAY y SIM REVIEW, SIM requiere revisión de contrato. Sin SAC comparable del coordinador, tiempo activo ni ahorro. Sin PASS de mecanismo. Proyección de fichas pendiente del coordinador. Docente y H físico pendientes, sin calibración empírica. Examen desactivado.",
+    "history": "31 dic 2026 · ADM AP · c2melendez/desafio-gramatical · main e7a5e827a243c855ef3b03789da41d21438a8329 · ADM y STEM v2.2 · Análisis de textos AX-01 a AX-03 · finalidad, concesión y evidencia causal. PHUMA p. 6. 7.11 REVIEW_FULL_NATIVE_SCOPE por cambio de proveedor y grafo incompleto. AX-01-01 · 426 pasajes distintos para 450 ID en readingPool. Renovación del proveedor con linaje conservado. CM-05-01 · control de tres fuentes y columnas equilibradas en M3. Verificar unicidad, M0 y M4 en main. Proyección de revisión sin admisión. Exigir evidencia por ID y despliegue antes de adjudicar. H14-03 · conservar 25 cierres y 11250 huellas. H15-03 · MEASURE_AND_CONTINUE. Contract QA 53077601531, matriz 18375783401, 40+35. PLAY y SIM REVIEW, SIM requiere revisión de contrato. Sin SAC comparable del coordinador, tiempo activo ni ahorro. Sin PASS de mecanismo. Proyección de fichas pendiente del coordinador. Docente y H físico pendientes, sin calibración empírica. Examen desactivado. 31 dic 2026 · ADM AP · AX-H-02 · PR #670, 3a644f1215e5c7fb8f132d090d3705713a5c8b1b. M0 53087385767, regresion_suite_existente fallida. src/test/clarity-competency-audit.test.ts exige título comparativo en M3. 150 discrepancias → 0 en proveedor corregido. Control local con 450 ID del artefacto M4 18381656039, 4500 recorridos previos, oráculo AX y alternativas negativas. Conservar etiquetas y fuentes. Corrección candidata, revalidar M0 y M4 antes de admitir. H15-03 · 7.11 REVIEW_FULL_NATIVE_SCOPE, RECOVER_EVIDENCE, sin ventana AX comparable. Contratos 53089672970, matriz 18382231034, 75 pares, PLAY e7a5e827, SIM f4b39aa8. Proyección del corte pendiente. Sin altas.",
     "checkout": "e7a5e827a243c855ef3b03789da41d21438a8329",
     "cohort": "57364847f28d3b7036e7f41157fe9c29ace40eb19b48ca16bc70c225bdcc2ca7",
     "individual_decisions": 0,
@@ -25451,7 +25451,7 @@
       "src/components/review/ReviewEntry.tsx": "98ff0ea9979a3985fa42af26ee5f1158d173b9f2421953aff0405dc5c44ebc3a",
       "src/lib/rdg/textanalysis-candidate.ts": "3038d7002d189fdb903540f80579f57830fcb1c73e8ab0c9634125559bb764c2",
       "src/lib/reading.ts": "4d9c1ab95a447a5df4060b4e0b3f1b7aa4962f01633cb2e4a51f2f0bdace35d4",
-      "src/lib/textanalysis-provider.ts": "627437daab551523e6fba98c4d3c86bce456ee58c2bcfabb1fa652c5fa8a87ab",
+      "src/lib/textanalysis-provider.ts": "f318c81d76d75443154db81b954a3544cb80fb8a65e900bb891336b356d54196",
       "src/test/rdg-textanalysis.test.tsx": "2c44f7194543c7f96a40ece169a4008ceb91c6bc0d2500d9775fa06cd56f33cf"
     },
     "source_blobs": {
@@ -25468,7 +25468,7 @@
       "src/components/review/ReviewEntry.tsx": "111a4ac77de51be42fefbae34ef560563307185c",
       "src/lib/rdg/textanalysis-candidate.ts": "d41903faecf30950682a6a9b6f623a6ee89291d0",
       "src/lib/reading.ts": "e8cda1d6ad07886dccf4b5f01307f5942fc94c65",
-      "src/lib/textanalysis-provider.ts": "268ef4a89734e90a6d68f71752228578702a5f66",
+      "src/lib/textanalysis-provider.ts": "0f6233813715678eb918306635a1c643f783f825",
       "src/test/rdg-textanalysis.test.tsx": "57d3c86a0c9cc3febe0801f5dd06bed2a6e6be5f"
     },
     "projection": "PENDING",

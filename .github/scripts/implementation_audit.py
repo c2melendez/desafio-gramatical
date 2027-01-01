@@ -2008,7 +2008,7 @@ def ax_m1_pins(pins, blobs=False):
 def observe_ax_m1(root):
     try:
         ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["ax_m1"]
-        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "72dd3979179d3e6ea07ed79fd1ea78685856d5e33d77e9a743ca9363c67a0492":
+        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "76cda3f98c0c2d1cbdd17b891321cafde9c3bb3a18103ecbb55bde55731fad2d":
             return "REVIEW"
         if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
             return "REVIEW"

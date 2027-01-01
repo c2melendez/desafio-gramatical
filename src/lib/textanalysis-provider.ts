@@ -4,6 +4,6 @@ const cases:Record<string,Case> = {"reading-principiante-0-4--quiz":{"passage":"
 export function deliverTextAnalysis(rows:ReadingItem[]):ReadingChallenge[]{
  return rows.map(({id,level})=>{
   if(!Object.hasOwn(cases,id))throw Error('Lectura sin correspondencia '+id);
-  return {id,level,subtopic:'Análisis de textos',...cases[id]!};
+  return {id,level,subtopic:'Análisis de textos',...cases[id]!,title:id.startsWith('m3-reading-')?'Análisis comparativo de tres textos':cases[id]!.title};
  });
 }
