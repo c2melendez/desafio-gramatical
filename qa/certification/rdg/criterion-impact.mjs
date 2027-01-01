@@ -333,7 +333,7 @@ export function planCriterionImpact(index,receipts,context,readDependency=readFi
 // command is not a successful run. Preserve both obligations and all IDs.
 const stem03Sources = {
   ".github/workflows/ci.yml": "89329a97685ba3a36ae939d5d673acba32b19c7abe50a4410cd7816a8d14f087",
-  ".github/workflows/pages-docente.yml": "0147b50e28b944003303dc05dafeb8010762a80005a0c0de4b96ad3cde3ec62c",
+  ".github/workflows/pages-docente.yml": "6c264fea3a333af5ad222ad1cd5e9683ed896ded79c1661beb32ec636f38caa8",
   "scripts/phuma-pair-identity.mjs": "2635d602c8201d6b2b55eca0fa6c3bad5f4a503495e03e7cbe37ef0b3a0aea95",
   "scripts/phuma-pair-operations-index.mjs": "ac10fba257cd60bc93ad3cff738ffe4d8a3ab01a5bacd52cb3c20794f2abef27",
   "scripts/audit_stem_m0_overlap.py": "55ea32ebbc4d852dd279c2c49a18a55e70915a1e8cc43c238a8c806044f9ce58"

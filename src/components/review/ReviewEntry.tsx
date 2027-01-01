@@ -170,6 +170,16 @@ export const teacherReviewCandidates = [
     ),
   },
   {
+    id: "figurative",
+    area: "espanol",
+    topic: "Comprensión lectora",
+    title: "Lenguaje figurado",
+    Preview: reviewPreview(
+      "figurative",
+      () => import("@/lib/rdg/figurative-candidate").then((m) => m.FIGURATIVE_REVIEW),
+    ),
+  },
+  {
     id: "generalization",
     area: "espanol",
     topic: "Redacción",

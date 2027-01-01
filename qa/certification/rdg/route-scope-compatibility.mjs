@@ -151,6 +151,24 @@ export function scopedReviewDependency(scope,path,expected,read=readFileSync){
   },
 `;
   let src=actual.toString("utf8");
+  const figurative = `  {
+    id: "figurative",
+    area: "espanol",
+    topic: "Comprensión lectora",
+    title: "Lenguaje figurado",
+    Preview: reviewPreview(
+      "figurative",
+      () => import("@/lib/rdg/figurative-candidate").then((m) => m.FIGURATIVE_REVIEW),
+    ),
+  },
+`;
+  if(src.split(figurative).length===2){
+   const prior=Buffer.from(src.replace(figurative,""));
+   if(hash(prior)==="f4c083645f5a67879a894615ee559a2c50873555c4a6a2e0025604ed8d841686"){
+    if(hash(prior)===expected)return prior;
+    src=prior.toString("utf8");
+   }
+  }
   const generalization = `  {
     id: "generalization",
     area: "espanol",
