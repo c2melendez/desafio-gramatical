@@ -1,0 +1,52 @@
+{
+  "schema_version": "7.8",
+  "block_id": "ESPANOL-02",
+  "revision": "1",
+  "status": "RDG_READY",
+  "subtopic_scope": {
+    "area": "espanol",
+    "topic": "Gramática y semántica",
+    "subtopic": "Sinónimos y antónimos"
+  },
+  "route_path": "src/routes/index.tsx",
+  "route_sha256": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+  "plan_path": "qa/certification/rdg/plans/ESPANOL-02-Synonyms.json",
+  "plan_sha256": "0626e3b03b66ce1cee3ad0529715031094fa98c9b4eda3952e70ea6e147b7776",
+  "data_path": "src/lib/rdg/synonyms-candidate.ts",
+  "data_sha256": "c0a4e7a90048354dc22ac5c4182701552ccdf525a25b3bc1ddd6097d09dd1c16",
+  "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+  "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+  "dependency_hashes": {
+    "src/routes/index.tsx": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+    "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+    "src/components/review/ReviewEntry.tsx": "be28dbaa3b62ba1e3741f9d13cd11d9f10238439174d9ca7539d4088ede35389",
+    "src/components/review/SharedReview.tsx": "cf9948e30e10a36742364fc74462cd6a46a0e5550fa25828acd1d96116dba8c2",
+    "src/pages-client.tsx": "eefd5fe623f82ed71e438c4a8caec80417f5410b7d40b8655a92a27e91de06ae",
+    "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+    "qa/certification/rdg/plans/ESPANOL-02-Synonyms.json": "0626e3b03b66ce1cee3ad0529715031094fa98c9b4eda3952e70ea6e147b7776",
+    "src/lib/rdg/synonyms-candidate.ts": "c0a4e7a90048354dc22ac5c4182701552ccdf525a25b3bc1ddd6097d09dd1c16"
+  },
+  "objective_ids": [
+    "SY-01",
+    "SY-02",
+    "SY-03"
+  ],
+  "evidence_ref": "qa/certification/rdg/evidence/ESPANOL-02-Synonyms-R1-pages.json",
+  "readiness_limit": "Cobertura LIMITADA de la guía. Repaso verificado en dos navegadores y dos anchos. SY-01 semejanza y oposición, SY-02 sentido contextual, SY-03 matices. Sin inferir admisión de bancos ni aprobación docente.",
+  "teacher_status": "PENDING",
+  "empirical_status": "NOT_RUN",
+  "gate_evidence": {
+    "ci_run": 53176592879,
+    "ci": "SUCCESS",
+    "tested_sha": "f97a6af1c6c322566839cd8988350acc47b6aee8",
+    "head_sha": "f97a6af1c6c322566839cd8988350acc47b6aee8",
+    "event": "push",
+    "browser_artifact": 18416214077,
+    "browser_artifact_sha256": "2165c01cd611afaf0d84bffbad64a2bbe80285a61539bc91f57a00fa258e9fd4",
+    "pages_run": 53178090358,
+    "pages_deploy_job": 164676376016,
+    "pages": "LIVE_WHEN_OBSERVED",
+    "pages_sha": "f97a6af1c6c322566839cd8988350acc47b6aee8",
+    "observed_browser_evidence_sha256": "e609a6cb66b02d42b742f127cae921731ecaee245c71931ae409fcf9beaf3978"
+  }
+}

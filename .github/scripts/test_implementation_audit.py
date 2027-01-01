@@ -1950,3 +1950,16 @@ class SynonymsM1Test(unittest.TestCase):
         for path in ['.github/workflows/pages-docente.yml', 'qa/certification/rdg/criterion-impact.mjs', 'qa/certification/rdg/plans/ESPANOL-02-Synonyms.json', 'qa/certification/rdg/route-scope-compatibility.mjs', 'qa/certification/rdg/sy-games.mjs', 'scripts/audit-shared-review-browser.mjs', 'scripts/rdg-shared-review-browser-entry.tsx', 'src/components/games/SynonymCard.tsx', 'src/components/games/TeacherGameReview.tsx', 'src/components/review/ReviewEntry.tsx', 'src/lib/grammar-m1-activities.ts', 'src/lib/rdg/synonyms-candidate.ts', 'src/test/rdg-synonyms.test.ts', 'qa/certification/rdg/validate.mjs', 'qa/certification/rdg/architecture.json', 'src/lib/phuma-catalog.ts']:
             with patch.object(subject, "stem09_bytes", lambda r, p: b"{}" if str(p)==path else original(r, p)):
                 self.assertEqual(subject.observe_sy_m1(root), "REVIEW", path)
+
+class SynonymsE1Test(unittest.TestCase):
+    def test_sy_e1(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        import implementation_audit as subject
+        root = Path(__file__).resolve().parents[2]
+        self.assertEqual(subject.observe_sy_e1(root), "MATCHED")
+        self.assertEqual(subject.observe_sy_m1(root), "MATCHED")
+        original = subject.stem09_bytes
+        for path in ['qa/certification/rdg/continuity-v244.json', 'qa/certification/rdg/contracts/ESPANOL-02-Synonyms-R1.json', 'qa/certification/rdg/evidence/ESPANOL-02-Synonyms-450-pass.json', 'qa/certification/rdg/evidence/ESPANOL-02-Synonyms-R1-pages.json', 'qa/certification/rdg/incremental-index.mjs', 'qa/certification/rdg/selections/ESPANOL-02-Synonyms-450.json', 'qa/certification/rdg/sy-admission.mjs', 'qa/certification/rdg/vocabulary-r242.mjs', 'src/test/synonyms-c09.test.ts', 'qa/certification/rdg/validate.mjs', 'qa/certification/rdg/architecture.json', 'src/lib/phuma-catalog.ts']:
+            with patch.object(subject, "stem09_bytes", lambda r, p: b"{}" if str(p)==path else original(r, p)):
+                self.assertEqual(subject.observe_sy_e1(root), "REVIEW", path)

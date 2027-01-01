@@ -1,0 +1,163 @@
+{
+  "authority": "OBSERVED_PUBLISHED_REVIEW_WITH_NATIVE_M4_AND_BILATERAL_VISIBLE_SCREEN_NO_PASS",
+  "checkout": "f97a6af1c6c322566839cd8988350acc47b6aee8",
+  "publication": {
+    "run": 53178090358,
+    "build_job": 164675256231,
+    "deploy_job": 164676376016,
+    "marker": "f97a6af1c6c322566839cd8988350acc47b6aee8",
+    "pages_artifact": 18417575442,
+    "pages_artifact_sha256": "f7f5319dae957cefffc68fffc9988d4a03523cee6072844eff3e7b52b2460848"
+  },
+  "M4": {
+    "run": 53176592879,
+    "job": 164670727352,
+    "artifact": 18416214077,
+    "artifact_sha256": "2165c01cd611afaf0d84bffbad64a2bbe80285a61539bc91f57a00fa258e9fd4",
+    "report_path": "m4-rdg-shared-candidate-evidence/report.json",
+    "report_sha256": "9122c7560de2316b912cd6c6a29ccc8ca29e96ce5e7b00f31f1e2fa7ff5dfff4",
+    "records": [
+      {
+        "scope": "synonyms",
+        "engine": "chromium",
+        "profile": "desktop",
+        "guided": 3,
+        "transfer": 3,
+        "retries": 1,
+        "optional": 2,
+        "resume": true,
+        "answerPersistence": false,
+        "new_pass": 0
+      },
+      {
+        "scope": "synonyms",
+        "engine": "chromium",
+        "profile": "mobile",
+        "guided": 3,
+        "transfer": 3,
+        "retries": 1,
+        "optional": 2,
+        "resume": true,
+        "answerPersistence": false,
+        "new_pass": 0
+      },
+      {
+        "scope": "synonyms",
+        "engine": "firefox",
+        "profile": "desktop",
+        "guided": 3,
+        "transfer": 3,
+        "retries": 1,
+        "optional": 2,
+        "resume": true,
+        "answerPersistence": false,
+        "new_pass": 0
+      },
+      {
+        "scope": "synonyms",
+        "engine": "firefox",
+        "profile": "mobile",
+        "guided": 3,
+        "transfer": 3,
+        "retries": 1,
+        "optional": 2,
+        "resume": true,
+        "answerPersistence": false,
+        "new_pass": 0
+      }
+    ],
+    "physical_device": false,
+    "screen_reader": false
+  },
+  "G": {
+    "method": "Estímulo normalizado sin alternativas. Identidades de Juegos contrastadas con el proveedor de inventario. Comparación con ambos bancos PAA y panel docente.",
+    "positions": 40500,
+    "bank": 1042,
+    "game": 270,
+    "teacher": 4782,
+    "unique_texts": 42830,
+    "sha256": "b41aa9351b0806e4ec53fddc1bb66ed63a2764217e25a9e70dc2b4b0c7b8c125",
+    "signals": [],
+    "records": [
+      {
+        "id": "SY-A1",
+        "content_sha256": "d807b803ac15f2f0c772743ba907c2b177f804a07daf43ab372f3973df81494f"
+      },
+      {
+        "id": "SY-A2",
+        "content_sha256": "93aef88f601d3f9a4b74d417ebb7f74ccbd1fc9475250b98acb457f43bfeae46"
+      },
+      {
+        "id": "SY-A3",
+        "content_sha256": "71f37039fa98047be6cd7081ff517ec40ee3d390c7e73adb7de4ec556d45edbf"
+      },
+      {
+        "id": "SY-T1",
+        "content_sha256": "debca33675b4d4b54f904b37a7549f6b0235e71ac3dde4696e55f1fcc0ff9e44"
+      },
+      {
+        "id": "SY-T2",
+        "content_sha256": "5f6fe9d710e288d1c38da7ea83b2394093fc37b1cdfc9be425f98ef3483ef24e"
+      },
+      {
+        "id": "SY-T3",
+        "content_sha256": "8ad256631c71dc74091f81bcfc20b556b9e1b6880a2ebd0d75837e869fa8e9e2"
+      }
+    ]
+  },
+  "new_pass": 0,
+  "native_pages": {
+    "marker": "f97a6af1c6c322566839cd8988350acc47b6aee8",
+    "digest": "f7f5319dae957cefffc68fffc9988d4a03523cee6072844eff3e7b52b2460848"
+  },
+  "records": [
+    {
+      "scope": "synonyms",
+      "engine": "chromium",
+      "profile": "desktop",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "synonyms",
+      "engine": "chromium",
+      "profile": "mobile",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "synonyms",
+      "engine": "firefox",
+      "profile": "desktop",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "synonyms",
+      "engine": "firefox",
+      "profile": "mobile",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    }
+  ]
+}
