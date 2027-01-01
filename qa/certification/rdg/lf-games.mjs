@@ -33,6 +33,16 @@ seguir trabajando|intentarlo|de ensayar|a entrenar|a continuar|de perseverar;Ren
 preguntaba la hora|sin parar|Me impacienté|con ansiedad|interminable|la paciencia;Se percibió como muy larga;duración percibida;duró la espera
 sus maestros|primera casa|los versos|discurso antiguo|de décadas|el plano;Conservaba recuerdos precisos;precisión del recuerdo;recordaba cada día`.split('\n').map(row=>row.split(';'));
 export function solveLF(text,options){
+ if(options.every(x=>x.startsWith('Fuente A: '))){
+  const passages=text.split(/FUENTE [ABC]\n/).slice(1);assert.equal(passages.length,3);
+  return passages.map((passage,i)=>{
+   const column=options.map(x=>x.split(/(?:^|; )Fuente [ABC]: /)[i+1]);
+   const choices=[...new Set(column)];assert.equal(choices.length,2);
+   const solution=solveLF(passage,choices);
+   assert.equal(column.filter(x=>x===solution).length,2);
+   return 'Fuente '+'ABC'[i]+': '+solution;
+  }).join('; ');
+ }
  const matches=rules.filter(([cue])=>new RegExp(cue).test(text.split('Un lector añadió')[0]));
  assert.equal(matches.length,1,text);
  const [,meaning,effect,limit]=matches[0];
@@ -51,8 +61,11 @@ export function inspectLF(){
    assert(!seen.has(passage));seen.add(passage);
    const expected=solveLF(passage,options);
    assert.equal(options[item.answer],expected);assert.equal(new Set(options).size,4);
+   if(mode==='quiz'&&item.id.startsWith('m3-')){
+    for(const v of expected.split(/(?:^|; )Fuente [ABC]: /).slice(1))assert(item.explanation.includes(v));
+   }else{
    assert(item.explanation.includes(expected));
-   const fact=passage.includes('en el diario')?passage.split('diario. ')[1].split('. Un lector')[0]:passage.includes('crónica:')?passage.split('. Así')[0]:passage.split('. ')[1].slice(0,-1);
+   const fact=passage.includes('FUENTE B')?passage.split('FUENTE B\n')[1].split('.')[0]:passage.includes('en el diario')?passage.split('diario. ')[1].split('. Un lector')[0]:passage.includes('crónica:')?passage.split('. Así')[0]:passage.split('. ')[1].slice(0,-1);
    assert.equal(claims.length,3);
    const tags=claims.map(c=>c.text===fact+'.'?'explicit':c.text===expected+'.'?'inference':'unsupported');
    assert.deepEqual(tags,claims.map(c=>c.tag));assert.equal(new Set(tags).size,3);
@@ -62,6 +75,7 @@ export function inspectLF(){
    assert.deepEqual(derive,order.parts);
    assert(passage.includes(derive[0].split('«')[1].split('»')[0]));
    assert(derive[1].includes(fact)&&derive[2].endsWith(expected+'.'));
+   }
    const objectives=[{principiante:'LF-01',intermedio:'LF-02',avanzado:'LF-03'}[level]];
    const cell=spec.games.find(g=>g.level===level&&g.mode===mode);
    assert.deepEqual(objectives,cell.objective_ids);

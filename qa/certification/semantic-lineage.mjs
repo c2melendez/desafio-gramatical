@@ -50,12 +50,23 @@ if(createHash('sha256').update(JSON.stringify(elisionEdges)).digest('hex')!=='48
 const organizationEdges=inspectOT().map(({item})=>[item.id,item.sourceIds??[]]).sort(([a],[b])=>a<b?-1:a>b?1:0);
 if(createHash('sha256').update(JSON.stringify(organizationEdges)).digest('hex')!=='2bd1edd68785e65b8c4b9ceef3533de7d505273d26573b320b5e6a9a4f455b3d')
  findings.push({kind:'OT_SOURCE_ID_DRIFT'});
+import {inspectLF,solveLF} from './rdg/lf-games.mjs';
+// Retain rotation ancestry while recomputing meaning from the new visible texts.
+const figurativeEdges=inspectLF().map(({item})=>[item.id,item.sourceIds??[]]).sort(([a],[b])=>a<b?-1:a>b?1:0);
+if(createHash('sha256').update(JSON.stringify(figurativeEdges)).digest('hex')!=='7c362a507d833c4de857cdbd1ddaa082eed7b276c31c90fcaae65e89c8c98835')
+ findings.push({kind:'LF_SOURCE_ID_DRIFT'});
 const derive=(row,item)=>{
  const ids=item.sourceIds??[];
  if(!Array.isArray(ids)||!ids.length)return null;
  counts.source_linked++;
  let sources=ids.map(source);
  if(sources.some(s=>!s)){counts.unresolved_sources++;add('SOURCE_UNRESOLVED',row,item,ids.filter(id=>!source(id)).join(', '));return null;}
+ if(row.subtopic==='Lenguaje figurado'){
+  const expected=solveLF(item.passage,item.options);
+  const actual=row.mode==='quiz'?item.options[item.answer]:row.mode==='clasificar'?
+   item.claims.find(c=>c.tag==='inference')?.text.slice(0,-1):item.order.parts[2].split('siguiente: ')[1]?.slice(0,-1);
+  return {expected,actual,sourceIds:ids};
+ }
  if(row.topic==='Redacción'&&['Corrección','Conectores','Organización textual','Elisión y adición','Generalización e integración'].includes(row.subtopic)){
   const text=item.steps?.slice().reverse()??item.gap??item.flawed;
   const result=row.subtopic==='Generalización e integración'?solveGI(text):row.subtopic==='Elisión y adición'?solveEA(text):row.subtopic==='Organización textual'?solveOT(text):row.subtopic==='Corrección'?solveCO(text):solveCN(text);
