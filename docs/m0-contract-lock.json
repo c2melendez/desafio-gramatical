@@ -8,7 +8,7 @@
     "src/lib/coverage.ts": "4f08416a6f8bcc78b26af48234e0f54ae8d5d82d",
     "src/lib/rotation.ts": "67db478e704c3d2326eda1f2281166d126febb07",
     "src/lib/grammar.ts": "767f866b55e6ca7143590511b4ca29172592e63f",
-    "src/lib/reading.ts": "fb0c8fbd6afd60aeec84ea2d7d207042e8605188",
+    "src/lib/reading.ts": "1d9cfd868294f06b7a919446b090e4bb4f7a0b25",
     "src/lib/writing.ts": "831ab66e89dec39e7dec256d3a24f1c1aaa03372",
     "src/routes/index.tsx": "6f0e0e0252ca8dde8a3247efa90bddeb4f340d1d",
     "src/routes/jugar.tsx": "a1e4f4e2fad6cd392c901a145d32743bb38cac04",
