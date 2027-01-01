@@ -1,0 +1,81 @@
+{
+  "scope": {
+    "area": "espanol",
+    "topic": "Comprensión lectora",
+    "subtopic": "Lenguaje figurado"
+  },
+  "checkout": "544c0cc271c0faa180ebfe4fd4420cf6ef666d51",
+  "native_ci": {
+    "run": 53061392357,
+    "checkout": "544c0cc271c0faa180ebfe4fd4420cf6ef666d51",
+    "status": "SUCCESS",
+    "job": 164307202457,
+    "artifact": 18368839359,
+    "digest": "73c35f963d25e7ce705f17a0e2e62356e2d88c979b3301ef5e284d807c19f2ac",
+    "report_sha256": "dc2b32b9e17a6f89878936af624238b53c17c2b6f1a64a5c4ee33bd6d375f979"
+  },
+  "native_pages": {
+    "run": 53062854192,
+    "checkout": "544c0cc271c0faa180ebfe4fd4420cf6ef666d51",
+    "marker": "544c0cc271c0faa180ebfe4fd4420cf6ef666d51",
+    "status": "SUCCESS",
+    "build_job": 164311775003,
+    "deploy_job": 164313029695,
+    "artifact": 18369978074,
+    "digest": "2ca1a12465930f98cff69c90a77916b918a38e9f55d62f4ec620e8f4baa3bc1f"
+  },
+  "records": [
+    {
+      "scope": "figurative",
+      "engine": "chromium",
+      "profile": "desktop",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "figurative",
+      "engine": "chromium",
+      "profile": "mobile",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "figurative",
+      "engine": "firefox",
+      "profile": "desktop",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "figurative",
+      "engine": "firefox",
+      "profile": "mobile",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    }
+  ],
+  "teacher_status": "PENDING",
+  "empirical_status": "NOT_RUN",
+  "physical_device": "NOT_RUN",
+  "screen_reader": "NOT_RUN"
+}
