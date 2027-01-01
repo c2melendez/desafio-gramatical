@@ -1,0 +1,36 @@
+name: ADM CM · diagnóstico M0
+on:
+  push:
+    branches: ['adm/cm-m0-de29cc00']
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      M0_EXPORT_CHECKED_REPORTS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: de29cc00db5aba20a29a7425b8dfb001dc8ed3e4
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - name: Aislar únicamente M0
+        run: |
+          rc=0
+          python3 scripts/qa_m0.py --output m0-evidence.json > /tmp/m0-log 2>&1 || rc=$?
+          python3 - <<'PY'
+          import json
+          for i in json.load(open('m0-evidence.json'))['stages']:
+              print(i['name'],i['status'])
+              if i['status']!='PASS':
+                  for k in ['stdout','stderr']:
+                      print('\n'.join(l[:250] for l in i.get(k,'').splitlines())[-3500:])
+          PY
+          exit "$rc"
