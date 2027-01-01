@@ -3,7 +3,7 @@
  */
 import {coverageRows} from '../src/lib/coverage.ts';
 import {pool} from './inventory-items.mjs';
-import {auditCell} from './audit-m1-technical-acceptance.mjs';
+import {auditCell,contentFingerprint} from './audit-m1-technical-acceptance.mjs';
 import {gradeClassification,gradeConstruction} from '../src/lib/grammar-activities.ts';
 import {execFileSync} from 'node:child_process';
 const target={principiante:30,intermedio:50,avanzado:70};
@@ -32,6 +32,16 @@ function lexicalClaimsMatchSources(passage,claims){
 let mutants=0,mutantsDetected=0,withParents=0;
 for(const row of coverageRows().filter(x=>x.area==='espanol')){
  const items=pool(row),result=auditCell(row,items,ids);
+ if(row.subtopic==='Categorías gramaticales'&&row.mode==='quiz'){
+  const [first,second]=items;
+  const fp=q=>contentFingerprint(q,row);
+  const {q,...legacy}=first;
+  if(!q||fp(first)===fp({...first,q:second.q})||fp(first)!==fp({...legacy,question:q}))
+   issues.push({id:first.id,rule:'no distingue enunciados o rompe el formato question'});
+  const copy={...first,id:second.id};
+  if(!auditCell(row,[first,copy],new Set()).errors.some(e=>e.details.some(x=>x.includes('contenido exacto repetido'))))
+   issues.push({id:second.id,rule:'se admitió una copia con otro ID'});
+ }
  const extra=items.filter(x=>x.id.startsWith('m3-'));
  const deficit=Math.max(0,target[row.level]-result.passed.length);
  if(result.errors.length||deficit)issues.push({cell:[row.topic,row.subtopic,row.mode,row.level],deficit,errors:result.errors.slice(0,8)});

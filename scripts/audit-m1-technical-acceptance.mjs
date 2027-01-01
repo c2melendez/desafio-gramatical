@@ -9,7 +9,7 @@ import {validateActivity,gradeClassification,gradeConstruction} from '../src/lib
 import {execFileSync} from 'node:child_process';
 const norm=s=>String(s??'').normalize('NFKC').toLocaleLowerCase('es').replace(/\s+/g,' ').trim();
 export function contentFingerprint(item,row){
- const fields=['passage','text','context','gap','prompt','question','flawed','correctSentence','sentence','title',
+ const fields=['passage','text','context','gap','prompt','q','question','flawed','correctSentence','sentence','title',
   'options','claims','steps','tiles','items','order','segments','labels','tokens','parts','answer','connector','correctConnector'];
  const relevant=fields.map(k=>item[k]).filter(x=>x!==undefined);
  // Compara contenido cognitivo real, no solo un enunciado genérico que
