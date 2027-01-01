@@ -1,0 +1,872 @@
+{
+  "schema_version": "7.8",
+  "block_id": "ESPANOL-02",
+  "architecture_sha256": "eb1aa817e7ea491d7014f9666947315b84111c14d3843170977cd052eb37912e",
+  "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+  "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+  "route_scope": {
+    "area": "espanol",
+    "topic": "Gramática y semántica",
+    "subtopic": "Cohesión y coherencia"
+  },
+  "route_specs": [
+    {
+      "scope": {
+        "area": "espanol",
+        "topic": "Gramática y semántica",
+        "subtopic": "Cohesión y coherencia"
+      },
+      "sources": [
+        {
+          "source_id": "PHUMA-UNAH-2026",
+          "sha256": "cd248afe2a90605b1037f3b2fa6d32f070a6a457a6c4830d24b6c6784eaeabf0",
+          "pages": [
+            6
+          ],
+          "finding": "Guía PRE-U UNAH 2026, página física 6. Operaciones lingüísticas, cohesión, coherencia y mantenimiento del referente."
+        }
+      ],
+      "didactic_evidence": [
+        {
+          "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+          "accessed_at": "2026-12-11",
+          "finding": "Evidencia moderada para alternar ejemplos resueltos y problemas a resolver.",
+          "limitations": "Sin estimación propia de comprensión, retención o transferencia."
+        }
+      ],
+      "objectives": [
+        {
+          "id": "CH-01",
+          "statement": "Reconocer la relación entre ideas en una oración.",
+          "operation": "Lee las dos ideas sin el conector. Pregunta si la segunda explica la primera, resulta de ella, añade información o se opone a lo esperado.",
+          "depth": "Reconocer la relación entre ideas",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        },
+        {
+          "id": "CH-02",
+          "statement": "Seguir el referente en una oración.",
+          "operation": "Localiza el nombre que retoma el pronombre. Comprueba el género y el número, sustituye el pronombre por el nombre y verifica que la acción tenga sentido.",
+          "depth": "Seguir el referente",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        },
+        {
+          "id": "CH-03",
+          "statement": "Construir una secuencia coherente en una oración.",
+          "operation": "Ordena los hechos por sus dependencias. Comprueba si el cierre se refiere al mismo tema y si respeta los datos, el tiempo y el alcance del texto.",
+          "depth": "Construir una secuencia coherente",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        }
+      ],
+      "foundations": [
+        "Lee las dos ideas sin el conector. Pregunta si la segunda explica la primera, resulta de ella, añade información o se opone a lo esperado.",
+        "Localiza el nombre que retoma el pronombre. Comprueba el género y el número, sustituye el pronombre por el nombre y verifica que la acción tenga sentido.",
+        "Ordena los hechos por sus dependencias. Comprueba si el cierre se refiere al mismo tema y si respeta los datos, el tiempo y el alcance del texto."
+      ],
+      "bridges": [
+        "La calle se inundó porque llovió. Si contamos primero la lluvia, podemos decir que llovió y por eso se inundó la calle.",
+        "Leo recogió las llaves y las guardó. Al sustituir las por las llaves, sabemos qué guardó Leo.",
+        "Antes de anunciar un ganador se cuentan los votos. Si quedan urnas por abrir, el recuento sigue siendo provisional."
+      ],
+      "common_errors": [
+        "Presenta un contraste en vez del efecto del bloqueo.",
+        "Suma datos sin señalar la consecuencia.",
+        "Sitúa el regreso antes del bloqueo.",
+        "Julia es quien realiza la acción.",
+        "El aula no aparece y es singular.",
+        "El femenino plural requeriría las.",
+        "Ignora los dos informes pendientes.",
+        "Omite los ocho informes revisados.",
+        "Intercambia los pendientes y los revisados."
+      ],
+      "activities": [
+        {
+          "id": "CH-A1",
+          "objective_ids": [
+            "CH-01"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Predecir, consultar el ejemplo si hace falta y justificar la expresión.",
+          "representation": "Contraste de relaciones en oraciones. Reconocer la relación entre ideas",
+          "prompt": "La senda quedó bloqueada. ___, el grupo tuvo que volver. ¿Qué expresión marca el resultado?",
+          "expected_reasoning": "El bloqueo obligó al grupo a regresar.",
+          "feedback": "Presenta un contraste en vez del efecto del bloqueo. Suma datos sin señalar la consecuencia. Sitúa el regreso antes del bloqueo.",
+          "help": "Distingue el motivo del resultado.",
+          "acceptance": "Una decisión sustentada, explicación de la causa del error y salida voluntaria."
+        },
+        {
+          "id": "CH-A2",
+          "objective_ids": [
+            "CH-02"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Predecir, consultar el ejemplo si hace falta y justificar la expresión.",
+          "representation": "Contraste de relaciones en oraciones. Seguir el referente",
+          "prompt": "Julia contó los cuadernos y luego los repartió. ¿Qué repartió?",
+          "expected_reasoning": "El pronombre los retoma el nombre masculino plural cuadernos.",
+          "feedback": "Julia es quien realiza la acción. El aula no aparece y es singular. El femenino plural requeriría las.",
+          "help": "Prueba a repetir el nombre en el lugar del pronombre.",
+          "acceptance": "Una decisión sustentada, explicación de la causa del error y salida voluntaria."
+        },
+        {
+          "id": "CH-A3",
+          "objective_ids": [
+            "CH-03"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Predecir, consultar el ejemplo si hace falta y justificar la expresión.",
+          "representation": "Contraste de relaciones en oraciones. Construir una secuencia coherente",
+          "prompt": "Falta revisar dos de los diez informes. ¿Qué cierre respeta el avance anunciado?",
+          "expected_reasoning": "Dos informes todavía necesitan revisión.",
+          "feedback": "Ignora los dos informes pendientes. Omite los ocho informes revisados. Intercambia los pendientes y los revisados.",
+          "help": "Descarta un cierre que dé por terminado un proceso aún abierto.",
+          "acceptance": "Una decisión sustentada, explicación de la causa del error y salida voluntaria."
+        }
+      ],
+      "worked_examples": [
+        "La calle se inundó porque llovió. Si contamos primero la lluvia, podemos decir que llovió y por eso se inundó la calle.",
+        "Leo recogió las llaves y las guardó. Al sustituir las por las llaves, sabemos qué guardó Leo.",
+        "Antes de anunciar un ganador se cuentan los votos. Si quedan urnas por abrir, el recuento sigue siendo provisional."
+      ],
+      "transfer_tasks": [
+        {
+          "prompt": "Se pronosticó una tormenta. ___, el cielo siguió despejado. ¿Qué enlace destaca el contraste?",
+          "solution": "Sin embargo.",
+          "oracle": "El cielo despejado contradice la expectativa de tormenta.",
+          "objective_ids": [
+            "CH-01"
+          ]
+        },
+        {
+          "prompt": "Ana encontró un mapa entre las revistas y lo desplegó. ¿Qué desplegó?",
+          "solution": "El mapa.",
+          "oracle": "Lo concuerda con mapa y desplegarlo permite consultarlo.",
+          "objective_ids": [
+            "CH-02"
+          ]
+        },
+        {
+          "prompt": "Solo se consultó al turno de mañana. La mayoría de ese turno pidió más luz. ¿Qué conclusión se justifica?",
+          "solution": "Predomina esa petición en la mañana.",
+          "oracle": "La mayoría expresa la preferencia dentro del turno consultado.",
+          "objective_ids": [
+            "CH-03"
+          ]
+        }
+      ],
+      "games": [
+        {
+          "mode": "clasificar",
+          "level": "principiante",
+          "objective_ids": [
+            "CH-01"
+          ],
+          "operation": "Clasificar relaciones. Lee las dos ideas sin el conector. Pregunta si la segunda explica la primera, resulta de ella, añade información o se opone a lo esperado."
+        },
+        {
+          "mode": "quiz",
+          "level": "principiante",
+          "objective_ids": [
+            "CH-01"
+          ],
+          "operation": "Identificar el enlace lógico. Lee las dos ideas sin el conector. Pregunta si la segunda explica la primera, resulta de ella, añade información o se opone a lo esperado."
+        },
+        {
+          "mode": "construir",
+          "level": "principiante",
+          "objective_ids": [
+            "CH-01"
+          ],
+          "operation": "Ordenar una secuencia coherente. Lee las dos ideas sin el conector. Pregunta si la segunda explica la primera, resulta de ella, añade información o se opone a lo esperado."
+        },
+        {
+          "mode": "clasificar",
+          "level": "intermedio",
+          "objective_ids": [
+            "CH-02"
+          ],
+          "operation": "Clasificar relaciones. Localiza el nombre que retoma el pronombre. Comprueba el género y el número, sustituye el pronombre por el nombre y verifica que la acción tenga sentido."
+        },
+        {
+          "mode": "quiz",
+          "level": "intermedio",
+          "objective_ids": [
+            "CH-02"
+          ],
+          "operation": "Identificar el enlace lógico. Localiza el nombre que retoma el pronombre. Comprueba el género y el número, sustituye el pronombre por el nombre y verifica que la acción tenga sentido."
+        },
+        {
+          "mode": "construir",
+          "level": "intermedio",
+          "objective_ids": [
+            "CH-02"
+          ],
+          "operation": "Ordenar una secuencia coherente. Localiza el nombre que retoma el pronombre. Comprueba el género y el número, sustituye el pronombre por el nombre y verifica que la acción tenga sentido."
+        },
+        {
+          "mode": "clasificar",
+          "level": "avanzado",
+          "objective_ids": [
+            "CH-03"
+          ],
+          "operation": "Clasificar relaciones. Ordena los hechos por sus dependencias. Comprueba si el cierre se refiere al mismo tema y si respeta los datos, el tiempo y el alcance del texto."
+        },
+        {
+          "mode": "quiz",
+          "level": "avanzado",
+          "objective_ids": [
+            "CH-03"
+          ],
+          "operation": "Identificar el enlace lógico. Ordena los hechos por sus dependencias. Comprueba si el cierre se refiere al mismo tema y si respeta los datos, el tiempo y el alcance del texto."
+        },
+        {
+          "mode": "construir",
+          "level": "avanzado",
+          "objective_ids": [
+            "CH-03"
+          ],
+          "operation": "Ordenar una secuencia coherente. Ordena los hechos por sus dependencias. Comprueba si el cierre se refiere al mismo tema y si respeta los datos, el tiempo y el alcance del texto."
+        }
+      ],
+      "acceptance": [
+        "Comprobar una única solución a partir del estímulo.",
+        "Revisar cada alternativa con una explicación específica.",
+        "Retirar pistas durante la transferencia.",
+        "Validar el regreso al contexto y la navegación con teclado."
+      ],
+      "external_research": {
+        "status": "CALIBRACION_CUALITATIVA",
+        "searches": [
+          {
+            "query": "coherencia cohesión UNAM",
+            "date": "2027-01-01",
+            "channel": "web",
+            "results_reviewed": 1,
+            "finding": "Relacionar la secuencia con el tema central."
+          },
+          {
+            "query": "conectores textuales INTEF",
+            "date": "2027-01-01",
+            "channel": "web",
+            "results_reviewed": 1,
+            "finding": "Distinguir las relaciones entre enunciados."
+          }
+        ],
+        "resources": [
+          {
+            "id": "ch-unam",
+            "url": "https://uapa.bunam.unam.mx/u/humanidades/la_coherencia_cohesion/",
+            "title": "La coherencia y la cohesión",
+            "producer": "UNAM",
+            "lineage": "ch-unam",
+            "kind": "GUIA",
+            "scope": "DIDACTICO",
+            "access": "CONSULTADO",
+            "locator": "Coherencia",
+            "finding": "Relacionar la secuencia con el tema central.",
+            "quality": "Formación docente",
+            "limitations": "Ejemplos de edades variadas; no calibración PHUMA. No se reprodujeron audios.",
+            "decision": "REFUERZA"
+          },
+          {
+            "id": "ch-intef",
+            "url": "https://descargas.intef.es/recursos_educativos/It_didac/Leng_ESO/2/02/04_La_cohesion/los_conectores_textuales.html",
+            "title": "Los conectores textuales",
+            "producer": "INTEF",
+            "lineage": "ch-intef",
+            "kind": "GUIA",
+            "scope": "DIDACTICO",
+            "access": "CONSULTADO",
+            "locator": "Conectores",
+            "finding": "Distinguir las relaciones entre enunciados.",
+            "quality": "Recurso universitario de apoyo",
+            "limitations": "No se reprodujo video ni se comprobó dificultad de admisión.",
+            "decision": "REFUERZA"
+          }
+        ],
+        "coverage_note": "Enlaces, referencias y orden lógico.",
+        "stop_reason": "La guía delimita el contenido y dos recursos apoyan la secuencia de ejercicios.",
+        "limitations": "Sin estimación de frecuencia oficial ni calibración empírica.",
+        "profiles": [
+          {
+            "level": "principiante",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "ch-unam",
+              "ch-intef"
+            ],
+            "operation": "Reconocer la relación entre ideas",
+            "reasoning_steps": "Lee las dos ideas sin el conector. Pregunta si la segunda explica la primera, resulta de ella, añade información o se opone a lo esperado.",
+            "prerequisites": "Reconocer palabras y límites de una oración.",
+            "representations": "Contraste de relaciones en oraciones. Reconocer la relación entre ideas",
+            "reading_load": "Consigna breve con vocabulario cotidiano.",
+            "distractors": "Presenta un contraste en vez del efecto del bloqueo. Suma datos sin señalar la consecuencia. Sitúa el regreso antes del bloqueo.",
+            "format": "Cuatro versiones con elección única y contraste contextual.",
+            "autonomy": "Ejemplo y apoyo voluntario; transferencia distinta sin ayuda.",
+            "time_basis": "Sin medición. Calibración cualitativa.",
+            "phuma_relation": "PREPARATORIO",
+            "original_example": "La calle se inundó porque llovió. Si contamos primero la lluvia, podemos decir que llovió y por eso se inundó la calle.",
+            "decision": "Contrastar cada lectura con una pista concreta y descartar la afirmación que la excede."
+          },
+          {
+            "level": "intermedio",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "ch-unam",
+              "ch-intef"
+            ],
+            "operation": "Seguir el referente",
+            "reasoning_steps": "Localiza el nombre que retoma el pronombre. Comprueba el género y el número, sustituye el pronombre por el nombre y verifica que la acción tenga sentido.",
+            "prerequisites": "Reconocer palabras y límites de una oración.",
+            "representations": "Contraste de relaciones en oraciones. Seguir el referente",
+            "reading_load": "Consigna breve con vocabulario cotidiano.",
+            "distractors": "Julia es quien realiza la acción. El aula no aparece y es singular. El femenino plural requeriría las.",
+            "format": "Cuatro versiones con elección única y contraste contextual.",
+            "autonomy": "Ejemplo y apoyo voluntario; transferencia distinta sin ayuda.",
+            "time_basis": "Sin medición. Calibración cualitativa.",
+            "phuma_relation": "PREPARATORIO",
+            "original_example": "Leo recogió las llaves y las guardó. Al sustituir las por las llaves, sabemos qué guardó Leo.",
+            "decision": "Contrastar cada lectura con una pista concreta y descartar la afirmación que la excede."
+          },
+          {
+            "level": "avanzado",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "ch-unam",
+              "ch-intef"
+            ],
+            "operation": "Construir una secuencia coherente",
+            "reasoning_steps": "Ordena los hechos por sus dependencias. Comprueba si el cierre se refiere al mismo tema y si respeta los datos, el tiempo y el alcance del texto.",
+            "prerequisites": "Reconocer palabras y límites de una oración.",
+            "representations": "Contraste de relaciones en oraciones. Construir una secuencia coherente",
+            "reading_load": "Consigna breve con vocabulario cotidiano.",
+            "distractors": "Ignora los dos informes pendientes. Omite los ocho informes revisados. Intercambia los pendientes y los revisados.",
+            "format": "Cuatro versiones con elección única y contraste contextual.",
+            "autonomy": "Ejemplo y apoyo voluntario; transferencia distinta sin ayuda.",
+            "time_basis": "Sin medición. Calibración cualitativa.",
+            "phuma_relation": "COMPARABLE",
+            "original_example": "Antes de anunciar un ganador se cuentan los votos. Si quedan urnas por abrir, el recuento sigue siendo provisional.",
+            "decision": "Contrastar cada lectura con una pista concreta y descartar la afirmación que la excede."
+          }
+        ],
+        "decisions": [
+          {
+            "objective_ids": [
+              "CH-01"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "resource_ids": [
+              "ch-unam",
+              "ch-intef"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Lee las dos ideas sin el conector. Pregunta si la segunda explica la primera, resulta de ella, añade información o se opone a lo esperado. Se compara con el contexto."
+          },
+          {
+            "objective_ids": [
+              "CH-02"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "resource_ids": [
+              "ch-unam",
+              "ch-intef"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Localiza el nombre que retoma el pronombre. Comprueba el género y el número, sustituye el pronombre por el nombre y verifica que la acción tenga sentido. Se compara con el contexto."
+          },
+          {
+            "objective_ids": [
+              "CH-03"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "resource_ids": [
+              "ch-unam",
+              "ch-intef"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Ordena los hechos por sus dependencias. Comprueba si el cierre se refiere al mismo tema y si respeta los datos, el tiempo y el alcance del texto. Se compara con el contexto."
+          }
+        ]
+      },
+      "uni_review": {
+        "policy": "REPASO-UNI-1.0",
+        "source": {
+          "repository": "c2melendez/Academia_Play",
+          "path": "sistema-maestro/PROMPT_MAESTRO.md",
+          "blob": "af0da7c8785b991053ddbd81dc1025bc33d7107b"
+        },
+        "research": [
+          {
+            "id": "wwc-2007",
+            "status": "CONSULTED",
+            "topic": "Ejemplos resueltos alternados con resolución",
+            "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+            "date": "2026-12-11",
+            "study_type": "Guía de práctica con revisión de evidencia",
+            "population": "Contextos escolares de instrucción con contenidos; sin muestra local.",
+            "context": "Alternancia entre ejemplos resueltos, práctica propia y mayor autonomía.",
+            "findings": "Evidencia moderada para alternar ejemplos resueltos y problemas a resolver.",
+            "contradictions": "La guía no compara los tres diseños de esta ruta de lectura comparada.",
+            "confidence": "Moderada en la recomendación general. Pertinencia local por comprobar.",
+            "decision": "Alternar ejemplo y aplicación guiada con una transferencia sin pista.",
+            "limitations": "Sin estimación propia de comprensión, retención o transferencia."
+          }
+        ],
+        "profiles": [
+          {
+            "id": "CH-01-familia",
+            "objective_ids": [
+              "CH-01"
+            ],
+            "observable": "Reconocer la relación entre ideas en una oración.",
+            "depth": "Lee las dos ideas sin el conector. Pregunta si la segunda explica la primera, resulta de ella, añade información o se opone a lo esperado.",
+            "diagnosis": "La senda quedó bloqueada. ___, el grupo tuvo que volver. ¿Qué expresión marca el resultado?",
+            "recovery": "Lee las dos ideas sin el conector. Pregunta si la segunda explica la primera, resulta de ella, añade información o se opone a lo esperado.",
+            "return_path": "Ofrecer retorno voluntario con nivel y modalidad de origen.",
+            "clarity": "Contrastar la opción con el contexto y explicar el cambio.",
+            "feedback": "Presenta un contraste en vez del efecto del bloqueo. Suma datos sin señalar la consecuencia. Sitúa el regreso antes del bloqueo.",
+            "worked_example": "La calle se inundó porque llovió. Si contamos primero la lluvia, podemos decir que llovió y por eso se inundó la calle.",
+            "fading": "Mostrar un ejemplo al inicio. La práctica guiada permite consultar un apoyo; la transferencia nueva retira el apoyo y conserva solo el estímulo.",
+            "independent_oracle": "El cielo despejado contradice la expectativa de tormenta.",
+            "transfer": "CH-T1",
+            "review": "Distingue el motivo del resultado.",
+            "progress": "Guardar posición por identidad y revisión. Verificar recarga y salida. No usar respuesta persistida para reconstruir la solución.",
+            "hypothesis": "Variar la oración ayudará a distinguir relaciones.",
+            "indicator": "Resolver el caso nuevo sin apoyo y justificar la clasificación.",
+            "representation": "Contraste de relaciones en oraciones. Reconocer la relación entre ideas",
+            "representation_limit": "Solo usos contextualizados del español.",
+            "sequence_rationale": "Pasar del contraste guiado a la clasificación autónoma.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Reconocer palabras y límites de una oración.",
+                "depth": "Reconocer la relación entre ideas",
+                "provenance": "PHUMA 2026, página física 6",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "foundation",
+                "type": "FUNDAMENTO",
+                "description": "Lee las dos ideas sin el conector. Pregunta si la segunda explica la primera, resulta de ella, añade información o se opone a lo esperado.",
+                "depth": "Reconocer la relación entre ideas",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "bridge",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "La calle se inundó porque llovió. Si contamos primero la lluvia, podemos decir que llovió y por eso se inundó la calle.",
+                "depth": "Reconocer la relación entre ideas",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "objective",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Reconocer la relación entre ideas",
+                "depth": "Reconocer la relación entre ideas",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "transfer",
+                "type": "TRANSFERENCIA",
+                "description": "Se pronosticó una tormenta. ___, el cielo siguió despejado. ¿Qué enlace destaca el contraste?",
+                "depth": "Reconocer la relación entre ideas",
+                "provenance": "PHUMA 2026, página física 6"
+              }
+            ],
+            "links": [
+              {
+                "to": "foundation",
+                "reason": "Distingue el motivo del resultado.",
+                "provenance": "CH-01",
+                "from": "pre"
+              },
+              {
+                "to": "bridge",
+                "reason": "Distingue el motivo del resultado.",
+                "provenance": "CH-01",
+                "from": "foundation"
+              },
+              {
+                "to": "objective",
+                "reason": "Distingue el motivo del resultado.",
+                "provenance": "CH-01",
+                "from": "bridge"
+              },
+              {
+                "to": "transfer",
+                "reason": "Distingue el motivo del resultado.",
+                "provenance": "CH-01",
+                "from": "objective"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "simulation": false,
+                "design": "D1 · Reconocer la relación entre ideas con ejemplo resuelto.",
+                "learning": "Relacionar la expresión con su contexto en el enunciado.",
+                "cognitive_load": "Una sola situación y dos unidades etiquetadas durante la enseñanza.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Texto en orden y botones nativos para consultar cada apoyo.",
+                "cost": "Configurar el organizador textual de SharedReview.",
+                "verifiability": "Comprobar apertura, cierre, foco y desaparición del apoyo en transferencia."
+              },
+              {
+                "id": "D2",
+                "simulation": false,
+                "design": "D2 · Reconocer la relación entre ideas con ejemplo resuelto.",
+                "learning": "Relacionar la expresión con su contexto en el enunciado.",
+                "cognitive_load": "Aumenta la necesidad de revisar el párrafo entero en pantalla pequeña.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Anotaciones textuales junto a cada opción.",
+                "cost": "Reutilizar las tarjetas de síntesis y comprobar la transición de foco.",
+                "verifiability": "Comparar una revisión válida y otra que cambie el sentido."
+              },
+              {
+                "id": "D3",
+                "simulation": false,
+                "design": "D3 · Reconocer la relación entre ideas con ejemplo resuelto.",
+                "learning": "Relacionar la expresión con su contexto en el enunciado.",
+                "cognitive_load": "Añade una segunda operación de selección con costo de navegación.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Botones explícitos con estado seleccionado y sin arrastre obligatorio.",
+                "cost": "Extender el control de emparejamiento y verificar secuencia completa.",
+                "verifiability": "Comprobar un emparejamiento válido y dos cruces incompatibles."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "El texto permite observar la posición de cada palabra.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Completar la ruta con Tab y Enter. Verificar foco tras comprobar y volver.",
+              "screen_reader": "Nombre y orden de controles y alternativas. Prueba con lector pendiente.",
+              "mobile": "A 390 px leer los dos segmentos y las cuatro alternativas antes y después de retirar la ayuda.",
+              "low_bandwidth": "Texto y componentes locales. Sin archivos multimedia necesarios."
+            }
+          },
+          {
+            "id": "CH-02-familia",
+            "objective_ids": [
+              "CH-02"
+            ],
+            "observable": "Seguir el referente en una oración.",
+            "depth": "Localiza el nombre que retoma el pronombre. Comprueba el género y el número, sustituye el pronombre por el nombre y verifica que la acción tenga sentido.",
+            "diagnosis": "Julia contó los cuadernos y luego los repartió. ¿Qué repartió?",
+            "recovery": "Localiza el nombre que retoma el pronombre. Comprueba el género y el número, sustituye el pronombre por el nombre y verifica que la acción tenga sentido.",
+            "return_path": "Ofrecer retorno voluntario con nivel y modalidad de origen.",
+            "clarity": "Contrastar la opción con el contexto y explicar el cambio.",
+            "feedback": "Julia es quien realiza la acción. El aula no aparece y es singular. El femenino plural requeriría las.",
+            "worked_example": "Leo recogió las llaves y las guardó. Al sustituir las por las llaves, sabemos qué guardó Leo.",
+            "fading": "Mostrar un ejemplo al inicio. La práctica guiada permite consultar un apoyo; la transferencia nueva retira el apoyo y conserva solo el estímulo.",
+            "independent_oracle": "Lo concuerda con mapa y desplegarlo permite consultarlo.",
+            "transfer": "CH-T2",
+            "review": "Prueba a repetir el nombre en el lugar del pronombre.",
+            "progress": "Guardar posición por identidad y revisión. Verificar recarga y salida. No usar respuesta persistida para reconstruir la solución.",
+            "hypothesis": "Variar la oración ayudará a distinguir relaciones.",
+            "indicator": "Resolver el caso nuevo sin apoyo y justificar la clasificación.",
+            "representation": "Contraste de relaciones en oraciones. Seguir el referente",
+            "representation_limit": "Solo usos contextualizados del español.",
+            "sequence_rationale": "Pasar del contraste guiado a la clasificación autónoma.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Reconocer palabras y límites de una oración.",
+                "depth": "Seguir el referente",
+                "provenance": "PHUMA 2026, página física 6",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "foundation",
+                "type": "FUNDAMENTO",
+                "description": "Localiza el nombre que retoma el pronombre. Comprueba el género y el número, sustituye el pronombre por el nombre y verifica que la acción tenga sentido.",
+                "depth": "Seguir el referente",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "bridge",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Leo recogió las llaves y las guardó. Al sustituir las por las llaves, sabemos qué guardó Leo.",
+                "depth": "Seguir el referente",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "objective",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Seguir el referente",
+                "depth": "Seguir el referente",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "transfer",
+                "type": "TRANSFERENCIA",
+                "description": "Ana encontró un mapa entre las revistas y lo desplegó. ¿Qué desplegó?",
+                "depth": "Seguir el referente",
+                "provenance": "PHUMA 2026, página física 6"
+              }
+            ],
+            "links": [
+              {
+                "to": "foundation",
+                "reason": "Prueba a repetir el nombre en el lugar del pronombre.",
+                "provenance": "CH-02",
+                "from": "pre"
+              },
+              {
+                "to": "bridge",
+                "reason": "Prueba a repetir el nombre en el lugar del pronombre.",
+                "provenance": "CH-02",
+                "from": "foundation"
+              },
+              {
+                "to": "objective",
+                "reason": "Prueba a repetir el nombre en el lugar del pronombre.",
+                "provenance": "CH-02",
+                "from": "bridge"
+              },
+              {
+                "to": "transfer",
+                "reason": "Prueba a repetir el nombre en el lugar del pronombre.",
+                "provenance": "CH-02",
+                "from": "objective"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "simulation": false,
+                "design": "D1 · Seguir el referente con ejemplo resuelto.",
+                "learning": "Relacionar la expresión con su contexto en el enunciado.",
+                "cognitive_load": "Una sola situación y dos unidades etiquetadas durante la enseñanza.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Texto en orden y botones nativos para consultar cada apoyo.",
+                "cost": "Configurar el organizador textual de SharedReview.",
+                "verifiability": "Comprobar apertura, cierre, foco y desaparición del apoyo en transferencia."
+              },
+              {
+                "id": "D2",
+                "simulation": false,
+                "design": "D2 · Seguir el referente con ejemplo resuelto.",
+                "learning": "Relacionar la expresión con su contexto en el enunciado.",
+                "cognitive_load": "Aumenta la necesidad de revisar el párrafo entero en pantalla pequeña.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Anotaciones textuales junto a cada opción.",
+                "cost": "Reutilizar las tarjetas de síntesis y comprobar la transición de foco.",
+                "verifiability": "Comparar una revisión válida y otra que cambie el sentido."
+              },
+              {
+                "id": "D3",
+                "simulation": false,
+                "design": "D3 · Seguir el referente con ejemplo resuelto.",
+                "learning": "Relacionar la expresión con su contexto en el enunciado.",
+                "cognitive_load": "Añade una segunda operación de selección con costo de navegación.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Botones explícitos con estado seleccionado y sin arrastre obligatorio.",
+                "cost": "Extender el control de emparejamiento y verificar secuencia completa.",
+                "verifiability": "Comprobar un emparejamiento válido y dos cruces incompatibles."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "El texto permite observar la posición de cada palabra.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Completar la ruta con Tab y Enter. Verificar foco tras comprobar y volver.",
+              "screen_reader": "Nombre y orden de controles y alternativas. Prueba con lector pendiente.",
+              "mobile": "A 390 px leer los dos segmentos y las cuatro alternativas antes y después de retirar la ayuda.",
+              "low_bandwidth": "Texto y componentes locales. Sin archivos multimedia necesarios."
+            }
+          },
+          {
+            "id": "CH-03-familia",
+            "objective_ids": [
+              "CH-03"
+            ],
+            "observable": "Construir una secuencia coherente en una oración.",
+            "depth": "Ordena los hechos por sus dependencias. Comprueba si el cierre se refiere al mismo tema y si respeta los datos, el tiempo y el alcance del texto.",
+            "diagnosis": "Falta revisar dos de los diez informes. ¿Qué cierre respeta el avance anunciado?",
+            "recovery": "Ordena los hechos por sus dependencias. Comprueba si el cierre se refiere al mismo tema y si respeta los datos, el tiempo y el alcance del texto.",
+            "return_path": "Ofrecer retorno voluntario con nivel y modalidad de origen.",
+            "clarity": "Contrastar la opción con el contexto y explicar el cambio.",
+            "feedback": "Ignora los dos informes pendientes. Omite los ocho informes revisados. Intercambia los pendientes y los revisados.",
+            "worked_example": "Antes de anunciar un ganador se cuentan los votos. Si quedan urnas por abrir, el recuento sigue siendo provisional.",
+            "fading": "Mostrar un ejemplo al inicio. La práctica guiada permite consultar un apoyo; la transferencia nueva retira el apoyo y conserva solo el estímulo.",
+            "independent_oracle": "La mayoría expresa la preferencia dentro del turno consultado.",
+            "transfer": "CH-T3",
+            "review": "Descarta un cierre que dé por terminado un proceso aún abierto.",
+            "progress": "Guardar posición por identidad y revisión. Verificar recarga y salida. No usar respuesta persistida para reconstruir la solución.",
+            "hypothesis": "Variar la oración ayudará a distinguir relaciones.",
+            "indicator": "Resolver el caso nuevo sin apoyo y justificar la clasificación.",
+            "representation": "Contraste de relaciones en oraciones. Construir una secuencia coherente",
+            "representation_limit": "Solo usos contextualizados del español.",
+            "sequence_rationale": "Pasar del contraste guiado a la clasificación autónoma.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Reconocer palabras y límites de una oración.",
+                "depth": "Construir una secuencia coherente",
+                "provenance": "PHUMA 2026, página física 6",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "foundation",
+                "type": "FUNDAMENTO",
+                "description": "Ordena los hechos por sus dependencias. Comprueba si el cierre se refiere al mismo tema y si respeta los datos, el tiempo y el alcance del texto.",
+                "depth": "Construir una secuencia coherente",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "bridge",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Antes de anunciar un ganador se cuentan los votos. Si quedan urnas por abrir, el recuento sigue siendo provisional.",
+                "depth": "Construir una secuencia coherente",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "objective",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Construir una secuencia coherente",
+                "depth": "Construir una secuencia coherente",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "transfer",
+                "type": "TRANSFERENCIA",
+                "description": "Solo se consultó al turno de mañana. La mayoría de ese turno pidió más luz. ¿Qué conclusión se justifica?",
+                "depth": "Construir una secuencia coherente",
+                "provenance": "PHUMA 2026, página física 6"
+              }
+            ],
+            "links": [
+              {
+                "to": "foundation",
+                "reason": "Descarta un cierre que dé por terminado un proceso aún abierto.",
+                "provenance": "CH-03",
+                "from": "pre"
+              },
+              {
+                "to": "bridge",
+                "reason": "Descarta un cierre que dé por terminado un proceso aún abierto.",
+                "provenance": "CH-03",
+                "from": "foundation"
+              },
+              {
+                "to": "objective",
+                "reason": "Descarta un cierre que dé por terminado un proceso aún abierto.",
+                "provenance": "CH-03",
+                "from": "bridge"
+              },
+              {
+                "to": "transfer",
+                "reason": "Descarta un cierre que dé por terminado un proceso aún abierto.",
+                "provenance": "CH-03",
+                "from": "objective"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "simulation": false,
+                "design": "D1 · Construir una secuencia coherente con ejemplo resuelto.",
+                "learning": "Relacionar la expresión con su contexto en el enunciado.",
+                "cognitive_load": "Una sola situación y dos unidades etiquetadas durante la enseñanza.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Texto en orden y botones nativos para consultar cada apoyo.",
+                "cost": "Configurar el organizador textual de SharedReview.",
+                "verifiability": "Comprobar apertura, cierre, foco y desaparición del apoyo en transferencia."
+              },
+              {
+                "id": "D2",
+                "simulation": false,
+                "design": "D2 · Construir una secuencia coherente con ejemplo resuelto.",
+                "learning": "Relacionar la expresión con su contexto en el enunciado.",
+                "cognitive_load": "Aumenta la necesidad de revisar el párrafo entero en pantalla pequeña.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Anotaciones textuales junto a cada opción.",
+                "cost": "Reutilizar las tarjetas de síntesis y comprobar la transición de foco.",
+                "verifiability": "Comparar una revisión válida y otra que cambie el sentido."
+              },
+              {
+                "id": "D3",
+                "simulation": false,
+                "design": "D3 · Construir una secuencia coherente con ejemplo resuelto.",
+                "learning": "Relacionar la expresión con su contexto en el enunciado.",
+                "cognitive_load": "Añade una segunda operación de selección con costo de navegación.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Botones explícitos con estado seleccionado y sin arrastre obligatorio.",
+                "cost": "Extender el control de emparejamiento y verificar secuencia completa.",
+                "verifiability": "Comprobar un emparejamiento válido y dos cruces incompatibles."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "El texto permite observar la posición de cada palabra.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Completar la ruta con Tab y Enter. Verificar foco tras comprobar y volver.",
+              "screen_reader": "Nombre y orden de controles y alternativas. Prueba con lector pendiente.",
+              "mobile": "A 390 px leer los dos segmentos y las cuatro alternativas antes y después de retirar la ayuda.",
+              "low_bandwidth": "Texto y componentes locales. Sin archivos multimedia necesarios."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
