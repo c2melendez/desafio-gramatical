@@ -151,6 +151,24 @@ export function scopedReviewDependency(scope,path,expected,read=readFileSync){
   },
 `;
   let src=actual.toString("utf8");
+  const textanalysis = `  {
+    id: "textanalysis",
+    area: "espanol",
+    topic: "Comprensión lectora",
+    title: "Análisis de textos",
+    Preview: reviewPreview(
+      "textanalysis",
+      () => import("@/lib/rdg/textanalysis-candidate").then((m) => m.TEXT_ANALYSIS_REVIEW),
+    ),
+  },
+`;
+  if(src.split(textanalysis).length===2){
+   const prior=Buffer.from(src.replace(textanalysis,""));
+   if(hash(prior)==="f4791f6a8cf82870b632299641a731d17ce9c8276bb3071fa44add982a7d1877"){
+    if(hash(prior)===expected)return prior;
+    src=prior.toString("utf8");
+   }
+  }
   const comparative = `  {
     id: "comparative",
     area: "espanol",

@@ -1881,3 +1881,18 @@ class Comparativee1Test(unittest.TestCase):
             with self.subTest(path=path), patch.object(subject, "stem09_bytes", lambda r, p: read(r,p) + (b"x" if str(p)==path else b"")):
                 self.assertEqual(subject.observe_cm_e1(root), "REVIEW")
 
+
+
+class TextAnalysism1Test(unittest.TestCase):
+    def test_receipt_and_source_drift(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        import implementation_audit as subject
+        root = Path(__file__).resolve().parents[2]
+        read = subject.stem09_bytes
+        self.assertEqual(subject.observe_ax_m1(root), "MATCHED")
+        self.assertEqual(subject.observe_cm_e1(root), "MATCHED")
+        for path in ['.github/workflows/pages-docente.yml', 'docs/m0-contract-lock.json', 'qa/certification/rdg/ax-games.mjs', 'qa/certification/rdg/criterion-impact.mjs', 'qa/certification/rdg/plans/ESPANOL-01-TextAnalysis.json', 'qa/certification/rdg/route-scope-compatibility.mjs', 'qa/certification/semantic-lineage.mjs', 'scripts/audit-shared-review-browser.mjs', 'scripts/rdg-shared-review-browser-entry.tsx', 'src/components/games/TeacherGameReview.tsx', 'src/components/review/ReviewEntry.tsx', 'src/lib/rdg/textanalysis-candidate.ts', 'src/lib/reading.ts', 'src/lib/textanalysis-provider.ts', 'src/test/rdg-textanalysis.test.tsx', 'qa/certification/stem-adm-matrix-2026-12-16.json']:
+            with self.subTest(path=path), patch.object(subject, "stem09_bytes", lambda r, p: read(r,p) + (b"x" if str(p)==path else b"")):
+                self.assertEqual(subject.observe_ax_m1(root), "REVIEW")
+

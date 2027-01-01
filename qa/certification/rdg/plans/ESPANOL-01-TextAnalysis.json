@@ -1,0 +1,861 @@
+{
+  "schema_version": "7.8",
+  "block_id": "ESPANOL-01",
+  "architecture_sha256": "eb1aa817e7ea491d7014f9666947315b84111c14d3843170977cd052eb37912e",
+  "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+  "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+  "route_scope": {
+    "area": "espanol",
+    "topic": "Comprensión lectora",
+    "subtopic": "Análisis de textos"
+  },
+  "route_specs": [
+    {
+      "scope": {
+        "area": "espanol",
+        "topic": "Comprensión lectora",
+        "subtopic": "Análisis de textos"
+      },
+      "sources": [
+        {
+          "source_id": "PHUMA-UNAH-2026",
+          "sha256": "cd248afe2a90605b1037f3b2fa6d32f070a6a457a6c4830d24b6c6784eaeabf0",
+          "pages": [
+            6
+          ],
+          "finding": "PHUMA, página física 6. Comprensión lectora. Se analizan ideas y relaciones del texto. No se atribuye frecuencia oficial al subtema."
+        },
+        {
+          "source_id": "PAA-CB-PRACTICA",
+          "sha256": "5801f046a0caa7236fc80f4680c511fbb09203c547e979b4d710cc05cd349c86",
+          "pages": [
+            5
+          ],
+          "finding": "Práctica PAA en español, p. física 5. Complementa la contrastación de inferencias con información disponible del pasaje. Conserva el alcance local de PHUMA."
+        }
+      ],
+      "didactic_evidence": [
+        {
+          "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+          "accessed_at": "2026-12-11",
+          "finding": "Evidencia moderada para alternar ejemplos resueltos y problemas a resolver.",
+          "limitations": "Sin estimación propia de comprensión, retención o transferencia."
+        }
+      ],
+      "objectives": [
+        {
+          "id": "AX-01",
+          "statement": "Busca la finalidad que explica todas las medidas. Un ejemplo concreto ilustra solo parte del plan.",
+          "operation": "Busca la finalidad que explica todas las medidas. Un ejemplo concreto ilustra solo parte del plan.",
+          "depth": "La finalidad del texto con evidencia del texto.",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        },
+        {
+          "id": "AX-02",
+          "statement": "Distingue la concesión de la tesis. Localiza qué admite el autor y qué postura mantiene.",
+          "operation": "Distingue la concesión de la tesis. Localiza qué admite el autor y qué postura mantiene.",
+          "depth": "La postura y sus matices con evidencia del texto.",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        },
+        {
+          "id": "AX-03",
+          "statement": "Separa el dato de su interpretación. Una variación en el tiempo puede tener varias causas.",
+          "operation": "Separa el dato de su interpretación. Una variación en el tiempo puede tener varias causas.",
+          "depth": "Evaluar qué explica la variación observada.",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        }
+      ],
+      "foundations": [
+        "Busca la finalidad que explica todas las medidas. Un ejemplo concreto ilustra solo parte del plan.",
+        "Distingue la concesión de la tesis. Localiza qué admite el autor y qué postura mantiene.",
+        "Separa el dato de su interpretación. Una variación en el tiempo puede tener varias causas."
+      ],
+      "bridges": [
+        "¿Qué propósito une las acciones?",
+        "¿Qué sostiene el autor a pesar de la objeción?",
+        "¿Se descartaron otras explicaciones?"
+      ],
+      "common_errors": [
+        "Es una de las dos medidas. Solo explica el cambio en las guías. El texto no habla del consumo.",
+        "Invierte la recomendación. La autora admite el costo. No se propone una demora.",
+        "También hubo una feria. La cifra observada subió. El doble de veinte es cuarenta."
+      ],
+      "activities": [
+        {
+          "id": "AX-A1",
+          "objective_ids": [
+            "AX-01"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Contrastar cuatro respuestas con el pasaje.",
+          "representation": "Informe breve. La finalidad del texto.",
+          "prompt": "La escuela quiere cuidar la vista del alumnado. Cambiará las lámparas y ampliará la letra de las guías. ¿Cuál es el propósito general?",
+          "expected_reasoning": "La luz y el tamaño de la letra contribuyen al cuidado de la vista.",
+          "feedback": "Es una de las dos medidas. Solo explica el cambio en las guías. El texto no habla del consumo.",
+          "help": "¿Qué propósito une las acciones?",
+          "acceptance": "Una decisión sustentada, explicación de la causa del error y salida voluntaria."
+        },
+        {
+          "id": "AX-A2",
+          "objective_ids": [
+            "AX-02"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Contrastar cuatro respuestas con el pasaje.",
+          "representation": "Informe breve. La postura y sus matices.",
+          "prompt": "Aunque reconoce el costo del puente, la autora recomienda construirlo para conectar las aldeas. ¿Qué postura mantiene?",
+          "expected_reasoning": "La concesión admite el costo. La recomendación se apoya en la conexión entre aldeas.",
+          "feedback": "Invierte la recomendación. La autora admite el costo. No se propone una demora.",
+          "help": "¿Qué sostiene el autor a pesar de la objeción?",
+          "acceptance": "Una decisión sustentada, explicación de la causa del error y salida voluntaria."
+        },
+        {
+          "id": "AX-A3",
+          "objective_ids": [
+            "AX-03"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Contrastar cuatro respuestas con el pasaje.",
+          "representation": "Informe breve. La fuerza de la evidencia.",
+          "prompt": "Después de abrir una sala, las visitas pasaron de 20 a 31. Ese mes hubo una feria. ¿Qué permiten afirmar los datos?",
+          "expected_reasoning": "Hay once visitas más y dos cambios simultáneos. No se puede aislar el efecto de la sala.",
+          "feedback": "También hubo una feria. La cifra observada subió. El doble de veinte es cuarenta.",
+          "help": "¿Se descartaron otras explicaciones?",
+          "acceptance": "Una decisión sustentada, explicación de la causa del error y salida voluntaria."
+        }
+      ],
+      "worked_examples": [
+        "Para evitar caídas se colocan pasamanos y se secan los pisos. Ambas medidas sirven a la seguridad.",
+        "Aunque el tren cuesta más, lo elijo por su rapidez. Reconozco el costo y defiendo viajar en tren.",
+        "Subieron las ventas al cambiar el rótulo. También era temporada alta. El aumento por sí solo no demuestra qué lo provocó."
+      ],
+      "transfer_tasks": [
+        {
+          "prompt": "El centro colocó rampas y ensanchó las puertas para facilitar la entrada en silla de ruedas. ¿Qué finalidad une las medidas?",
+          "solution": "Mejorar el acceso al centro",
+          "oracle": "Ambas obras eliminan obstáculos para entrar.",
+          "objective_ids": [
+            "AX-01"
+          ]
+        },
+        {
+          "prompt": "El editorial prefiere conservar el mercado, pese a que admite la necesidad de reparaciones. ¿Qué posición defiende?",
+          "solution": "Conservar el mercado",
+          "oracle": "La preferencia es conservarlo. Las reparaciones son una dificultad reconocida.",
+          "objective_ids": [
+            "AX-02"
+          ]
+        },
+        {
+          "prompt": "Tras una campaña, los préstamos bajaron de 60 a 45. La biblioteca cerró una semana por obras. ¿Qué conclusión es prudente?",
+          "solution": "Hubo una caída de causa incierta",
+          "oracle": "El descenso es observable. Los datos no separan los efectos de la campaña y del cierre.",
+          "objective_ids": [
+            "AX-03"
+          ]
+        }
+      ],
+      "games": [
+        {
+          "mode": "clasificar",
+          "level": "principiante",
+          "objective_ids": [
+            "AX-01"
+          ],
+          "operation": "Distinguir afirmaciones expresas, inferencias y suposiciones."
+        },
+        {
+          "mode": "quiz",
+          "level": "principiante",
+          "objective_ids": [
+            "AX-01"
+          ],
+          "operation": "Evaluar el argumento del texto."
+        },
+        {
+          "mode": "construir",
+          "level": "principiante",
+          "objective_ids": [
+            "AX-01"
+          ],
+          "operation": "Ordenar dos evidencias y su conclusión."
+        },
+        {
+          "mode": "clasificar",
+          "level": "intermedio",
+          "objective_ids": [
+            "AX-02"
+          ],
+          "operation": "Distinguir afirmaciones expresas, inferencias y suposiciones."
+        },
+        {
+          "mode": "quiz",
+          "level": "intermedio",
+          "objective_ids": [
+            "AX-02"
+          ],
+          "operation": "Evaluar el argumento del texto."
+        },
+        {
+          "mode": "construir",
+          "level": "intermedio",
+          "objective_ids": [
+            "AX-02"
+          ],
+          "operation": "Ordenar dos evidencias y su conclusión."
+        },
+        {
+          "mode": "clasificar",
+          "level": "avanzado",
+          "objective_ids": [
+            "AX-03"
+          ],
+          "operation": "Distinguir afirmaciones expresas, inferencias y suposiciones."
+        },
+        {
+          "mode": "quiz",
+          "level": "avanzado",
+          "objective_ids": [
+            "AX-03"
+          ],
+          "operation": "Evaluar el argumento del texto."
+        },
+        {
+          "mode": "construir",
+          "level": "avanzado",
+          "objective_ids": [
+            "AX-03"
+          ],
+          "operation": "Ordenar dos evidencias y su conclusión."
+        }
+      ],
+      "acceptance": [
+        "Comprobar una única solución a partir del estímulo.",
+        "Revisar cada alternativa con una explicación específica.",
+        "Retirar pistas durante la transferencia.",
+        "Validar el regreso al contexto y la navegación con teclado."
+      ],
+      "external_research": {
+        "status": "CALIBRACION_CUALITATIVA",
+        "searches": [
+          {
+            "query": "INTEF inferencias comprensión lectora secundaria y UNAM niveles de lectura",
+            "date": "2026-12-01",
+            "channel": "web",
+            "results_reviewed": 2,
+            "finding": "Dos linajes didácticos en texto completo; falta contraste específico de simulacros y videos PHUMA."
+          }
+        ],
+        "resources": [
+          {
+            "id": "intef-inferencia",
+            "url": "https://formacion.intef.es/aulaenabierto/mod/book/view.php?chapterid=12698&id=8431",
+            "title": "Estrategias de procesamiento del material leído (I)",
+            "producer": "INTEF",
+            "lineage": "intef",
+            "kind": "GUIA",
+            "scope": "DIDACTICO",
+            "access": "CONSULTADO",
+            "locator": "Construcción de inferencias, orientaciones didácticas, relaciones pregunta-respuesta; líneas 386-478",
+            "finding": "Distingue recuperación explícita de conexión de pistas; modela justificación y plausibilidad.",
+            "quality": "Formación docente",
+            "limitations": "Ejemplos de edades variadas; no calibración PHUMA. No se reprodujeron audios.",
+            "decision": "REFUERZA"
+          },
+          {
+            "id": "unam-inferencia",
+            "url": "https://repositorio-uapa.cuaed.unam.mx/repositorio/moodle/pluginfile.php/1824/mod_resource/content/9/contenido_u6/index.html",
+            "title": "Comprensión y Análisis de Lecturas",
+            "producer": "UNAM UAPA",
+            "lineage": "unam",
+            "kind": "GUIA",
+            "scope": "DIDACTICO",
+            "access": "CONSULTADO",
+            "locator": "Lectura y niveles de comprensión, líneas 28-38",
+            "finding": "Relaciona comprensión con complejidad, conocimientos previos y niveles de lectura.",
+            "quality": "Recurso universitario de apoyo",
+            "limitations": "No se reprodujo video ni se comprobó dificultad de admisión.",
+            "decision": "REFUERZA"
+          }
+        ],
+        "coverage_note": "Analizar finalidad, postura y límites de la evidencia textual. Se reutiliza evidencia didáctica de comprensión lectora, sin equivalencia psicométrica.",
+        "stop_reason": "Checkpoint P0: contrastar simulacros y ancla específica de dificultad antes de G-REPASO.",
+        "limitations": "Dificultad cualitativa; sin tiempo ni equivalencia psicométrica. Ejemplos y transferencias propios, sin reutilizar textos de examen.",
+        "profiles": [
+          {
+            "level": "principiante",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "intef-inferencia"
+            ],
+            "operation": "Busca la finalidad que explica todas las medidas. Un ejemplo concreto ilustra solo parte del plan.",
+            "reasoning_steps": "La finalidad del texto con evidencia del texto.",
+            "prerequisites": "Distinguir el propósito de la medida propuesta.",
+            "representations": "Informe breve. La finalidad del texto.",
+            "reading_load": "Dos enunciados breves y cuatro alternativas de respuesta.",
+            "distractors": "Es una de las dos medidas. Solo explica el cambio en las guías. El texto no habla del consumo.",
+            "format": "Cuatro versiones con elección única y contraste contextual.",
+            "autonomy": "Ejemplo y apoyo voluntario; transferencia distinta sin ayuda.",
+            "time_basis": "Sin medición. Calibración cualitativa.",
+            "phuma_relation": "PREPARATORIO",
+            "original_example": "Para evitar caídas se colocan pasamanos y se secan los pisos. Ambas medidas sirven a la seguridad.",
+            "decision": "Contrastar cada lectura con una pista concreta y descartar la afirmación que la excede."
+          },
+          {
+            "level": "intermedio",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "unam-inferencia"
+            ],
+            "operation": "Distingue la concesión de la tesis. Localiza qué admite el autor y qué postura mantiene.",
+            "reasoning_steps": "La postura y sus matices con evidencia del texto.",
+            "prerequisites": "Distinguir un detalle escrito de una impresión.",
+            "representations": "Informe breve. La postura y sus matices.",
+            "reading_load": "Dos enunciados breves y cuatro alternativas de respuesta.",
+            "distractors": "Invierte la recomendación. La autora admite el costo. No se propone una demora.",
+            "format": "Cuatro versiones con elección única y contraste contextual.",
+            "autonomy": "Ejemplo y apoyo voluntario; transferencia distinta sin ayuda.",
+            "time_basis": "Sin medición. Calibración cualitativa.",
+            "phuma_relation": "PREPARATORIO",
+            "original_example": "Aunque el tren cuesta más, lo elijo por su rapidez. Reconozco el costo y defiendo viajar en tren.",
+            "decision": "Contrastar cada lectura con una pista concreta y descartar la afirmación que la excede."
+          },
+          {
+            "level": "avanzado",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "intef-inferencia"
+            ],
+            "operation": "Separa el dato de su interpretación. Una variación en el tiempo puede tener varias causas.",
+            "reasoning_steps": "Evaluar qué explica la variación observada.",
+            "prerequisites": "Identificar quién sostiene cada afirmación.",
+            "representations": "Informe breve. La fuerza de la evidencia.",
+            "reading_load": "Dos enunciados breves y cuatro alternativas de respuesta.",
+            "distractors": "También hubo una feria. La cifra observada subió. El doble de veinte es cuarenta.",
+            "format": "Cuatro versiones con elección única y contraste contextual.",
+            "autonomy": "Ejemplo y apoyo voluntario; transferencia distinta sin ayuda.",
+            "time_basis": "Sin medición. Calibración cualitativa.",
+            "phuma_relation": "COMPARABLE",
+            "original_example": "Subieron las ventas al cambiar el rótulo. También era temporada alta. El aumento por sí solo no demuestra qué lo provocó.",
+            "decision": "Contrastar cada lectura con una pista concreta y descartar la afirmación que la excede."
+          }
+        ],
+        "decisions": [
+          {
+            "objective_ids": [
+              "AX-01"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "resource_ids": [
+              "intef-inferencia"
+            ],
+            "action": "REFUERZA",
+            "rationale": "La finalidad del texto con evidencia del texto."
+          },
+          {
+            "objective_ids": [
+              "AX-02"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "resource_ids": [
+              "unam-inferencia"
+            ],
+            "action": "REFUERZA",
+            "rationale": "La postura y sus matices con evidencia del texto."
+          },
+          {
+            "objective_ids": [
+              "AX-03"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "resource_ids": [
+              "intef-inferencia"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Evaluar qué explica la variación observada."
+          }
+        ]
+      },
+      "uni_review": {
+        "policy": "REPASO-UNI-1.0",
+        "source": {
+          "repository": "c2melendez/Academia_Play",
+          "path": "sistema-maestro/PROMPT_MAESTRO.md",
+          "blob": "af0da7c8785b991053ddbd81dc1025bc33d7107b"
+        },
+        "research": [
+          {
+            "id": "wwc-2007",
+            "status": "CONSULTED",
+            "topic": "Ejemplos resueltos alternados con resolución",
+            "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+            "date": "2026-12-11",
+            "study_type": "Guía de práctica con revisión de evidencia",
+            "population": "Contextos escolares de instrucción con contenidos; sin muestra local.",
+            "context": "Alternancia entre ejemplos resueltos, práctica propia y mayor autonomía.",
+            "findings": "Evidencia moderada para alternar ejemplos resueltos y problemas a resolver.",
+            "contradictions": "La guía no compara los tres diseños de esta ruta de lectura comparada.",
+            "confidence": "Moderada en la recomendación general. Pertinencia local por comprobar.",
+            "decision": "Alternar ejemplo y aplicación guiada con una transferencia sin pista.",
+            "limitations": "Sin estimación propia de comprensión, retención o transferencia."
+          }
+        ],
+        "profiles": [
+          {
+            "id": "AX-01-familia",
+            "objective_ids": [
+              "AX-01"
+            ],
+            "observable": "Busca la finalidad que explica todas las medidas. Un ejemplo concreto ilustra solo parte del plan.",
+            "depth": "La finalidad del texto con evidencia del texto.",
+            "diagnosis": "La escuela quiere cuidar la vista del alumnado. Cambiará las lámparas y ampliará la letra de las guías. ¿Cuál es el propósito general?",
+            "recovery": "Busca la finalidad que explica todas las medidas. Un ejemplo concreto ilustra solo parte del plan.",
+            "return_path": "Ofrecer retorno voluntario con nivel y modalidad de origen.",
+            "clarity": "Contrastar la opción con el contexto y explicar el cambio.",
+            "feedback": "Es una de las dos medidas. Solo explica el cambio en las guías. El texto no habla del consumo.",
+            "worked_example": "Para evitar caídas se colocan pasamanos y se secan los pisos. Ambas medidas sirven a la seguridad.",
+            "fading": "Mostrar un ejemplo al inicio. La práctica guiada permite consultar un apoyo; la transferencia nueva retira el apoyo y conserva solo el estímulo.",
+            "independent_oracle": "Ambas obras eliminan obstáculos para entrar.",
+            "transfer": "AX-T1",
+            "review": "Volver a la regla y comprobar su aplicación en un contexto nuevo.",
+            "progress": "Guardar posición por identidad y revisión. Verificar recarga y salida. No usar respuesta persistida para reconstruir la solución.",
+            "hypothesis": "Buscar indicios en ambos textos puede ayudar a distinguir coincidencias y diferencias.",
+            "indicator": "Resolver un caso inédito y justificar con hechos del estímulo. Ensayo con alumnos pendiente.",
+            "representation": "Informe breve. La finalidad del texto.",
+            "representation_limit": "Esquema textual. El mismo contenido deberá ser legible sin color ni animación.",
+            "sequence_rationale": "Distinguir el propósito de la medida propuesta. La finalidad del texto con evidencia del texto.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Distinguir el propósito de la medida propuesta.",
+                "depth": "La finalidad del texto con evidencia del texto.",
+                "provenance": "PHUMA 2026, página impresa 5",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "foundation",
+                "type": "FUNDAMENTO",
+                "description": "Busca la finalidad que explica todas las medidas. Un ejemplo concreto ilustra solo parte del plan.",
+                "depth": "La finalidad del texto con evidencia del texto.",
+                "provenance": "intef-inferencia"
+              },
+              {
+                "id": "bridge",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "¿Qué propósito une las acciones?",
+                "depth": "La finalidad del texto con evidencia del texto.",
+                "provenance": "AX-A1"
+              },
+              {
+                "id": "objective",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Busca la finalidad que explica todas las medidas. Un ejemplo concreto ilustra solo parte del plan.",
+                "depth": "La finalidad del texto con evidencia del texto.",
+                "provenance": "AX-01"
+              },
+              {
+                "id": "transfer",
+                "type": "TRANSFERENCIA",
+                "description": "El centro colocó rampas y ensanchó las puertas para facilitar la entrada en silla de ruedas. ¿Qué finalidad une las medidas?",
+                "depth": "La finalidad del texto con evidencia del texto.",
+                "provenance": "AX-T1"
+              }
+            ],
+            "links": [
+              {
+                "to": "foundation",
+                "reason": "Distinguir el propósito de la medida propuesta.",
+                "provenance": "AX-01",
+                "from": "pre"
+              },
+              {
+                "to": "bridge",
+                "reason": "Busca la finalidad que explica todas las medidas. Un ejemplo concreto ilustra solo parte del plan.",
+                "provenance": "AX-01",
+                "from": "foundation"
+              },
+              {
+                "to": "objective",
+                "reason": "La finalidad del texto con evidencia del texto.",
+                "provenance": "AX-01",
+                "from": "bridge"
+              },
+              {
+                "to": "transfer",
+                "reason": "Ambas obras eliminan obstáculos para entrar.",
+                "provenance": "AX-01",
+                "from": "objective"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "simulation": false,
+                "design": "Informe breve. La finalidad del texto.",
+                "learning": "Busca la finalidad que explica todas las medidas. Un ejemplo concreto ilustra solo parte del plan.",
+                "cognitive_load": "Una sola situación y dos unidades etiquetadas durante la enseñanza.",
+                "evidence": "Ejemplo resuelto y práctica alternada, según WWC, con pertinencia local pendiente.",
+                "accessibility": "Texto en orden y botones nativos para consultar cada apoyo.",
+                "cost": "Configurar el organizador textual de SharedReview.",
+                "verifiability": "Comprobar apertura, cierre, foco y desaparición del apoyo en transferencia."
+              },
+              {
+                "id": "D2",
+                "simulation": false,
+                "design": "Contrastar dos borradores anotados e identificar qué significado se pierde.",
+                "learning": "Identificar una alteración del significado atribuible a la edición.",
+                "cognitive_load": "Aumenta la necesidad de revisar el párrafo entero en pantalla pequeña.",
+                "evidence": "La finalidad del texto con evidencia del texto.",
+                "accessibility": "Anotaciones textuales junto a cada opción.",
+                "cost": "Reutilizar las tarjetas de síntesis y comprobar la transición de foco.",
+                "verifiability": "Comparar una revisión válida y otra que cambie el sentido."
+              },
+              {
+                "id": "D3",
+                "simulation": false,
+                "design": "Ordenar en tres tarjetas el borrador, el diagnóstico y la revisión.",
+                "learning": "Vincular el cambio propuesto con su motivo.",
+                "cognitive_load": "Añade una segunda operación de selección con costo de navegación.",
+                "evidence": "Hipótesis de diseño. No hay estudio local que mida la ventaja de emparejar.",
+                "accessibility": "Botones explícitos con estado seleccionado y sin arrastre obligatorio.",
+                "cost": "Extender el control de emparejamiento y verificar secuencia completa.",
+                "verifiability": "Comprobar un emparejamiento válido y dos cruces incompatibles."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "La regla y el ejemplo pueden consultarse en orden antes de una aplicación independiente.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Completar la ruta con Tab y Enter. Verificar foco tras comprobar y volver.",
+              "screen_reader": "Nombre y orden de controles y alternativas. Prueba con lector pendiente.",
+              "mobile": "A 390 px leer los dos segmentos y las cuatro alternativas antes y después de retirar la ayuda.",
+              "low_bandwidth": "Texto y componentes locales. Sin archivos multimedia necesarios."
+            }
+          },
+          {
+            "id": "AX-02-familia",
+            "objective_ids": [
+              "AX-02"
+            ],
+            "observable": "Distingue la concesión de la tesis. Localiza qué admite el autor y qué postura mantiene.",
+            "depth": "La postura y sus matices con evidencia del texto.",
+            "diagnosis": "Aunque reconoce el costo del puente, la autora recomienda construirlo para conectar las aldeas. ¿Qué postura mantiene?",
+            "recovery": "Distingue la concesión de la tesis. Localiza qué admite el autor y qué postura mantiene.",
+            "return_path": "Ofrecer retorno voluntario con nivel y modalidad de origen.",
+            "clarity": "Contrastar la opción con el contexto y explicar el cambio.",
+            "feedback": "Invierte la recomendación. La autora admite el costo. No se propone una demora.",
+            "worked_example": "Aunque el tren cuesta más, lo elijo por su rapidez. Reconozco el costo y defiendo viajar en tren.",
+            "fading": "Mostrar un ejemplo al inicio. La práctica guiada permite consultar un apoyo; la transferencia nueva retira el apoyo y conserva solo el estímulo.",
+            "independent_oracle": "La preferencia es conservarlo. Las reparaciones son una dificultad reconocida.",
+            "transfer": "AX-T2",
+            "review": "Volver a la regla y comprobar su aplicación en un contexto nuevo.",
+            "progress": "Guardar posición por identidad y revisión. Verificar recarga y salida. No usar respuesta persistida para reconstruir la solución.",
+            "hypothesis": "Buscar indicios en ambos textos puede ayudar a distinguir coincidencias y diferencias.",
+            "indicator": "Resolver un caso inédito y justificar con hechos del estímulo. Ensayo con alumnos pendiente.",
+            "representation": "Informe breve. La postura y sus matices.",
+            "representation_limit": "Esquema textual. El mismo contenido deberá ser legible sin color ni animación.",
+            "sequence_rationale": "Distinguir un detalle escrito de una impresión. La postura y sus matices con evidencia del texto.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Distinguir un detalle escrito de una impresión.",
+                "depth": "La postura y sus matices con evidencia del texto.",
+                "provenance": "PHUMA 2026, página impresa 5",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "foundation",
+                "type": "FUNDAMENTO",
+                "description": "Distingue la concesión de la tesis. Localiza qué admite el autor y qué postura mantiene.",
+                "depth": "La postura y sus matices con evidencia del texto.",
+                "provenance": "unam-inferencia"
+              },
+              {
+                "id": "bridge",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "¿Qué sostiene el autor a pesar de la objeción?",
+                "depth": "La postura y sus matices con evidencia del texto.",
+                "provenance": "AX-A2"
+              },
+              {
+                "id": "objective",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Distingue la concesión de la tesis. Localiza qué admite el autor y qué postura mantiene.",
+                "depth": "La postura y sus matices con evidencia del texto.",
+                "provenance": "AX-02"
+              },
+              {
+                "id": "transfer",
+                "type": "TRANSFERENCIA",
+                "description": "El editorial prefiere conservar el mercado, pese a que admite la necesidad de reparaciones. ¿Qué posición defiende?",
+                "depth": "La postura y sus matices con evidencia del texto.",
+                "provenance": "AX-T2"
+              }
+            ],
+            "links": [
+              {
+                "to": "foundation",
+                "reason": "Distinguir un detalle escrito de una impresión.",
+                "provenance": "AX-02",
+                "from": "pre"
+              },
+              {
+                "to": "bridge",
+                "reason": "Distingue la concesión de la tesis. Localiza qué admite el autor y qué postura mantiene.",
+                "provenance": "AX-02",
+                "from": "foundation"
+              },
+              {
+                "to": "objective",
+                "reason": "La postura y sus matices con evidencia del texto.",
+                "provenance": "AX-02",
+                "from": "bridge"
+              },
+              {
+                "to": "transfer",
+                "reason": "La preferencia es conservarlo. Las reparaciones son una dificultad reconocida.",
+                "provenance": "AX-02",
+                "from": "objective"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "simulation": false,
+                "design": "Informe breve. La postura y sus matices.",
+                "learning": "Distingue la concesión de la tesis. Localiza qué admite el autor y qué postura mantiene.",
+                "cognitive_load": "Una sola situación y dos unidades etiquetadas durante la enseñanza.",
+                "evidence": "Ejemplo resuelto y práctica alternada, según WWC, con pertinencia local pendiente.",
+                "accessibility": "Texto en orden y botones nativos para consultar cada apoyo.",
+                "cost": "Configurar el organizador textual de SharedReview.",
+                "verifiability": "Comprobar apertura, cierre, foco y desaparición del apoyo en transferencia."
+              },
+              {
+                "id": "D2",
+                "simulation": false,
+                "design": "Contrastar dos borradores anotados e identificar qué significado se pierde.",
+                "learning": "Identificar una alteración del significado atribuible a la edición.",
+                "cognitive_load": "Aumenta la necesidad de revisar el párrafo entero en pantalla pequeña.",
+                "evidence": "La postura y sus matices con evidencia del texto.",
+                "accessibility": "Anotaciones textuales junto a cada opción.",
+                "cost": "Reutilizar las tarjetas de síntesis y comprobar la transición de foco.",
+                "verifiability": "Comparar una revisión válida y otra que cambie el sentido."
+              },
+              {
+                "id": "D3",
+                "simulation": false,
+                "design": "Ordenar en tres tarjetas el borrador, el diagnóstico y la revisión.",
+                "learning": "Vincular el cambio propuesto con su motivo.",
+                "cognitive_load": "Añade una segunda operación de selección con costo de navegación.",
+                "evidence": "Hipótesis de diseño. No hay estudio local que mida la ventaja de emparejar.",
+                "accessibility": "Botones explícitos con estado seleccionado y sin arrastre obligatorio.",
+                "cost": "Extender el control de emparejamiento y verificar secuencia completa.",
+                "verifiability": "Comprobar un emparejamiento válido y dos cruces incompatibles."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "La regla y el ejemplo pueden consultarse en orden antes de una aplicación independiente.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Completar la ruta con Tab y Enter. Verificar foco tras comprobar y volver.",
+              "screen_reader": "Nombre y orden de controles y alternativas. Prueba con lector pendiente.",
+              "mobile": "A 390 px leer los dos segmentos y las cuatro alternativas antes y después de retirar la ayuda.",
+              "low_bandwidth": "Texto y componentes locales. Sin archivos multimedia necesarios."
+            }
+          },
+          {
+            "id": "AX-03-familia",
+            "objective_ids": [
+              "AX-03"
+            ],
+            "observable": "Separa el dato de su interpretación. Una variación en el tiempo puede tener varias causas.",
+            "depth": "Evaluar qué explica la variación observada.",
+            "diagnosis": "Después de abrir una sala, las visitas pasaron de 20 a 31. Ese mes hubo una feria. ¿Qué permiten afirmar los datos?",
+            "recovery": "Separa el dato de su interpretación. Una variación en el tiempo puede tener varias causas.",
+            "return_path": "Ofrecer retorno voluntario con nivel y modalidad de origen.",
+            "clarity": "Contrastar la opción con el contexto y explicar el cambio.",
+            "feedback": "También hubo una feria. La cifra observada subió. El doble de veinte es cuarenta.",
+            "worked_example": "Subieron las ventas al cambiar el rótulo. También era temporada alta. El aumento por sí solo no demuestra qué lo provocó.",
+            "fading": "Mostrar un ejemplo al inicio. La práctica guiada permite consultar un apoyo; la transferencia nueva retira el apoyo y conserva solo el estímulo.",
+            "independent_oracle": "El descenso es observable. Los datos no separan los efectos de la campaña y del cierre.",
+            "transfer": "AX-T3",
+            "review": "Volver a la regla y comprobar su aplicación en un contexto nuevo.",
+            "progress": "Guardar posición por identidad y revisión. Verificar recarga y salida. No usar respuesta persistida para reconstruir la solución.",
+            "hypothesis": "Buscar indicios en ambos textos puede ayudar a distinguir coincidencias y diferencias.",
+            "indicator": "Resolver un caso inédito y justificar con hechos del estímulo. Ensayo con alumnos pendiente.",
+            "representation": "Informe breve. La fuerza de la evidencia.",
+            "representation_limit": "Esquema textual. El mismo contenido deberá ser legible sin color ni animación.",
+            "sequence_rationale": "Identificar quién sostiene cada afirmación. Evaluar qué explica la variación observada.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Identificar quién sostiene cada afirmación.",
+                "depth": "Evaluar qué explica la variación observada.",
+                "provenance": "PHUMA 2026, página impresa 5",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "foundation",
+                "type": "FUNDAMENTO",
+                "description": "Separa el dato de su interpretación. Una variación en el tiempo puede tener varias causas.",
+                "depth": "Evaluar qué explica la variación observada.",
+                "provenance": "intef-inferencia"
+              },
+              {
+                "id": "bridge",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "¿Se descartaron otras explicaciones?",
+                "depth": "Evaluar qué explica la variación observada.",
+                "provenance": "AX-A3"
+              },
+              {
+                "id": "objective",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Separa el dato de su interpretación. Una variación en el tiempo puede tener varias causas.",
+                "depth": "Evaluar qué explica la variación observada.",
+                "provenance": "AX-03"
+              },
+              {
+                "id": "transfer",
+                "type": "TRANSFERENCIA",
+                "description": "Tras una campaña, los préstamos bajaron de 60 a 45. La biblioteca cerró una semana por obras. ¿Qué conclusión es prudente?",
+                "depth": "Evaluar qué explica la variación observada.",
+                "provenance": "AX-T3"
+              }
+            ],
+            "links": [
+              {
+                "to": "foundation",
+                "reason": "Identificar quién sostiene cada afirmación.",
+                "provenance": "AX-03",
+                "from": "pre"
+              },
+              {
+                "to": "bridge",
+                "reason": "Separa el dato de su interpretación. Una variación en el tiempo puede tener varias causas.",
+                "provenance": "AX-03",
+                "from": "foundation"
+              },
+              {
+                "to": "objective",
+                "reason": "Evaluar qué explica la variación observada.",
+                "provenance": "AX-03",
+                "from": "bridge"
+              },
+              {
+                "to": "transfer",
+                "reason": "El descenso es observable. Los datos no separan los efectos de la campaña y del cierre.",
+                "provenance": "AX-03",
+                "from": "objective"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "simulation": false,
+                "design": "Informe breve. La fuerza de la evidencia.",
+                "learning": "Separa el dato de su interpretación. Una variación en el tiempo puede tener varias causas.",
+                "cognitive_load": "Una sola situación y dos unidades etiquetadas durante la enseñanza.",
+                "evidence": "Ejemplo resuelto y práctica alternada, según WWC, con pertinencia local pendiente.",
+                "accessibility": "Texto en orden y botones nativos para consultar cada apoyo.",
+                "cost": "Configurar el organizador textual de SharedReview.",
+                "verifiability": "Comprobar apertura, cierre, foco y desaparición del apoyo en transferencia."
+              },
+              {
+                "id": "D2",
+                "simulation": false,
+                "design": "Contrastar dos borradores anotados e identificar qué significado se pierde.",
+                "learning": "Identificar una alteración del significado atribuible a la edición.",
+                "cognitive_load": "Aumenta la necesidad de revisar el párrafo entero en pantalla pequeña.",
+                "evidence": "Evaluar qué explica la variación observada.",
+                "accessibility": "Anotaciones textuales junto a cada opción.",
+                "cost": "Reutilizar las tarjetas de síntesis y comprobar la transición de foco.",
+                "verifiability": "Comparar una revisión válida y otra que cambie el sentido."
+              },
+              {
+                "id": "D3",
+                "simulation": false,
+                "design": "Ordenar en tres tarjetas el borrador, el diagnóstico y la revisión.",
+                "learning": "Vincular el cambio propuesto con su motivo.",
+                "cognitive_load": "Añade una segunda operación de selección con costo de navegación.",
+                "evidence": "Hipótesis de diseño. No hay estudio local que mida la ventaja de emparejar.",
+                "accessibility": "Botones explícitos con estado seleccionado y sin arrastre obligatorio.",
+                "cost": "Extender el control de emparejamiento y verificar secuencia completa.",
+                "verifiability": "Comprobar un emparejamiento válido y dos cruces incompatibles."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "La regla y el ejemplo pueden consultarse en orden antes de una aplicación independiente.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Completar la ruta con Tab y Enter. Verificar foco tras comprobar y volver.",
+              "screen_reader": "Nombre y orden de controles y alternativas. Prueba con lector pendiente.",
+              "mobile": "A 390 px leer los dos segmentos y las cuatro alternativas antes y después de retirar la ayuda.",
+              "low_bandwidth": "Texto y componentes locales. Sin archivos multimedia necesarios."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

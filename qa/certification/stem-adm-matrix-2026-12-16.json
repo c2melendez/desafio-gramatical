@@ -25259,5 +25259,299 @@
         "cohort": "Lectura comparada"
       }
     }
+  },
+  "ax_m1": {
+    "date": "2026-12-31",
+    "repository": "c2melendez/desafio-gramatical",
+    "branch": "main",
+    "project": "ADM",
+    "consumer": "AP",
+    "authority": "ADM 2.2 / STEM 2.2",
+    "criterion": "7.11",
+    "scope": "ESPANOL-01/Análisis de textos",
+    "items": 450,
+    "baseline": 0,
+    "planner": "REVIEW",
+    "history": "31 dic 2026 · ADM AP · c2melendez/desafio-gramatical · main e7a5e827a243c855ef3b03789da41d21438a8329 · ADM y STEM v2.2 · Análisis de textos AX-01 a AX-03 · finalidad, concesión y evidencia causal. PHUMA p. 6. 7.11 REVIEW_FULL_NATIVE_SCOPE por cambio de proveedor y grafo incompleto. AX-01-01 · 426 pasajes distintos para 450 ID en readingPool. Renovación del proveedor con linaje conservado. CM-05-01 · control de tres fuentes y columnas equilibradas en M3. Verificar unicidad, M0 y M4 en main. Proyección de revisión sin admisión. Exigir evidencia por ID y despliegue antes de adjudicar. H14-03 · conservar 25 cierres y 11250 huellas. H15-03 · MEASURE_AND_CONTINUE. Contract QA 53077601531, matriz 18375783401, 40+35. PLAY y SIM REVIEW, SIM requiere revisión de contrato. Sin SAC comparable del coordinador, tiempo activo ni ahorro. Sin PASS de mecanismo. Proyección de fichas pendiente del coordinador. Docente y H físico pendientes, sin calibración empírica. Examen desactivado. 31 dic 2026 · ADM AP · AX-H-02 · PR #670, 3a644f1215e5c7fb8f132d090d3705713a5c8b1b. M0 53087385767, regresion_suite_existente fallida. src/test/clarity-competency-audit.test.ts exige título comparativo en M3. 150 discrepancias → 0 en proveedor corregido. Control local con 450 ID del artefacto M4 18381656039, 4500 recorridos previos, oráculo AX y alternativas negativas. Conservar etiquetas y fuentes. Corrección candidata, revalidar M0 y M4 antes de admitir. H15-03 · 7.11 REVIEW_FULL_NATIVE_SCOPE, RECOVER_EVIDENCE, sin ventana AX comparable. Contratos 53089672970, matriz 18382231034, 75 pares, PLAY e7a5e827, SIM f4b39aa8. Proyección del corte pendiente. Sin altas.",
+    "checkout": "e7a5e827a243c855ef3b03789da41d21438a8329",
+    "cohort": "57364847f28d3b7036e7f41157fe9c29ace40eb19b48ca16bc70c225bdcc2ca7",
+    "individual_decisions": 0,
+    "coordinator": 53077601531,
+    "tests": "src/test/rdg-textanalysis.test.tsx · qa/certification/rdg/ax-games.mjs · scripts/audit-shared-review-browser.mjs",
+    "receipt": "qa/certification/rdg/ax-games.mjs",
+    "sha256": "3a1819943e1693e54667c664cf91340d77a58391c758588569c53a3ab22700ca",
+    "pace": "MEASURE_AND_CONTINUE",
+    "local_ledger_window": {
+      "line": "ADM",
+      "scope": "ESPANOL-01/Análisis de textos",
+      "criterion": "C09/7.11",
+      "repository": "c2melendez/desafio-gramatical",
+      "source_kind": "REVIEWED_LOCAL_LEDGER",
+      "evidence_ref": "qa/certification/rdg/ax-games.mjs",
+      "before_sha": "e7a5e827a243c855ef3b03789da41d21438a8329",
+      "after_sha": "e7a5e827a243c855ef3b03789da41d21438a8329",
+      "start": "2027-01-01T04:11:10Z",
+      "end": "2027-01-01T04:16:51.897810+00:00",
+      "denominator": 450,
+      "accepted_before": [],
+      "accepted_after": [],
+      "cohort_sha256": "57364847f28d3b7036e7f41157fe9c29ace40eb19b48ca16bc70c225bdcc2ca7"
+    },
+    "local_diagnostic": {
+      "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE",
+      "members": [
+        {
+          "line": "ADM",
+          "scope": "ESPANOL-01/Análisis de textos",
+          "repository": "c2melendez/desafio-gramatical",
+          "criterion": "C09/7.11",
+          "cohort_sha256": "57364847f28d3b7036e7f41157fe9c29ace40eb19b48ca16bc70c225bdcc2ca7",
+          "denominator": 450,
+          "before_sha": "e7a5e827a243c855ef3b03789da41d21438a8329",
+          "after_sha": "e7a5e827a243c855ef3b03789da41d21438a8329",
+          "start": "2027-01-01T04:11:10Z",
+          "end": "2027-01-01T04:16:51.897810+00:00",
+          "evidence_ref": "qa/certification/rdg/ax-games.mjs",
+          "added": 0,
+          "revoked": 0,
+          "net": 0,
+          "coverage": 0.0,
+          "wall_hours": 0.09497161388888889,
+          "rate_wall": 0.0,
+          "rate_active": null,
+          "baseline": null,
+          "rate_basis": "rate_wall",
+          "signals": [],
+          "decision": "MEASURE",
+          "comparable_windows": 1,
+          "history_boundary": "START_OF_HISTORY",
+          "accepted_count": 0,
+          "remaining_in_cohort": 450
+        }
+      ],
+      "pairs": [
+        {
+          "line": "ADM",
+          "scope": "ESPANOL-01/Análisis de textos",
+          "criterion": "C09/7.11",
+          "decision": "MEASURE_MISSING_MEMBER"
+        }
+      ],
+      "decision": "REVIEW_SIGNALS",
+      "sac": [
+        {
+          "line": "ADM",
+          "repository": "c2melendez/desafio-gramatical",
+          "scope": "ESPANOL-01/Análisis de textos",
+          "criterion": "C09/7.11",
+          "cohort_sha256": "57364847f28d3b7036e7f41157fe9c29ace40eb19b48ca16bc70c225bdcc2ca7",
+          "before_sha": "e7a5e827a243c855ef3b03789da41d21438a8329",
+          "after_sha": "e7a5e827a243c855ef3b03789da41d21438a8329",
+          "start": "2027-01-01T04:11:10Z",
+          "end": "2027-01-01T04:16:51.897810+00:00",
+          "evidence_ref": "qa/certification/rdg/ax-games.mjs",
+          "signals": [],
+          "action": "MEASURE_AND_CONTINUE",
+          "continue_independent": null,
+          "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH"
+        }
+      ]
+    },
+    "observation": {
+      "window": {
+        "line": "ADM",
+        "scope": "ESPANOL-01/Análisis de textos",
+        "criterion": "C09/7.11",
+        "repository": "c2melendez/desafio-gramatical",
+        "source_kind": "REVIEWED_LOCAL_LEDGER",
+        "evidence_ref": "qa/certification/rdg/ax-games.mjs",
+        "before_sha": "e7a5e827a243c855ef3b03789da41d21438a8329",
+        "after_sha": "e7a5e827a243c855ef3b03789da41d21438a8329",
+        "start": "2027-01-01T04:11:10Z",
+        "end": "2027-01-01T04:16:51.897810+00:00",
+        "denominator": 450,
+        "accepted_before": [],
+        "accepted_after": [],
+        "cohort_sha256": "57364847f28d3b7036e7f41157fe9c29ace40eb19b48ca16bc70c225bdcc2ca7"
+      },
+      "diagnostic": {
+        "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE",
+        "members": [
+          {
+            "line": "ADM",
+            "scope": "ESPANOL-01/Análisis de textos",
+            "repository": "c2melendez/desafio-gramatical",
+            "criterion": "C09/7.11",
+            "cohort_sha256": "57364847f28d3b7036e7f41157fe9c29ace40eb19b48ca16bc70c225bdcc2ca7",
+            "denominator": 450,
+            "before_sha": "e7a5e827a243c855ef3b03789da41d21438a8329",
+            "after_sha": "e7a5e827a243c855ef3b03789da41d21438a8329",
+            "start": "2027-01-01T04:11:10Z",
+            "end": "2027-01-01T04:16:51.897810+00:00",
+            "evidence_ref": "qa/certification/rdg/ax-games.mjs",
+            "added": 0,
+            "revoked": 0,
+            "net": 0,
+            "coverage": 0.0,
+            "wall_hours": 0.09497161388888889,
+            "rate_wall": 0.0,
+            "rate_active": null,
+            "baseline": null,
+            "rate_basis": "rate_wall",
+            "signals": [],
+            "decision": "MEASURE",
+            "comparable_windows": 1,
+            "history_boundary": "START_OF_HISTORY",
+            "accepted_count": 0,
+            "remaining_in_cohort": 450
+          }
+        ],
+        "pairs": [
+          {
+            "line": "ADM",
+            "scope": "ESPANOL-01/Análisis de textos",
+            "criterion": "C09/7.11",
+            "decision": "MEASURE_MISSING_MEMBER"
+          }
+        ],
+        "decision": "REVIEW_SIGNALS",
+        "sac": [
+          {
+            "line": "ADM",
+            "repository": "c2melendez/desafio-gramatical",
+            "scope": "ESPANOL-01/Análisis de textos",
+            "criterion": "C09/7.11",
+            "cohort_sha256": "57364847f28d3b7036e7f41157fe9c29ace40eb19b48ca16bc70c225bdcc2ca7",
+            "before_sha": "e7a5e827a243c855ef3b03789da41d21438a8329",
+            "after_sha": "e7a5e827a243c855ef3b03789da41d21438a8329",
+            "start": "2027-01-01T04:11:10Z",
+            "end": "2027-01-01T04:16:51.897810+00:00",
+            "evidence_ref": "qa/certification/rdg/ax-games.mjs",
+            "signals": [],
+            "action": "MEASURE_AND_CONTINUE",
+            "continue_independent": null,
+            "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH"
+          }
+        ]
+      }
+    },
+    "product_delta": 0,
+    "new_pass": 0,
+    "sources": {
+      ".github/workflows/pages-docente.yml": "1a6a80cf48d10fad99e9d024eec3482de686d013a476402f25f6986b185b8ec4",
+      "docs/m0-contract-lock.json": "989eb2c69273b32d0ee280e3f5cb3dab2c3c775e95c895ddbbaa284d67a997ca",
+      "qa/certification/rdg/ax-games.mjs": "3a1819943e1693e54667c664cf91340d77a58391c758588569c53a3ab22700ca",
+      "qa/certification/rdg/criterion-impact.mjs": "14b5b1c3b0940b3a6562d59c3201fea6bff4e863eabe2e003b3572f77d69f782",
+      "qa/certification/rdg/plans/ESPANOL-01-TextAnalysis.json": "f30da91cfbe6acb18df34dfd551e51d84f673b1dd98498706d459284e16599a8",
+      "qa/certification/rdg/route-scope-compatibility.mjs": "9fcedcdea9bbbf75b0cb9083d55088cfe1f9e29aba5978813e1252f18c182bcb",
+      "qa/certification/semantic-lineage.mjs": "5dc6419332a15e0934fec7658d515fce17a0e4b972fd739190635f05f6c7d402",
+      "scripts/audit-shared-review-browser.mjs": "1a30f35af4ea00cb8219672795dd1cb3f7819779577b1a05fb2ff414252727df",
+      "scripts/rdg-shared-review-browser-entry.tsx": "ea928cbb32d746db60ba8ed67dca42a854cd202c469d9d22dd88e2ad543b4deb",
+      "src/components/games/TeacherGameReview.tsx": "ae2387d1cdddfae4d13b447a6fbfeb1151cfbda94ad1cc344be602da41f17272",
+      "src/components/review/ReviewEntry.tsx": "98ff0ea9979a3985fa42af26ee5f1158d173b9f2421953aff0405dc5c44ebc3a",
+      "src/lib/rdg/textanalysis-candidate.ts": "3038d7002d189fdb903540f80579f57830fcb1c73e8ab0c9634125559bb764c2",
+      "src/lib/reading.ts": "4d9c1ab95a447a5df4060b4e0b3f1b7aa4962f01633cb2e4a51f2f0bdace35d4",
+      "src/lib/textanalysis-provider.ts": "f318c81d76d75443154db81b954a3544cb80fb8a65e900bb891336b356d54196",
+      "src/test/rdg-textanalysis.test.tsx": "2c44f7194543c7f96a40ece169a4008ceb91c6bc0d2500d9775fa06cd56f33cf"
+    },
+    "source_blobs": {
+      ".github/workflows/pages-docente.yml": "647cca9b5dd533c396bf247102e8211558e0c0ec",
+      "docs/m0-contract-lock.json": "cfbaf9451dd74a6cd7a0792db5de92aff78f0f17",
+      "qa/certification/rdg/ax-games.mjs": "9925ab4219e3dd1747a462d5d0885ad750671df2",
+      "qa/certification/rdg/criterion-impact.mjs": "976ee57c329c238a90f6fa453f53ec7ea0194f35",
+      "qa/certification/rdg/plans/ESPANOL-01-TextAnalysis.json": "acfaa225e6f08baea302648662016f8c3aba0889",
+      "qa/certification/rdg/route-scope-compatibility.mjs": "fea92dab9c6edde8984ec37c190c689b330bac75",
+      "qa/certification/semantic-lineage.mjs": "0d94f946ae8a82504b297f3f9a775d56bb02bf4c",
+      "scripts/audit-shared-review-browser.mjs": "0bacaa318a43f1f04d791c9b9874dd2827fad55a",
+      "scripts/rdg-shared-review-browser-entry.tsx": "147dd063f0cd5eefc3175eef341593f9283f2e3a",
+      "src/components/games/TeacherGameReview.tsx": "b7e45708cb9b0bdc1a66193f14a7a93fce2048cb",
+      "src/components/review/ReviewEntry.tsx": "111a4ac77de51be42fefbae34ef560563307185c",
+      "src/lib/rdg/textanalysis-candidate.ts": "d41903faecf30950682a6a9b6f623a6ee89291d0",
+      "src/lib/reading.ts": "e8cda1d6ad07886dccf4b5f01307f5942fc94c65",
+      "src/lib/textanalysis-provider.ts": "0f6233813715678eb918306635a1c643f783f825",
+      "src/test/rdg-textanalysis.test.tsx": "57d3c86a0c9cc3febe0801f5dd06bed2a6e6be5f"
+    },
+    "projection": "PENDING",
+    "ci": null,
+    "pages": null
+  },
+  "stem_revalidation_ax_m1_20261231": {
+    "mechanisms": {
+      "STEM-01": {
+        "decision": "REVIEW",
+        "receipt": "ax_m1",
+        "cohort": "Análisis de textos"
+      },
+      "STEM-02": {
+        "decision": "REVIEW",
+        "receipt": "ax_m1",
+        "cohort": "Análisis de textos"
+      },
+      "STEM-03": {
+        "decision": "REVIEW",
+        "receipt": "ax_m1",
+        "cohort": "Análisis de textos"
+      },
+      "STEM-04": {
+        "decision": "REVIEW",
+        "receipt": "ax_m1",
+        "cohort": "Análisis de textos"
+      },
+      "STEM-05": {
+        "decision": "REVIEW",
+        "receipt": "ax_m1",
+        "cohort": "Análisis de textos"
+      },
+      "STEM-06": {
+        "decision": "REVIEW",
+        "receipt": "ax_m1",
+        "cohort": "Análisis de textos"
+      },
+      "STEM-07": {
+        "decision": "REVIEW",
+        "receipt": "ax_m1",
+        "cohort": "Análisis de textos"
+      },
+      "STEM-08": {
+        "decision": "REVIEW",
+        "receipt": "ax_m1",
+        "cohort": "Análisis de textos"
+      },
+      "STEM-09": {
+        "decision": "REVIEW",
+        "receipt": "ax_m1",
+        "cohort": "Análisis de textos"
+      },
+      "STEM-10": {
+        "decision": "REVIEW",
+        "receipt": "ax_m1",
+        "cohort": "Análisis de textos"
+      },
+      "STEM-11": {
+        "decision": "REVIEW",
+        "receipt": "ax_m1",
+        "cohort": "Análisis de textos"
+      },
+      "STEM-12": {
+        "decision": "REVIEW",
+        "receipt": "ax_m1",
+        "cohort": "Análisis de textos"
+      },
+      "STEM-13": {
+        "decision": "REVIEW",
+        "receipt": "ax_m1",
+        "cohort": "Análisis de textos"
+      },
+      "STEM-14": {
+        "decision": "REVIEW",
+        "receipt": "ax_m1",
+        "cohort": "Análisis de textos"
+      },
+      "STEM-15": {
+        "decision": "REVIEW",
+        "receipt": "ax_m1",
+        "cohort": "Análisis de textos"
+      }
+    }
   }
 }
