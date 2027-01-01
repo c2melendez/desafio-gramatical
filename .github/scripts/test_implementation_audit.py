@@ -1924,3 +1924,16 @@ class CategoriesM1Test(unittest.TestCase):
         for path in ['.github/workflows/pages-docente.yml', 'qa/certification/rdg/cg-games.mjs', 'qa/certification/rdg/criterion-impact.mjs', 'qa/certification/rdg/plans/ESPANOL-02-Categories.json', 'qa/certification/rdg/route-scope-compatibility.mjs', 'scripts/audit-shared-review-browser.mjs', 'scripts/inventory-items.mjs', 'scripts/rdg-shared-review-browser-entry.tsx', 'src/components/games/CategoryCard.tsx', 'src/components/games/TeacherGameReview.tsx', 'src/components/review/ReviewEntry.tsx', 'src/lib/categories.ts', 'src/lib/category-pool.ts', 'src/lib/rdg/categories-candidate.ts', 'src/routes/jugar.tsx', 'src/test/rdg-categories.test.tsx', 'qa/certification/rdg/validate.mjs', 'qa/certification/rdg/architecture.json', 'src/lib/phuma-catalog.ts']:
             with patch.object(subject, "stem09_bytes", lambda r, p: b"{}" if str(p)==path else original(r, p)):
                 self.assertEqual(subject.observe_cg_m1(root), "REVIEW", path)
+
+class CategoriesE1Test(unittest.TestCase):
+    def test_cg_e1(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        import implementation_audit as subject
+        root = Path(__file__).resolve().parents[2]
+        self.assertEqual(subject.observe_cg_e1(root), "MATCHED")
+        self.assertEqual(subject.observe_cg_m1(root), "MATCHED")
+        original = subject.stem09_bytes
+        for path in ['qa/certification/rdg/cg-admission.mjs', 'qa/certification/rdg/continuity-v244.json', 'qa/certification/rdg/contracts/ESPANOL-02-Categories-R1.json', 'qa/certification/rdg/evidence/ESPANOL-02-Categories-450-pass.json', 'qa/certification/rdg/evidence/ESPANOL-02-Categories-R1-pages.json', 'qa/certification/rdg/incremental-index.mjs', 'qa/certification/rdg/selections/ESPANOL-02-Categories-450.json', 'qa/certification/rdg/vocabulary-r242.mjs', 'src/test/categories-c09.test.ts', 'qa/certification/rdg/validate.mjs', 'qa/certification/rdg/architecture.json', 'src/lib/phuma-catalog.ts']:
+            with patch.object(subject, "stem09_bytes", lambda r, p: b"{}" if str(p)==path else original(r, p)):
+                self.assertEqual(subject.observe_cg_e1(root), "REVIEW", path)

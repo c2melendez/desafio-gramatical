@@ -1,0 +1,52 @@
+{
+  "schema_version": "7.8",
+  "block_id": "ESPANOL-02",
+  "revision": "1",
+  "status": "RDG_READY",
+  "subtopic_scope": {
+    "area": "espanol",
+    "topic": "Gramática y semántica",
+    "subtopic": "Categorías gramaticales"
+  },
+  "route_path": "src/routes/index.tsx",
+  "route_sha256": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+  "plan_path": "qa/certification/rdg/plans/ESPANOL-02-Categories.json",
+  "plan_sha256": "78f0224100e31b020c551751e7d243f95b97970238e9c25d45e122162265a3fb",
+  "data_path": "src/lib/rdg/categories-candidate.ts",
+  "data_sha256": "ed41a92363e083bfe12463f8e3f5b0761648e8c654773272edb09a04ccd11afd",
+  "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+  "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+  "dependency_hashes": {
+    "src/routes/index.tsx": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+    "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+    "src/components/review/ReviewEntry.tsx": "b4aa3d60b06e2a52c5dd9b96f85373d32fda5d41554184bcb87a88cee6e6d55c",
+    "src/components/review/SharedReview.tsx": "cf9948e30e10a36742364fc74462cd6a46a0e5550fa25828acd1d96116dba8c2",
+    "src/pages-client.tsx": "eefd5fe623f82ed71e438c4a8caec80417f5410b7d40b8655a92a27e91de06ae",
+    "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+    "qa/certification/rdg/plans/ESPANOL-02-Categories.json": "78f0224100e31b020c551751e7d243f95b97970238e9c25d45e122162265a3fb",
+    "src/lib/rdg/categories-candidate.ts": "ed41a92363e083bfe12463f8e3f5b0761648e8c654773272edb09a04ccd11afd"
+  },
+  "objective_ids": [
+    "CG-01",
+    "CG-02",
+    "CG-03"
+  ],
+  "evidence_ref": "qa/certification/rdg/evidence/ESPANOL-02-Categories-R1-pages.json",
+  "readiness_limit": "Cobertura LIMITADA de la guía. Repaso verificado en dos navegadores y dos anchos. CG-01 núcleos, CG-02 modificadores, CG-03 función contextual. Sin inferir admisión de bancos ni aprobación docente.",
+  "teacher_status": "PENDING",
+  "empirical_status": "NOT_RUN",
+  "gate_evidence": {
+    "ci_run": 53118748235,
+    "ci": "SUCCESS",
+    "tested_sha": "3a6578cbb473faaac60b251aaddd47de8fec3696",
+    "head_sha": "3a6578cbb473faaac60b251aaddd47de8fec3696",
+    "event": "push",
+    "browser_artifact": 18393871078,
+    "browser_artifact_sha256": "410f588c4fa7d9c24310fd95b3f064f1e40e40ddec3637d27b5f2f6178d101e8",
+    "pages_run": 53120184862,
+    "pages_deploy_job": 164494350938,
+    "pages": "LIVE_WHEN_OBSERVED",
+    "pages_sha": "3a6578cbb473faaac60b251aaddd47de8fec3696",
+    "observed_browser_evidence_sha256": "b451b19b6ed0107b77fa18b90192250451f71b378aef48d40590d87be30099a9"
+  }
+}
