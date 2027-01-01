@@ -969,6 +969,32 @@ export function productivityReview({windows=[],current=null}={}){
 // Let module evaluation finish before a scoped ledger imports this index.
 // A top-level await here would wait on its own module during IP-03 admission.
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href)void runIndex();
+// The full 24-front report exceeds V8's single-string limit. Emit the same
+// JSON object in order, keeping only one front serialized at a time.
+export async function writeQueue(report,output=process.stdout){
+ const send=chunk=>new Promise((resolve,reject)=>{
+  output.write(chunk,error=>error?reject(error):resolve());
+ });
+ await send('{');
+ let prefix='';
+ for(const [key,value] of Object.entries(report)){
+  if(key==='fronts'){
+   if(!Array.isArray(value))throw TypeError('Expected queue fronts');
+   await send(prefix+'"fronts":[');
+   for(const [i,front] of value.entries()){
+    await send((i?',':'')+(JSON.stringify(front)??'null'));
+   }
+   await send(']');
+  }else{
+   const encoded=JSON.stringify(value);
+   if(encoded===undefined)continue;
+   await send(prefix+JSON.stringify(key)+':'+encoded);
+  }
+  prefix=',';
+ }
+ await send('}\n');
+}
+
 async function runIndex(){
  try{
   const checkpoint=currentCheckpoint();
@@ -1019,7 +1045,7 @@ async function runIndex(){
   const result=executed.results;
   if(executed.errors.length){
    console.error('STEM_FRONT_ERRORS '+JSON.stringify(executed.errors));
-   console.log(JSON.stringify({scope:'partial native observations; global validation failed',fronts:result,front_errors:executed.errors,front_timings:executed.timings,macro:null},null,2));
+   await writeQueue({scope:'partial native observations; global validation failed',fronts:result,front_errors:executed.errors,front_timings:executed.timings,macro:null});
    throw Error('Independent front validation failed; successful observations retained');
   }
   const inventory=inventoryItems();
@@ -1084,7 +1110,7 @@ async function runIndex(){
   continuity.sac=productivity.cell_games;
   const stem15=paceSelection(matrix.stem15_performance?.projection,result,dispatch,checkpoint.continuity_attempt,inventory.sha);
   console.error('STEM_PLAY_MACRO '+JSON.stringify(macroSummary(macro)));
-  console.log(JSON.stringify({stem05:planStem05Review(inventory.sha,result),stem04:observeNativeM0(inventory.sha),stem03:planStem03Overlap(inventory.sha,result.flatMap(front=>front.entries)),scope:'existing evidence index; no new adjudication',fronts:result,front_timings:executed.timings,dispatch,macro,continuity,productivity,stem15,criterion_dependency_evidence,cell_ce01_dependency_evidence},null,2));
+  await writeQueue({stem05:planStem05Review(inventory.sha,result),stem04:observeNativeM0(inventory.sha),stem03:planStem03Overlap(inventory.sha,result.flatMap(front=>front.entries)),scope:'existing evidence index; no new adjudication',fronts:result,front_timings:executed.timings,dispatch,macro,continuity,productivity,stem15,criterion_dependency_evidence,cell_ce01_dependency_evidence});
  }catch(e){console.error(e.message);process.exitCode=1;}
 }
 
