@@ -151,6 +151,24 @@ export function scopedReviewDependency(scope,path,expected,read=readFileSync){
   },
 `;
   let src=actual.toString("utf8");
+  const morphosyntax = `  {
+    id: "morphosyntax",
+    area: "espanol",
+    topic: "Gramática y semántica",
+    title: "Morfosintaxis",
+    Preview: reviewPreview(
+      "morphosyntax",
+      () => import("@/lib/rdg/morphosyntax-candidate").then((m) => m.MORPHOSYNTAX_REVIEW),
+    ),
+  },
+`;
+  if(src.split(morphosyntax).length===2){
+   const prior=Buffer.from(src.replace(morphosyntax,""));
+   if(hash(prior)==="5a353ee6a6ab81faa56b2e9fb67fbaa42048508cde55a9a700f298fa0bab0ca7"){
+    if(hash(prior)===expected)return prior;
+    src=prior.toString("utf8");
+   }
+  }
   const cohesion = `  {
     id: "cohesion",
     area: "espanol",
