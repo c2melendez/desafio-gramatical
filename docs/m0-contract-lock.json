@@ -1,7 +1,7 @@
 {
-  "version": 58,
-  "scope": "ADM · Inferencias · Juegos",
-  "baseline_main": "6e1296a60c8f9cd825904cc89e3876c09bf796f7",
+  "version": 59,
+  "scope": "ADM · Categorías gramaticales · Juegos",
+  "baseline_main": "53852d7f3a40c29cf89e981223d7317570352959",
   "hash_algorithm": "git-blob-sha1",
   "files": {
     "src/lib/phuma-catalog.ts": "059cc139787d59d6342f4a5bd3a9214fc8b338ac",
@@ -11,7 +11,7 @@
     "src/lib/reading.ts": "e8cda1d6ad07886dccf4b5f01307f5942fc94c65",
     "src/lib/writing.ts": "831ab66e89dec39e7dec256d3a24f1c1aaa03372",
     "src/routes/index.tsx": "6f0e0e0252ca8dde8a3247efa90bddeb4f340d1d",
-    "src/routes/jugar.tsx": "a1e4f4e2fad6cd392c901a145d32743bb38cac04",
+    "src/routes/jugar.tsx": "3a5e02fccab3093e4183865b49272920dab00558",
     "src/routes/lectura.tsx": "16b9a2be56dc7c91b0450a2c237c741aaecebf2c",
     "src/routes/redaccion.tsx": "5cc4bbc2f756563d9c9be66cf7526070178a7580",
     "src/routes/historial.tsx": "7b51170ea20b8c1a7ba104750a665650cd1b2804",
@@ -32,9 +32,10 @@
   },
   "notes": "Hash de archivo no equivale a comprobación pedagógica ni de compatibilidad de UI. Cambios posteriores exigen actualizar lock tras ejecutar los controles.",
   "change_note": "PR #517 · transferencia y contraste. Control de las tres modalidades. PR #633 · socialIHPool mantiene los demás subtemas. IH-01–03, 450 ID y 4500 recorridos en M4 52577529277, artefacto 18168607318.",
-  "previous_baseline": "614c35c5f6d02066fa2fa345a560c101a40e83e5",
+  "previous_baseline": "6e1296a60c8f9cd825904cc89e3876c09bf796f7",
   "cn_review": "CN-49 · 450 identidades y linaje preservados. Retirar las soluciones anidadas y validar estímulo, selección y secuencia por separado.",
   "co_review": "CO-01–03 · 450 ID conservados. Comprobar concordancia, haber, referencia y orden desde el estímulo.",
   "ot_review": "PR #658 · 450 ID de Organización textual conservados. Sin diferencias en Corrección, Conectores y Elisión y adición. M4 52886900312. Control de secuencia, causa y alcance.",
-  "ea_review": "EA-01 a EA-03 · 450 ID conservados. Contrastar las opciones con la fuente y reconstruir la edición en tres pasos."
+  "ea_review": "EA-01 a EA-03 · 450 ID conservados. Contrastar las opciones con la fuente y reconstruir la edición en tres pasos.",
+  "cg_review": "PR 673 · categoryPool conserva los 450 ID, rotación y progreso. Validar clasificación, selección y construcción."
 }

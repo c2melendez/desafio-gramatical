@@ -78,6 +78,11 @@ const correction=JSON.parse(execFileSync(process.execPath,['--import','./scripts
  process.stdout.write(JSON.stringify(inspectCO()));
 `],{encoding:'utf8',maxBuffer:4*1024*1024}));
 const coIds=new Set(correction.map(r=>r.item.id)),coRecords=[];
+const categories=JSON.parse(execFileSync(process.execPath,['--import','./scripts/ts-resolve.mjs','--input-type=module','-e',`
+ import {inspectCG} from './qa/certification/rdg/cg-games.mjs';
+ process.stdout.write(JSON.stringify(inspectCG()));
+`],{encoding:'utf8',maxBuffer:4*1024*1024}));
+const cgIds=new Set(categories.map(r=>r.item.id)),cgRecords=[];
 const textanalysis=JSON.parse(execFileSync(process.execPath,['--import','./scripts/ts-resolve.mjs','--input-type=module','-e',`
  import {inspectAX} from './qa/certification/rdg/ax-games.mjs';
  process.stdout.write(JSON.stringify(inspectAX()));
@@ -339,6 +344,7 @@ specs.push({"scope": "averages", "title": "Promedios", "prefix": "AV", "guided":
 specs.push({"scope": "biomolecules", "title": "Biomoléculas", "prefix": "BM", "guided": ["El glucógeno de A es un carbohidrato de reserva; los fosfolípidos de B son lípidos de membrana.", "La aceleración de una transformación apoya la función enzimática de R; el refuerzo apoya la función estructural de S.", "Se documenta una diferencia en la secuencia de un ácido nucleico. El efecto sobre un producto celular queda sin observar."], "transfer": ["B es una reserva lipídica y C tiene componentes lipídicos de membrana. La clase química de A queda abierta.", "Los datos respaldan una función enzimática para P y una función estructural para Q.", "Solo coincide el tramo de ADN comparado. Faltan datos sobre otras regiones y las hojas."]});
 specs.push({...genetics,scope:'geneticsNext',transfer:[...genetics.transfer,'17']});
 specs.push({"scope": "organization", "title": "Organización textual", "prefix": "OT", "guided": ["B – C – A", "C – A – B", "C – A – B"], "transfer": ["A – C – B", "A – C – B", "B – C – A"]});
+specs.push({scope:'categories',title:'Categorías gramaticales',prefix:'CG',guided:['Verbo','Adjetivo','Pronombre'],transfer:['Sustantivo','Adverbio','Preposición']});
 specs.push({"scope": "textanalysis", "title": "Análisis de textos", "prefix": "AX", "guided": ["Proteger la salud visual", "Construir el puente", "Hubo más visitas, sin aislar la causa"], "transfer": ["Mejorar el acceso al centro", "Conservar el mercado", "Hubo una caída de causa incierta"]});
 specs.push({"scope": "comparative", "title": "Lectura comparada", "prefix": "CM", "guided": ["Dar sombra al alumnado", "A elige la radio y B el cartel", "A registra más apoyo en su grupo"], "transfer": ["Facilitar la llegada a la escuela", "A usará mensajes y B folletos", "B recibió más solicitudes entre los asistentes"]});
 specs.push({"scope":"figurative","title":"Lenguaje figurado","prefix":"LF","guided":["Hacía mucho calor","El sigilo del gato","La noticia la decepcionó"],"transfer":["No supe qué responder","El dolor que causó el comentario","Superaron la reserva inicial"]});
@@ -533,6 +539,31 @@ try{
     if(engine==='chromium'){
      await page.goto(origin+'/?route=ge-card');
      await page.waitForFunction(()=>!!window.geMount);
+     const cgSeen=await page.evaluate(rows=>rows.map(({item,mode,content_sha256})=>{
+      const root=document.getElementById('app'),click=b=>{if(!b||b.disabled)throw Error(item.id+' missing choice');window.geClick(b)};
+      const categories=['sustantivo','adjetivo','determinante','pronombre','verbo','adverbio','preposicion','conjuncion','interjeccion','contraccion'];
+      const paths=(item.q?[0,1,2,3]:item.tokens?[-1,...item.tokens.map((_,i)=>i)]:[-1,0,1,2]).map(choice=>{
+       const outcomes=window.cgMount(item);
+       const buttons=()=>Array.from(root.querySelectorAll('button'));
+       if(item.q)click(buttons()[choice]);
+       else if(item.tokens){
+        for(const [j,t] of item.tokens.entries())click(buttons()[item.tokens.length+(categories.indexOf(t.c)+(choice===j?1:0))%10]);
+        click(buttons().find(b=>b.textContent.trim()==='Comprobar'));
+       }else{
+        const tiles=item.tiles.slice(0,item.pattern.length);
+        if(choice>=0)tiles[choice]=item.tiles.at(-1);
+        for(const t of tiles)click(buttons().find(b=>b.textContent.trim()===t.w&&!b.disabled));
+        click(buttons().find(b=>b.textContent.includes('Comprobar')));
+       }
+       if(!outcomes.length||root.scrollWidth>root.clientWidth+2)throw Error('CG '+item.id);
+       return {choice,outcomes};
+      });
+      return {id:item.id,mode,content_sha256,paths};
+     }),categories);
+     for(const entry of cgSeen){
+      assert.equal(entry.paths.filter(p=>p.outcomes.every(Boolean)).length,1,entry.id);
+      cgRecords.push({...entry,profile,viewport,engine,version:browser.version()});
+     }
      for(const [items,records] of [[bmItems,bmRecords],[geItems,geRecords],[ihItems,ihRecords]]){
      const observations=await page.evaluate(rows=>rows.map(({item,path,content_sha256})=>{
       const {id,mode}=item;
@@ -899,6 +930,8 @@ try{
   assert(reports.every(x=>x.paths.length===(item.steps?6:4)));
  }
  writeFileSync(join(out,'conectores-450.json'),JSON.stringify({checkout,records:cnRecords,new_pass:0}));
+ assert.equal(cgRecords.length,900);
+ writeFileSync(join(out,'categories-450.json'),JSON.stringify({checkout,records:cgRecords,new_pass:0}));
  assert.equal(axRecords.length,900);
  for(const {item,content_sha256,mode} of textanalysis){
   const reports=axRecords.filter(x=>x.id===item.id&&x.content_sha256===content_sha256);
@@ -1036,7 +1069,7 @@ try{
  console.log('ADM_VOCABULARY_BASES '+JSON.stringify({checkout,ids:7,paths:56,new_pass:0}));
  console.log('ADM_READING_SUCCESSORS '+JSON.stringify({checkout,ids:51,paths:408,new_pass:0}));
  console.log('ADM_IP03_M2_BROWSER '+JSON.stringify({checkout,ids:55,paths:440,new_pass:0}));
- const paths=['src/lib/rdg/factors-candidate.ts','src/lib/factors.ts','qa/certification/rdg/plans/MATEMATICAS-01-MCD-MCM.json','qa/certification/rdg/factors-games.mjs','src/lib/rdg/powers-candidate.ts','src/lib/powers.ts','qa/certification/rdg/plans/MATEMATICAS-01-Potencias.json','qa/certification/rdg/powers-games.mjs','src/lib/rdg/tables-candidate.ts','src/lib/tables.ts','qa/certification/rdg/plans/MATEMATICAS-04-Tables.json','qa/certification/rdg/tables-games.mjs','src/lib/rdg/dispersion-candidate.ts','src/lib/dispersion.ts','qa/certification/rdg/plans/MATEMATICAS-04-Dispersion.json',
+ const paths=['src/lib/rdg/categories-candidate.ts','src/lib/categories.ts','qa/certification/rdg/cg-games.mjs','src/components/games/CategoryCard.tsx','src/lib/rdg/factors-candidate.ts','src/lib/factors.ts','qa/certification/rdg/plans/MATEMATICAS-01-MCD-MCM.json','qa/certification/rdg/factors-games.mjs','src/lib/rdg/powers-candidate.ts','src/lib/powers.ts','qa/certification/rdg/plans/MATEMATICAS-01-Potencias.json','qa/certification/rdg/powers-games.mjs','src/lib/rdg/tables-candidate.ts','src/lib/tables.ts','qa/certification/rdg/plans/MATEMATICAS-04-Tables.json','qa/certification/rdg/tables-games.mjs','src/lib/rdg/dispersion-candidate.ts','src/lib/dispersion.ts','qa/certification/rdg/plans/MATEMATICAS-04-Dispersion.json',
  'qa/certification/rdg/dispersion-games.mjs','qa/certification/rdg/vocabulary-r252.mjs','qa/certification/rdg/vocabulary-r252-review.mjs','qa/certification/rdg/main-idea-r244.mjs','src/lib/main-idea-r244.ts','src/lib/main-idea-r188-causal.ts','src/lib/main-idea-r214-reconstruction.ts','src/components/games/ReadingGames.tsx',priceSource,dossierPath,contractPath,...Object.keys(contract.dependency_hashes),
  'qa/certification/rdg/main-idea-r243-remaining.mjs','qa/certification/rdg/main-idea-r243-impact.mjs','src/lib/vocabulary-source-check.ts',
  'qa/certification/rdg/selections/ESPANOL-01-Idea-principal-R205-quiz.json','qa/certification/rdg/selections/ESPANOL-01-Idea-principal-R243-quiz.json',

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "scope": "42 preguntas originales con reglas separadas en Categorías, Sinónimos, Cohesión y Morfosintaxis; sin certificación académica externa",
-  "source": "src/lib/grammar.ts, QUIZ; referencia conceptual: distinción entre categoría gramatical, concordancia y función sintáctica",
+  "source": "src/lib/category-pool.ts y bancos de Español. Distinción entre categoría, concordancia y función sintáctica.",
   "review_status": "CURATED_TECHNICAL_RULES_NOT_EXTERNAL_ACADEMIC_APPROVAL",
   "anchors": [
     {
@@ -10,9 +10,9 @@
       "topic": "Gramática y semántica",
       "subtopic": "Categorías gramaticales",
       "mode": "quiz",
-      "expected_option": "Sustantivo",
-      "stem_contains": "mesa",
-      "rationale": "«Mesa» designa un objeto y funciona como nombre dentro del sintagma nominal."
+      "expected_option": "Determinante",
+      "stem_contains": "En «La artista viaja», ¿qué categoría tiene «La»?",
+      "rationale": "«La». Introduce el grupo nominal y delimita la referencia de su núcleo."
     },
     {
       "id": "qp2",
@@ -20,9 +20,9 @@
       "topic": "Gramática y semántica",
       "subtopic": "Categorías gramaticales",
       "mode": "quiz",
-      "expected_option": "Palabra que expresa acción, estado o proceso y se conjuga en persona, número, tiempo y modo",
-      "stem_contains": "verbo en gramática",
-      "rationale": "La conjugación de tiempo, persona y modo distingue al verbo de otras categorías."
+      "expected_option": "Sustantivo",
+      "stem_contains": "En «La médica viaja», ¿qué categoría tiene «médica»?",
+      "rationale": "«médica». Es núcleo del grupo nominal y admite determinantes o modificadores adjetivales."
     },
     {
       "id": "qp3",
@@ -30,9 +30,9 @@
       "topic": "Gramática y semántica",
       "subtopic": "Categorías gramaticales",
       "mode": "quiz",
-      "expected_option": "alto",
-      "stem_contains": "adjetivo",
-      "rationale": "«Alto» admite variaciones de género y número como calificativo de un nombre."
+      "expected_option": "Verbo",
+      "stem_contains": "En «La jueza viaja», ¿qué categoría tiene «viaja»?",
+      "rationale": "«viaja». Aporta la predicación y admite flexión de tiempo y de persona."
     },
     {
       "id": "qp4",
@@ -40,9 +40,9 @@
       "topic": "Gramática y semántica",
       "subtopic": "Categorías gramaticales",
       "mode": "quiz",
-      "expected_option": "Conjunción",
-      "stem_contains": "pan y leche",
-      "rationale": "«Y» coordina dos sintagmas nominales; es una conjunción copulativa."
+      "expected_option": "Determinante",
+      "stem_contains": "En «La editora viaja», ¿qué categoría tiene «La»?",
+      "rationale": "«La». Introduce el grupo nominal y delimita la referencia de su núcleo."
     },
     {
       "id": "qp5",
@@ -50,9 +50,9 @@
       "topic": "Gramática y semántica",
       "subtopic": "Categorías gramaticales",
       "mode": "quiz",
-      "expected_option": "Interjección",
-      "stem_contains": "Hola",
-      "rationale": "El saludo «hola» puede formar un enunciado exclamativo autónomo."
+      "expected_option": "Sustantivo",
+      "stem_contains": "En «La alumna viaja», ¿qué categoría tiene «alumna»?",
+      "rationale": "«alumna». Es núcleo del grupo nominal y admite determinantes o modificadores adjetivales."
     },
     {
       "id": "qp6",
@@ -60,9 +60,9 @@
       "topic": "Gramática y semántica",
       "subtopic": "Categorías gramaticales",
       "mode": "quiz",
-      "expected_option": "desde",
-      "stem_contains": "preposición",
-      "rationale": "«Desde» introduce relaciones de origen espacial, temporal o figurado."
+      "expected_option": "Verbo",
+      "stem_contains": "En «La vecina viaja», ¿qué categoría tiene «viaja»?",
+      "rationale": "«viaja». Aporta la predicación y admite flexión de tiempo y de persona."
     },
     {
       "id": "qp7",
@@ -70,9 +70,9 @@
       "topic": "Gramática y semántica",
       "subtopic": "Categorías gramaticales",
       "mode": "quiz",
-      "expected_option": "Pronombre personal",
-      "stem_contains": "Ella canta",
-      "rationale": "«Ella» ocupa la posición de un sintagma nominal sin acompañar a un nombre."
+      "expected_option": "Determinante",
+      "stem_contains": "En «La autora viaja», ¿qué categoría tiene «La»?",
+      "rationale": "«La». Introduce el grupo nominal y delimita la referencia de su núcleo."
     },
     {
       "id": "qp8",
@@ -80,9 +80,9 @@
       "topic": "Gramática y semántica",
       "subtopic": "Categorías gramaticales",
       "mode": "quiz",
-      "expected_option": "Determinante (artículo)",
-      "stem_contains": "los árboles",
-      "rationale": "«Los» acompaña al sustantivo «árboles» y concuerda en número y género."
+      "expected_option": "Sustantivo",
+      "stem_contains": "En «La poeta viaja», ¿qué categoría tiene «poeta»?",
+      "rationale": "«poeta». Es núcleo del grupo nominal y admite determinantes o modificadores adjetivales."
     },
     {
       "id": "qp9",
@@ -90,9 +90,9 @@
       "topic": "Gramática y semántica",
       "subtopic": "Categorías gramaticales",
       "mode": "quiz",
-      "expected_option": "Adverbio de modo",
-      "stem_contains": "lentamente",
-      "rationale": "«Lentamente» expresa manera y no se flexiona por género o número."
+      "expected_option": "Verbo",
+      "stem_contains": "En «La diseñadora viaja», ¿qué categoría tiene «viaja»?",
+      "rationale": "«viaja». Aporta la predicación y admite flexión de tiempo y de persona."
     },
     {
       "id": "qi1",
@@ -100,9 +100,9 @@
       "topic": "Gramática y semántica",
       "subtopic": "Categorías gramaticales",
       "mode": "quiz",
-      "expected_option": "Demostrativo",
-      "stem_contains": "aquellas casas",
-      "rationale": "«Aquellas» modifica a «casas» y señala deixis de lejanía."
+      "expected_option": "Determinante",
+      "stem_contains": "En «Una vecina curiosa corre temprano», ¿qué categoría tiene «Una»?",
+      "rationale": "«Una». Introduce el grupo nominal y delimita la referencia de su núcleo."
     },
     {
       "id": "qi2",
@@ -110,9 +110,9 @@
       "topic": "Gramática y semántica",
       "subtopic": "Categorías gramaticales",
       "mode": "quiz",
-      "expected_option": "Contracción de la preposición «de» y el artículo «el»",
-      "stem_contains": "Vengo del mercado",
-      "rationale": "«Del» resulta de la contracción obligatoria de «de» más «el»."
+      "expected_option": "Sustantivo",
+      "stem_contains": "En «Una autora curiosa descansa tarde», ¿qué categoría tiene «autora»?",
+      "rationale": "«autora». Es núcleo del grupo nominal y admite determinantes o modificadores adjetivales."
     },
     {
       "id": "qi3",
@@ -120,9 +120,9 @@
       "topic": "Gramática y semántica",
       "subtopic": "Categorías gramaticales",
       "mode": "quiz",
-      "expected_option": "La categoría es la clase de palabra; la función es el papel que cumple en la oración",
-      "stem_contains": "categoría gramatical y función sintáctica",
-      "rationale": "Clase léxica y papel sintáctico describen propiedades distintas de una palabra."
+      "expected_option": "Adjetivo",
+      "stem_contains": "En «Una poeta curiosa baila mucho», ¿qué categoría tiene «curiosa»?",
+      "rationale": "«curiosa». Modifica al nombre de la profesión y concuerda con él en femenino singular."
     },
     {
       "id": "qi4",
@@ -130,9 +130,9 @@
       "topic": "Gramática y semántica",
       "subtopic": "Categorías gramaticales",
       "mode": "quiz",
-      "expected_option": "Sujeto",
-      "stem_contains": "El niño come manzanas",
-      "rationale": "El grupo «el niño» concuerda como sujeto con la forma verbal «come»."
+      "expected_option": "Verbo",
+      "stem_contains": "En «Una diseñadora curiosa sonríe poco», ¿qué categoría tiene «sonríe»?",
+      "rationale": "«sonríe». Aporta la predicación y admite flexión de tiempo y de persona."
     },
     {
       "id": "qi5",
@@ -140,9 +140,9 @@
       "topic": "Gramática y semántica",
       "subtopic": "Categorías gramaticales",
       "mode": "quiz",
-      "expected_option": "De duda",
-      "stem_contains": "quizás",
-      "rationale": "«Quizás» expresa modalidad de incertidumbre y se clasifica como adverbio de duda."
+      "expected_option": "Adverbio",
+      "stem_contains": "En «Una arquitecta curiosa camina ahora», ¿qué categoría tiene «ahora»?",
+      "rationale": "«ahora». Sitúa la acción en el tiempo sin concordar con el sujeto ni con el verbo."
     },
     {
       "id": "qi6",
@@ -150,9 +150,9 @@
       "topic": "Gramática y semántica",
       "subtopic": "Categorías gramaticales",
       "mode": "quiz",
-      "expected_option": "Coordinante adversativa",
-      "stem_contains": "Pero",
-      "rationale": "«Pero» introduce oposición entre constituyentes mediante coordinación adversativa."
+      "expected_option": "Determinante",
+      "stem_contains": "En «Una profesora curiosa ensaya siempre», ¿qué categoría tiene «Una»?",
+      "rationale": "«Una». Introduce el grupo nominal y delimita la referencia de su núcleo."
     },
     {
       "id": "qi7",
@@ -160,9 +160,9 @@
       "topic": "Gramática y semántica",
       "subtopic": "Categorías gramaticales",
       "mode": "quiz",
-      "expected_option": "Pronombre indefinido",
-      "stem_contains": "Alguien llamó",
-      "rationale": "«Alguien» tiene referencia indeterminada y no modifica a un sustantivo."
+      "expected_option": "Sustantivo",
+      "stem_contains": "En «Una directora curiosa escucha hoy», ¿qué categoría tiene «directora»?",
+      "rationale": "«directora». Es núcleo del grupo nominal y admite determinantes o modificadores adjetivales."
     },
     {
       "id": "qi9",
@@ -170,9 +170,9 @@
       "topic": "Gramática y semántica",
       "subtopic": "Categorías gramaticales",
       "mode": "quiz",
-      "expected_option": "Verbo (copulativo)",
-      "stem_contains": "casa grande",
-      "rationale": "«Es» es una forma finita de «ser», verbo copulativo en este contexto."
+      "expected_option": "Verbo",
+      "stem_contains": "En «Una fotógrafa curiosa canta aquí», ¿qué categoría tiene «canta»?",
+      "rationale": "«canta». Aporta la predicación y admite flexión de tiempo y de persona."
     },
     {
       "id": "qa1",
@@ -180,9 +180,9 @@
       "topic": "Gramática y semántica",
       "subtopic": "Categorías gramaticales",
       "mode": "quiz",
-      "expected_option": "Adverbio (adjetivo adverbializado)",
-      "stem_contains": "Habla claro",
-      "rationale": "En «habla claro», «claro» modifica la acción verbal con valor adverbial."
+      "expected_option": "Pronombre",
+      "stem_contains": "En «Él estudia atentamente cada proyecto», ¿qué categoría tiene «Él»?",
+      "rationale": "«Él». Designa un participante sin acompañar a un nombre y ocupa la posición de sujeto."
     },
     {
       "id": "qa2",
@@ -190,9 +190,9 @@
       "topic": "Gramática y semántica",
       "subtopic": "Categorías gramaticales",
       "mode": "quiz",
-      "expected_option": "Preposición",
-      "stem_contains": "Camina bajo la lluvia",
-      "rationale": "«Bajo» introduce el sintagma nominal «la lluvia», con relación locativa."
+      "expected_option": "Verbo",
+      "stem_contains": "En «Él examina atentamente cada archivo», ¿qué categoría tiene «examina»?",
+      "rationale": "«examina». Aporta la predicación y admite flexión de tiempo y de persona."
     },
     {
       "id": "qa4",
@@ -200,9 +200,9 @@
       "topic": "Gramática y semántica",
       "subtopic": "Categorías gramaticales",
       "mode": "quiz",
-      "expected_option": "Conjunción subordinante completiva",
-      "stem_contains": "Dijo que vendría",
-      "rationale": "«Que» introduce una subordinada sustantiva sin antecedente nominal."
+      "expected_option": "Determinante",
+      "stem_contains": "En «Él presenta atentamente cada mensaje», ¿qué categoría tiene «cada»?",
+      "rationale": "«cada». Introduce el grupo nominal y delimita la referencia de su núcleo."
     },
     {
       "id": "qa5",
@@ -210,9 +210,9 @@
       "topic": "Gramática y semántica",
       "subtopic": "Categorías gramaticales",
       "mode": "quiz",
-      "expected_option": "Pronombre relativo",
-      "stem_contains": "libro que leí",
-      "rationale": "«Que» recupera «libro» y cumple función dentro de la subordinada relativa."
+      "expected_option": "Sustantivo",
+      "stem_contains": "En «Él comprueba atentamente cada catálogo», ¿qué categoría tiene «catálogo»?",
+      "rationale": "«catálogo». Es núcleo del grupo nominal y admite determinantes o modificadores adjetivales."
     },
     {
       "id": "qa7",
@@ -220,9 +220,9 @@
       "topic": "Gramática y semántica",
       "subtopic": "Categorías gramaticales",
       "mode": "quiz",
-      "expected_option": "Adverbio de cantidad",
-      "stem_contains": "Trabaja mucho",
-      "rationale": "«Mucho» cuantifica el verbo «trabaja», no determina un sustantivo."
+      "expected_option": "Verbo",
+      "stem_contains": "En «Usted comparte atentamente cada documento», ¿qué categoría tiene «comparte»?",
+      "rationale": "«comparte». Aporta la predicación y admite flexión de tiempo y de persona."
     },
     {
       "id": "qa8",
@@ -230,9 +230,9 @@
       "topic": "Gramática y semántica",
       "subtopic": "Categorías gramaticales",
       "mode": "quiz",
-      "expected_option": "Artículo neutro (determinante)",
-      "stem_contains": "Lo bueno dura poco",
-      "rationale": "«Lo» sustantiva un adjetivo y no representa un complemento pronominal."
+      "expected_option": "Adverbio",
+      "stem_contains": "En «Usted presenta atentamente cada presupuesto», ¿qué categoría tiene «atentamente»?",
+      "rationale": "«atentamente». Expresa cómo se realiza la acción y permanece invariable al cambiar el número del sujeto."
     },
     {
       "id": "qa9",
@@ -240,9 +240,9 @@
       "topic": "Gramática y semántica",
       "subtopic": "Categorías gramaticales",
       "mode": "quiz",
-      "expected_option": "Un adjetivo puede funcionar como atributo sin dejar de ser adjetivo",
-      "stem_contains": "Qué afirmación es correcta",
-      "rationale": "La función oracional no convierte por sí misma una categoría léxica en otra."
+      "expected_option": "Determinante",
+      "stem_contains": "En «Usted comprueba atentamente cada contrato», ¿qué categoría tiene «cada»?",
+      "rationale": "«cada». Introduce el grupo nominal y delimita la referencia de su núcleo."
     },
     {
       "id": "sa-p1",
