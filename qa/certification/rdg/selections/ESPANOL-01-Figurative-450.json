@@ -1,0 +1,3214 @@
+{
+  "schema_version": "7.8",
+  "block_id": "ESPANOL-01",
+  "subtopic_scope": {
+    "area": "espanol",
+    "topic": "Comprensión lectora",
+    "subtopic": "Lenguaje figurado"
+  },
+  "rdg_contract": {
+    "schema_version": "7.8",
+    "block_id": "ESPANOL-01",
+    "revision": "1",
+    "status": "RDG_READY",
+    "subtopic_scope": {
+      "area": "espanol",
+      "topic": "Comprensión lectora",
+      "subtopic": "Lenguaje figurado"
+    },
+    "route_path": "src/routes/index.tsx",
+    "route_sha256": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+    "plan_path": "qa/certification/rdg/plans/ESPANOL-01-Figurative.json",
+    "plan_sha256": "6a13acfdb78a3820757cbc8b14837aba845d0b133e1aca187e0b344eaad1ef22",
+    "data_path": "src/lib/rdg/figurative-candidate.ts",
+    "data_sha256": "1c86c2624703f8a4125628ce6d7d7053bcd7c496613860836ce3871e3265e674",
+    "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+    "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+    "dependency_hashes": {
+      "src/routes/index.tsx": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+      "qa/certification/rdg/plans/ESPANOL-01-Figurative.json": "6a13acfdb78a3820757cbc8b14837aba845d0b133e1aca187e0b344eaad1ef22",
+      "src/lib/rdg/figurative-candidate.ts": "1c86c2624703f8a4125628ce6d7d7053bcd7c496613860836ce3871e3265e674",
+      "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+      "src/components/review/ReviewEntry.tsx": "52987a632eddeb80a0dc35459e98e76baadc986a82cc5f2d44a1a5999453ca62",
+      "src/components/review/SharedReview.tsx": "cf9948e30e10a36742364fc74462cd6a46a0e5550fa25828acd1d96116dba8c2",
+      "src/pages-client.tsx": "eefd5fe623f82ed71e438c4a8caec80417f5410b7d40b8655a92a27e91de06ae",
+      "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1"
+    },
+    "objective_ids": [
+      "LF-01",
+      "LF-02",
+      "LF-03"
+    ],
+    "evidence_ref": "qa/certification/rdg/evidence/ESPANOL-01-Figurative-R1-pages.json",
+    "readiness_limit": "Tres objetivos y tres transferencias sin pistas. Evidencia de ruta y consumo. No concede admisión, dictamen docente ni equivalencia psicométrica.",
+    "teacher_status": "PENDING",
+    "empirical_status": "NOT_RUN",
+    "gate_evidence": {
+      "ci_run": 53061392357,
+      "ci": "SUCCESS",
+      "tested_sha": "544c0cc271c0faa180ebfe4fd4420cf6ef666d51",
+      "head_sha": "544c0cc271c0faa180ebfe4fd4420cf6ef666d51",
+      "event": "push",
+      "browser_artifact": 18368839359,
+      "browser_artifact_sha256": "73c35f963d25e7ce705f17a0e2e62356e2d88c979b3301ef5e284d807c19f2ac",
+      "pages_run": 53062854192,
+      "pages_deploy_job": 164313029695,
+      "pages": "LIVE_WHEN_OBSERVED",
+      "pages_sha": "544c0cc271c0faa180ebfe4fd4420cf6ef666d51",
+      "observed_browser_evidence_sha256": "c7af3072546d8fdc7f9c34beaed62cd0f68e84c4c121352cb755f8b5bfbd627f"
+    }
+  },
+  "items": [
+    {
+      "id": "reading-principiante-0-6--clasificar",
+      "content_sha256": "45b81e4feb6bc5b6e25e1c3af772f38e5e6b43f7c20c0766bc65e1754bdc1919",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "reading-principiante-1-6--clasificar",
+      "content_sha256": "acc7a51c98c1ce46050966d5193c70de4020f7dd37fc562706961cf6797373a0",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "reading-principiante-2-6--clasificar",
+      "content_sha256": "13e63ea4930282639e4f76309eec488dd9536625a3374356197024810e852d7c",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "figurative-det-0",
+      "content_sha256": "723f45be2105dbbc54529838f01c51595090e01e5b55db248dd1fc1208f79422",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "figurative-det-1",
+      "content_sha256": "0d2b94f602d3896905550955166fd5f7186db78a1d39054091bbd1dbd38fbd67",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "figurative-det-2",
+      "content_sha256": "927b728f83d9bcdd1da8270398f81172e28fe2d5133a6b39ee1b335f06253f42",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "figurative-det-3",
+      "content_sha256": "a62ce1031bfbacefa91502556d5af6642b614b5dd4b4e94e2c3dd6455124470a",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "figurative-det-4",
+      "content_sha256": "85cf8dd3b62131a44fea896f17e36e27620aa71e5c320344d2c59118851606fb",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "figurative-det-5",
+      "content_sha256": "8a130434e441f7fdd3060b64eecdf2dbd231078a74a3960cc7ed965e3401f32b",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "figurative-det-6",
+      "content_sha256": "c839169703006e0c13ef7a752bd31c569182176e9b88885a7dff6aa355d71174",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-principiante-1",
+      "content_sha256": "bb8659e19f930eb548888e0a4885e20b1e7dc2e70dc6c89bac502d39c6074345",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-principiante-2",
+      "content_sha256": "81cf741c74ea020236b8e694c20d6203322aa832c289bdd911cddc3ec1e28597",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-principiante-3",
+      "content_sha256": "93c51d556dd44108a929843d26186b57745ba963330f1e16bcc6526a53a87691",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-principiante-4",
+      "content_sha256": "71941c1b33ad56e804c6de82f6dc029deb8ea9ca899fb69850339c01e791c6d5",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-principiante-5",
+      "content_sha256": "3c0c550f2865ba126579f2dfb5f60c228aed6641e217d6cfe750d4edc2994ae9",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-principiante-6",
+      "content_sha256": "a5e2966cbbadcfda7d0230350bac06aec26ee5fb24b12bcbdfc904a197a5dbfa",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-principiante-7",
+      "content_sha256": "292e0cf3fdc7d7af3cee33843b185f0ebfca25bd4739e52a5fef9ae75fb42321",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-principiante-8",
+      "content_sha256": "d07227df373fc1421c5aa31fabfd56a85862a154bb89c71910aebc3873916a32",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-principiante-9",
+      "content_sha256": "5265e5f6261b3d9b3d0c63d51d449087d78f77b498225a629d919ca3a5f069dc",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-principiante-10",
+      "content_sha256": "89fb03a63e14d5fb0572419ed503291ae327ff35947019a1392bf1bc00de0f57",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-clasificar-principiante-1",
+      "content_sha256": "955846c4b92aa960139d74f35096aa024693cc9c608ccae9d58b153a67fcf8bd",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-clasificar-principiante-2",
+      "content_sha256": "35980c158dd3e1c01cad0002752a8fb1ec7543650a620f6fceacf8a56376f9c4",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-clasificar-principiante-3",
+      "content_sha256": "468cfe44802d82fbdff774ddd9d709db65c0f622936c844f8cde423577b2a833",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-clasificar-principiante-4",
+      "content_sha256": "8716ea5a9ba75bbb21e080dd94bf3bc603611e80a9383779eb47a8c53b288a3a",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-clasificar-principiante-5",
+      "content_sha256": "32541cb195127e4af29163c3270097cbb41cd735b0e446072084171a4f4f56f0",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-clasificar-principiante-6",
+      "content_sha256": "75e2361ba710e7366a7509d10333b30c04f5dd402965442eb7a1fe3ada8b59bb",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-clasificar-principiante-7",
+      "content_sha256": "b4ea0928b51644bbfc70b75645d9b59af38fd19156eca61fe328b6f39701c4f9",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-clasificar-principiante-8",
+      "content_sha256": "c14998c0703e317f1cb8106b2a4d9847f84d7e5c5da9ea5a802488e99f934290",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-clasificar-principiante-9",
+      "content_sha256": "46eca5c6ba0471a08fb831770152710449bd3e7162c0333fe230ad113c8faa4a",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-clasificar-principiante-10",
+      "content_sha256": "b38652ac47f59c062a648f49d43b7363e8d604361a8590f866ca6bba8f902be6",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "reading-principiante-0-6--quiz",
+      "content_sha256": "613828c566a6c3f1537b8d756a71cec928a08d6e7a8abba9a78fc1d9c98503f5",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "reading-principiante-1-6--quiz",
+      "content_sha256": "a9cd9be10e39bbac23979fb7f87e4481ddad550b49cc59ed6b2187dac13a36d3",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "reading-principiante-2-6--quiz",
+      "content_sha256": "cbf3a35f7c508c397e79940923eca36808a4b82a5fae082a40acbb54e1433ccf",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "figurative-quiz-0",
+      "content_sha256": "163aa6199671619908c94758d2aab36862bfe6e2bf52c00dd21bd9143b273c63",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "figurative-quiz-1",
+      "content_sha256": "33a35d2062ca5b9a0441691e19fe122a22ccdcd51f2c91c8bc1163aa8dd33f7d",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "figurative-quiz-2",
+      "content_sha256": "b6ca762dae2ef2024394a8ffdebc3cd7c8a07d1ff0a47aa83a8617d94de57160",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "figurative-quiz-3",
+      "content_sha256": "60bba13cc837a49ec7471c972b0c39abeb9ea864a08eedd44a605721f47c93da",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "figurative-quiz-4",
+      "content_sha256": "0d531a5c24fc8bce80168ef7fb10124439c75e1bdbce886eb983fc6b76b5f79a",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "figurative-quiz-5",
+      "content_sha256": "ac338853665e95945c094c26a6bcc40e0a9a9cdcfd48ce0459b43436a4c7f2a7",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "figurative-quiz-6",
+      "content_sha256": "1c27ee11fbf31c9f2881f14f93eaaba38f9c1964e5073a90c72a40b9c0acbd54",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-principiante-1",
+      "content_sha256": "cde02661aa58e137f8b93efef2f1ffaf2c905d7a9c9a05b2310fb3660c6cef70",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-principiante-2",
+      "content_sha256": "82d0a03b1eaf7d647ff023315f9ea12d8c3f45240128815acc404f613a1e5fb2",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-principiante-3",
+      "content_sha256": "23753dfa3c0f1d92ecfe8055d8d390ee0159deb48fe99114403e5fb6b75fe2de",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-principiante-4",
+      "content_sha256": "363c63f0b50bcaf50e48a59173491ec0d6047ba65988a53432890db2e82a3df4",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-principiante-5",
+      "content_sha256": "d3420b5c4241840896126b678ebdbff284e25c3c896de698788e28f30e81dbf0",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-principiante-6",
+      "content_sha256": "60018ac872aa4284f4a1bb6873c3a92fd4675692846096074678e9923420576f",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-principiante-7",
+      "content_sha256": "b4037818de901bf7868e223651a0f1e0f47fd60074e80e64ee439bc27f59ac91",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-principiante-8",
+      "content_sha256": "e658fc306ad18d11299dc5922ee3079a74bcb5cc946fa7841835060360119afc",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-principiante-9",
+      "content_sha256": "bbfd78441b25856304a882843f2ca5a2a301744df8f95081330a69b472be000c",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-principiante-10",
+      "content_sha256": "e77f3a7a9ffc10d6c3756f05f0afd8f7589cdc75f53aa4cdc59fa5ffe10d66ac",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-quiz-principiante-1",
+      "content_sha256": "dc5b6e262867156b5d32dbf5de6c2bc57314c957b0f9ed627ea41dbde6f3bd6a",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-quiz-principiante-2",
+      "content_sha256": "1e79f97d97ac1f3420ab9b2075e763161b0dcde3d20628f0a21dd99663ea0117",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-quiz-principiante-3",
+      "content_sha256": "c750b50194ab8e3bf3435a277bd9fc9e3563c9138646c8fd4ece5a7188e9c16e",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-quiz-principiante-4",
+      "content_sha256": "9aa3054e874b287b84c60f2fa8742d960626213f6dcda1f7b96fab94c4febae4",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-quiz-principiante-5",
+      "content_sha256": "db578a90740fb84811687e20e7f04ff1247e92096e2e7eeb7859f25dfafb91df",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-quiz-principiante-6",
+      "content_sha256": "743fbed61eda2170713c7926ff3efa56ad46ff2dadc78f26cce4227cff1e8a38",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-quiz-principiante-7",
+      "content_sha256": "b4c244f4fd3febda0e9b198f115da9569dafb7fe704a3bd9c26164ef63e0cdb7",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-quiz-principiante-8",
+      "content_sha256": "28220971e936b74951639425a30cf968993432637d4a15dd2485748a7498636f",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-quiz-principiante-9",
+      "content_sha256": "1fb2ffcf241443ba01804fa8d78e7930878dde313f8cf50a5ca5d9c792cd88bf",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-quiz-principiante-10",
+      "content_sha256": "466661c3e29b493916431147a91aa9729ab8e008227a6cea3fc9a35b7d4150f4",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "reading-principiante-0-6--construir",
+      "content_sha256": "04399d644dd5c8914bddd9f2f189a2a264b67693ff033e0d94e3a161f503a251",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "reading-principiante-1-6--construir",
+      "content_sha256": "e0cdc7c6f9265f0a2dc3152bb3047ec6893fb556d6ade31635e707ef27e033ee",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "reading-principiante-2-6--construir",
+      "content_sha256": "ddfaf374a0f4e059a0d64ce5ae81e1d5bce9829e214d347d6ad7cd2fd745c50e",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "figurative-recon-0",
+      "content_sha256": "c8ee6923fe38cf6534f5ad0f5e675b44d11cd5ce9a00655481a56dc86604a60a",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "figurative-recon-1",
+      "content_sha256": "5b30fe42913f870971cf00f9e745191ce56a5c7f4b597b942ae0782442d981c0",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "figurative-recon-2",
+      "content_sha256": "d5ffea6977dca00b34b25db0df3bb807a923c515255c5fcd29bed5a8e2912ea0",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "figurative-recon-3",
+      "content_sha256": "24dd686c268a9a08ef47cf3bda471aa2e8c9c373ec530dff07e96a96467b0a24",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "figurative-recon-4",
+      "content_sha256": "d54d4e7b76726d28bb8ed59610e266382ff059bde9e71422f63c2b35dfabc6d2",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "figurative-recon-5",
+      "content_sha256": "4cc96b5e855fa8aaee60388a11aef9bf26af1c38bd8ac3ada451c9939d93919d",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "figurative-recon-6",
+      "content_sha256": "5ac85b8774ba231cd84d51f023bba3abc9760e92c058f106cf1ac3103bc955d8",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-principiante-1",
+      "content_sha256": "80d4a05fe63718fad32d615f2343c0b0827e1279aeaa5cd61c9dfd4c9dd7b252",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-principiante-2",
+      "content_sha256": "581032394de8091cfdd6d725c1c69eda8bfa0512d9063972d72d4e5a1445f617",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-principiante-3",
+      "content_sha256": "3a3dc7235e68e79323793298c7ef76c152c35a252b89097fc9f97adad4eeefbe",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-principiante-4",
+      "content_sha256": "2fb92088aecaff1ed03a55a62106c96ff77bf0572f3b6db50eb46b4ef65b32bf",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-principiante-5",
+      "content_sha256": "0bbad88551894eba628d6cd4f822104e7dcc99403227874f4b7e52ad90afc722",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-principiante-6",
+      "content_sha256": "04be31b97ae617ad5c6065fe8cbecd91baa8377b38f8e31db093dd8b6c9541c5",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-principiante-7",
+      "content_sha256": "602bc0d8197787314c92f3cfc56fd7212b62e4d6490f82006d58a45492530068",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-principiante-8",
+      "content_sha256": "e2219a70b5f700915b5b0d0ee92db9dba6ff77bbd9a6e215e5968a1fe786e588",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-principiante-9",
+      "content_sha256": "027274b53f9eeba4aef7f055f3bf817db7d354322244b876ee36cd35cecd83f2",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-principiante-10",
+      "content_sha256": "ae25f0e3557ad3bdad47276f1bc060611b2a042e72f4c96fccca52cc60630c1b",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-construir-principiante-1",
+      "content_sha256": "db98d218d5a018d15d768ad565fe100618a91b0d76cf80c75ed7865a5f1ec736",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-construir-principiante-2",
+      "content_sha256": "9aa60ba851d6fc5fd82f2a617d9598c6c79b51dfbdb987606ef00893970374a0",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-construir-principiante-3",
+      "content_sha256": "cdafcf078e7969cd39c38f5a94dd07d546fc0e3fcfa0021dd8589be3aa8d53a8",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-construir-principiante-4",
+      "content_sha256": "13743c0bdb7fc6d91f06fa18aaaf8538a33651edd055be3554f60bab9c9a0e66",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-construir-principiante-5",
+      "content_sha256": "9a660d0e6dbb7b895afa668a9584181554b40425330852d152c1989d5cf8417f",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-construir-principiante-6",
+      "content_sha256": "02ecc93f8a99a1205990865788319c26704531fd1de13c9475ea57bd9959face",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-construir-principiante-7",
+      "content_sha256": "3801e5f33f33a601db85cd10ecac10a6b23f9d73a5b2cea0aad8294326c0a55b",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-construir-principiante-8",
+      "content_sha256": "ebede7392b24f218e15a2953e0add19af022472a791de53e54d43acc82711168",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-construir-principiante-9",
+      "content_sha256": "78f97cc6d536ec8d9d093463d6b0297fb13e1b6398b0a8e2f620719ce7736823",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-construir-principiante-10",
+      "content_sha256": "0900d8975665811cd713a5e1d85c5438577b03ec8c9017cfd0f046da74b0c021",
+      "objective_ids": [
+        "LF-01"
+      ]
+    },
+    {
+      "id": "reading-intermedio-3-6--clasificar",
+      "content_sha256": "b96ce27e00d6750290068d377b12e02885e7e47182a04fc8f04347cffc10e9e8",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "reading-intermedio-4-6--clasificar",
+      "content_sha256": "418fef14c80d3b5a2e2190b70745cbe1f36f1096e52ca314f646e71f66985e78",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "reading-intermedio-5-6--clasificar",
+      "content_sha256": "9ff8a680e40d3fbe54c9b0db8ab5571f077dafcc433d3ff5eb870541d5e25662",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "figurative-det-7",
+      "content_sha256": "88762ec8088aca190e4a5638f55421638318c5ff0daacc3b24225663ed278dae",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "figurative-det-8",
+      "content_sha256": "193e044531eabb1affa79d965d88da08326208e3e6579a31d819035b421c2577",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "figurative-det-9",
+      "content_sha256": "a88ea93cc77d5149c97b7e41efa95ae1d1cb786f00ff7fffc86c628eb152825f",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "figurative-det-10",
+      "content_sha256": "66c315c85730f43e872aca63c7ea8c8d0fa587a7271df88702ba0c80a017f5e8",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "figurative-det-11",
+      "content_sha256": "dc72fd63e87f06101a5de4fab338d9413b8c57270ea5637706588bc761206653",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "figurative-det-12",
+      "content_sha256": "f8ff2b8e84603a19e59ba41281d515955c2bd6027e9f076858c462e819f4d7f5",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "figurative-det-13",
+      "content_sha256": "e7fe39dcafe20c29e8ef04114f08c9c8223e2b53c1896b352fd771227b0fe838",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "figurative-det-14",
+      "content_sha256": "dd728adee34bf3be5c4d9e9dd6028b3d7829bfe169f1ff84e4f1c7acd1ca7743",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "figurative-det-15",
+      "content_sha256": "85079eda1ca84913855d2653d120a71d4911dc29f789029f503214ab66dd1449",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "figurative-det-16",
+      "content_sha256": "e5a74dba4cc436aab332b474ee662c9369bffdb3803b06ecbc8ea68d3dc8db1c",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "figurative-det-17",
+      "content_sha256": "3811f14b2661446d03740ef6fc06bdee0a8a59d7a28cf46c780a471f82d213a2",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "figurative-det-18",
+      "content_sha256": "842b3fce44c9bde1e284569a4b7de8a58f93e4f6d026c0bc15cd72b6ce4b1530",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-intermedio-1",
+      "content_sha256": "d84386d27fe29ca69d11f9c0b81184efd49fa3bde33ab3878704cb223d69a66d",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-intermedio-2",
+      "content_sha256": "59613487baba234e6fc78a6d9136b1e5bdc6996053f7967da7170333b72e394c",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-intermedio-3",
+      "content_sha256": "c8832b2ddc091cfbbc17954bd1a0f52d1cf14bc418e62e79ef74e76ecd8d5c2a",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-intermedio-4",
+      "content_sha256": "409b592155039f3db9bc52530861c3e680d9fa73f12474a0972ab3c65aeba0ef",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-intermedio-5",
+      "content_sha256": "f372da0a38ae649fcff624d9aef364222c149caa5c14a9d24962ba3f234b1d44",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-intermedio-6",
+      "content_sha256": "45ed4cd87c2fb47d84dd1939fa8e9d8e4ec06f8296f93f714943efb4e4ce9392",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-intermedio-7",
+      "content_sha256": "8714076be15e728c9e6097d8c3f62326031d66bc1ebd76b1e9603278edd6a605",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-intermedio-8",
+      "content_sha256": "c76ac78756806994307e8869617396e47ceec864452db4f58ff5d94072b7f07e",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-intermedio-9",
+      "content_sha256": "27bcc9a5a5f4985dbc81cc8570abb06ca6ce794631d26cccc3b315cea445dfe2",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-intermedio-10",
+      "content_sha256": "2db0aa6d3c498295b33dc3cf10b31df2d70d303f7556d890339ed893026e4bfc",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-intermedio-11",
+      "content_sha256": "9c52907ad7b981066f6027f303bdf691cb62eb9468bb47e0442407b9f8c66582",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-intermedio-12",
+      "content_sha256": "7e051791204454fdb5f019194c1add9cc816f131e5d81a8876b7de9be0acf7a2",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-intermedio-13",
+      "content_sha256": "52266ee53e9b1dc8be15b942b82cff6f64926aaecb1f99f3b6871133d3234686",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-intermedio-14",
+      "content_sha256": "43654edfa8d3b4b2faf5ed6b4b0e2187582704b18f597fb206f43a758552b94b",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-intermedio-15",
+      "content_sha256": "c3f296aba47bcbf6067686ebe3bc24b8256ed4d2e005cb2579bb41aad7ce6f98",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-intermedio-16",
+      "content_sha256": "eef4e954dbde814c8d081992b1e416bbf7ccbc1c88b438cee68541951af0e117",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-intermedio-17",
+      "content_sha256": "1000181c13948209ae8e256243512e831998def6ee89e0f3f77b258e3e197a87",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-intermedio-18",
+      "content_sha256": "c02280d0a5d5aba54a5211aa39b868bd0da080eed222280f8bc79834b7936505",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-intermedio-19",
+      "content_sha256": "3c79248e9cf227045165628a8742b2dcd55fe3f7830115a229ec4becac48da69",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-intermedio-20",
+      "content_sha256": "85715f84140a9d38bb2271d897c8ee9790d0d2bd8cc858ccca9b3bb601902dfd",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-clasificar-intermedio-1",
+      "content_sha256": "f2ad4128241a210ca74b68fac3f7c97ed3962b5f43a368cf57f1b71598304235",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-clasificar-intermedio-2",
+      "content_sha256": "f3706469544dd3aea96da60e48ac0406ec71700818baff6f411048e4d58778dd",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-clasificar-intermedio-3",
+      "content_sha256": "4c0a740593acfd2386ed91dc3129b7867889d2f9b3e23d2465f08fd2ce719e59",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-clasificar-intermedio-4",
+      "content_sha256": "868a6176f896e7bb14529070a052c81ebf0a06101c0a23119d87fb7af51a464e",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-clasificar-intermedio-5",
+      "content_sha256": "bcdfb86d99c0c8b2d6f433b6b4fed92ac2a0afbe5eb5e137ec2dd21e98e838c9",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-clasificar-intermedio-6",
+      "content_sha256": "19017996d0cabeafb9ebeed9835de2a6190100df07557a76f21f2aae41c3547f",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-clasificar-intermedio-7",
+      "content_sha256": "414b4e36c558e01787225354184386e10417d902f035085c4f2e56510f7fc9b3",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-clasificar-intermedio-8",
+      "content_sha256": "01f18742e9a3381e5c04c2e245df8faeaaf36be2c514daef9b3c7f754d17cb76",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-clasificar-intermedio-9",
+      "content_sha256": "9077f3c8238a693fa94933eb033ed211ef1ffd44d1a25b88bf8c0e741a1ca54c",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-clasificar-intermedio-10",
+      "content_sha256": "11e00b94c73e31fb43a066bd43a7067617b09679616ece66d8f93b2afda9cb45",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-clasificar-intermedio-11",
+      "content_sha256": "d222b86561ad009564b8ee5bd8fa102cd9ef452f1cb1dee15784a433db3db3d3",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-clasificar-intermedio-12",
+      "content_sha256": "2127ee43a20aab5272b448ec7abd81cf0a9471983fc9fbf98dac6f5a2fec4712",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-clasificar-intermedio-13",
+      "content_sha256": "8ee3eaa5c1cabf314659084b47a37421129e249ed238d7976739415529da3259",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-clasificar-intermedio-14",
+      "content_sha256": "65c24c5302950dee26916d04569bc79fc082d0662193c6f861e523da344fe9b6",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-clasificar-intermedio-15",
+      "content_sha256": "ca5fe29dd26884ee666785d2377a71d47e94a894a33db6d5cfe02aeb04135802",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "reading-intermedio-3-6--quiz",
+      "content_sha256": "e663c77821b585f5e218a91add931aaefc904f35056b737a19f4200bee3c7118",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "reading-intermedio-4-6--quiz",
+      "content_sha256": "ea592b3e287db0eb994f60176c8115d83a9ad7ca3f8d5bfd564e7613be87fe01",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "reading-intermedio-5-6--quiz",
+      "content_sha256": "cf7e99664ce817ee82f1b6fb76efe502eb7c3b7a88dc624d33f64a3306fd9ca7",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "figurative-quiz-7",
+      "content_sha256": "45aa936120cd09a9c3ec0be5d72d28dbdb3c59727e25d9cb1e2b3dd17008599a",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "figurative-quiz-8",
+      "content_sha256": "320a081d5c30023e2712d660a08e0f56e4cf8420f4c4dd9b11f51785b1906f29",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "figurative-quiz-9",
+      "content_sha256": "aaae97c1b3fa905749bb4805d859ab94d43227355e8b82e29d7556bdd31dcb9f",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "figurative-quiz-10",
+      "content_sha256": "c7fa83618d4ce7f01477f5be8bb522be498417e1e388d8fd02cbc682b8012105",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "figurative-quiz-11",
+      "content_sha256": "cda659755b442c7f6816ef1391d5a558ab9bb064bc016b93e8ce2ad75d983145",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "figurative-quiz-12",
+      "content_sha256": "3a81dd2899b5c1227f25a4f0cf99c0ad3fd1647cf1840b08e0618b93f7a9dff2",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "figurative-quiz-13",
+      "content_sha256": "09d82299610818fd06af7ecb0971e2236fc257f8670bbcca6541b26df601293f",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "figurative-quiz-14",
+      "content_sha256": "b2319d67daf97d1da677bf5525f667aca328c2c0f97f4c3a8965f17aac17b547",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "figurative-quiz-15",
+      "content_sha256": "6658d06c889c2ea55f5b6863be3345cb8b2fbcc9e13dc9ad6acd9a54c2496a3f",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "figurative-quiz-16",
+      "content_sha256": "8084977b68be2ae846cfab15b8e86ee49208aebe27faca199709381324ec6ba2",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "figurative-quiz-17",
+      "content_sha256": "bee340857c8a6467c147247febfb015315127d0fc79fadbd6668da43c3b6ff1c",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "figurative-quiz-18",
+      "content_sha256": "05314fedfdcad3a4c58c8b9fc5e1445a43520899c6ff554949d11afd45f05dfb",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-intermedio-1",
+      "content_sha256": "50c7571ed931d9e1448e8ebcd3d7d977d71c1d01c50883673825a5964dfdde74",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-intermedio-2",
+      "content_sha256": "4ca42328874748611e8b605e0bdc6fd7b8016e2d0004572626e28b4d2bdc495e",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-intermedio-3",
+      "content_sha256": "7b39feb75b0f74c3bce2d203ca3042295f543e9b82beb54f6994f6edc7b7aefb",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-intermedio-4",
+      "content_sha256": "5bda5c7d80c6c41ec669c774bb0ac6adc8e20eab8ddcac4b0c282ec9db2deb01",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-intermedio-5",
+      "content_sha256": "883ca2d81d5db3a3e5f54e6ac8cde78b486026f08116d04655b7c6aeb1ff1ac6",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-intermedio-6",
+      "content_sha256": "ce00de751f38a82cbbe37a62c98ca657342edfeb07d370cbfc58ebb567e3bef0",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-intermedio-7",
+      "content_sha256": "e0675317ea4220a80792a8e8787e58f71749cbd386f00020eaae92c3cb2aec70",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-intermedio-8",
+      "content_sha256": "71d85a829e98ab282119cc826aedb0bcd82bf5c5d723e4ce645e31ad957c764b",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-intermedio-9",
+      "content_sha256": "d65843c99d960ee660a0d072bc47f228566328f2777dc269a000ad21ec99015d",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-intermedio-10",
+      "content_sha256": "f1e1566fe1bbabf3d8b9384581651ebb60c16e3ca7595cef9356f05018b0cd93",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-intermedio-11",
+      "content_sha256": "cfad0ea361b522d6af93b770bb5e6b74a866b11efdd0de62d0bbbe4b38c6fb21",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-intermedio-12",
+      "content_sha256": "fe9337103758444817a6df7b0745a07f12eb5c4a2f0446ff405b763a6483eb7a",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-intermedio-13",
+      "content_sha256": "b5dbfdc9578b0f98186ce572b723eb9d1e8e934a04994a3a5021ba41a2e838b7",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-intermedio-14",
+      "content_sha256": "a2c8b0c80ed9abb90cf1a6befe5d09796c4eb80945718eb9cad0720b92ae985e",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-intermedio-15",
+      "content_sha256": "14fc9122065cf042e350be89ac9dc41ca6734c1bc93dd8e5463cfdafdf2170d3",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-intermedio-16",
+      "content_sha256": "e41005880a7cfe8abd8ad8773a3d65ff8d0db113eb7ad0236b79521e63a25d1a",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-intermedio-17",
+      "content_sha256": "de42eef7a9125011fd9382f269a0b9955115095e21e0ad3ace6322040853028b",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-intermedio-18",
+      "content_sha256": "29fd70208dd6f62dee981c1ee839b1e271dfd99684778043f524f3f7ee433bb8",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-intermedio-19",
+      "content_sha256": "9c412d799a6af8b334a571733b15f94fc3986113fd73d1d3f02c1f1eee5dc866",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-intermedio-20",
+      "content_sha256": "4d7f362318cbd2332b9b40be3488bb7addc4f33b14d7fe71978f7ded19e23770",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-quiz-intermedio-1",
+      "content_sha256": "dd2402599d12a59832bfe9b98f643f17a78fbdd7393bff6d457c5e6e17cc5885",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-quiz-intermedio-2",
+      "content_sha256": "af782200876507028fc2cb2118a3f4307bfb49fa67cefc383a61b4ef6c2a5d6d",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-quiz-intermedio-3",
+      "content_sha256": "55c6732d3e57b20a71d6b1fa011b7f2fa9fbe4c9ca68ea1b3d6da57d112ea947",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-quiz-intermedio-4",
+      "content_sha256": "7b3bdb3f2a02e1ff9bac230c7a4f95026f743b90d8407aa7d163dc4486d2f72c",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-quiz-intermedio-5",
+      "content_sha256": "782a30336b1210d5fc6f762ac7968416e8101aea49e55e63930294b89ed23081",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-quiz-intermedio-6",
+      "content_sha256": "79604fffe0b75e24823f81089b0bd6f2b97b4e7cce0756cfcccc50525e6c17bb",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-quiz-intermedio-7",
+      "content_sha256": "5d4b50beb45b03f5cef19983a65ab415b48794aa44365edea5288b4c4ff59d3b",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-quiz-intermedio-8",
+      "content_sha256": "bcffdbb67c66f60b41f87a7cf684c8206af633928df31ec5d248cc2985c567e7",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-quiz-intermedio-9",
+      "content_sha256": "ab2901ad01a2cb317527760daf5b485c4232e9a1c418c81364eb0b8d51620770",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-quiz-intermedio-10",
+      "content_sha256": "a24a2d9bf7393283a881cf9d6412ef5c7bbbedc347baac4566f527d9a103a02b",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-quiz-intermedio-11",
+      "content_sha256": "6487c6a894a0d5686b93929e7cf08693a83e85a75c137a3c23324827ff77c005",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-quiz-intermedio-12",
+      "content_sha256": "fe3b55ec6adf55b4c4f2adab3c90305df9b0023b776dd0872c22d553c33d7cde",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-quiz-intermedio-13",
+      "content_sha256": "2bf81c5b9a7f7be40df9214bd3ef9a56e9921a87286ecd05ef0e92a441c05b8f",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-quiz-intermedio-14",
+      "content_sha256": "6ad08c4181bcbae2953773249c22708350aa49a81b5263267fa025ef889a8fec",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-quiz-intermedio-15",
+      "content_sha256": "f144320fe40c06bd09f752c9ac289532faaa585237f1eb0d5bb0befbc005cf52",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "reading-intermedio-3-6--construir",
+      "content_sha256": "a0b3eb67d96aba4d579916f21294f51d7d198b522bbee7b53d23ba8e4c7ca987",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "reading-intermedio-4-6--construir",
+      "content_sha256": "bae0909402b6d9b944c2597979ed2eb7ba4f015b23e00d61a038733f1bd683c5",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "reading-intermedio-5-6--construir",
+      "content_sha256": "9b814e32dc641facf1549742a61f83b2bd4fad23230eff85ac025189e2091fa0",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "figurative-recon-7",
+      "content_sha256": "ee246f2b528e43ecb98b68cd897de19d567aafde64ac16c54899c6a9cc0be21f",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "figurative-recon-8",
+      "content_sha256": "8b89ddd9549db53d108bbeec5a91a1f1bbb8eeda85ae9c63a78464c4f3b612e3",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "figurative-recon-9",
+      "content_sha256": "73bd7fb65c32a27e071a49c5d311edf8c8ec8f050c2bb67cd21576074d643ac9",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "figurative-recon-10",
+      "content_sha256": "9d5a29ff8f58d224dc42c9f5df4b42dd22956f566b14265f4a498644c6d34e4c",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "figurative-recon-11",
+      "content_sha256": "b20f7d63b7c3401e667fa54e361e71510241fe73e0711e3ecff3de98453e5a65",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "figurative-recon-12",
+      "content_sha256": "18000f0c3270015d039eef0d7334841b8c08cc139b87d0bfc645bbfdc82202fd",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "figurative-recon-13",
+      "content_sha256": "f3b6eb45be8af4454c05b8e656f4b41df973cca94bee31348718b9c4ae07cb9e",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "figurative-recon-14",
+      "content_sha256": "1048026a60430947320d9720e9dfc54ad831ce04037f31459c7fffc7e834dea3",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "figurative-recon-15",
+      "content_sha256": "be6f69cff4a1180aade56919e8693c299e02da91cc03200780569c2e6c15378e",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "figurative-recon-16",
+      "content_sha256": "4f022cd893ed15c278c87dcd696aaddde0159abcf13fb033d422d5b90d2c4cad",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "figurative-recon-17",
+      "content_sha256": "6c9d1a05d71fa0e5dc9deb305720629f658c928cc7c45457066796d6956d5c82",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "figurative-recon-18",
+      "content_sha256": "a73cf3e81767f61684e5a6725a9733efad600436a00fa1a5f6c0ecc4c70f028a",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-intermedio-1",
+      "content_sha256": "001b00e214d0fca9ff1b8268b960ac88b1ba2b9c55f0cb15698d65c6ac8f177b",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-intermedio-2",
+      "content_sha256": "754e5a284b47b31cf73f53fe49c7f9ec03050cc1ebeb67c85753a114bb14a038",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-intermedio-3",
+      "content_sha256": "f6560103108d4f5855d1077706836802eef7800fa41d93880bafc49c95c37ada",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-intermedio-4",
+      "content_sha256": "19bf9a123d43983334f58c000f32179a5c4eed04495c0be727315b682af66374",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-intermedio-5",
+      "content_sha256": "1f36a7bf425e330a14258fa22e2ffdca292faaa81c3798e59a79e5a8494610fb",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-intermedio-6",
+      "content_sha256": "2e83d0dc876cb88665c049dca6b37b20630cfffc303a73d9d70fb0681f3feb85",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-intermedio-7",
+      "content_sha256": "3c09a32f8c386d785735b62a162c16fc000b0bc2bd04867046e2da6ac7bfb392",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-intermedio-8",
+      "content_sha256": "9ca45d55ae04c97946cfe44885d51021457125a88b85d4dbb5adc3d9405696d1",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-intermedio-9",
+      "content_sha256": "7b3ee63248a1f6a24b604901d86b3fb8c822d6809885dc79f20542b91f3fa4da",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-intermedio-10",
+      "content_sha256": "3660c91ddc53421f2d5eeecd31fe28d1e4287fe5567d24cb66fcbc41dc93cfe9",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-intermedio-11",
+      "content_sha256": "c8fb807c6cba59c49c8d28b0bc13144a3eac5b5f272e9fa0d39f7cc5a0eb60d9",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-intermedio-12",
+      "content_sha256": "0db3c1c4b6b7289d74ef0b5e9449f2c87bd9e3632db19a03d37521a3c8130313",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-intermedio-13",
+      "content_sha256": "e9a31646b6a8c5270016af974dd0fcd373cf125ff39675099ac9cb5a2c7bfe25",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-intermedio-14",
+      "content_sha256": "044faf9eb07317d7e0434e836c2c25125e365023c99bef7fe92a333f3a25f9d0",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-intermedio-15",
+      "content_sha256": "a025253fb85549f9b64823e5db1c2a10bd95f746d9411b18553d52e09dc0f697",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-intermedio-16",
+      "content_sha256": "7ec0c78885dd651e1cc643d4dcd45407d3aa2fce65e4aa64f9f9249342415519",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-intermedio-17",
+      "content_sha256": "96b1a1306e2eadcda21b9349d6b4a4f7db0ac952401336d3edafbda6a20358ec",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-intermedio-18",
+      "content_sha256": "a44b0f7f8e8e6d2b5c755a3e1c6db527f2e8901f5ca5ed6fccae082a1622b86a",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-intermedio-19",
+      "content_sha256": "a75baf9bb6fd92a1f89bc6e303f566d3a59b8910a609a48be7e8579afd0a4856",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-intermedio-20",
+      "content_sha256": "6dfbda65d61eb0df4e01fd6fba9d6e130947766d72d226f053e6959329e6ebf1",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-construir-intermedio-1",
+      "content_sha256": "280bae2226106ef45fbc2df8fec3e7e0b3d9fe7549373f51fd84998cd2bfd9fb",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-construir-intermedio-2",
+      "content_sha256": "efb5d3e8dc85de8362d9d3520bf33e3c3240616f26179dd4afc8aaf3a14535cc",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-construir-intermedio-3",
+      "content_sha256": "1d3812282fde1658cee61bc820a0c0a4640e56c5bd79d892a181b3ca69c56746",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-construir-intermedio-4",
+      "content_sha256": "bbad75f06a38ec088c7e27b288e236161a58357894f02d807ea3685289fc4029",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-construir-intermedio-5",
+      "content_sha256": "003f75571340920819b528fbf40ee7812b53ecb50bb01f8fe98aa700b1b4ddc0",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-construir-intermedio-6",
+      "content_sha256": "bb95656e3b4dd9a2652709496da856b88b2e748124b9e1c920ca097cbab5a9a2",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-construir-intermedio-7",
+      "content_sha256": "448fe49052af93d5ed5d1ae2549cae2de3459a0671b781a25bf7454543113f6c",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-construir-intermedio-8",
+      "content_sha256": "88944fcec0a2f090fba3ec667e125d413488f525e1e5087e77b7881abec1d009",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-construir-intermedio-9",
+      "content_sha256": "41ec001e7d4c5fb85b9b78185a227548e35eba5bbae807c041bff6ab56fd6442",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-construir-intermedio-10",
+      "content_sha256": "47780bbc175b05735430034f1e0f068234d4d11024054a81d21c96a4d31b2039",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-construir-intermedio-11",
+      "content_sha256": "b76728a4a39b8404eb57bca3164f0eba6d35805b3f1f8cff1b57b43368f76162",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-construir-intermedio-12",
+      "content_sha256": "bd28ff0318be385ee71fbb559726fdceee8c70d4c8d2e0545f05c2c0a0a26111",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-construir-intermedio-13",
+      "content_sha256": "d7fc0ec758f04c7897e03e5d9725dd52db1b8f05cd69d6b8ec3164d906c86838",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-construir-intermedio-14",
+      "content_sha256": "0b5e909d2280f9798610b1bc28fadf0a9b4bb99e801e4da59ad6a001110bb6cc",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-construir-intermedio-15",
+      "content_sha256": "fd2512ad862c6a7bda4f96f92b5eedbeebe8ff296ba52fcacd13c6fcd6f46daf",
+      "objective_ids": [
+        "LF-02"
+      ]
+    },
+    {
+      "id": "reading-avanzado-6-6--clasificar",
+      "content_sha256": "428f158e2d7fd3dabcfc50aab906752b4b6837c35b0b1276b1917f028f7b46e8",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "reading-avanzado-7-6--clasificar",
+      "content_sha256": "6aa4ba52f46a36efb0e28f52650c2d95cceea85f214aca10652decb7888f66e9",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "reading-avanzado-8-6--clasificar",
+      "content_sha256": "887591dae7ac3234eddacf298ce75b62840ccd822ef5387dcb35fb7401177517",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-det-19",
+      "content_sha256": "9d35708ea825b9f3a044e466673d48d9104da931bb779ee7fc878285690a3943",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-det-20",
+      "content_sha256": "0409b96c8f94174cb08731d6b310d6a34f26b55507c0f1bb0ac00bc2d57638fe",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-det-21",
+      "content_sha256": "db9526584dd0c07eeb3ad584e94d2656efd70229a36eb1b83e3b3b4264b74bcd",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-det-22",
+      "content_sha256": "b5e5f08f7f5e146afba283fcc8bd11343fdad62b6b6e3f5c64fe00a62c7ebd49",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-det-23",
+      "content_sha256": "7b5f86ef4b1e8c9b7d977d379ae26dd6a8db80541471638f3fa1d4339a13a2ed",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-det-24",
+      "content_sha256": "88559f2277d54543f5ef1999a5d8b891e4c226b75ce3d75f3a3a46ee27fcbb26",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-det-25",
+      "content_sha256": "860321982935249f41cce116727c3567e3d415666c11f802dcb579bbd25f0946",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-det-26",
+      "content_sha256": "982a61ebde8299060fd100ac4a77def91be618b2f04a194a606581d88a20fcae",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-det-27",
+      "content_sha256": "f2a47961083ef9035b171c758e8393a16223c1613fd0687e705a7f518a8762e6",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-det-28",
+      "content_sha256": "b6808944550c0d18221a6b8c195814103cb71603e99d3a55e1dc91704d23314a",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-det-29",
+      "content_sha256": "888eb8d263c1964c93189c92ab6f9d20125bab6fbce5f05485a7fdf700af0dcf",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-det-30",
+      "content_sha256": "f0d9409c705c5634acb02213f76250cf30494adf2a46bd4ab6a55e74e0849c4a",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-det-31",
+      "content_sha256": "edad9307a237a8d374434d80a37fcf13c711bd37cfb480166df34e1142baa466",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-det-32",
+      "content_sha256": "3475a1449b7396138a9d0bd8ce1aa361c948c16f92c7006992428e7008f0d130",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-det-33",
+      "content_sha256": "cc385a772da881d9997bcecc3c01f551b79c49d8ad8fbcd4c641403472ca1855",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-det-34",
+      "content_sha256": "df108317f6ec763a3c308e84649afb9a952c939d60cac4a26d71bf05e7861afc",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-det-35",
+      "content_sha256": "148c4e9ee2ccefae8e745d07e05498e65bd642d2b430ab2d1957f4835764d3f2",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-avanzado-1",
+      "content_sha256": "c10e979d29fc6da0fee8b4abb5bd009d8bf39568ea73bf597ebfa1925c965e00",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-avanzado-2",
+      "content_sha256": "aeece9e3c8e160a4bab5a8a673f6fa81e9b38b7649c5b6b09c222e23fa537e67",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-avanzado-3",
+      "content_sha256": "061556fa8b8d5d83d8c50893d4ce0f3b25a54d958b984ca57d44e1ca5225d0bd",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-avanzado-4",
+      "content_sha256": "0228911c55c1898c7e785352cc625a34638161a5ded71cd89c9e1978831c536d",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-avanzado-5",
+      "content_sha256": "d1ac48aeacd7404b003b2b28cbc17ee737aadf805e5ed8e92c467459986bce22",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-avanzado-6",
+      "content_sha256": "b11737b029e2e67fc11bb679efa2abc738f44efc52ae5f4cee083b13648ae4d0",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-avanzado-7",
+      "content_sha256": "a012929a1d030511ca8160dc0589945c74aedef6217b3e4b4d8efcf211e60311",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-avanzado-8",
+      "content_sha256": "32c0d2b6dfff128ce471fe7be10264053b4e9f68d8ed9182e5fbf2a68b06bcdf",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-avanzado-9",
+      "content_sha256": "9495549b45460058058282aa793471729acdf7ab26190cc72119291edf2e7b30",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-avanzado-10",
+      "content_sha256": "d207ce7edd98b82d7a3f60c47d46d216f2e7f1ff0fa46ca45761ce2573846679",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-avanzado-11",
+      "content_sha256": "f81e1d52ccb325cdf8447dfbdfc7dbfdbd9255b2455d36500b944a1ddccabf45",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-avanzado-12",
+      "content_sha256": "a1563ba7340fc35a828aa1449a1ecf7a71f0760e5df3650013f0c077066bea24",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-avanzado-13",
+      "content_sha256": "5756625d06b58cea2cf079e06dfebbf93740bd8e22ff855e7476db95fdc41513",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-avanzado-14",
+      "content_sha256": "5855d00059bca9e4b56ca52af9ad475c93c0fbf1e66a2055be90b72a25ea9414",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-avanzado-15",
+      "content_sha256": "1ad95f0c55217aea1a8f853d1f194324bcdb6487c38d8f10d4cc4ae956794edd",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-avanzado-16",
+      "content_sha256": "809e830cb5989112fcdbc5d9b6c79ce87d0f173e82a37e9e8024918d9f07b98f",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-avanzado-17",
+      "content_sha256": "ec1e6bd73b17f9b0b3e2c54294777fc4e644921fc7d27e3a4d24bbf87e1d0e75",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-avanzado-18",
+      "content_sha256": "35fec5de7feb59e7eb22f7ae0c84e220570f2a28ba80f0a01753546f29dd380e",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-avanzado-19",
+      "content_sha256": "230e810405886c591543cdf8f59ebe87164e53bd840a75747a5c8f4c1c0b6c91",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-avanzado-20",
+      "content_sha256": "6e5a0c2decdc597bb8e84e28c7039f27d90893e3f07fe067333ca2bc91651352",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-avanzado-21",
+      "content_sha256": "987567fca16b851660597f94fa69035a25eb265c5a3bab2e5df91207d55ed093",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-avanzado-22",
+      "content_sha256": "ceceb6b7f69a31b54d8b4b3b11b11ae9c6fb34857dfe19d7cc50f62069ba6a41",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-avanzado-23",
+      "content_sha256": "08d16a0af2026e8a2aaa05b9233b60e6214809ab7aa26e212f89d2ac6a8a4d7a",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-avanzado-24",
+      "content_sha256": "d4054db87ff1b6becc8c652160db3fd0607860f9d78c33bd04d0cdfc5aa1472d",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-clasificar-avanzado-25",
+      "content_sha256": "2c5e06dc0b3cc47b25fece54e9d3e4229646decf397e842b83c74291b5774ea3",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-clasificar-avanzado-1",
+      "content_sha256": "8e62f7d5ae9f52b3bcb9552687b7808106d49b6b3775447207e798a79d4ee254",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-clasificar-avanzado-2",
+      "content_sha256": "b1d8092e22dd8c943758857b4a6d0a35d52c3176b3379f61e4f459457bc7e176",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-clasificar-avanzado-3",
+      "content_sha256": "511b766537fea10895a217d2afbb38d3bc765a8021f4a0cf08b528b12a7de766",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-clasificar-avanzado-4",
+      "content_sha256": "bd475640ac6dc66dd31330ea8a2731833ac7eadb3b82e8c5b4d48278d8f8e3fe",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-clasificar-avanzado-5",
+      "content_sha256": "b11906e9f5de157e523ca6067b8c5c679e7a269a54923c39c5682083689e4ccf",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-clasificar-avanzado-6",
+      "content_sha256": "bee14184dfe590a634f1b5dcaf8951ec5ad328938fbd7def2221a2ad6163d0a7",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-clasificar-avanzado-7",
+      "content_sha256": "c00fef7de7c50b271d0c53e516fe596660c12c612e80f6652a2c2ebf9fe37bf2",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-clasificar-avanzado-8",
+      "content_sha256": "3add418715279bff57d3287b22c012a3f9950317234d82df56bf463e07fe9eed",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-clasificar-avanzado-9",
+      "content_sha256": "444b631aaa6cb198ef4b1cf76dc4fac26efdc39dfddfcf863cf873d6710afbcd",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-clasificar-avanzado-10",
+      "content_sha256": "ff08feb4a2efe06a582084eb0eb72468205da5f6360412dd951e7c3c8b191245",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-clasificar-avanzado-11",
+      "content_sha256": "05298468f88303cc4e36b7e5e2a228f6c25c54cb04efd457ce100e74b984dace",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-clasificar-avanzado-12",
+      "content_sha256": "47c15b9d34d67be9a777917d36e5528563a2fea5357a24aff8056233fdaa3497",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-clasificar-avanzado-13",
+      "content_sha256": "b06d14956a7f502854984f63ddb861dc887ebed25dccf8a6dbee0f76397ae9d6",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-clasificar-avanzado-14",
+      "content_sha256": "3339bf24e7c7b1b6d9ffb995fc21601eb0227700f736879f0ea4437d08951a41",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-clasificar-avanzado-15",
+      "content_sha256": "87eaaa60afa851e941cfe62368db77de714c0b0321561bc396065c48d9347c55",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-clasificar-avanzado-16",
+      "content_sha256": "bb5e962af7646f289b7cd3df29c9477561c6536eef09de568fafb61aa6bed10f",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-clasificar-avanzado-17",
+      "content_sha256": "e64662566b0dcb4c460c5642d50595e84a3674fe8d75a728e229a52849d197c7",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-clasificar-avanzado-18",
+      "content_sha256": "fbc76b1de4eac18c5ad6e0451e4e3e68c150054a5d049713272ed29a0f191386",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-clasificar-avanzado-19",
+      "content_sha256": "1d0f21c4af872a8bb11159a1b349e648c229dc2aa04fbc53263fd460a43a0482",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-clasificar-avanzado-20",
+      "content_sha256": "ed7ff930a06dcf268959fded2e8aa3446a7274d8a474c7c67469311595911aa8",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-clasificar-avanzado-21",
+      "content_sha256": "1ff5c7c560b9d43b1ecab4d19ec76d5982fd181e5f391500190cd77ac6cd7d4d",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-clasificar-avanzado-22",
+      "content_sha256": "50cc65eac04e9b8ac294cb6b02d2a50044ec5db4dbdced202e1beba56a1cb73e",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-clasificar-avanzado-23",
+      "content_sha256": "951a30e07ed356fdbb7d045e5f24207a9a13c7f9e35202a3f03a71c2891931a4",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-clasificar-avanzado-24",
+      "content_sha256": "20a45a12f5abe26ae136b4e6d2803efaec8f30bff961248baf841948aa6ff38f",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-clasificar-avanzado-25",
+      "content_sha256": "d168983beed61c5f585831bbdd206a74ae1e217eb1a9d772a3c45ee72bafba46",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "reading-avanzado-6-6--quiz",
+      "content_sha256": "82128f9fa7de77a8343a775326b15e4fb1fe2bad0c6f075ce31f17b4939a0275",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "reading-avanzado-7-6--quiz",
+      "content_sha256": "06d0ebd3c656e84c7f9cc12bf3c63c46900e1b14f6be91646bc026bee389c972",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "reading-avanzado-8-6--quiz",
+      "content_sha256": "3d028f91be1c916ba9e3e1bd32693a1724af76f6aeed976dd487da7ab743e53e",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-quiz-19",
+      "content_sha256": "0d75862cf034c8f1f18cb226a733724dec79461ea67bab6e4c84db2d56779c35",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-quiz-20",
+      "content_sha256": "87990fdb474944faeb54478169b58a046f705a3212de8340ce6dae495347369c",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-quiz-21",
+      "content_sha256": "e60a39f84178338c53c05dcdcb43237bb11c1d2354eebc8f73e9e88870e6db3c",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-quiz-22",
+      "content_sha256": "99235dc9408821c368bbadefb6f70a756696f3d3f626c23adbd08c4bf02711af",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-quiz-23",
+      "content_sha256": "7c169b1155194945856e36c5f43112171fdc1cf1563eaaf17d5e4f7a962caadd",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-quiz-24",
+      "content_sha256": "bb0983ba23d86df9f6453f3c40bbf41f74a8331a021c8a336ee720e246f4bf35",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-quiz-25",
+      "content_sha256": "a4b5484e36349946fab0afd51af093bb2d44f59526c69323c1bd5da8c0086af3",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-quiz-26",
+      "content_sha256": "5d5da588df7237d3ec7e416ceaf3ca4db78f89a0ada3dc5d58b67b0841a75c66",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-quiz-27",
+      "content_sha256": "0c7dd4a8da89e6ac6d759d2778169ee8fef2ca71a80b6233b491a848e24fe99d",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-quiz-28",
+      "content_sha256": "340b390d989b96259bfa569ea9a9a33d9996e52e2c5fb698ce82bfc736dff200",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-quiz-29",
+      "content_sha256": "40aaf37a26e18c5f06448e1e7d362ef502dae55cbdefe3c6e8f8bea9f6943afc",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-quiz-30",
+      "content_sha256": "229a712b96a1f2577c9dfc287fa5db8d058cba4016a48648a2893265b3327933",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-quiz-31",
+      "content_sha256": "4f0fd374e20faa111c4f721cc019dc58c76396acc44cac567f85c19df7383a48",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-quiz-32",
+      "content_sha256": "f152df1186c18797cf99e51fa868713c4b768b0ef91d52d01098c03c4abd38c3",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-quiz-33",
+      "content_sha256": "3ab10243f1448ff960f73e2355a055a6fcb4c829e13f342d2cc46007e1a57295",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-quiz-34",
+      "content_sha256": "0be428f4269723fdb19a1152f919119a04789aa7fa44fcfafc6f594d09552f4b",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-quiz-35",
+      "content_sha256": "c3c5e72fa948ec75882791051ff847825091f6e85c9df51f5caabc88644d705e",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-avanzado-1",
+      "content_sha256": "c9d6fe6fbf2136e45e45b87e30f6bbf0518c3a3987ca01f348b567641d503db4",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-avanzado-2",
+      "content_sha256": "2c33cc68100d816c1a46142c69a7f2586cf9ad522e8f5f7228917501e7a3a26d",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-avanzado-3",
+      "content_sha256": "e42ee94be354131752bc2d36486b675963c076ac8eb511e52199cea642775a7f",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-avanzado-4",
+      "content_sha256": "bc510d5a38bf8ddda7f2307f5c4495ad437977a6ab4b04f3b96dc4df8e471f8c",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-avanzado-5",
+      "content_sha256": "b1216ce6f87bcf83ab80dd349ea034e8fc5175291482ab13bd6c43a76cdb5e27",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-avanzado-6",
+      "content_sha256": "8c66ad7e5a6f00e1cf4f746174a1a5d5033582e729cbb24c0cf6fea8d0dbd196",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-avanzado-7",
+      "content_sha256": "520830d805baeada2a061698335827cefeb92d30afcf82ae749a6c4402a0fe06",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-avanzado-8",
+      "content_sha256": "8d343e608df3b04448ddd29c3710b2c63efd48365f1756c9f97a34650a7b4511",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-avanzado-9",
+      "content_sha256": "31c9be38f41f94040fbc9342672281bcd104af7c77c45c320344b9915ef16e33",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-avanzado-10",
+      "content_sha256": "301a1fbfc2f483308ebd54f5c7cd7d02b823de46f542871826b6c0d358ee0319",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-avanzado-11",
+      "content_sha256": "166fe787ee858a7894701d86ae00e4d5367439e10c44df251cb599875f213b91",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-avanzado-12",
+      "content_sha256": "963710521ecd368ac7c2379016a3b0701fde24d392d80d19331dd687fe222b59",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-avanzado-13",
+      "content_sha256": "f742359dcb291e40c8a0cd6b5ae6d26691d7cac3746c344696ab59f977cd461b",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-avanzado-14",
+      "content_sha256": "6676f04168a6360aadf8f06388acfa61f037ad3d65e2ab5dc2d80586d314cbf0",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-avanzado-15",
+      "content_sha256": "a8d2c3751c8974425fc75682b0e09fdecac241f0310ae71ad9e73cb28c0bd46f",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-avanzado-16",
+      "content_sha256": "c6c7e3b424bdb8e4c664212acedb7493ff58f7bb1ac36de277cb62fd63816357",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-avanzado-17",
+      "content_sha256": "b8b8e2cd5e3fb6d18a47d2a1e9d93b6317e04fd7ed887c9711fd18a560f82379",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-avanzado-18",
+      "content_sha256": "b69a0d5ee2efb9530e4396f6994914677d67bcff02de08df18d2f692413a5e86",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-avanzado-19",
+      "content_sha256": "ededbad63cc647787b5e081c3606fad60c4c7ce0dbe30df4774d258a55b110b6",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-avanzado-20",
+      "content_sha256": "df1619000515c3d02b5b371ad76b3c29a371aa45186a4b1891bd2c68a1002ee3",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-avanzado-21",
+      "content_sha256": "3553f5e1c51320c78c04fdfb712063c72eba4a609c8db0177a60b8739aa2983d",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-avanzado-22",
+      "content_sha256": "0c3bf6f3fbcfff790813d97529092a5014a6ef47d14911eb237e528d7c2b05f4",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-avanzado-23",
+      "content_sha256": "59f842fee618c28581fe7aca016b0791a0c8d47e035b7005975b5c7947dc81b6",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-avanzado-24",
+      "content_sha256": "3e8d7b8ba35b8083115e8423133ce7fb94e7ab8f516bd103bb4e4d665da77630",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-quiz-avanzado-25",
+      "content_sha256": "ced6034a4a7f11fcc7eea208885bc805467f1b33b4d0df612993b78cbafd9404",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-quiz-avanzado-1",
+      "content_sha256": "1f329ac22b5e0d5f7bf3994955f0c9267cad3992d258c1f7caa98dfad3916549",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-quiz-avanzado-2",
+      "content_sha256": "02ead5fc78b41b5a3eeb72c753f597fa84cbe7868167185b7d880cb2839a7255",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-quiz-avanzado-3",
+      "content_sha256": "753bfe5beb490fd44fd94638feeae245fca11a844f34c9db692cd47160edbc85",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-quiz-avanzado-4",
+      "content_sha256": "ec952fb59423db38c27d95e2e514945102c34e6af089ed2ce3b20fbdcadac409",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-quiz-avanzado-5",
+      "content_sha256": "aa7c05cf6c8b87de1e39fb49680f0ce3372a2840a6315caee8688af697873bdd",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-quiz-avanzado-6",
+      "content_sha256": "7db60ef5ae5758857d209d8f1090cb7bde9041e5a4a85c94224e587e1aa08cf4",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-quiz-avanzado-7",
+      "content_sha256": "2d7c92962e37b01121a9e8f4822239e8e7e2c4f1ca78ceb8d2094daa3059338a",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-quiz-avanzado-8",
+      "content_sha256": "3bad9a416ed2862110baeab154d74942c296f9b97f54f9e862b071c9e900d433",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-quiz-avanzado-9",
+      "content_sha256": "0be2e4c56b47d8551d8972fb36e9b03e285ae18545bac397e796fbf1104c941f",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-quiz-avanzado-10",
+      "content_sha256": "295e7b3b02509d3b9326d3a34074e04bf18ba8d7df9265ce52be9c4357209ba2",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-quiz-avanzado-11",
+      "content_sha256": "568fd4f6e2f829e5dcf033c363f83aa63a5537acecccb9d3dbe485eb648b1a8b",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-quiz-avanzado-12",
+      "content_sha256": "5196219c39f9b3cf56149adea92be255885b388fee6d80ce96c4ca133649c2f8",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-quiz-avanzado-13",
+      "content_sha256": "1b4094652d7ec2e6456cab7ecc6f3849ecfa14a14ab749670ae517d22668ad45",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-quiz-avanzado-14",
+      "content_sha256": "461f2e231ba8edaf8a61596991747fc800ee641f7db30918ff19225a8d73c4f2",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-quiz-avanzado-15",
+      "content_sha256": "8708da92456630471f114bb7da68a0ef91c04c55e920a06cdf0394afcf4fc7be",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-quiz-avanzado-16",
+      "content_sha256": "58f4969fcc0677340dfd1a1dee7dc209e6b4d615d481e997514c007f84aa8433",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-quiz-avanzado-17",
+      "content_sha256": "c52a6388a388bec2a9073dc9033b4b16fd1ac1b826cf7d181f209d6db2ed9cf0",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-quiz-avanzado-18",
+      "content_sha256": "1b3c1ea2a59e3b8872fbea9c75a840b82e4a4325fe731b60da71d977347901e2",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-quiz-avanzado-19",
+      "content_sha256": "a1b82927de72a5455c0c85d8152d191c880397792878697bd8753b74e49a2c0b",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-quiz-avanzado-20",
+      "content_sha256": "8604d48914f3384fb4e8be6f2c7acf83d08c38fc63da1df293fa40f1cbce9297",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-quiz-avanzado-21",
+      "content_sha256": "ca813dbec00679b1e19fdf1166b73ad173387684e3b86fb622a4f4a46e8e6bb5",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-quiz-avanzado-22",
+      "content_sha256": "153cd4c179657ce05f58295d49cda37927674e222728be76aa2ea7885ef4b3e4",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-quiz-avanzado-23",
+      "content_sha256": "94d56a32de772cf122742db13ff06c3eb9262eba93dbb4f3acc5071732f8595b",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-quiz-avanzado-24",
+      "content_sha256": "86d0e9073549893b4ecb2137ce42d65238d40d24aef5b415c5c2769e6ad8ef82",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-quiz-avanzado-25",
+      "content_sha256": "884dd6e585da350d99d0abfcaf4eefdf8810ec02b8e8f112843cae82d2c0b14c",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "reading-avanzado-6-6--construir",
+      "content_sha256": "90a596026ded00c7e4b2dd9bdbafbf92648807bed2db012d535221d067a6eb43",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "reading-avanzado-7-6--construir",
+      "content_sha256": "2fe75d861c129c85944225a2cb850919dc3bbcae4d5021e5d8c1e36b4fcc0162",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "reading-avanzado-8-6--construir",
+      "content_sha256": "e1501155affa191906cf3cbdfe3adfc2a8e78f50be9f19422e7305d8da48e95c",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-recon-19",
+      "content_sha256": "5a8bf453975970bea6fb593be7c9698ee6b0b4c161d7ef1cfe55b4957a9c4bdd",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-recon-20",
+      "content_sha256": "64cedfbaf7e9fa34e4007a46ac0b250e1a2d847e140727effdc69815ecf974b6",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-recon-21",
+      "content_sha256": "7eb31161ba5e205d67ed032ad5c35380f1c6339e92c0a915cb852a52726fff91",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-recon-22",
+      "content_sha256": "babfb4fcbf7036f9996ec1f465879e12ee1e10636f0f9bf08578028391bfd720",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-recon-23",
+      "content_sha256": "bc6fa0a40547c6b1ef43c8ca5c8d2eb1c00e8f96df05d7096467321144dda47e",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-recon-24",
+      "content_sha256": "06b5d8fc8b80d52ae3b66d7ad0b489b07c83a5531ff5184fdf60aa5c7edc6184",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-recon-25",
+      "content_sha256": "76a2780cbeb1ce985b19eaee21049812b463796cc1fb34952f93f92d9a4056fd",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-recon-26",
+      "content_sha256": "d39e74fe56221351e0c9c8354e9f1a8a3eb20d5303f6691056e5a9ba6c833d49",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-recon-27",
+      "content_sha256": "7f882ac4ea70fee56a93f310a142a6079f8faad84d0d40c9acc5a35d41dfce7f",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-recon-28",
+      "content_sha256": "239fa4e8cdaa5465a6d31f7e9fc882c721f1d716106ccd542ec6e29ef720ecc7",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-recon-29",
+      "content_sha256": "2cb35e88e6fe1d870973a3601d4ceb2fddee0201651dc50d108febabb2d5e544",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-recon-30",
+      "content_sha256": "d8ccd3220a20cab53acbce12b1c68cb947623a1fec542d4a7fb4957bdfdd10ac",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-recon-31",
+      "content_sha256": "e7414b888478492f89b75507cb558edab7ef9beb8f60b1017cf37d0dbf4239c4",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-recon-32",
+      "content_sha256": "3ec24da3d28b22d691e7ef29804dc8d1129317234a5406d1855f74d258cfe9e2",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-recon-33",
+      "content_sha256": "01d1b9945a42b98e974093435b337b62ed46335ca683d45b52ffc3a090d69358",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-recon-34",
+      "content_sha256": "c76e3318e0383e28b13bd40503d00c445b168ccd72d480b902e4fbdf796f2723",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "figurative-recon-35",
+      "content_sha256": "d4fe7a15de08fd808de6997b81efb1301ce4d794be6144ed9987051b4d989655",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-avanzado-1",
+      "content_sha256": "e9a8b54073cd324b5289fcad51954547bcc49313f8081ad606611516d0a44457",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-avanzado-2",
+      "content_sha256": "3acde9e0d3cfe0b22be8c10f01f6d10bb1070aa146ce1e19697d6dc2cb42a156",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-avanzado-3",
+      "content_sha256": "610af593e6e663d5979a355bf07a5a52d442e74195a4c60202094e8bc61d643e",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-avanzado-4",
+      "content_sha256": "7bf6b30a557976d36873375a00eb43cd985cb4b14d68ce3b463e351f0a4705b1",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-avanzado-5",
+      "content_sha256": "4cc53c1b31725d22166f1e6cdb34f352c700d38c30cc3115d19051fb440ad902",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-avanzado-6",
+      "content_sha256": "3f1d5f4a8f45929e97c8d334e47b00d4c947dddd2c48cbcd6aa11d0472763e2f",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-avanzado-7",
+      "content_sha256": "cc2536a89a13ffb16e0747aaa0cfcacafbe566f6429f10e56852d0bed20fdb6a",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-avanzado-8",
+      "content_sha256": "e8d59d0498297e59c8a9bfba05f4e9c20dda53f877529040c4da900c53bd71ed",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-avanzado-9",
+      "content_sha256": "bead13b9c29c92660c75ee6259abcd66dfe92d21b9b95601da5a9546f887ff90",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-avanzado-10",
+      "content_sha256": "a9ccf036b55980ec00870bcbe61d802af83d26ab67d229f217e7570d032c2ca4",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-avanzado-11",
+      "content_sha256": "767867fe0919a1a46d0b0a74f7ffd1a89fc215fe0d00ea8606c68d5f77f79797",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-avanzado-12",
+      "content_sha256": "02b863f032c8b1a824d0107ae35ccb406f180267fc2acfdcf2add2695cabb61a",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-avanzado-13",
+      "content_sha256": "e5b93781406f670c49e772ac9d3efd05fe13487f38c8528e9ed6d081497d2440",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-avanzado-14",
+      "content_sha256": "09a00fe54d03abedeb7385a387614ecb7931b4eb00fa862f4e1c5b0a4ac4b0a0",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-avanzado-15",
+      "content_sha256": "1073a2f07e0cbada8e24d223135d3c51f623ca76eb56f567a0bfa344b7904ed6",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-avanzado-16",
+      "content_sha256": "2419a854a7e580c1ae445372f366971522153754425c39165700a0d7894a1cff",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-avanzado-17",
+      "content_sha256": "01a8225667c98371885c8b2a7d599d320f69cbdf599bfa0501f78c3def2f5242",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-avanzado-18",
+      "content_sha256": "254fdbeb140bd1a25a1d619daad1b6705d8f646d63fcacb9c0e7225038a50a11",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-avanzado-19",
+      "content_sha256": "7a178afce6557f22102080c9ba045400790edfa67d5d969c95aac7f2ca22ba6b",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-avanzado-20",
+      "content_sha256": "cdc7ed7d0dafbdc797b29ec2ce3afd22306a33c79b104cc7fbf062daafdf4bb2",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-avanzado-21",
+      "content_sha256": "64c017f1daf2a3c3eb709d99f3b8fa48800b7688784e092299eb2b1467c1bd11",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-avanzado-22",
+      "content_sha256": "3386132eb8d503e77a68eec71eba51225c5465e494bb508b8b32554a491fae0f",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-avanzado-23",
+      "content_sha256": "d33f4571f2efb8485ec1ddc6e584adfa78f907850afbb975f883d04f150ea08e",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-avanzado-24",
+      "content_sha256": "4b4242c216c3e229a75e787eeff7289e50f82d12e51cf7510bc2c87d99c71132",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m2-reading-lenguaje-figurado-construir-avanzado-25",
+      "content_sha256": "5210fddf039ebafe0f314be6a82ff617d26203b2eefa4fbcf45f409f5b5fc433",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-construir-avanzado-1",
+      "content_sha256": "c81a6d60978c7391ab9b6ecb95246667d27ee4ba53fe1b498d5cb151a92ee3bc",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-construir-avanzado-2",
+      "content_sha256": "f5ea65a0ba4e4c2f6d58a1a4ac8dc5553f2a5dc779055ee94309c612d911cdb7",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-construir-avanzado-3",
+      "content_sha256": "91d35a6e3a0b5263843ab6ce1043e54f30d15f973ed992ca756491a6d488bc8f",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-construir-avanzado-4",
+      "content_sha256": "22ff1e3518df444cf55c276559aa4da119e1e46f1032c41147de9950b0c24ea1",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-construir-avanzado-5",
+      "content_sha256": "60ac7641156c24890126630b4dcb7ab13b88a6fd2ac4297647c821bde1d87fb6",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-construir-avanzado-6",
+      "content_sha256": "53560a4854802edbb3900c068d6223147519d23fdfdc857ffb0775ba9c13df30",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-construir-avanzado-7",
+      "content_sha256": "3d9c962efb8c7906f60084e9d0ab54b98702ac17cf7d10732725c666c42736ad",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-construir-avanzado-8",
+      "content_sha256": "87383c13834ff1a8883ef60c33597c564ba9a3b5f829fbaeeb903411172a8b6a",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-construir-avanzado-9",
+      "content_sha256": "32dfbc0d8cf783728459bc5a399e0a8b930f22989dc71d888544ea621d369b84",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-construir-avanzado-10",
+      "content_sha256": "1c40c94668920271dcbbfdf8d32fb69aa45a159034d27ffb2406c38dabb9957a",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-construir-avanzado-11",
+      "content_sha256": "8102ace340a367ae3b22a94ada610d357dd57a9bedee6384100a161fb7f87884",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-construir-avanzado-12",
+      "content_sha256": "ddbbdd4ce32e67f546fcb45b709494c8b05d77d9941f146ad59c82625a61f5f8",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-construir-avanzado-13",
+      "content_sha256": "e3cb94dd4c6c3bf0c5f9c60c85491abb762d3c54f2ef13a76571089519f328ea",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-construir-avanzado-14",
+      "content_sha256": "c24260feb5876787d21cd6bf0988d8b93529630e3f0200a855bd4d344e1b2b7a",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-construir-avanzado-15",
+      "content_sha256": "26f689d813040038013bd259de4851467665a01fe729dbd3e81b8069b05643e3",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-construir-avanzado-16",
+      "content_sha256": "187075d9962cf0f7dc08f07f143e2bf151e4e213dc155649828eb94484b3fa18",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-construir-avanzado-17",
+      "content_sha256": "d1a4c681e14b87658781fd1c87c953ba156c13bc60b02ebc22e66604acf5ade0",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-construir-avanzado-18",
+      "content_sha256": "83db295b7ef28ed1a96cb93981c5fa6e56c8e5f5fda2c19bf42c430a9f6e10fe",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-construir-avanzado-19",
+      "content_sha256": "bbd1372a0baa28b6a76552423f9a0f7eb1148f725f4f57fd9ee12b9765e0b36c",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-construir-avanzado-20",
+      "content_sha256": "b699a209a68f72b3daeb8f902e856a1a85b3148d1208a98dbc2c8aa072429ccc",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-construir-avanzado-21",
+      "content_sha256": "8ef1f08f9efda09490cce256865a4c1a0c2a8c741813277d3c88378316070ba6",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-construir-avanzado-22",
+      "content_sha256": "bba1d9e351dd61502e36e20f7a57508a1f78bda45e4e8c18c47fbbdf4147b3c7",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-construir-avanzado-23",
+      "content_sha256": "3f6474f632b0b6c313691b2e648bf87a37bb00ec6ac22055ab615a482073c58c",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-construir-avanzado-24",
+      "content_sha256": "dde661f644947e67091b75a48bc80c47e64ccf7eff686a6d291d5ca39778f07f",
+      "objective_ids": [
+        "LF-03"
+      ]
+    },
+    {
+      "id": "m3-reading-lenguaje-figurado-construir-avanzado-25",
+      "content_sha256": "7f0a22e797fc13cf36d87eccce14eac52e5945585c348effe64e2a84457bb827",
+      "objective_ids": [
+        "LF-03"
+      ]
+    }
+  ],
+  "batch_id": "ESPANOL-01-Figurative-450"
+}

@@ -2529,3 +2529,16 @@ test('STEM-05: compare sources and dependencies without granting reuse',()=>{
   assert.equal(run(f).reason,'INVALID_OR_MISSING_EVIDENCE');
  }
 });
+
+test('STEM-14: queue preserves full and partial reports across bounded writes',async()=>{
+ const {writeQueue}=await import('./incremental-index.mjs');
+ const fronts=Array.from({length:24},(_,i)=>({id:i,text:'á"\n'.repeat(1024),review:false}));
+ for(const report of [{fronts,macro:{n:10800},absent:undefined},{scope:'partial',fronts,front_errors:['error'],macro:null},{fronts:[]}]){
+  const parts=[];
+  await writeQueue(report,{write(chunk,done){parts.push(chunk);setImmediate(done)}});
+  assert.equal(parts.join(''),JSON.stringify(report)+'\n');
+  assert.ok(parts.every(part=>part.length<9000));
+ }
+ await assert.rejects(writeQueue({fronts:null},{write(_,cb){cb()}}),/Expected queue fronts/);
+ await assert.rejects(writeQueue({fronts},{write(_,cb){cb(Error('write failed'))}}),/write failed/);
+});

@@ -241,6 +241,11 @@ export async function readNativeLedger(path,read=path=>readFileSync(path)){
   const {materializeOT}=await import('./ot-admission.mjs');
   return materializeOT(data);
  }
+ if(path==='qa/certification/rdg/evidence/ESPANOL-01-Figurative-450-pass.json'){
+  need(hash(bytes)==='714fec91a552222cf32dafb16351213d2646c06047da803282a374b9c8f0d75d','Lenguaje figurado decision drift');
+  const {materializeLF}=await import('./lf-admission.mjs');
+  return materializeLF(data);
+ }
  if(path==='qa/certification/rdg/evidence/ESPANOL-01-Inferencias-450-pass.json'){
   need(hash(bytes)==='bd476843bf8ddc447f1ac38e7a696c86e81b6724d61bfe425952a9e11d0b7089','Inferencias decision drift');
   const {materializeIN}=await import('./inference-admission.mjs');
@@ -342,13 +347,13 @@ async function materializeCellR230(data,read){
 // The historical admission module is pinned by CE01 and accepts Render only.
 // This scoped adapter consumes the same native dossiers and materialized rows.
 export function admitVocabularyPages(index,dossiers,records,publication,context,rows=null,subtopic='Vocabulario en contexto'){
- const mc=subtopic==='MCD y MCM',pt=mc||subtopic==='Potencias',tg=pt||subtopic==='Tablas y gráficas',dd=tg||subtopic==='Dispersión de datos',pb=dd||subtopic==='Probabilidad',av=pb||subtopic==='Promedios',co=subtopic==='Corrección',ot=subtopic==='Organización textual',gi=subtopic==='Generalización e integración',ea=gi||subtopic==='Elisión y adición',cn=ea||ot||subtopic==='Conectores',ih=subtopic==='Independencia',bm=subtopic==='Biomoléculas',ge=bm||subtopic==='Genética',critical=subtopic==='Lectura crítica',inference=av||co||cn||ih||ge||critical||subtopic==='Inferencias';
+ const mc=subtopic==='MCD y MCM',pt=mc||subtopic==='Potencias',tg=pt||subtopic==='Tablas y gráficas',dd=tg||subtopic==='Dispersión de datos',pb=dd||subtopic==='Probabilidad',av=pb||subtopic==='Promedios',co=subtopic==='Corrección',ot=subtopic==='Organización textual',gi=subtopic==='Generalización e integración',ea=gi||subtopic==='Elisión y adición',cn=ea||ot||subtopic==='Conectores',ih=subtopic==='Independencia',bm=subtopic==='Biomoléculas',ge=bm||subtopic==='Genética',lf=subtopic==='Lenguaje figurado',critical=lf||subtopic==='Lectura crítica',inference=av||co||cn||ih||ge||critical||subtopic==='Inferencias';
  need(inference?rows?.size===450:subtopic==='Vocabulario en contexto','invalid reading profile');
  const matches=r=>{
   const item=rows.get(r.id);
   return item&&r.content_hash===item.content_sha256&&r.level===item.item.level&&r.mode===item.mode&&
    JSON.stringify(r.objective_ids)===JSON.stringify(item.objectives)&&r.PF==='NO_APLICA_JUEGOS'&&
-   r.evidence_refs.includes(mc?'qa/certification/rdg/factors-games.mjs':pt?'qa/certification/rdg/powers-games.mjs':tg?'qa/certification/rdg/tables-games.mjs':dd?'qa/certification/rdg/dispersion-games.mjs':pb?'qa/certification/rdg/probability-games.mjs':av?'qa/certification/rdg/averages-games.mjs':co?'qa/certification/rdg/co-games.mjs':gi?'qa/certification/rdg/gi-games.mjs':ea?'qa/certification/rdg/ea-games.mjs':ot?'qa/certification/rdg/ot-games.mjs':cn?'qa/certification/rdg/cn-games.mjs':ih?'qa/certification/rdg/ih-games.mjs':bm?'qa/certification/rdg/bm-review.mjs':ge?'qa/certification/rdg/ge-review.mjs':critical?'qa/certification/rdg/lc-review.mjs':inference?'qa/certification/rdg/inference-450-certification.mjs':'qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R252.json');
+   r.evidence_refs.includes(mc?'qa/certification/rdg/factors-games.mjs':pt?'qa/certification/rdg/powers-games.mjs':tg?'qa/certification/rdg/tables-games.mjs':dd?'qa/certification/rdg/dispersion-games.mjs':pb?'qa/certification/rdg/probability-games.mjs':av?'qa/certification/rdg/averages-games.mjs':co?'qa/certification/rdg/co-games.mjs':gi?'qa/certification/rdg/gi-games.mjs':ea?'qa/certification/rdg/ea-games.mjs':ot?'qa/certification/rdg/ot-games.mjs':cn?'qa/certification/rdg/cn-games.mjs':ih?'qa/certification/rdg/ih-games.mjs':bm?'qa/certification/rdg/bm-review.mjs':ge?'qa/certification/rdg/ge-review.mjs':lf?'qa/certification/rdg/lf-games.mjs':critical?'qa/certification/rdg/lc-review.mjs':inference?'qa/certification/rdg/inference-450-certification.mjs':'qa/certification/rdg/evidence/ESPANOL-01-Vocabulario-R252.json');
  };
   const p=publication;
   need(context.scope===(pt?'MATEMATICAS-01':av?'MATEMATICAS-04':(co||cn)?'ESPANOL-03':ih?'SOCIALES-01':ge?'NATURALES-01':'ESPANOL-01')&&context.repository==='c2melendez/desafio-gramatical'&&context.criteria_revision==='7.11'&&
@@ -964,6 +969,32 @@ export function productivityReview({windows=[],current=null}={}){
 // Let module evaluation finish before a scoped ledger imports this index.
 // A top-level await here would wait on its own module during IP-03 admission.
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href)void runIndex();
+// The full 24-front report exceeds V8's single-string limit. Emit the same
+// JSON object in order, keeping only one front serialized at a time.
+export async function writeQueue(report,output=process.stdout){
+ const send=chunk=>new Promise((resolve,reject)=>{
+  output.write(chunk,error=>error?reject(error):resolve());
+ });
+ await send('{');
+ let prefix='';
+ for(const [key,value] of Object.entries(report)){
+  if(key==='fronts'){
+   if(!Array.isArray(value))throw TypeError('Expected queue fronts');
+   await send(prefix+'"fronts":[');
+   for(const [i,front] of value.entries()){
+    await send((i?',':'')+(JSON.stringify(front)??'null'));
+   }
+   await send(']');
+  }else{
+   const encoded=JSON.stringify(value);
+   if(encoded===undefined)continue;
+   await send(prefix+JSON.stringify(key)+':'+encoded);
+  }
+  prefix=',';
+ }
+ await send('}\n');
+}
+
 async function runIndex(){
  try{
   const checkpoint=currentCheckpoint();
@@ -1014,7 +1045,7 @@ async function runIndex(){
   const result=executed.results;
   if(executed.errors.length){
    console.error('STEM_FRONT_ERRORS '+JSON.stringify(executed.errors));
-   console.log(JSON.stringify({scope:'partial native observations; global validation failed',fronts:result,front_errors:executed.errors,front_timings:executed.timings,macro:null},null,2));
+   await writeQueue({scope:'partial native observations; global validation failed',fronts:result,front_errors:executed.errors,front_timings:executed.timings,macro:null});
    throw Error('Independent front validation failed; successful observations retained');
   }
   const inventory=inventoryItems();
@@ -1079,7 +1110,7 @@ async function runIndex(){
   continuity.sac=productivity.cell_games;
   const stem15=paceSelection(matrix.stem15_performance?.projection,result,dispatch,checkpoint.continuity_attempt,inventory.sha);
   console.error('STEM_PLAY_MACRO '+JSON.stringify(macroSummary(macro)));
-  console.log(JSON.stringify({stem05:planStem05Review(inventory.sha,result),stem04:observeNativeM0(inventory.sha),stem03:planStem03Overlap(inventory.sha,result.flatMap(front=>front.entries)),scope:'existing evidence index; no new adjudication',fronts:result,front_timings:executed.timings,dispatch,macro,continuity,productivity,stem15,criterion_dependency_evidence,cell_ce01_dependency_evidence},null,2));
+  await writeQueue({stem05:planStem05Review(inventory.sha,result),stem04:observeNativeM0(inventory.sha),stem03:planStem03Overlap(inventory.sha,result.flatMap(front=>front.entries)),scope:'existing evidence index; no new adjudication',fronts:result,front_timings:executed.timings,dispatch,macro,continuity,productivity,stem15,criterion_dependency_evidence,cell_ce01_dependency_evidence});
  }catch(e){console.error(e.message);process.exitCode=1;}
 }
 
