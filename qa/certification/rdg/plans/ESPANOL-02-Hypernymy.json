@@ -1,0 +1,872 @@
+{
+  "schema_version": "7.8",
+  "block_id": "ESPANOL-02",
+  "architecture_sha256": "eb1aa817e7ea491d7014f9666947315b84111c14d3843170977cd052eb37912e",
+  "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+  "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+  "route_scope": {
+    "area": "espanol",
+    "topic": "Gramática y semántica",
+    "subtopic": "Hiperonimia"
+  },
+  "route_specs": [
+    {
+      "scope": {
+        "area": "espanol",
+        "topic": "Gramática y semántica",
+        "subtopic": "Hiperonimia"
+      },
+      "sources": [
+        {
+          "source_id": "PHUMA-UNAH-2026",
+          "sha256": "cd248afe2a90605b1037f3b2fa6d32f070a6a457a6c4830d24b6c6784eaeabf0",
+          "pages": [
+            6
+          ],
+          "finding": "Guía PRE-U UNAH 2026, página física 6. Hiperonimia como recursos para la comprensión de textos cotidianos y profesionales."
+        }
+      ],
+      "didactic_evidence": [
+        {
+          "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+          "accessed_at": "2026-12-11",
+          "finding": "Evidencia moderada para alternar ejemplos resueltos y problemas a resolver.",
+          "limitations": "Sin estimación propia de comprensión, retención o transferencia."
+        }
+      ],
+      "objectives": [
+        {
+          "id": "HY-01",
+          "statement": "Reconocer la clase común a partir de ejemplos.",
+          "operation": "Un hiperónimo nombra una clase. Prueba con cada ejemplo la frase «es un tipo de». El término específico es su hipónimo.",
+          "depth": "Reconocer la clase común",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        },
+        {
+          "id": "HY-02",
+          "statement": "Distinguir una clase de una parte a partir de ejemplos.",
+          "operation": "Una parte pertenece al objeto pero no es un tipo de ese objeto. Comprueba la inclusión para cada palabra por separado.",
+          "depth": "Distinguir una clase de una parte",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        },
+        {
+          "id": "HY-03",
+          "statement": "Escoger la clase común más precisa a partir de ejemplos.",
+          "operation": "Entre varias clases válidas, busca la más específica que conserve todos los casos. Descarta las que dejan fuera un ejemplo.",
+          "depth": "Escoger la clase común más precisa",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        }
+      ],
+      "foundations": [
+        "Un hiperónimo nombra una clase. Prueba con cada ejemplo la frase «es un tipo de». El término específico es su hipónimo.",
+        "Una parte pertenece al objeto pero no es un tipo de ese objeto. Comprueba la inclusión para cada palabra por separado.",
+        "Entre varias clases válidas, busca la más específica que conserve todos los casos. Descarta las que dejan fuera un ejemplo."
+      ],
+      "bridges": [
+        "El tambor y el xilófono son instrumentos musicales. Cada uno es un tipo de instrumento.",
+        "Una locomotora es un vehículo. La rueda forma parte de la locomotora, pero no es un vehículo.",
+        "Un labrador y un caniche son perros y también animales. Perro conserva ambos ejemplos y da más información."
+      ],
+      "common_errors": [
+        "Un pétalo es parte de una flor.",
+        "El jardín es un lugar donde crecen.",
+        "Clavel solo nombra el primer tipo.",
+        "La orquesta es una agrupación.",
+        "La boquilla es una pieza.",
+        "La melodía se interpreta con instrumentos.",
+        "Ser vivo también abarca plantas.",
+        "Ambos son mamíferos.",
+        "Animal incluye también aves y reptiles."
+      ],
+      "activities": [
+        {
+          "id": "HY-A1",
+          "objective_ids": [
+            "HY-01"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Predecir, consultar el ejemplo si hace falta y justificar la lectura.",
+          "representation": "Relaciones de inclusión. Reconocer la clase común",
+          "prompt": "¿Qué hiperónimo reúne al clavel y a la margarita?",
+          "expected_reasoning": "Ambos son tipos de flor.",
+          "feedback": "Un pétalo es parte de una flor. El jardín es un lugar donde crecen. Clavel solo nombra el primer tipo.",
+          "help": "Prueba la misma categoría con ambas palabras.",
+          "acceptance": "Una decisión sustentada, explicación de la causa del error y salida voluntaria."
+        },
+        {
+          "id": "HY-A2",
+          "objective_ids": [
+            "HY-02"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Predecir, consultar el ejemplo si hace falta y justificar la lectura.",
+          "representation": "Relaciones de inclusión. Distinguir una clase de una parte",
+          "prompt": "¿Qué término incluye a la flauta y al clarinete como tipos suyos?",
+          "expected_reasoning": "Ambos producen sonido mediante la vibración de una columna de aire.",
+          "feedback": "La orquesta es una agrupación. La boquilla es una pieza. La melodía se interpreta con instrumentos.",
+          "help": "Distingue «es un tipo de» de «forma parte de».",
+          "acceptance": "Una decisión sustentada, explicación de la causa del error y salida voluntaria."
+        },
+        {
+          "id": "HY-A3",
+          "objective_ids": [
+            "HY-03"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Predecir, consultar el ejemplo si hace falta y justificar la lectura.",
+          "representation": "Relaciones de inclusión. Escoger la clase común más precisa",
+          "prompt": "¿Cuál es la clase más precisa que incluye al delfín y a la orca?",
+          "expected_reasoning": "Ambos son cetáceos, una clase más específica que animal o ser vivo.",
+          "feedback": "Ser vivo también abarca plantas. Ambos son mamíferos. Animal incluye también aves y reptiles.",
+          "help": "Comprueba primero la cobertura y luego la precisión.",
+          "acceptance": "Una decisión sustentada, explicación de la causa del error y salida voluntaria."
+        }
+      ],
+      "worked_examples": [
+        "El tambor y el xilófono son instrumentos musicales. Cada uno es un tipo de instrumento.",
+        "Una locomotora es un vehículo. La rueda forma parte de la locomotora, pero no es un vehículo.",
+        "Un labrador y un caniche son perros y también animales. Perro conserva ambos ejemplos y da más información."
+      ],
+      "transfer_tasks": [
+        {
+          "prompt": "La lista contiene tamarindo y mango. ¿Qué categoría los reúne en la sección de alimentos?",
+          "solution": "Fruta.",
+          "oracle": "Ambos pueden consumirse como frutas.",
+          "objective_ids": [
+            "HY-01"
+          ]
+        },
+        {
+          "prompt": "¿Qué término incluye como tipos al kayak y a la lancha?",
+          "solution": "Embarcación.",
+          "oracle": "El kayak y la lancha son medios de navegación.",
+          "objective_ids": [
+            "HY-02"
+          ]
+        },
+        {
+          "prompt": "Para agrupar un águila y un halcón, ¿qué clase común aporta más precisión?",
+          "solution": "Ave rapaz.",
+          "oracle": "Ambos son aves rapaces. Esta categoría excluye aves como la paloma.",
+          "objective_ids": [
+            "HY-03"
+          ]
+        }
+      ],
+      "games": [
+        {
+          "mode": "clasificar",
+          "level": "principiante",
+          "objective_ids": [
+            "HY-01"
+          ],
+          "operation": "Asignar cada ejemplo a su categoría. Un hiperónimo nombra una clase. Prueba con cada ejemplo la frase «es un tipo de». El término específico es su hipónimo."
+        },
+        {
+          "mode": "quiz",
+          "level": "principiante",
+          "objective_ids": [
+            "HY-01"
+          ],
+          "operation": "Elegir la clase que abarca todos los ejemplos. Un hiperónimo nombra una clase. Prueba con cada ejemplo la frase «es un tipo de». El término específico es su hipónimo."
+        },
+        {
+          "mode": "construir",
+          "level": "principiante",
+          "objective_ids": [
+            "HY-01"
+          ],
+          "operation": "Ordenar la justificación de la inclusión. Un hiperónimo nombra una clase. Prueba con cada ejemplo la frase «es un tipo de». El término específico es su hipónimo."
+        },
+        {
+          "mode": "clasificar",
+          "level": "intermedio",
+          "objective_ids": [
+            "HY-02"
+          ],
+          "operation": "Asignar cada ejemplo a su categoría. Una parte pertenece al objeto pero no es un tipo de ese objeto. Comprueba la inclusión para cada palabra por separado."
+        },
+        {
+          "mode": "quiz",
+          "level": "intermedio",
+          "objective_ids": [
+            "HY-02"
+          ],
+          "operation": "Elegir la clase que abarca todos los ejemplos. Una parte pertenece al objeto pero no es un tipo de ese objeto. Comprueba la inclusión para cada palabra por separado."
+        },
+        {
+          "mode": "construir",
+          "level": "intermedio",
+          "objective_ids": [
+            "HY-02"
+          ],
+          "operation": "Ordenar la justificación de la inclusión. Una parte pertenece al objeto pero no es un tipo de ese objeto. Comprueba la inclusión para cada palabra por separado."
+        },
+        {
+          "mode": "clasificar",
+          "level": "avanzado",
+          "objective_ids": [
+            "HY-03"
+          ],
+          "operation": "Asignar cada ejemplo a su categoría. Entre varias clases válidas, busca la más específica que conserve todos los casos. Descarta las que dejan fuera un ejemplo."
+        },
+        {
+          "mode": "quiz",
+          "level": "avanzado",
+          "objective_ids": [
+            "HY-03"
+          ],
+          "operation": "Elegir la clase que abarca todos los ejemplos. Entre varias clases válidas, busca la más específica que conserve todos los casos. Descarta las que dejan fuera un ejemplo."
+        },
+        {
+          "mode": "construir",
+          "level": "avanzado",
+          "objective_ids": [
+            "HY-03"
+          ],
+          "operation": "Ordenar la justificación de la inclusión. Entre varias clases válidas, busca la más específica que conserve todos los casos. Descarta las que dejan fuera un ejemplo."
+        }
+      ],
+      "acceptance": [
+        "Comprobar una única solución a partir del estímulo.",
+        "Revisar cada alternativa con una explicación específica.",
+        "Retirar pistas durante la transferencia.",
+        "Validar el regreso al contexto y la navegación con teclado."
+      ],
+      "external_research": {
+        "status": "CALIBRACION_CUALITATIVA",
+        "searches": [
+          {
+            "query": "site:intef.es hiperónimos hipónimos actividades",
+            "date": "2027-01-01",
+            "channel": "web",
+            "results_reviewed": 1,
+            "finding": "Agrupar deportes bajo un término que retome la enumeración."
+          },
+          {
+            "query": "site:educ.ar hiperónimos hipónimos cohesión",
+            "date": "2027-01-01",
+            "channel": "web",
+            "results_reviewed": 1,
+            "finding": "Comparar niveles de generalidad y rasgos comunes de los ejemplos."
+          }
+        ],
+        "resources": [
+          {
+            "id": "hy-cohesion",
+            "url": "https://descargas.intef.es/recursos_educativos/It_didac/Leng_ESO/1/06/La_comunicacion_oral_y_escrita/la_cohesin.html",
+            "title": "La cohesión",
+            "producer": "INTEF",
+            "lineage": "hy-cohesion",
+            "kind": "GUIA",
+            "scope": "DIDACTICO",
+            "access": "CONSULTADO",
+            "locator": "La cohesión",
+            "finding": "Agrupar deportes bajo un término que retome la enumeración.",
+            "quality": "Recurso didáctico institucional",
+            "limitations": "Referencia cualitativa sin calibración PHUMA.",
+            "decision": "REFUERZA"
+          },
+          {
+            "id": "hy-clases",
+            "url": "https://cdn.educ.ar/repositorio/Download/file?file_id=a0c32e5c-7a09-11e1-829f-ed15e3c494af#page=11",
+            "title": "Lengua, página 11",
+            "producer": "Educ.ar",
+            "lineage": "hy-clases",
+            "kind": "GUIA",
+            "scope": "DIDACTICO",
+            "access": "CONSULTADO",
+            "locator": "Lengua, página 11",
+            "finding": "Comparar niveles de generalidad y rasgos comunes de los ejemplos.",
+            "quality": "Recurso didáctico institucional",
+            "limitations": "Referencia cualitativa sin calibración PHUMA.",
+            "decision": "REFUERZA"
+          }
+        ],
+        "coverage_note": "Clases de significado y recuperación de referentes mediante un hiperónimo.",
+        "stop_reason": "La guía delimita el contenido y dos recursos apoyan la secuencia de ejercicios.",
+        "limitations": "Sin estimación de frecuencia oficial ni calibración empírica.",
+        "profiles": [
+          {
+            "level": "principiante",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "hy-cohesion",
+              "hy-clases"
+            ],
+            "operation": "Reconocer la clase común",
+            "reasoning_steps": "Un hiperónimo nombra una clase. Prueba con cada ejemplo la frase «es un tipo de». El término específico es su hipónimo.",
+            "prerequisites": "Reconocer palabras y límites de una oración.",
+            "representations": "Relaciones de inclusión. Reconocer la clase común",
+            "reading_load": "Consigna breve con vocabulario cotidiano.",
+            "distractors": "Un pétalo es parte de una flor. El jardín es un lugar donde crecen. Clavel solo nombra el primer tipo.",
+            "format": "Cuatro versiones con elección única y contraste contextual.",
+            "autonomy": "Ejemplo y apoyo voluntario; transferencia distinta sin ayuda.",
+            "time_basis": "Sin medición. Calibración cualitativa.",
+            "phuma_relation": "PREPARATORIO",
+            "original_example": "El tambor y el xilófono son instrumentos musicales. Cada uno es un tipo de instrumento.",
+            "decision": "Un hiperónimo nombra una clase. Prueba con cada ejemplo la frase «es un tipo de». El término específico es su hipónimo."
+          },
+          {
+            "level": "intermedio",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "hy-cohesion",
+              "hy-clases"
+            ],
+            "operation": "Distinguir una clase de una parte",
+            "reasoning_steps": "Una parte pertenece al objeto pero no es un tipo de ese objeto. Comprueba la inclusión para cada palabra por separado.",
+            "prerequisites": "Reconocer palabras y límites de una oración.",
+            "representations": "Relaciones de inclusión. Distinguir una clase de una parte",
+            "reading_load": "Consigna breve con vocabulario cotidiano.",
+            "distractors": "La orquesta es una agrupación. La boquilla es una pieza. La melodía se interpreta con instrumentos.",
+            "format": "Cuatro versiones con elección única y contraste contextual.",
+            "autonomy": "Ejemplo y apoyo voluntario; transferencia distinta sin ayuda.",
+            "time_basis": "Sin medición. Calibración cualitativa.",
+            "phuma_relation": "PREPARATORIO",
+            "original_example": "Una locomotora es un vehículo. La rueda forma parte de la locomotora, pero no es un vehículo.",
+            "decision": "Una parte pertenece al objeto pero no es un tipo de ese objeto. Comprueba la inclusión para cada palabra por separado."
+          },
+          {
+            "level": "avanzado",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "hy-cohesion",
+              "hy-clases"
+            ],
+            "operation": "Escoger la clase común más precisa",
+            "reasoning_steps": "Entre varias clases válidas, busca la más específica que conserve todos los casos. Descarta las que dejan fuera un ejemplo.",
+            "prerequisites": "Reconocer palabras y límites de una oración.",
+            "representations": "Relaciones de inclusión. Escoger la clase común más precisa",
+            "reading_load": "Consigna breve con vocabulario cotidiano.",
+            "distractors": "Ser vivo también abarca plantas. Ambos son mamíferos. Animal incluye también aves y reptiles.",
+            "format": "Cuatro versiones con elección única y contraste contextual.",
+            "autonomy": "Ejemplo y apoyo voluntario; transferencia distinta sin ayuda.",
+            "time_basis": "Sin medición. Calibración cualitativa.",
+            "phuma_relation": "COMPARABLE",
+            "original_example": "Un labrador y un caniche son perros y también animales. Perro conserva ambos ejemplos y da más información.",
+            "decision": "Entre varias clases válidas, busca la más específica que conserve todos los casos. Descarta las que dejan fuera un ejemplo."
+          }
+        ],
+        "decisions": [
+          {
+            "objective_ids": [
+              "HY-01"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "resource_ids": [
+              "hy-cohesion",
+              "hy-clases"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Un hiperónimo nombra una clase. Prueba con cada ejemplo la frase «es un tipo de». El término específico es su hipónimo. Se compara con el contexto."
+          },
+          {
+            "objective_ids": [
+              "HY-02"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "resource_ids": [
+              "hy-cohesion",
+              "hy-clases"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Una parte pertenece al objeto pero no es un tipo de ese objeto. Comprueba la inclusión para cada palabra por separado. Se compara con el contexto."
+          },
+          {
+            "objective_ids": [
+              "HY-03"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "resource_ids": [
+              "hy-cohesion",
+              "hy-clases"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Entre varias clases válidas, busca la más específica que conserve todos los casos. Descarta las que dejan fuera un ejemplo. Se compara con el contexto."
+          }
+        ]
+      },
+      "uni_review": {
+        "policy": "REPASO-UNI-1.0",
+        "source": {
+          "repository": "c2melendez/Academia_Play",
+          "path": "sistema-maestro/PROMPT_MAESTRO.md",
+          "blob": "af0da7c8785b991053ddbd81dc1025bc33d7107b"
+        },
+        "research": [
+          {
+            "id": "wwc-2007",
+            "status": "CONSULTED",
+            "topic": "Ejemplos resueltos alternados con resolución",
+            "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+            "date": "2026-12-11",
+            "study_type": "Guía de práctica con revisión de evidencia",
+            "population": "Contextos escolares de instrucción con contenidos; sin muestra local.",
+            "context": "Alternancia entre ejemplos resueltos, práctica propia y mayor autonomía.",
+            "findings": "Evidencia moderada para alternar ejemplos resueltos y problemas a resolver.",
+            "contradictions": "La guía no compara los tres diseños de esta ruta de lectura comparada.",
+            "confidence": "Moderada en la recomendación general. Pertinencia local por comprobar.",
+            "decision": "Alternar ejemplo y aplicación guiada con una transferencia sin pista.",
+            "limitations": "Sin estimación propia de comprensión, retención o transferencia."
+          }
+        ],
+        "profiles": [
+          {
+            "id": "HY-01-familia",
+            "objective_ids": [
+              "HY-01"
+            ],
+            "observable": "Reconocer la clase común a partir de ejemplos.",
+            "depth": "Un hiperónimo nombra una clase. Prueba con cada ejemplo la frase «es un tipo de». El término específico es su hipónimo.",
+            "diagnosis": "¿Qué hiperónimo reúne al clavel y a la margarita?",
+            "recovery": "Un hiperónimo nombra una clase. Prueba con cada ejemplo la frase «es un tipo de». El término específico es su hipónimo.",
+            "return_path": "Ofrecer retorno voluntario con nivel y modalidad de origen.",
+            "clarity": "Contrastar la opción con el contexto y explicar el cambio.",
+            "feedback": "Un pétalo es parte de una flor. El jardín es un lugar donde crecen. Clavel solo nombra el primer tipo.",
+            "worked_example": "El tambor y el xilófono son instrumentos musicales. Cada uno es un tipo de instrumento.",
+            "fading": "Mostrar un ejemplo al inicio. La práctica guiada permite consultar un apoyo; la transferencia nueva retira el apoyo y conserva solo el estímulo.",
+            "independent_oracle": "Ambos pueden consumirse como frutas.",
+            "transfer": "HY-T1",
+            "review": "Prueba la misma categoría con ambas palabras.",
+            "progress": "Guardar posición por identidad y revisión. Verificar recarga y salida. No usar respuesta persistida para reconstruir la solución.",
+            "hypothesis": "Contrastar ejemplos y partes ayudará a identificar la clase.",
+            "indicator": "Resolver el caso nuevo sin apoyo y justificar la clasificación.",
+            "representation": "Relaciones de inclusión. Reconocer la clase común",
+            "representation_limit": "Solo usos contextualizados del español.",
+            "sequence_rationale": "Pasar del contraste guiado a la clasificación autónoma.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Reconocer palabras y límites de una oración.",
+                "depth": "Reconocer la clase común",
+                "provenance": "PHUMA 2026, página física 6",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "foundation",
+                "type": "FUNDAMENTO",
+                "description": "Un hiperónimo nombra una clase. Prueba con cada ejemplo la frase «es un tipo de». El término específico es su hipónimo.",
+                "depth": "Reconocer la clase común",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "bridge",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "El tambor y el xilófono son instrumentos musicales. Cada uno es un tipo de instrumento.",
+                "depth": "Reconocer la clase común",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "objective",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Reconocer la clase común",
+                "depth": "Reconocer la clase común",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "transfer",
+                "type": "TRANSFERENCIA",
+                "description": "La lista contiene tamarindo y mango. ¿Qué categoría los reúne en la sección de alimentos?",
+                "depth": "Reconocer la clase común",
+                "provenance": "PHUMA 2026, página física 6"
+              }
+            ],
+            "links": [
+              {
+                "to": "foundation",
+                "reason": "Prueba la misma categoría con ambas palabras.",
+                "provenance": "HY-01",
+                "from": "pre"
+              },
+              {
+                "to": "bridge",
+                "reason": "Prueba la misma categoría con ambas palabras.",
+                "provenance": "HY-01",
+                "from": "foundation"
+              },
+              {
+                "to": "objective",
+                "reason": "Prueba la misma categoría con ambas palabras.",
+                "provenance": "HY-01",
+                "from": "bridge"
+              },
+              {
+                "to": "transfer",
+                "reason": "Prueba la misma categoría con ambas palabras.",
+                "provenance": "HY-01",
+                "from": "objective"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "simulation": false,
+                "design": "D1 · Reconocer la clase común con ejemplo resuelto.",
+                "learning": "Distinguir inclusión, asociación y relación parte-todo.",
+                "cognitive_load": "Una sola situación y dos unidades etiquetadas durante la enseñanza.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Texto en orden y botones nativos para consultar cada apoyo.",
+                "cost": "Configurar el organizador textual de SharedReview.",
+                "verifiability": "Comprobar apertura, cierre, foco y desaparición del apoyo en transferencia."
+              },
+              {
+                "id": "D2",
+                "simulation": false,
+                "design": "D2 · Reconocer la clase común con ejemplo resuelto.",
+                "learning": "Distinguir inclusión, asociación y relación parte-todo.",
+                "cognitive_load": "Aumenta la necesidad de revisar el párrafo entero en pantalla pequeña.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Anotaciones textuales junto a cada opción.",
+                "cost": "Reutilizar las tarjetas de síntesis y comprobar la transición de foco.",
+                "verifiability": "Comparar una revisión válida y otra que cambie el sentido."
+              },
+              {
+                "id": "D3",
+                "simulation": false,
+                "design": "D3 · Reconocer la clase común con ejemplo resuelto.",
+                "learning": "Distinguir inclusión, asociación y relación parte-todo.",
+                "cognitive_load": "Añade una segunda operación de selección con costo de navegación.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Botones explícitos con estado seleccionado y sin arrastre obligatorio.",
+                "cost": "Extender el control de emparejamiento y verificar secuencia completa.",
+                "verifiability": "Comprobar un emparejamiento válido y dos cruces incompatibles."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "El texto permite observar la inclusión de cada ejemplo.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Completar la ruta con Tab y Enter. Verificar foco tras comprobar y volver.",
+              "screen_reader": "Nombre y orden de controles y alternativas. Prueba con lector pendiente.",
+              "mobile": "A 390 px leer los dos segmentos y las cuatro alternativas antes y después de retirar la ayuda.",
+              "low_bandwidth": "Texto y componentes locales. Sin archivos multimedia necesarios."
+            }
+          },
+          {
+            "id": "HY-02-familia",
+            "objective_ids": [
+              "HY-02"
+            ],
+            "observable": "Distinguir una clase de una parte a partir de ejemplos.",
+            "depth": "Una parte pertenece al objeto pero no es un tipo de ese objeto. Comprueba la inclusión para cada palabra por separado.",
+            "diagnosis": "¿Qué término incluye a la flauta y al clarinete como tipos suyos?",
+            "recovery": "Una parte pertenece al objeto pero no es un tipo de ese objeto. Comprueba la inclusión para cada palabra por separado.",
+            "return_path": "Ofrecer retorno voluntario con nivel y modalidad de origen.",
+            "clarity": "Contrastar la opción con el contexto y explicar el cambio.",
+            "feedback": "La orquesta es una agrupación. La boquilla es una pieza. La melodía se interpreta con instrumentos.",
+            "worked_example": "Una locomotora es un vehículo. La rueda forma parte de la locomotora, pero no es un vehículo.",
+            "fading": "Mostrar un ejemplo al inicio. La práctica guiada permite consultar un apoyo; la transferencia nueva retira el apoyo y conserva solo el estímulo.",
+            "independent_oracle": "El kayak y la lancha son medios de navegación.",
+            "transfer": "HY-T2",
+            "review": "Distingue «es un tipo de» de «forma parte de».",
+            "progress": "Guardar posición por identidad y revisión. Verificar recarga y salida. No usar respuesta persistida para reconstruir la solución.",
+            "hypothesis": "Contrastar ejemplos y partes ayudará a identificar la clase.",
+            "indicator": "Resolver el caso nuevo sin apoyo y justificar la clasificación.",
+            "representation": "Relaciones de inclusión. Distinguir una clase de una parte",
+            "representation_limit": "Solo usos contextualizados del español.",
+            "sequence_rationale": "Pasar del contraste guiado a la clasificación autónoma.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Reconocer palabras y límites de una oración.",
+                "depth": "Distinguir una clase de una parte",
+                "provenance": "PHUMA 2026, página física 6",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "foundation",
+                "type": "FUNDAMENTO",
+                "description": "Una parte pertenece al objeto pero no es un tipo de ese objeto. Comprueba la inclusión para cada palabra por separado.",
+                "depth": "Distinguir una clase de una parte",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "bridge",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Una locomotora es un vehículo. La rueda forma parte de la locomotora, pero no es un vehículo.",
+                "depth": "Distinguir una clase de una parte",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "objective",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Distinguir una clase de una parte",
+                "depth": "Distinguir una clase de una parte",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "transfer",
+                "type": "TRANSFERENCIA",
+                "description": "¿Qué término incluye como tipos al kayak y a la lancha?",
+                "depth": "Distinguir una clase de una parte",
+                "provenance": "PHUMA 2026, página física 6"
+              }
+            ],
+            "links": [
+              {
+                "to": "foundation",
+                "reason": "Distingue «es un tipo de» de «forma parte de».",
+                "provenance": "HY-02",
+                "from": "pre"
+              },
+              {
+                "to": "bridge",
+                "reason": "Distingue «es un tipo de» de «forma parte de».",
+                "provenance": "HY-02",
+                "from": "foundation"
+              },
+              {
+                "to": "objective",
+                "reason": "Distingue «es un tipo de» de «forma parte de».",
+                "provenance": "HY-02",
+                "from": "bridge"
+              },
+              {
+                "to": "transfer",
+                "reason": "Distingue «es un tipo de» de «forma parte de».",
+                "provenance": "HY-02",
+                "from": "objective"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "simulation": false,
+                "design": "D1 · Distinguir una clase de una parte con ejemplo resuelto.",
+                "learning": "Distinguir inclusión, asociación y relación parte-todo.",
+                "cognitive_load": "Una sola situación y dos unidades etiquetadas durante la enseñanza.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Texto en orden y botones nativos para consultar cada apoyo.",
+                "cost": "Configurar el organizador textual de SharedReview.",
+                "verifiability": "Comprobar apertura, cierre, foco y desaparición del apoyo en transferencia."
+              },
+              {
+                "id": "D2",
+                "simulation": false,
+                "design": "D2 · Distinguir una clase de una parte con ejemplo resuelto.",
+                "learning": "Distinguir inclusión, asociación y relación parte-todo.",
+                "cognitive_load": "Aumenta la necesidad de revisar el párrafo entero en pantalla pequeña.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Anotaciones textuales junto a cada opción.",
+                "cost": "Reutilizar las tarjetas de síntesis y comprobar la transición de foco.",
+                "verifiability": "Comparar una revisión válida y otra que cambie el sentido."
+              },
+              {
+                "id": "D3",
+                "simulation": false,
+                "design": "D3 · Distinguir una clase de una parte con ejemplo resuelto.",
+                "learning": "Distinguir inclusión, asociación y relación parte-todo.",
+                "cognitive_load": "Añade una segunda operación de selección con costo de navegación.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Botones explícitos con estado seleccionado y sin arrastre obligatorio.",
+                "cost": "Extender el control de emparejamiento y verificar secuencia completa.",
+                "verifiability": "Comprobar un emparejamiento válido y dos cruces incompatibles."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "El texto permite observar la inclusión de cada ejemplo.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Completar la ruta con Tab y Enter. Verificar foco tras comprobar y volver.",
+              "screen_reader": "Nombre y orden de controles y alternativas. Prueba con lector pendiente.",
+              "mobile": "A 390 px leer los dos segmentos y las cuatro alternativas antes y después de retirar la ayuda.",
+              "low_bandwidth": "Texto y componentes locales. Sin archivos multimedia necesarios."
+            }
+          },
+          {
+            "id": "HY-03-familia",
+            "objective_ids": [
+              "HY-03"
+            ],
+            "observable": "Escoger la clase común más precisa a partir de ejemplos.",
+            "depth": "Entre varias clases válidas, busca la más específica que conserve todos los casos. Descarta las que dejan fuera un ejemplo.",
+            "diagnosis": "¿Cuál es la clase más precisa que incluye al delfín y a la orca?",
+            "recovery": "Entre varias clases válidas, busca la más específica que conserve todos los casos. Descarta las que dejan fuera un ejemplo.",
+            "return_path": "Ofrecer retorno voluntario con nivel y modalidad de origen.",
+            "clarity": "Contrastar la opción con el contexto y explicar el cambio.",
+            "feedback": "Ser vivo también abarca plantas. Ambos son mamíferos. Animal incluye también aves y reptiles.",
+            "worked_example": "Un labrador y un caniche son perros y también animales. Perro conserva ambos ejemplos y da más información.",
+            "fading": "Mostrar un ejemplo al inicio. La práctica guiada permite consultar un apoyo; la transferencia nueva retira el apoyo y conserva solo el estímulo.",
+            "independent_oracle": "Ambos son aves rapaces. Esta categoría excluye aves como la paloma.",
+            "transfer": "HY-T3",
+            "review": "Comprueba primero la cobertura y luego la precisión.",
+            "progress": "Guardar posición por identidad y revisión. Verificar recarga y salida. No usar respuesta persistida para reconstruir la solución.",
+            "hypothesis": "Contrastar ejemplos y partes ayudará a identificar la clase.",
+            "indicator": "Resolver el caso nuevo sin apoyo y justificar la clasificación.",
+            "representation": "Relaciones de inclusión. Escoger la clase común más precisa",
+            "representation_limit": "Solo usos contextualizados del español.",
+            "sequence_rationale": "Pasar del contraste guiado a la clasificación autónoma.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Reconocer palabras y límites de una oración.",
+                "depth": "Escoger la clase común más precisa",
+                "provenance": "PHUMA 2026, página física 6",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "foundation",
+                "type": "FUNDAMENTO",
+                "description": "Entre varias clases válidas, busca la más específica que conserve todos los casos. Descarta las que dejan fuera un ejemplo.",
+                "depth": "Escoger la clase común más precisa",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "bridge",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Un labrador y un caniche son perros y también animales. Perro conserva ambos ejemplos y da más información.",
+                "depth": "Escoger la clase común más precisa",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "objective",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Escoger la clase común más precisa",
+                "depth": "Escoger la clase común más precisa",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "transfer",
+                "type": "TRANSFERENCIA",
+                "description": "Para agrupar un águila y un halcón, ¿qué clase común aporta más precisión?",
+                "depth": "Escoger la clase común más precisa",
+                "provenance": "PHUMA 2026, página física 6"
+              }
+            ],
+            "links": [
+              {
+                "to": "foundation",
+                "reason": "Comprueba primero la cobertura y luego la precisión.",
+                "provenance": "HY-03",
+                "from": "pre"
+              },
+              {
+                "to": "bridge",
+                "reason": "Comprueba primero la cobertura y luego la precisión.",
+                "provenance": "HY-03",
+                "from": "foundation"
+              },
+              {
+                "to": "objective",
+                "reason": "Comprueba primero la cobertura y luego la precisión.",
+                "provenance": "HY-03",
+                "from": "bridge"
+              },
+              {
+                "to": "transfer",
+                "reason": "Comprueba primero la cobertura y luego la precisión.",
+                "provenance": "HY-03",
+                "from": "objective"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "simulation": false,
+                "design": "D1 · Escoger la clase común más precisa con ejemplo resuelto.",
+                "learning": "Distinguir inclusión, asociación y relación parte-todo.",
+                "cognitive_load": "Una sola situación y dos unidades etiquetadas durante la enseñanza.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Texto en orden y botones nativos para consultar cada apoyo.",
+                "cost": "Configurar el organizador textual de SharedReview.",
+                "verifiability": "Comprobar apertura, cierre, foco y desaparición del apoyo en transferencia."
+              },
+              {
+                "id": "D2",
+                "simulation": false,
+                "design": "D2 · Escoger la clase común más precisa con ejemplo resuelto.",
+                "learning": "Distinguir inclusión, asociación y relación parte-todo.",
+                "cognitive_load": "Aumenta la necesidad de revisar el párrafo entero en pantalla pequeña.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Anotaciones textuales junto a cada opción.",
+                "cost": "Reutilizar las tarjetas de síntesis y comprobar la transición de foco.",
+                "verifiability": "Comparar una revisión válida y otra que cambie el sentido."
+              },
+              {
+                "id": "D3",
+                "simulation": false,
+                "design": "D3 · Escoger la clase común más precisa con ejemplo resuelto.",
+                "learning": "Distinguir inclusión, asociación y relación parte-todo.",
+                "cognitive_load": "Añade una segunda operación de selección con costo de navegación.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Botones explícitos con estado seleccionado y sin arrastre obligatorio.",
+                "cost": "Extender el control de emparejamiento y verificar secuencia completa.",
+                "verifiability": "Comprobar un emparejamiento válido y dos cruces incompatibles."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "El texto permite observar la inclusión de cada ejemplo.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Completar la ruta con Tab y Enter. Verificar foco tras comprobar y volver.",
+              "screen_reader": "Nombre y orden de controles y alternativas. Prueba con lector pendiente.",
+              "mobile": "A 390 px leer los dos segmentos y las cuatro alternativas antes y después de retirar la ayuda.",
+              "low_bandwidth": "Texto y componentes locales. Sin archivos multimedia necesarios."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

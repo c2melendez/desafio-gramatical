@@ -170,6 +170,16 @@ export const teacherReviewCandidates = [
     ),
   },
   {
+    id: "hypernymy",
+    area: "espanol",
+    topic: "Gramática y semántica",
+    title: "Hiperonimia",
+    Preview: reviewPreview(
+      "hypernymy",
+      () => import("@/lib/rdg/hypernymy-candidate").then((m) => m.HYPERNYMY_REVIEW),
+    ),
+  },
+  {
     id: "homonymy",
     area: "espanol",
     topic: "Gramática y semántica",

@@ -151,6 +151,24 @@ export function scopedReviewDependency(scope,path,expected,read=readFileSync){
   },
 `;
   let src=actual.toString("utf8");
+  const hypernymy = `  {
+    id: "hypernymy",
+    area: "espanol",
+    topic: "Gramática y semántica",
+    title: "Hiperonimia",
+    Preview: reviewPreview(
+      "hypernymy",
+      () => import("@/lib/rdg/hypernymy-candidate").then((m) => m.HYPERNYMY_REVIEW),
+    ),
+  },
+`;
+  if(src.split(hypernymy).length===2){
+   const prior=Buffer.from(src.replace(hypernymy,""));
+   if(hash(prior)==="b709e650064f024e856443d728bb6a895d46aba7c784fce6613f703ff0c8c07f"){
+    if(hash(prior)===expected)return prior;
+    src=prior.toString("utf8");
+   }
+  }
   const homonymy = `  {
     id: "homonymy",
     area: "espanol",
