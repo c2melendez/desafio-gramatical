@@ -1996,8 +1996,8 @@ def observe_gi_m1(root):
         return "REVIEW"
 
 
-def mf_m1r_pins(pins, blobs=False):
-    changes = {'qa/certification/rdg/mf-games.mjs': ('ddb68ea52b15ae7771b9aac4b68476caa21a4839', '2dcfa253ea9fb12e901976b4d90a7c655de1d06e'), 'qa/certification/rdg/plans/ESPANOL-02-Morphosyntax.json': ('7b219c6d515a21acd287c99259727cd351b7e37c', '7240c2da3495867b20e824973c8874fe191c1af7'), 'scripts/audit-shared-review-browser.mjs': ('a2e0be65ab49821904598406b71614b9e5aa5d1c', 'd4b69293669c52c25c6ebef9fe5d0c0f07935b7d'), 'src/lib/rdg/morphosyntax-candidate.ts': ('bd6c430f643b09c5af758d578dc23ec74139bfcd', 'a49b369f97ecdf2c3c36abcfddca0e653cb27bf4')} if blobs else {'qa/certification/rdg/mf-games.mjs': ('bf8102d010bd3154bc77fa1e67425b9a55573808fb78bf0ba3375701c1c94522', 'd5f7b6bd5af1ffaeec7df1e8cefbddacc8164fe3daf8709a4a682292fab9b009'), 'qa/certification/rdg/plans/ESPANOL-02-Morphosyntax.json': ('31d46f5e6b3de97cf0435e0b76b58fcc8ee82efbe86239abdd9013fa3c27ea70', '5bb0e59feb0d9b91cc11ffa12d7aca83c7bfd5e454046fdc758e8cafd2a18fb5'), 'scripts/audit-shared-review-browser.mjs': ('ee03173048b60948cea6f407bd5f75573a23d80dbd5a46c2e7edc7295d47ae09', 'eed52c95d2c318c73cef2a3114c4ccea11bfad1f0a7aa009dec99f9eb04cf4e6'), 'src/lib/rdg/morphosyntax-candidate.ts': ('612c65ef1f0c300ea3578d64120f409ab023c0233382f6a6cb24fb066febba13', 'e2de76d7e5baae08e5052218f02c29c919192e941de5202521e35267d0eb93ed')}
+def mf_e1_pins(pins, blobs=False):
+    changes = {'qa/certification/rdg/continuity-v244.json': ('0269a9ee214cdba5a5d8a80ca13accdfa3cd1ed4', '2c0454b9d7bdd3c8adecc9aba51f1b3d34bf6a7c'), 'qa/certification/rdg/incremental-index.mjs': ('9ad39b3d5df2b1c51adda1725670dc9605cc8316', '355f0e4cca2beb01c1f1d91a27592409c9cf7abd'), 'qa/certification/rdg/vocabulary-r242.mjs': ('6d63662575dd2ce5ffab28338f651b3792a13a92', '5848f642219de48564d9f2d8035e4d7681d33075')} if blobs else {'qa/certification/rdg/continuity-v244.json': ('b75bda3b877561ab492595fba66d3e4fe655e89597a8321ebae9bdc40d89bf8b', '2eba5ef8b7fe070bca7e0b2c2eb17c717475a757c466451c7b476ae1f061803a'), 'qa/certification/rdg/incremental-index.mjs': ('6cd465951b03505386d1fb14ee2e1b620237126b1573231aca7b695e06350a05', '75f537fc6e94a04521213434a3e559969cd5097519d02bf8d2e612c0d300108b'), 'qa/certification/rdg/vocabulary-r242.mjs': ('39a81b334265c73c1d0a51b36436600a7f7d93a221bf5960035ee26a6c3614b0', '3b04919c783485065b3d1eb1cbdc62f6bc28f3b1be44c59cf9a9164d7e52a18b')}
     result = dict(pins)
     for path, (previous, current) in changes.items():
         if result.get(path) == previous:
@@ -2005,12 +2005,33 @@ def mf_m1r_pins(pins, blobs=False):
     return result
 
 
+def observe_mf_e1(root):
+    try:
+        ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["mf_e1"]
+        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "d5bec21659690470a8cd586103f6d163808bb0e2478732eb31517cf432a197e0":
+            return "REVIEW"
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
+            return "REVIEW"
+        return observe_reading_e1(root, "Morfosintaxis", "mf_e1", 27)
+    except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
+        return "REVIEW"
+
+
+def mf_m1r_pins(pins, blobs=False):
+    changes = {'qa/certification/rdg/mf-games.mjs': ('ddb68ea52b15ae7771b9aac4b68476caa21a4839', '2dcfa253ea9fb12e901976b4d90a7c655de1d06e'), 'qa/certification/rdg/plans/ESPANOL-02-Morphosyntax.json': ('7b219c6d515a21acd287c99259727cd351b7e37c', '7240c2da3495867b20e824973c8874fe191c1af7'), 'scripts/audit-shared-review-browser.mjs': ('a2e0be65ab49821904598406b71614b9e5aa5d1c', 'd4b69293669c52c25c6ebef9fe5d0c0f07935b7d'), 'src/lib/rdg/morphosyntax-candidate.ts': ('bd6c430f643b09c5af758d578dc23ec74139bfcd', 'a49b369f97ecdf2c3c36abcfddca0e653cb27bf4')} if blobs else {'qa/certification/rdg/mf-games.mjs': ('bf8102d010bd3154bc77fa1e67425b9a55573808fb78bf0ba3375701c1c94522', 'd5f7b6bd5af1ffaeec7df1e8cefbddacc8164fe3daf8709a4a682292fab9b009'), 'qa/certification/rdg/plans/ESPANOL-02-Morphosyntax.json': ('31d46f5e6b3de97cf0435e0b76b58fcc8ee82efbe86239abdd9013fa3c27ea70', '5bb0e59feb0d9b91cc11ffa12d7aca83c7bfd5e454046fdc758e8cafd2a18fb5'), 'scripts/audit-shared-review-browser.mjs': ('ee03173048b60948cea6f407bd5f75573a23d80dbd5a46c2e7edc7295d47ae09', 'eed52c95d2c318c73cef2a3114c4ccea11bfad1f0a7aa009dec99f9eb04cf4e6'), 'src/lib/rdg/morphosyntax-candidate.ts': ('612c65ef1f0c300ea3578d64120f409ab023c0233382f6a6cb24fb066febba13', 'e2de76d7e5baae08e5052218f02c29c919192e941de5202521e35267d0eb93ed')}
+    result = dict(pins)
+    for path, (previous, current) in changes.items():
+        if result.get(path) == previous:
+            result[path] = current
+    return mf_e1_pins(result, blobs)
+
+
 def observe_mf_m1r(root):
     try:
         ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["mf_m1r"]
         if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "922fcf29bb4b2ad347b20fe5801572b67e2c66e0da3193bfa39e4ea8133c3957":
             return "REVIEW"
-        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in mf_e1_pins(ref["sources"]).items()):
             return "REVIEW"
         return "MATCHED"
     except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
@@ -2949,7 +2970,7 @@ def observe_reading_e1(root, subtopic, key, quota):
             pins[index] = "6a714b31d22d865780d279943759b4e32c2af80c"
         if pins.get("qa/certification/rdg/incremental-index.mjs") == "6a714b31d22d865780d279943759b4e32c2af80c":
             pins["qa/certification/rdg/incremental-index.mjs"] = "a8cfadf7b6def20abffd8722dba098b4e1181a01"
-        if pins.get("qa/certification/rdg/vocabulary-r242.mjs") == "3537a28271c8b2aec0e5d6115925da783d0ac408" and stem09_blob(root, "qa/certification/rdg/vocabulary-r242.mjs") in ("ff2869ba04415bd9ca82fce9cdbde6dca5a068df", "0deb463c237762a114dcfa64ae123f9bd42cd157",  "0490e6e870f1f14028410df617e7f211b7bc6e09", "e86488d242219f982da38c7cb39104cc991029a7", "185adda0a628c6ebf7a253c3847187073a53a009", "b96fc2e37d5ad82f76ef922f382e010e38c65f3c", "e82dd7bfc5786886830696f1b303438a1bd4c6ee", "02f355020779b4878bae0aaabc8bf7433638a294", "6f7824560708cc219ddaaed4919071d5a9038d1a", "97d0aea76c7671eaf0c3535892c4257cec9eef4c", "e4f4e803b28c5d580c48a4f9280fc0c06263c18c", "ffb92c2989b549d3cbf4aa42f6106ed76f53701c", "fb900a72c3d9eb23243821e3abbbb6f9e584bcd4", "31fcc5326eb2536645e7510b993f065307e952d7", "301e30fa21de3d6ade229e99bce447c171922fe8", "e12abf3a8db8025ceb77175804326cc990340f92", "f320ab37d8bf82135d5df33bf4531abcd342ecf9", "ba97e93b2a26d4508cf12abfea3afdfd92d53b73", "7cc2b85bb22d9710d78568b3c7325e43bf06ad45", "bfda983ba0c86572a00e0b1e6fa6143298dab85c", "6d63662575dd2ce5ffab28338f651b3792a13a92"):
+        if pins.get("qa/certification/rdg/vocabulary-r242.mjs") == "3537a28271c8b2aec0e5d6115925da783d0ac408" and stem09_blob(root, "qa/certification/rdg/vocabulary-r242.mjs") in ("ff2869ba04415bd9ca82fce9cdbde6dca5a068df", "0deb463c237762a114dcfa64ae123f9bd42cd157",  "0490e6e870f1f14028410df617e7f211b7bc6e09", "e86488d242219f982da38c7cb39104cc991029a7", "185adda0a628c6ebf7a253c3847187073a53a009", "b96fc2e37d5ad82f76ef922f382e010e38c65f3c", "e82dd7bfc5786886830696f1b303438a1bd4c6ee", "02f355020779b4878bae0aaabc8bf7433638a294", "6f7824560708cc219ddaaed4919071d5a9038d1a", "97d0aea76c7671eaf0c3535892c4257cec9eef4c", "e4f4e803b28c5d580c48a4f9280fc0c06263c18c", "ffb92c2989b549d3cbf4aa42f6106ed76f53701c", "fb900a72c3d9eb23243821e3abbbb6f9e584bcd4", "31fcc5326eb2536645e7510b993f065307e952d7", "301e30fa21de3d6ade229e99bce447c171922fe8", "e12abf3a8db8025ceb77175804326cc990340f92", "f320ab37d8bf82135d5df33bf4531abcd342ecf9", "ba97e93b2a26d4508cf12abfea3afdfd92d53b73", "7cc2b85bb22d9710d78568b3c7325e43bf06ad45", "bfda983ba0c86572a00e0b1e6fa6143298dab85c", "6d63662575dd2ce5ffab28338f651b3792a13a92", "5848f642219de48564d9f2d8035e4d7681d33075"):
             pins["qa/certification/rdg/vocabulary-r242.mjs"] = "ff2869ba04415bd9ca82fce9cdbde6dca5a068df"
         if pins.get("qa/certification/rdg/main-idea-r244.mjs") == "c85c2be3918858eda1c7e876c3b3c4bc3f77d24a" and stem09_blob(root, "qa/certification/rdg/main-idea-r244.mjs") == "b09181a9b66163f241553e8de40625926d90b195":
             pins["qa/certification/rdg/main-idea-r244.mjs"] = "b09181a9b66163f241553e8de40625926d90b195"
@@ -3273,6 +3294,7 @@ def main():
     stem15_lines.append("H15-03 · Cohesión y coherencia e1 · " + observe_ch_e1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Morfosintaxis m1 · " + observe_mf_m1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Morfosintaxis m1r · " + observe_mf_m1r(Path(".")) + " · trazabilidad.")
+    stem15_lines.append("H15-03 · Morfosintaxis e1 · " + observe_mf_e1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Análisis de textos e1 · " + observe_ax_e1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Lectura comparada e1 · " + observe_cm_e1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Lectura comparada m1 · " + observe_cm_m1(Path(".")) + " · trazabilidad.")

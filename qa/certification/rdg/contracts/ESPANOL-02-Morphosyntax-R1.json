@@ -1,0 +1,52 @@
+{
+  "schema_version": "7.8",
+  "block_id": "ESPANOL-02",
+  "revision": "1",
+  "status": "RDG_READY",
+  "subtopic_scope": {
+    "area": "espanol",
+    "topic": "Gramática y semántica",
+    "subtopic": "Morfosintaxis"
+  },
+  "route_path": "src/routes/index.tsx",
+  "route_sha256": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+  "plan_path": "qa/certification/rdg/plans/ESPANOL-02-Morphosyntax.json",
+  "plan_sha256": "5bb0e59feb0d9b91cc11ffa12d7aca83c7bfd5e454046fdc758e8cafd2a18fb5",
+  "data_path": "src/lib/rdg/morphosyntax-candidate.ts",
+  "data_sha256": "e2de76d7e5baae08e5052218f02c29c919192e941de5202521e35267d0eb93ed",
+  "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+  "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+  "dependency_hashes": {
+    "src/routes/index.tsx": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+    "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+    "src/components/review/ReviewEntry.tsx": "fec5924a1c0f1dc10e856f1507de3466699ecc2032e826cbb7a332ae11581957",
+    "src/components/review/SharedReview.tsx": "cf9948e30e10a36742364fc74462cd6a46a0e5550fa25828acd1d96116dba8c2",
+    "src/pages-client.tsx": "eefd5fe623f82ed71e438c4a8caec80417f5410b7d40b8655a92a27e91de06ae",
+    "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+    "qa/certification/rdg/plans/ESPANOL-02-Morphosyntax.json": "5bb0e59feb0d9b91cc11ffa12d7aca83c7bfd5e454046fdc758e8cafd2a18fb5",
+    "src/lib/rdg/morphosyntax-candidate.ts": "e2de76d7e5baae08e5052218f02c29c919192e941de5202521e35267d0eb93ed"
+  },
+  "objective_ids": [
+    "MF-01",
+    "MF-02",
+    "MF-03"
+  ],
+  "evidence_ref": "qa/certification/rdg/evidence/ESPANOL-02-Morphosyntax-R1-pages.json",
+  "readiness_limit": "Cobertura LIMITADA de la guía. Repaso verificado en dos navegadores y dos anchos. MF-01 clases de palabras y concordancia, MF-02 funciones de los grupos, MF-03 análisis de estructuras complejas. Sin inferir admisión de bancos ni aprobación docente.",
+  "teacher_status": "PENDING",
+  "empirical_status": "NOT_RUN",
+  "gate_evidence": {
+    "ci_run": 53218905396,
+    "ci": "SUCCESS",
+    "tested_sha": "bf484e15d8db55d8306ac605b3cd3c468c3e5ab0",
+    "head_sha": "bf484e15d8db55d8306ac605b3cd3c468c3e5ab0",
+    "event": "push",
+    "browser_artifact": 18433322760,
+    "browser_artifact_sha256": "e33c3424dab1a73a665281a4172034e81936c1ef872b55f7ba13d892f0a51774",
+    "pages_run": 53220239823,
+    "pages_deploy_job": 164809847734,
+    "pages": "LIVE_WHEN_OBSERVED",
+    "pages_sha": "bf484e15d8db55d8306ac605b3cd3c468c3e5ab0",
+    "observed_browser_evidence_sha256": "2f490e43b6afd6f9e962e045ffc192e4d23ca1f68f88994aa3f90e8caf47f641"
+  }
+}
