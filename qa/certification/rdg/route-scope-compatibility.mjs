@@ -151,6 +151,24 @@ export function scopedReviewDependency(scope,path,expected,read=readFileSync){
   },
 `;
   let src=actual.toString("utf8");
+  const homonymy = `  {
+    id: "homonymy",
+    area: "espanol",
+    topic: "Gramática y semántica",
+    title: "Homonimia y polisemia",
+    Preview: reviewPreview(
+      "homonymy",
+      () => import("@/lib/rdg/homonymy-candidate").then((m) => m.HOMONYMY_REVIEW),
+    ),
+  },
+`;
+  if(src.split(homonymy).length===2){
+   const prior=Buffer.from(src.replace(homonymy,""));
+   if(hash(prior)==="fec5924a1c0f1dc10e856f1507de3466699ecc2032e826cbb7a332ae11581957"){
+    if(hash(prior)===expected)return prior;
+    src=prior.toString("utf8");
+   }
+  }
   const morphosyntax = `  {
     id: "morphosyntax",
     area: "espanol",
