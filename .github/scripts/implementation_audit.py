@@ -2008,6 +2008,18 @@ def observe_hy_e1(root):
         return "REVIEW"
 
 
+def observe_ar_e1(root):
+    try:
+        ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["ar_e1"]
+        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "f3bf405a88355d6ca9a622140a6693508f08a3fc616e95f39eb8dc6766de43be":
+            return "REVIEW"
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
+            return "REVIEW"
+        return observe_reading_e1(root, "Adecuación y referente", "ar_e1", 18)
+    except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
+        return "REVIEW"
+
+
 def observe_ar_m1(root):
     try:
         ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["ar_m1"]
@@ -2021,6 +2033,12 @@ def observe_ar_m1(root):
 
 
 def hy_m1_pins(pins, blobs=False):
+    # Only the verified AR admission delta can supersede HY bindings.
+    changes = {'qa/certification/rdg/continuity-v244.json': ('dad62e9a7102b6a0201ba5dfafeafd35b8a7a230', '10e12ad1df07eda8e2b41e8d782c8e6c803bd0fd'), 'qa/certification/rdg/incremental-index.mjs': ('194349eb333f14f4ed0be49f2323fa4be458dd18', '406eb867e51c0f5c05d61823629e66c4e822a8cd'), 'qa/certification/rdg/vocabulary-r242.mjs': ('052436ac0608d37536592d56fc1ef07c2759f9ac', 'b2b82f246b2ecb1f303a38327cea20c4375d2978')} if blobs else {'qa/certification/rdg/continuity-v244.json': ('c69ffd41d4576d9c783fd2ef0bb4453ce8c70bebe586ca4d7adc00d5ff02fe83', '018dedd3049656b265e18a12f673787fa8d8387a61520bb615f2b694ccd0397b'), 'qa/certification/rdg/incremental-index.mjs': ('a68d52bdbbbeb0de360da22647d239bc1437cf64dd4bc57adf5204428c1f8d29', '6bbc12875961f136e03bdc5498cdc842d64aec49640b18f82e6ffab0d9b6daed'), 'qa/certification/rdg/vocabulary-r242.mjs': ('aead294b2137b488e31c7c401067743319b010bea28337b78bdd4f364f92059c', '90c1e6da147ef3bf391bd1e01b5e36a55d213458db0e2fda01b7eaffea1ab072')}
+    prior = before_ar_e1(pins, blobs)
+    return {k:changes[k][1] if k in changes and changes[k][0]==v else v for k,v in prior.items()}
+
+def before_ar_e1(pins, blobs=False):
     changes = {'qa/certification/rdg/route-scope-compatibility.mjs': ('4f8b6216a0e69b1550df69293d425315d547530f', '7d3ab378915e2a5ea1b9c7e5c329d4ba2d3aeed2'), 'scripts/audit-shared-review-browser.mjs': ('0fc02e255131dda8924ed76d8db7efb9687baacc', 'f5a3b7026025815d0af4b6801e3e40756aa11e26'), 'scripts/rdg-shared-review-browser-entry.tsx': ('c78fa933956c3f78242ce47a7646e25bfbffaa25', '8c7120085bc9d6caa18d147249cfeb4e47105e6f'), 'src/components/games/TeacherGameReview.tsx': ('51585fc901149b570a770da43ddb554bc19a2036', '64eaa1acf7deddac1ad0ff9ad5fb694de1eb62ee'), 'src/components/review/ReviewEntry.tsx': ('f4c081461b6c945c132a2240aa2abfd604465f1a', 'ae866ee612a5c985c5e245a54c06cac9448f6050')} if blobs else {'qa/certification/rdg/route-scope-compatibility.mjs': ('6392ae27375abf1def9084121ee8be4c4d19f134d6014c9cb5d19f3efd17927a', 'dc0796b44f5a4b690d7d03e6e3f6a3946bf40c8976cc0fcbe854244b8bf103ee'), 'scripts/audit-shared-review-browser.mjs': ('454b432f24bc223c241f1052c583c256aa4c6f4bc6debc93984ed1297f654f4b', '1e2cfdcae75d15c83ac82fe791e2714804b7129f566221aba08060b2e213c3c5'), 'scripts/rdg-shared-review-browser-entry.tsx': ('991c8529a2b904aad308289b3da7095206a9fdb11aa42e7a7c7658a11285bb77', 'e348b956b67635a9f84b24d8c3ecaeb8bd393b7f5cecbb43f83749c7c2b7322d'), 'src/components/games/TeacherGameReview.tsx': ('306a0383d8ce328ffb6f1c5ef610568493a65da3b52a090f7db5ce7ab9550705', '969cdba90eb5d9843261debb7755b1b70207b2e3575382bf00a0d9c8377f888a'), 'src/components/review/ReviewEntry.tsx': ('02afa355c2f0ff1b700b80f414dade8a3262be3bbff8efad1db812e655204c9e', '4b8ad26adb009c60cc2d2b93560dd523c958c8141bd0ae16bb0f52b0db9a2ef4')}
     return {k:changes[k][1] if k in changes and changes[k][0]==v else v for k,v in prior_ar_m1_pins(pins,blobs).items()}
 
@@ -3065,7 +3083,7 @@ def observe_reading_e1(root, subtopic, key, quota):
             pins[index] = "6a714b31d22d865780d279943759b4e32c2af80c"
         if pins.get("qa/certification/rdg/incremental-index.mjs") == "6a714b31d22d865780d279943759b4e32c2af80c":
             pins["qa/certification/rdg/incremental-index.mjs"] = "a8cfadf7b6def20abffd8722dba098b4e1181a01"
-        if pins.get("qa/certification/rdg/vocabulary-r242.mjs") == "3537a28271c8b2aec0e5d6115925da783d0ac408" and stem09_blob(root, "qa/certification/rdg/vocabulary-r242.mjs") in ("052436ac0608d37536592d56fc1ef07c2759f9ac", "ff2869ba04415bd9ca82fce9cdbde6dca5a068df", "0deb463c237762a114dcfa64ae123f9bd42cd157",  "0490e6e870f1f14028410df617e7f211b7bc6e09", "e86488d242219f982da38c7cb39104cc991029a7", "185adda0a628c6ebf7a253c3847187073a53a009", "b96fc2e37d5ad82f76ef922f382e010e38c65f3c", "e82dd7bfc5786886830696f1b303438a1bd4c6ee", "02f355020779b4878bae0aaabc8bf7433638a294", "6f7824560708cc219ddaaed4919071d5a9038d1a", "97d0aea76c7671eaf0c3535892c4257cec9eef4c", "e4f4e803b28c5d580c48a4f9280fc0c06263c18c", "ffb92c2989b549d3cbf4aa42f6106ed76f53701c", "fb900a72c3d9eb23243821e3abbbb6f9e584bcd4", "31fcc5326eb2536645e7510b993f065307e952d7", "301e30fa21de3d6ade229e99bce447c171922fe8", "e12abf3a8db8025ceb77175804326cc990340f92", "f320ab37d8bf82135d5df33bf4531abcd342ecf9", "ba97e93b2a26d4508cf12abfea3afdfd92d53b73", "7cc2b85bb22d9710d78568b3c7325e43bf06ad45", "bfda983ba0c86572a00e0b1e6fa6143298dab85c", "6d63662575dd2ce5ffab28338f651b3792a13a92", "5848f642219de48564d9f2d8035e4d7681d33075", "5fe532f712fc6b976c062190bba283a9ecedb32d"):
+        if pins.get("qa/certification/rdg/vocabulary-r242.mjs") == "3537a28271c8b2aec0e5d6115925da783d0ac408" and stem09_blob(root, "qa/certification/rdg/vocabulary-r242.mjs") in ("052436ac0608d37536592d56fc1ef07c2759f9ac", "b2b82f246b2ecb1f303a38327cea20c4375d2978", "ff2869ba04415bd9ca82fce9cdbde6dca5a068df", "0deb463c237762a114dcfa64ae123f9bd42cd157",  "0490e6e870f1f14028410df617e7f211b7bc6e09", "e86488d242219f982da38c7cb39104cc991029a7", "185adda0a628c6ebf7a253c3847187073a53a009", "b96fc2e37d5ad82f76ef922f382e010e38c65f3c", "e82dd7bfc5786886830696f1b303438a1bd4c6ee", "02f355020779b4878bae0aaabc8bf7433638a294", "6f7824560708cc219ddaaed4919071d5a9038d1a", "97d0aea76c7671eaf0c3535892c4257cec9eef4c", "e4f4e803b28c5d580c48a4f9280fc0c06263c18c", "ffb92c2989b549d3cbf4aa42f6106ed76f53701c", "fb900a72c3d9eb23243821e3abbbb6f9e584bcd4", "31fcc5326eb2536645e7510b993f065307e952d7", "301e30fa21de3d6ade229e99bce447c171922fe8", "e12abf3a8db8025ceb77175804326cc990340f92", "f320ab37d8bf82135d5df33bf4531abcd342ecf9", "ba97e93b2a26d4508cf12abfea3afdfd92d53b73", "7cc2b85bb22d9710d78568b3c7325e43bf06ad45", "bfda983ba0c86572a00e0b1e6fa6143298dab85c", "6d63662575dd2ce5ffab28338f651b3792a13a92", "5848f642219de48564d9f2d8035e4d7681d33075", "5fe532f712fc6b976c062190bba283a9ecedb32d"):
             pins["qa/certification/rdg/vocabulary-r242.mjs"] = "ff2869ba04415bd9ca82fce9cdbde6dca5a068df"
         if pins.get("qa/certification/rdg/main-idea-r244.mjs") == "c85c2be3918858eda1c7e876c3b3c4bc3f77d24a" and stem09_blob(root, "qa/certification/rdg/main-idea-r244.mjs") == "b09181a9b66163f241553e8de40625926d90b195":
             pins["qa/certification/rdg/main-idea-r244.mjs"] = "b09181a9b66163f241553e8de40625926d90b195"
@@ -3389,6 +3407,7 @@ def main():
     stem15_lines.append("H15-03 · Cohesión y coherencia e1 · " + observe_ch_e1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Hiperonimia M1 · " + observe_hy_m1(Path(".")))
     stem15_lines.append("H15-03 · Adecuación y referente M1 · " + observe_ar_m1(Path(".")))
+    stem15_lines.append("H15-03 · Adecuación y referente E1 · " + observe_ar_e1(Path(".")))
     stem15_lines.append("H15-03 · Hiperonimia E1 · " + observe_hy_e1(Path(".")))
     stem15_lines.append("H15-03 · Homonimia y polisemia E1 · " + observe_hp_e1(Path(".")))
     stem15_lines.append("H15-03 · Homonimia y polisemia m1 · " + observe_hp_m1(Path(".")) + " · trazabilidad.")

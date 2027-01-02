@@ -1,0 +1,3249 @@
+{
+  "schema_version": "7.8",
+  "block_id": "ESPANOL-02",
+  "subtopic_scope": {
+    "area": "espanol",
+    "topic": "Gramática y semántica",
+    "subtopic": "Adecuación y referente"
+  },
+  "rdg_contract": {
+    "schema_version": "7.8",
+    "block_id": "ESPANOL-02",
+    "revision": "1",
+    "status": "RDG_READY",
+    "subtopic_scope": {
+      "area": "espanol",
+      "topic": "Gramática y semántica",
+      "subtopic": "Adecuación y referente"
+    },
+    "route_path": "src/routes/index.tsx",
+    "route_sha256": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+    "plan_path": "qa/certification/rdg/plans/ESPANOL-02-Adequacy.json",
+    "plan_sha256": "301950f85e5db2ba8fee59f96154d6a9b56b72d3f7536ae74fcc6629501b97f9",
+    "data_path": "src/lib/rdg/adequacy-candidate.ts",
+    "data_sha256": "6beadebab8276f8232424285684ca595a349feb4607bc1cc0ffe40535109031e",
+    "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+    "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+    "dependency_hashes": {
+      "src/routes/index.tsx": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+      "qa/certification/rdg/plans/ESPANOL-02-Adequacy.json": "301950f85e5db2ba8fee59f96154d6a9b56b72d3f7536ae74fcc6629501b97f9",
+      "src/lib/rdg/adequacy-candidate.ts": "6beadebab8276f8232424285684ca595a349feb4607bc1cc0ffe40535109031e",
+      "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+      "src/components/review/ReviewEntry.tsx": "4b8ad26adb009c60cc2d2b93560dd523c958c8141bd0ae16bb0f52b0db9a2ef4",
+      "src/components/review/SharedReview.tsx": "cf9948e30e10a36742364fc74462cd6a46a0e5550fa25828acd1d96116dba8c2",
+      "src/pages-client.tsx": "eefd5fe623f82ed71e438c4a8caec80417f5410b7d40b8655a92a27e91de06ae",
+      "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1"
+    },
+    "objective_ids": [
+      "AR-01",
+      "AR-02",
+      "AR-03"
+    ],
+    "evidence_ref": "qa/certification/rdg/evidence/ESPANOL-02-Adequacy-R1-pages.json",
+    "readiness_limit": "Tres objetivos y tres transferencias sin pistas. Evidencia de ruta y consumo. No concede admisión, dictamen docente ni equivalencia psicométrica.",
+    "teacher_status": "PENDING",
+    "empirical_status": "NOT_RUN",
+    "gate_evidence": {
+      "ci_run": 53258427064,
+      "ci": "SUCCESS",
+      "tested_sha": "c868b61c5bbde8578599e069beb3b462dbbd7d1d",
+      "head_sha": "c868b61c5bbde8578599e069beb3b462dbbd7d1d",
+      "event": "push",
+      "browser_artifact": 18449802388,
+      "browser_artifact_sha256": "51c16c90d0681174d2ee6a7e03bfb172a45bb567c2dacc3f60158245adfd56d1",
+      "pages_run": 53259858134,
+      "pages_deploy_job": 164937046264,
+      "pages": "LIVE_WHEN_OBSERVED",
+      "pages_sha": "c868b61c5bbde8578599e069beb3b462dbbd7d1d",
+      "observed_browser_evidence_sha256": "a45a3a7f685be11e1b8d6f52bc931a25a2663ecacd8c246e69e69459374c5885"
+    }
+  },
+  "items": [
+    {
+      "id": "m1-adeq-class-principiante-1",
+      "content_sha256": "9de1eab7728a9a6a8f090a087704ee5fea512585342ca6878e930397d4307a0a",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m1-adeq-class-principiante-2",
+      "content_sha256": "20d388c6a50fff76ad12e01c526c8fb097f473bee7544bc1f2e20bdf48681afb",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m1-adeq-class-principiante-3",
+      "content_sha256": "eb777f1460256b94d8eec66a4d072d86c357ba69d8aae0b84e588b4cf3270fea",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m1-adeq-class-principiante-4",
+      "content_sha256": "4fb6b9b4be00d46e8a9ff48fe6faab45e839d304e441968272b7b873cfe179b6",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m1-adeq-class-principiante-5",
+      "content_sha256": "8fff962ec65e7682f0961498a2227c4b56db872d947b3f550a95044804e450f8",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m1-adeq-class-principiante-6",
+      "content_sha256": "18cfd6a658c42fe484be5ae2d56b6b92fcc02c99fe5e1958f4b2fc5db129399c",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m1-adeq-class-principiante-7",
+      "content_sha256": "cc5f8a415f12a12a3a1912b71f2500dff78d72119306556e26b0f02ff9abcbbd",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m1-adeq-class-principiante-8",
+      "content_sha256": "caa34719a5d5676cb9cf81fe0343269f27212af6dde8a656e5e519b413fbb0c2",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m1-adeq-class-principiante-9",
+      "content_sha256": "4f3038872eabd595c6c8beadc9fb2d81ec84234c6ebe5570c0fe32b85ff5d7c3",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m1-adeq-class-principiante-10",
+      "content_sha256": "33d197b7dbd4aafef817df14d77c0860f0608fb8c97ebfda741cc5dd503388ca",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-principiante-1",
+      "content_sha256": "8436c386891ffc31cb391842bb0dfcb172bc82868c5d3634d8208ee1385f0550",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-principiante-2",
+      "content_sha256": "ee2da0027cd49d9e529cc3b910b5afa3996fbb7d6ec27e1f725a6d59832173ca",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-principiante-3",
+      "content_sha256": "ce39d554433134fe57ab39c53ff3d3611b72fcc0179565d5e3685296b24ee060",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-principiante-4",
+      "content_sha256": "c409cbd6ce5ce65e94fe07dca3c95a7b360f64723eb837dae1fbe179c52afe65",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-principiante-5",
+      "content_sha256": "ae15cfc2dd3860e38da09178d7f0eec602928f9cf74128c29ee302a8cef83c3d",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-principiante-6",
+      "content_sha256": "10fcf6f7d3273756c950a41e559ea4c20dc5b8bbfedd98fb684c934db45f9209",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-principiante-7",
+      "content_sha256": "d46241b280f01ebd4aad8400b28a69647875e4e139001bcfa8dee800f5a0fd92",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-principiante-8",
+      "content_sha256": "32ab9577fec0b7dfa8f6ef9688da17955f1416b282520f77055bffbb24d91dec",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-principiante-9",
+      "content_sha256": "5d11a45fe8dc328ddb5f6eb48ce846889a53d45c1a7f98ffc9101b8d364bab8c",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-principiante-10",
+      "content_sha256": "7477acd1cfa3b174ab4224729721c6c5192ca1da37730c22a55b9b77b4de1647",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-class-principiante-1",
+      "content_sha256": "5d486d850f4ebc0a55ff06284304f7b3b07f075edbe69157fecac2ae087d7869",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-class-principiante-2",
+      "content_sha256": "aa5c4580422875e32cffaa603e99b4ccad33e5cfb55fc57639f91b866f66f80c",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-class-principiante-3",
+      "content_sha256": "8096b89f701f44e94741ad3c824532381dfa62440b59fe3a18f6ef8f0254b402",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-class-principiante-4",
+      "content_sha256": "9458d14a041d620f938a3eda11f9f7cdf30bfa919ee92d84d0b87d9087250810",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-class-principiante-5",
+      "content_sha256": "b2f292379b73041fc92d5601b4abc1323a8e4edf61ab5368736ab3508d07ff6a",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-class-principiante-6",
+      "content_sha256": "229d27abef34f36810a5366e798c374ffaa698a8f0b92c5457a1182fe7b88106",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-class-principiante-7",
+      "content_sha256": "8995314d3d08ce4d0c006493c20b9bd58ea1439506d2199e96656f25d5d0eee3",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-class-principiante-8",
+      "content_sha256": "c93fdd50191cc662afa19c970d895d50fc56dbeb58abb53d2922971b0b37006b",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-class-principiante-9",
+      "content_sha256": "cc3163ef2dd4f7dd44f7aea363a71b27c0d8b67fd30a5bddcec5be17a1449854",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-class-principiante-10",
+      "content_sha256": "a9e3ede20ce72310e160cd2a19c9a46b87fa22f68a665640df7c9a98c1acb1db",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m1-adeq-quiz-principiante-1",
+      "content_sha256": "cfdfe7cbd692671af603984b305db77f7aedd62b28702f9deb398db0b87b3e08",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-quiz-principiante-2",
+      "content_sha256": "1bf1224da6748103a9785005331bb95f7eeca55eb023ebf428aeb71b2e1f60c0",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-quiz-principiante-3",
+      "content_sha256": "be5d1ccfd0d4c46266e604726d15802495c4b370931debfd4740afaa3f7e1b8b",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-quiz-principiante-4",
+      "content_sha256": "34ec77de66c3859b4b12fd9896063092ea5b6cddd1abed9d9d15e2e2ec927eee",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-quiz-principiante-5",
+      "content_sha256": "5bd6b4095a8c1925f41358dc3eac38b18ce3f0d77a7400aba89c06faeafc3c0c",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-quiz-principiante-6",
+      "content_sha256": "a47eaa5bdc590ba6c4b342033de8ec854f2960f330840584faf6710cdfeb4e26",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-quiz-principiante-7",
+      "content_sha256": "791dbe2581a655b6edc07ef2ee6ee1cb464e03a02938df2d569a0cab11520fb2",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-quiz-principiante-8",
+      "content_sha256": "8bc559c3a0f459a35e6eb83626d5feb473ef4c231765a9f4f66b2c4e52a83648",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-quiz-principiante-9",
+      "content_sha256": "cc523413eaa331effeb631b60b7cfea96966139e98d43f70cf881a17590dcceb",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-quiz-principiante-10",
+      "content_sha256": "3bde700fe89fbbfc428b0a07365ef1c9f4a0ec5fb56f7b018fc30a137c1ef2e5",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-principiante-1",
+      "content_sha256": "0d59115bfcfaab2c306352d8f0eac33e9532744fc22fa73aa10dfe0957dc0bdd",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-principiante-2",
+      "content_sha256": "ecf4f128f4513af0b59a289485838d9df696f0889b230fe419a89426786da2e8",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-principiante-3",
+      "content_sha256": "559fa2db71438b0da07b74c435b4c429f88881e52c474d5fb56a7236847d6d85",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-principiante-4",
+      "content_sha256": "adaad42b3f1a96b640e359a3958ede283db6d151d3b96e041a32f28d98c8b1cd",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-principiante-5",
+      "content_sha256": "24af8fb6a1c0cd335a3cc28b9630dc8904d22f5a717f20e180d02d629b3251d3",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-principiante-6",
+      "content_sha256": "9b32cf74e84a460a333593de3df5db83fdb43e5181131360f46c02f480aeb72d",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-principiante-7",
+      "content_sha256": "677bce7b7ef35f5bcf79e620aaf205d3a03f4fc987ac715f9e4b788743bde185",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-principiante-8",
+      "content_sha256": "6b3dbf84d541294a77fc9ef7de4f4a167afd226fa455924c8647f833fc859eeb",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-principiante-9",
+      "content_sha256": "063eaf597ac43ae9a4d11d302f15f192469d5182008f2026a92ba27704bbec52",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-principiante-10",
+      "content_sha256": "4d701a95904766a1eb86bab4c8934c6b4715611dd9dd9d9fadef74616303a674",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-quiz-principiante-1",
+      "content_sha256": "e43b61364b292964765aa5f151599a966eae1e210ff4b6b38250eb9e784bb4f5",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-quiz-principiante-2",
+      "content_sha256": "e1e6b3b19b1b25e53c0bdfa2a67a9124d0cfe0b071a3d0cc9959f9ad618d5cff",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-quiz-principiante-3",
+      "content_sha256": "c4530114ffec5213d246a9fdfefcfede1b4f8f91f619908832ee1872d1f155f7",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-quiz-principiante-4",
+      "content_sha256": "1e8b5b3bf7d78a882342292c773b7291c246526159fcf563ea402b5abf461c74",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-quiz-principiante-5",
+      "content_sha256": "f53fab6cd92dfb9fd21a06b001275d18ce125fc7aafa2df0525f3db7b323234d",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-quiz-principiante-6",
+      "content_sha256": "120618c45ce083c435f6583d76034c53d2bf9d985058b616b2114b5400920be5",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-quiz-principiante-7",
+      "content_sha256": "e2d9de3db19057282bdc1a3755648891df9a6cb1958686d9531d0a7b6ef3557c",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-quiz-principiante-8",
+      "content_sha256": "7b62d83725fee13261b3a1dad8f9df2cf76365dc0615dd86bb48a4a209a8cb49",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-quiz-principiante-9",
+      "content_sha256": "e76f119c45aab47d9d43154f03206b2741bc44f8793a268d20decd8daf978e34",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-quiz-principiante-10",
+      "content_sha256": "64abf58a97d0e5cc5cf190c589719dec6ff33398502fe755baf52517822c69db",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-build-principiante-1",
+      "content_sha256": "8d1af01de5628170a2eaf95e5ce8ae108b61d12f4f351f1b9a09ad62a38cd034",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-build-principiante-2",
+      "content_sha256": "fc89af596c392927c62d77009d7247aaa9d27efa060467924fef9e4c7a4bc407",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-build-principiante-3",
+      "content_sha256": "098bef95fc07f61bf576e43853014fd6593e71d0e86cef9a429a096544027bae",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-build-principiante-4",
+      "content_sha256": "70868c48ffe0db23a95df6b163080f5dfead6e9c0957e890461570a0f6a99bbc",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-build-principiante-5",
+      "content_sha256": "faf7404443fe4fa3cf85d9623424839c37b3009234c0ca31a5c3abc2d6868811",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-build-principiante-6",
+      "content_sha256": "1d0c2365a5b18e8f8c59257b0cf52fb1d9a53d5434f79bb2f0f38b8b50a908f9",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-build-principiante-7",
+      "content_sha256": "f23954f763e1919b936ecbdfc1ba16346343ee5b050c0a2b06470ac1dda37fbd",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-build-principiante-8",
+      "content_sha256": "efbd557cf97e4b505df34651decfdba94ca72f00c459d942ac28a88491db5b90",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-build-principiante-9",
+      "content_sha256": "c1ba7a10e40e7b3a3b847360562bf663a39c1a5531e289b3fa8d703420e6622b",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-build-principiante-10",
+      "content_sha256": "50628bf411e059155908a6d2f80fe5308a29cc573c86f392d4d1df0a88a23545",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-principiante-1",
+      "content_sha256": "6818e73df2a02604babd4bade9cdba14e552d540c2e8512b9f7a82bc6c59ab23",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-principiante-2",
+      "content_sha256": "5ba2f059298c4cf08bc34fa7ec80fe30b77c86ba5384c6d37687d7a618b37747",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-principiante-3",
+      "content_sha256": "b8ec738e75826b5f2ede198276f04bace8012cb9022618714e41edde6c895875",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-principiante-4",
+      "content_sha256": "f3bb0e344c80ee908f4f488e7d97d926d41a8191c18fe1cc9375bac3222f1114",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-principiante-5",
+      "content_sha256": "9e98ff48facae5a9958a43039c5c775432e6f4199a6ce8cac2f5f2e50f5c079a",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-principiante-6",
+      "content_sha256": "771f923bc94e1f54e654d4cf3b992d40575b35a5af6dc8ea960d66b5eea7e54a",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-principiante-7",
+      "content_sha256": "b41f3ac5e0cbc04e7cc57183eb8e11b58a9577610397090161546da97f6f8b01",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-principiante-8",
+      "content_sha256": "7136335ddf85066ebae82421d2f7ecc69c2d0584f53df23406c229dd749764df",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-principiante-9",
+      "content_sha256": "55d470d487c07ac4ce87d63a5c6ce4550736ea48b4fe459ae524fbe3e9ad9e79",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-principiante-10",
+      "content_sha256": "00988e5df477424bd5256ab35cb83615e3996ace9af32e7f1d8cdb67abbb76fe",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-build-principiante-1",
+      "content_sha256": "d620ae37c2096e3bcfe7e61450cd0b06e3819e019c7d7e2aa2921ca37fba3ce4",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-build-principiante-2",
+      "content_sha256": "ec09959a76e3375307d4b0093a018dcea4d52b28889198a5f378e26873fb1739",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-build-principiante-3",
+      "content_sha256": "0409ba909daddbe40c79717c07b8ae969debd38fb9682676a0ee757816354362",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-build-principiante-4",
+      "content_sha256": "21c190a36f2184d8f6f0bdfc2ced1cfb3f37b180880bf9143338ff63a29dbf1f",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-build-principiante-5",
+      "content_sha256": "70417736090354d7fa31e27563a87492c2f60c9a4eb2f7d71e25acc76842cb45",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-build-principiante-6",
+      "content_sha256": "006abe3a4ff8268b7236be573591d4050b620c83a924331a51f60209b86860bb",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-build-principiante-7",
+      "content_sha256": "9a2ff00b6e1c4c2d91640ef09109d94ed913d5620f26e1a6bc2189be1e0a25fe",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-build-principiante-8",
+      "content_sha256": "e4e0f01a81d1cc6d1192bcad9ab1e986335b999461dfd2df737e207057cefc76",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-build-principiante-9",
+      "content_sha256": "4ce63d9e9e1ccbe03fa6180b8c2c6cc2f0fdcc05cbfde48e6856974c1e8bdb5b",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-build-principiante-10",
+      "content_sha256": "7652c8448d217f9bfb0ee1dfd05991384a24bdf43f6a14673ebd58a6ce0510d3",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-class-intermedio-11",
+      "content_sha256": "73e6d33f086b7784a031ae7fcfe744a52a79a72de56fa72f1bdea7fb14083153",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m1-adeq-class-intermedio-12",
+      "content_sha256": "927b82ac166938eb876a3fc209b6b3a0e7b96ce7c81a321a5f0333120b632eed",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m1-adeq-class-intermedio-13",
+      "content_sha256": "ff1bf638addbc79b1fc4ded3bf587040cddb519410972e6009ce9eb76b8868cb",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m1-adeq-class-intermedio-14",
+      "content_sha256": "92bc05d4320964ce401e0f4dc90bb022eaedf232573cef6484bfff80f02ac6a6",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m1-adeq-class-intermedio-15",
+      "content_sha256": "55cbe3eb9a6d660bc2b1d272c69a66d5cf078aae2ee8f6ebe01cad2dafdbdfcc",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m1-adeq-class-intermedio-16",
+      "content_sha256": "23d54dc2bfa492338f2badcd43a72f089c48d72c23bb4573d7e5941b98d52051",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m1-adeq-class-intermedio-17",
+      "content_sha256": "ec9f56fd0ae519a1b3a8c048eab23ed87f232d4da9180540c99e670272b85b1a",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m1-adeq-class-intermedio-18",
+      "content_sha256": "65a167ca28536b481c460316532f6727e6860b93b77a456fc797629c9211d484",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m1-adeq-class-intermedio-19",
+      "content_sha256": "8060f482a0faf9f48bab196245896062faf64d09c1b2bcd21d7cc1c12dc75ae7",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m1-adeq-class-intermedio-20",
+      "content_sha256": "c31cecfa9064be960e139f4a4fd7267f4e90fc58f1f7a5e3b3d9a371e427a352",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m1-adeq-class-intermedio-21",
+      "content_sha256": "f078b80d4cbf19b4f0e97685f21bb93bade5579586ea248d907645ca69b26d71",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m1-adeq-class-intermedio-22",
+      "content_sha256": "b1623fba0d99808b83efbe57de5fe8b04cd1c884294ed8503524d676b75b9c5b",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m1-adeq-class-intermedio-23",
+      "content_sha256": "bd43e6d994b6cff9884703b6d68bdd94b833b5da09c00f38bbb798b4d24f4ebd",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m1-adeq-class-intermedio-24",
+      "content_sha256": "e8921e3df4f262cc534927d9cc729bf2e0e613b241a797dfde2696177fc41373",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m1-adeq-class-intermedio-25",
+      "content_sha256": "f1233dc7fadff8eb6b295ad4617d5d7b887529fd31d5b1ffcb7bb3e70e960b21",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-intermedio-1",
+      "content_sha256": "ad1f1e8a18bd66ceee6c93aefe69f3dfacbb5f1260cd0ba363cca7ba1d47937d",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-intermedio-2",
+      "content_sha256": "cb3359421b7ede215f5ef8b3814d0f5d5104fa09be71fa6f2b2fd1685367e7af",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-intermedio-3",
+      "content_sha256": "2d73461c3c5e8916f5e3c58957de9ae9061108b76e31fae323c8c3d6a38876e6",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-intermedio-4",
+      "content_sha256": "8482a91ce2a860c7aa2a2e8a42219622708ce81cf1f32473e38f5d8d55f7763e",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-intermedio-5",
+      "content_sha256": "94be1667602b22d1fa681fec37a0a5359b13d28bcd3650d9bbc92d380967bfa3",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-intermedio-6",
+      "content_sha256": "03a2a30a6147b5618ea44a5ca9cb96169014aedd611bc27807af21d375e668e8",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-intermedio-7",
+      "content_sha256": "326d9cb4595f3b749038ec9e7136a58ffe4f97b55f79463471fbb3327620661c",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-intermedio-8",
+      "content_sha256": "f011b1c88577b4e466b97edb7ee0b2166185c04d12980332fc5948e799db7dd5",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-intermedio-9",
+      "content_sha256": "daad00c53bc19204951be6458ee4318a79260a92effe6f0ddfe672d45d9f7ddd",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-intermedio-10",
+      "content_sha256": "4daf1911afc97f762c1d29d54bfd1ec2cb2407f120abacbdab90d2de5baa62f5",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-intermedio-11",
+      "content_sha256": "96d3c412312f27fcf05b9f01d903941f284ea887ee8d71f83c613653e412d939",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-intermedio-12",
+      "content_sha256": "8d10265b13c06b122e3771f9828fa60c47109628833084107e91cc4cc6497ebf",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-intermedio-13",
+      "content_sha256": "905155fe707d7a643e30ed0cdc31f24aab277f576ac86f648d6c86e4392e6888",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-intermedio-14",
+      "content_sha256": "febefed222ea2ccfc1c19a87f89178b8b3329a5fa143063d83b79843ebb1be95",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-intermedio-15",
+      "content_sha256": "a6eb4918b671a7aff0a7fe83c97058152954d3be171d0ecab2ea57fb023b7580",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-intermedio-16",
+      "content_sha256": "5a185e205022bd9704634ba6d925758a8cf612b5c7bd78026782cd8f0c20f54c",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-intermedio-17",
+      "content_sha256": "b5b6a2b26816fafe4cbaddbccc707f3bd7e636faf323e693550e58359426943b",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-intermedio-18",
+      "content_sha256": "59bfea928fd4fa2ef8e8591e4be874ec9ec098d4bb52d37af07fba9e1530b02d",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-intermedio-19",
+      "content_sha256": "8a7a0d1103248d31eb80442123c3829e0eb6314ec0af6b1d46e87fbcd799d617",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-intermedio-20",
+      "content_sha256": "0c481001b9df9e7f0b3e1f34a629397645c964fe46b33377272202b1b060481c",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-class-intermedio-1",
+      "content_sha256": "0f109c780a8c0e04ad9ba5a638929b1928d5f12a177b9403c36d2e523687317e",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-class-intermedio-2",
+      "content_sha256": "9d33174a65ac35eab19fc537f49a01f7db9c362ece4b3aede4babdd0d791fb13",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-class-intermedio-3",
+      "content_sha256": "cbd356a63e16aed3532c820c7257d24a571a98a01d97679490092377eb40ca02",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-class-intermedio-4",
+      "content_sha256": "d8192982376927df46f070b81d1ba068585dad176af600a7dd9a04799b9372d7",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-class-intermedio-5",
+      "content_sha256": "ca1e6df77814fd3b616c3347758ed87f614e4815fecadc6c00ab2a86c8cd77e9",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-class-intermedio-6",
+      "content_sha256": "8787ccc3f43fc4a773c285625abf22d10676e4961321522654f9cfc8d4a0eaff",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-class-intermedio-7",
+      "content_sha256": "1cb89406280dea727af4254d3592e35bc520a835d685952b8d84e6ea6bb5cf80",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-class-intermedio-8",
+      "content_sha256": "16240c79861da4daed6c73da486ed8991492180c94804934dfe5b21c1696e1c7",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-class-intermedio-9",
+      "content_sha256": "bc01c7e2c361c1d29d8ca468d597154dab59738994bfed2ab9a1fb23d7ae7dfa",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-class-intermedio-10",
+      "content_sha256": "08a6bce27fd649bb28ebe9c0f9d57a5658d20b01ee5be8e9281f733b20fb750a",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-class-intermedio-11",
+      "content_sha256": "766c20ad3a1fef4940ed599bf5ba337bf5089b4986b36fe69f7e428648f8c97f",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-class-intermedio-12",
+      "content_sha256": "1cc59b5960ede2d87b4247ad49b53d03d301f937616c87e6401ee799ac24bbae",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-class-intermedio-13",
+      "content_sha256": "35b4c525a6b4dc4fa48944e3bf7101f2e0e93bfec00487db98ae753925143a38",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-class-intermedio-14",
+      "content_sha256": "89479e3e9d82ef150a2b9524e984aed4fd5148fe25fd4130a5d1d6b5df931492",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-class-intermedio-15",
+      "content_sha256": "9a9261db03342500b9510a45fac9aa29590aac127e6d3e4cab957a7b62eac628",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m1-adeq-quiz-intermedio-11",
+      "content_sha256": "10dfb95545a32ae25df39f7cdaf06f6601b3efb736e6ade65c97c67158921d8d",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-quiz-intermedio-12",
+      "content_sha256": "2b9e60b7a6fdfeb88fa08e69d8f401ebbd454cd5d27e96a3d244417b94cda6db",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-quiz-intermedio-13",
+      "content_sha256": "3339da9c2fb1c9841716404356ce740c4c93bdbcd750d7a01f2a6582e5e3bd54",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-quiz-intermedio-14",
+      "content_sha256": "9ffcb9cf98b231ed3c0a9dcc86e7c707960093cf517c283d10e19de77ce84220",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-quiz-intermedio-15",
+      "content_sha256": "015a76c4e6b250fe29573e1a348773abb115bfda39587a8909a5d3586cf34d6a",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-quiz-intermedio-16",
+      "content_sha256": "e73559c2c36557e7884054063da064e965c6ebfbd3f1cda959f215272558c212",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-quiz-intermedio-17",
+      "content_sha256": "562bb43e9a7f7e9b7b2e69431cac8e91cc999ad6948b1f191598f040eadd36e5",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-quiz-intermedio-18",
+      "content_sha256": "e9752e2d4df5ea42e0fc7934e1db2bac2d4738e2e252c9d99c748ab7d7126914",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-quiz-intermedio-19",
+      "content_sha256": "0f8e69ff2cf0a24b9bf79475eff1cf9d7c672f3fd008c080186c7d51ba74c198",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-quiz-intermedio-20",
+      "content_sha256": "425592b6bb2f124b71296d89575306966d5d73b4fa108b3c745c6b6b8f558ae4",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-quiz-intermedio-21",
+      "content_sha256": "cdd6cf95dc97bad69787e2fe4969111f18e25c66fc725919a56f6e64105eeb3d",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-quiz-intermedio-22",
+      "content_sha256": "01337b4ca1339a38ac261887154d6bf43b35567b573cd831cd21efafdbf41687",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-quiz-intermedio-23",
+      "content_sha256": "9d7824a4e46d06cb0bed78ce42dc0157b37d5ec8685b2e008d3f6474d9628c43",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-quiz-intermedio-24",
+      "content_sha256": "7a631786907249bc85f559d74f70c4c976638f7f730da3906e65d89c0e6f4e86",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-quiz-intermedio-25",
+      "content_sha256": "ded79b1c860ce14e09b726cff64aa55c32b936312d289f4551e71b4161c7e3f1",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-intermedio-1",
+      "content_sha256": "ab27a6ad8b60745ac7d55858f1f8c7c9197632e5b88459360352e003184fd2d8",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-intermedio-2",
+      "content_sha256": "4304670290d8a321b34959a2f4d94aec51eb466be0d1e05171e86525168601a8",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-intermedio-3",
+      "content_sha256": "471c25952558cbaf25f72ce4386719b655f0d13d91c8e6965dadb91d9d41da51",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-intermedio-4",
+      "content_sha256": "8b619d5e571cbaac5c595f995fe7afaffdb2e6f95b4cc23801aed18f6e3bae23",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-intermedio-5",
+      "content_sha256": "5129537093c3dcad3bf333736fb985ad00a905c19f2e30ef8acf599017ff6836",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-intermedio-6",
+      "content_sha256": "cb24641b7181588de9100558da3d4b99982cd4600974a94f197d7429c855aabc",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-intermedio-7",
+      "content_sha256": "d07f75dfd61ce95f4b0f89d67952606a3c79193a0869e35a0aa2ca3a84b19f04",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-intermedio-8",
+      "content_sha256": "1c18fcda691779f408b59935ccad74d8f6197f7f912b819a874a4a4a26545d56",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-intermedio-9",
+      "content_sha256": "97feedbcc434f5b8205be41fbbbdd3d5d928b10205992cf502a14013e0a9d9f7",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-intermedio-10",
+      "content_sha256": "68b0e2a46ca461ef67c0d7f9cbf6e9b5136f63613b390a7e438da12fed63414e",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-intermedio-11",
+      "content_sha256": "70ea00a92835d931ae6adefaf97ec7c11aea25c6d99cfee444bbc9604c8eac0d",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-intermedio-12",
+      "content_sha256": "06f93bac782af7cfba5b361934c96c6e68c5b99ada5cb847d0e6e2698246a27f",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-intermedio-13",
+      "content_sha256": "f1c67ec93dc29a3bc72a78f748531e7936723cc042991acbe9f3df4750dee524",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-intermedio-14",
+      "content_sha256": "c385286bc5d07daf66017d404fd963d1c3dc08dab101bd21c53980ac068082e0",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-intermedio-15",
+      "content_sha256": "e528be5c156d07bc32dabcf4dffa8d04097b4f38898210a15d1d86880c6d9897",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-intermedio-16",
+      "content_sha256": "1718c11619766b06ddf2f672602c696002eee1c4d21d8cb8c7c77b171cfb05bf",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-intermedio-17",
+      "content_sha256": "b023e36fcfb77e108fdad5aa4e778515c590148572046bec8487d91a68419be3",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-intermedio-18",
+      "content_sha256": "aef81b745710e1704971ff1d3ceff3539475aaeedb87f73755cae0ce403d940e",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-intermedio-19",
+      "content_sha256": "4be4e97317aa3da2e0535fe069fccf781a8f3a0aeb0c2f90b78d7ba54ff9c354",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-intermedio-20",
+      "content_sha256": "8e7652ce5ffaeae2e361ae481f1cfaf18dbb6f0055c5204f651e7c8badf4e497",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-quiz-intermedio-1",
+      "content_sha256": "4a4792324c52498fec9dcdd2c32903a4289def4bfde63e773721ef938a83db61",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-quiz-intermedio-2",
+      "content_sha256": "6874d50ab2bf07e17b7c13c7dbdc5427f700aa7c9b53641f38c216f3b96f4f06",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-quiz-intermedio-3",
+      "content_sha256": "7db02a00beac5d6136e45c9cc37cdb1f30a2813aef997defc27269abbd23301e",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-quiz-intermedio-4",
+      "content_sha256": "9f2c3474cef55e07809ff11ac7eb01110f510f07dcbec6dfe8eeee6898f7e292",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-quiz-intermedio-5",
+      "content_sha256": "5530d47d4e2ccb377b58374bc128d90ace031c53dc78253610a144ede8205039",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-quiz-intermedio-6",
+      "content_sha256": "6021bc2885b19705a25418dcb924709653219e22c795bc8c87b6c2f2b1a3929b",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-quiz-intermedio-7",
+      "content_sha256": "4d9a95355b4daa3dae7d910e7b17a259282230722215d4d65e3a1abf7bb6ec11",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-quiz-intermedio-8",
+      "content_sha256": "575fd6ce42509f84cb733d9d2a4fb6ba787d42a1b2eb1148d07b2b3b04b28f9c",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-quiz-intermedio-9",
+      "content_sha256": "cf27652af4373fb03f742d9c34f26de9bf400a385875736ac92b1eafc0aba832",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-quiz-intermedio-10",
+      "content_sha256": "e797062a55694787b9c4d142d6b3df1fbf6e0f4a12177ce769325e82b8705dc5",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-quiz-intermedio-11",
+      "content_sha256": "ddda1429243853adaaa83676b7478779958b006bebe3ac1b1e66b26dd2cc5f92",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-quiz-intermedio-12",
+      "content_sha256": "02631f68c7e1ad783a6815ed49a8160e53e5379cd1468d9b975e8062db42b580",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-quiz-intermedio-13",
+      "content_sha256": "ecd54a349f567da75e8e9411c20c1ba8a23adb2fd3abb8bcccd6527a62ce37f1",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-quiz-intermedio-14",
+      "content_sha256": "328a2549992c90f200f0e4b0cce47aa71385f1f905b32e1bc6351022bd756b98",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-quiz-intermedio-15",
+      "content_sha256": "fb2ce9a73b56cd632e612f65aa152cea59de22062695e52470de1793e666adc3",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-build-intermedio-11",
+      "content_sha256": "b715fc922c47201284be5c4bae085a6a477350f36a94fb458b6eedea70e5e93d",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-build-intermedio-12",
+      "content_sha256": "984a745e97b6047695c872badb2c8915894ae5c0f999c812bfc6a91d15a2d10f",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-build-intermedio-13",
+      "content_sha256": "917c62a121fa0d765a2b16512158be3d4abb378891c0ccb05abbf2cf594e5988",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-build-intermedio-14",
+      "content_sha256": "d867afb3c2bcb4b55157a8899c46a09ab096ccdd21d85d77f0f7aba446f9dce0",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-build-intermedio-15",
+      "content_sha256": "9be4642d14771b6e8bc6e75089242a58b39c9fe7403e8fb4125959deece72174",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-build-intermedio-16",
+      "content_sha256": "e3e9848fd41996c6be0d5e5858b80016bb66ca42434b4e3de0c1c2cbbaedbb3a",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-build-intermedio-17",
+      "content_sha256": "7f31a212af9d83285b464d3c29d847985a276060b1636c6d0208cb274528b839",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-build-intermedio-18",
+      "content_sha256": "14221543e1c14d5880431691842680cd0a60629ea7d8a65cf5a58eedfabff01e",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-build-intermedio-19",
+      "content_sha256": "8e9807acedab83b0a6702871243c6af5882bac52bbb58154764ec3bfbc4f394b",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-build-intermedio-20",
+      "content_sha256": "d0e950a1b79987141103b99fcbd0b63e7d4d90775e586c3d955ad2cd00656bfd",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-build-intermedio-21",
+      "content_sha256": "c1144de9556a7468fdd0c2b8635141e30a0b338a6febc53b174061ce07c18a27",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-build-intermedio-22",
+      "content_sha256": "a471fcdb72d2c511606588cdfd3e66dcdbd1cb877a904e6ae996a95ffb67c46a",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-build-intermedio-23",
+      "content_sha256": "15f1351531e0d61e8fb7a14e9d4b97f04a94fc4daa1b12195e5365a8a834ba47",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-build-intermedio-24",
+      "content_sha256": "282ed3dc03dd5f2193e1dc23c9b19789fb20b423fe6e11ad209013c7dd0b0c83",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-build-intermedio-25",
+      "content_sha256": "4620e13ef7966a522ee37dc7c649a8d219ce93cea80712f17f14f61e4c1873b2",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-intermedio-1",
+      "content_sha256": "2d68b965f23b2a32bb97126662cbf4472e3441fdfc068e5db299426e8afdc1ee",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-intermedio-2",
+      "content_sha256": "c14be49af12776ee30b0780ed9e2151aa02896e5e78773019e11c596a4715b5f",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-intermedio-3",
+      "content_sha256": "9eeb5b7dd017e123f0fcd2cfc563b6a9dac9ea49fc6a831568d1964290d510b5",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-intermedio-4",
+      "content_sha256": "dc6eeddc67180d0f061f6f281e7b9935cbd8c032a4e83c3d5abd5aac9a702fa8",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-intermedio-5",
+      "content_sha256": "c14da2a4b5f0d2dc501a3a46c678d3f24bbb5bae4a592dc16dd277082a3b0370",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-intermedio-6",
+      "content_sha256": "1912aed14a2096de535f203ab3cc22c000e9e7e89fc9179d3e48790008e04a24",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-intermedio-7",
+      "content_sha256": "1e455ac54e32762027ef386ea9101b676f867ba06b95e2ed19e22990d621a9c9",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-intermedio-8",
+      "content_sha256": "91615074254cc7278fa149fffcda0bd388b8bc39494a028807c5e6f630ac87ab",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-intermedio-9",
+      "content_sha256": "90b00434df09bc2ea46b1618ae4415584ac5d96c9ebde62db4fecbc2e0ee2d6d",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-intermedio-10",
+      "content_sha256": "1665295f48f2756a6a679f2e6ceb91b1efac9a3ef25de52582f481c12837f7c9",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-intermedio-11",
+      "content_sha256": "cfa8511dbbdeec687f5794a5f6d88d11fa5927e8969d4822f834871529609a8a",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-intermedio-12",
+      "content_sha256": "a033268b54ecc6096288811ee35e09128d50310847f9fad3e66170c180abcbad",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-intermedio-13",
+      "content_sha256": "64efabaaf584e254a437b00130de9e436c9deabfe8c9735e894447685f2d26af",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-intermedio-14",
+      "content_sha256": "16f4280bde3863d40a7e4d072186abb0161c26d8dd9d186fdfd3b48dd1fe12e6",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-intermedio-15",
+      "content_sha256": "cf4b35196641b9105cb3857b15f0bcf055db689d31bb89df8fa47b4e9004e419",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-intermedio-16",
+      "content_sha256": "ba8bc3a6f4a4bee355f15bf0a1b2a77c9fd8f075e4ab445a02b7b510dca5458d",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-intermedio-17",
+      "content_sha256": "8507d401991f1bd25396ce049801f38419cc6aedfe5069e1b053a839526e0c30",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-intermedio-18",
+      "content_sha256": "9cfe841a9f131de9f085a5439c05315174e446dc4ef11796aaf0094c0c3f3140",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-intermedio-19",
+      "content_sha256": "611e87019df92926202a15f55326ad2b4b9e5928e95e6101449f8dfb0bd811dc",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-intermedio-20",
+      "content_sha256": "cced23097e2e125ba1ed821a2ed27948f117db726ac206d8c847031cd70a1c22",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-build-intermedio-1",
+      "content_sha256": "0f8d8823d92d693f6b2a0a5ffbca744c91de6c682cf621c5cb80f684b5c7782d",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-build-intermedio-2",
+      "content_sha256": "a9bfa697fd5b26e34aa0a9289d50609598800ff78fbcfdb2819d4c2050ef8182",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-build-intermedio-3",
+      "content_sha256": "e5e632103948e2c4415849c4af824e61ddc0c5d74018a0d028399a409dc2cd59",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-build-intermedio-4",
+      "content_sha256": "c46b2b6cf57ef19d2256c09e40bfe949b5bcf7250ecbe11654a9dc8bdc3b4b30",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-build-intermedio-5",
+      "content_sha256": "18e1e5bfeb1635556a7c86f63f5adfdf836d489c40073905b277b96c59ad8224",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-build-intermedio-6",
+      "content_sha256": "4b20eeec1c3ad7443753155ccd410b457a0a2f88244eadd58dce9cfe8ad8d3b9",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-build-intermedio-7",
+      "content_sha256": "81a79355a874623b1443f9756338980336026ddd55800af9081377b3326d76b0",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-build-intermedio-8",
+      "content_sha256": "b8f756a87ec7f655813c0c1901f2b1827efb3f93309bcd40550d1df83441fd0f",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-build-intermedio-9",
+      "content_sha256": "ac0892f97bb4f706ab266ef4caeca409f5f0ef8a2c0790539aef3095d4922cd9",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-build-intermedio-10",
+      "content_sha256": "6a96fed481a9971d5f4a9d4e3042e197aac6101861fc531b0a482068bff0374f",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-build-intermedio-11",
+      "content_sha256": "6ee42cd86f6ce383e9c52b529b06f9270d6b88c0467a288e39f5f51b5481901b",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-build-intermedio-12",
+      "content_sha256": "9a303fe11b6f150c5a55eba25e59231cdff17d659893ba2a5b3ec62baed1d02f",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-build-intermedio-13",
+      "content_sha256": "7a88927fdee7355c6ea22d983db6137847cde97f6de4272e37bb2169fe19e2b8",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-build-intermedio-14",
+      "content_sha256": "cb8b7f7b8a942822b8e8107a58655da3482312ac26cfb7b222734c138692cf1f",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-build-intermedio-15",
+      "content_sha256": "95f86cf646abbd6f0117ac04925b985512dab04ee863ec248b8561e28ad1b8a3",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-class-avanzado-26",
+      "content_sha256": "1c0c517378a6dff0c8cd697b349bdb994e3dac3c66ffcb6f1b06ef265ed9cb96",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m1-adeq-class-avanzado-27",
+      "content_sha256": "267c46f9117ca1fc4874b105b97938a705fe264e2b76f74d2151f463aeaf03fa",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m1-adeq-class-avanzado-28",
+      "content_sha256": "c71441ec0686010d431b9b226b51bf6a876883cb3c6ccfda3d43c5d28612cb44",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m1-adeq-class-avanzado-29",
+      "content_sha256": "606ad3648e0043cea4b98b1f80aee3e76dc57d394bfab2a9488d0e77ced9a248",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m1-adeq-class-avanzado-30",
+      "content_sha256": "40bafd1e544d5de690834e828f700e6856d4a2e203af277621c5f68b074dbaa6",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m1-adeq-class-avanzado-31",
+      "content_sha256": "6e58cf6891c87763068b21144870a56341d94b33541fc7e1df832aa333a9e3dc",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m1-adeq-class-avanzado-32",
+      "content_sha256": "c525e2674416a5ea02287a7df2e172a296e6796ecadf60ccd224899c05881db8",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m1-adeq-class-avanzado-33",
+      "content_sha256": "c01a0fbf757182587b2fe03d67e784a3f3e2b56fed12f7c1e82d5a76cd71f19a",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m1-adeq-class-avanzado-34",
+      "content_sha256": "dafcc87c071cfe6f7a13f30989aa127c0db5e8eac5869e4dd7dc86651dfd2892",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m1-adeq-class-avanzado-35",
+      "content_sha256": "5f04bef1ffdefdbf62837c3bbb7b64ddf86dd1fc441021b786ac18aca73d8962",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m1-adeq-class-avanzado-36",
+      "content_sha256": "9f3f899be91a21d6060d408c3cb1ca8aa4e85f0f5660dce9ac2f98091f584ccd",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m1-adeq-class-avanzado-37",
+      "content_sha256": "251ce29dc67a561e99196c805a7fb61e60a5b9956ff958d41f9ec5bc71fe360c",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m1-adeq-class-avanzado-38",
+      "content_sha256": "1becc5e77f5528505d404fe668a17554487d612db8dcb8ad35d87591c0dab737",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m1-adeq-class-avanzado-39",
+      "content_sha256": "1b958cb6da2b9ca9f3be1935f16d690671ee33504566156dcb8eaad28d5f3d31",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m1-adeq-class-avanzado-40",
+      "content_sha256": "e6aeeb3805b7ded113cdd78de4a38f7b57785cacd455a76ebd09ac0dc8a99579",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m1-adeq-class-avanzado-41",
+      "content_sha256": "0869bff8e2be5f30424a3025a98a09eb00eb3bafeb9e1f480b181eecaec5e25b",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m1-adeq-class-avanzado-42",
+      "content_sha256": "0522d4438c20524417692af87b5c11be5f8c7734c396902420e7e0f4b5cc4793",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m1-adeq-class-avanzado-43",
+      "content_sha256": "b0ff54d9ccd3538093c89bb3ed1aef64748b128242b90b4db8d3ff38949531a9",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m1-adeq-class-avanzado-44",
+      "content_sha256": "b118eb44d1b0759ee41a385c2187cd7e7606088368a8d9af9e0c41582f65e112",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m1-adeq-class-avanzado-45",
+      "content_sha256": "dc5d45b071ca030eaf7a846a897e60780cbf1a5bad6587a9c855e63cd19d5b55",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-avanzado-1",
+      "content_sha256": "b6fe005c1289dd235735bee06ccbc998443bc32b92b9f5571e1fe2de81a9d811",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-avanzado-2",
+      "content_sha256": "90d18c20cdcc7e59b261f1cbbf25e05b539e1b7755a0a28518c043f9e8fee7ea",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-avanzado-3",
+      "content_sha256": "1d02d03c0b1470206d3aa14704a75e74b9ea02283e9b3f59d20498f3414e148a",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-avanzado-4",
+      "content_sha256": "27c3b3080e714893672e2a3bd7c87a21061e5615e8546e84fff9392b1aa0ad95",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-avanzado-5",
+      "content_sha256": "17affce54fe8f38fdac08470865fa5d40d84237f93289e2440fc28cd01872da6",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-avanzado-6",
+      "content_sha256": "af771e410f8c58016c6b94be559b24f2357b3c652a6faf5c7d04d8a2b1e879c4",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-avanzado-7",
+      "content_sha256": "1c87674f8c61a24b4c10a808710dcef9b7a7f1411b3f8b1f3a26af8e5cc528c3",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-avanzado-8",
+      "content_sha256": "f52c637a8db63b9e8d5698129dcfb3f7d027babbd4e20105aea3628d3036f2db",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-avanzado-9",
+      "content_sha256": "169ae48a4ce1491e1372c9ed5cdf63ed77199cc5bf0fc265821d2a4ef45642cb",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-avanzado-10",
+      "content_sha256": "e4247da816fa6705ff8d6f5f39a8842add71f4afd3d35f99d618b5471edbf171",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-avanzado-11",
+      "content_sha256": "f5a2b979ae7670929dca76506a47450e1f4f293437831fe615eb11505629cbc8",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-avanzado-12",
+      "content_sha256": "00b017378a4a442029536daf22fb7188d089ed0cc1dfdbb318dbf7c0deb1cdf2",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-avanzado-13",
+      "content_sha256": "e15978e61a7ec2978b1361d27a1c7f426b1b268bd2451dfbab595453043605e6",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-avanzado-14",
+      "content_sha256": "5220bb46f3a063eb3a6cd1ddaa7dee1a3e32fd23a41e9e8ed7d55d99f588d183",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-avanzado-15",
+      "content_sha256": "6f1280861027b2fa1c89141ad46707ac9fdd0531a8f13e6cd7c50c71e4542276",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-avanzado-16",
+      "content_sha256": "d24297eee688d0739f8fe17840d437beacdb042b6fb4af82a02b94d35e286d88",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-avanzado-17",
+      "content_sha256": "4e462cb024b11a988e43638d4f1a3409e37557ea822eb1c7831e287c7f181704",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-avanzado-18",
+      "content_sha256": "8d882eb478137ec7f76e5b6276c4b00e6d151cb399eaf39e868d9d5376812877",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-avanzado-19",
+      "content_sha256": "68b09009f3082a1bdf57b396dbb6ea0c148850e6e8a6964fe4e6345294174f09",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-avanzado-20",
+      "content_sha256": "e99c19a648d6a9c2d7cb590c03ea77e41719844bfb3364acc9a79bd68fdb40e0",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-avanzado-21",
+      "content_sha256": "afccc161d9f7b30c2e665c282a63171eeb40dd2efeb01b91576740de9f63cd7b",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-avanzado-22",
+      "content_sha256": "15addf2536b130b0a7117ea7acccf4038812db72ae6643cb9c4730a0d50ba008",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-avanzado-23",
+      "content_sha256": "c188ecae708507d2ae258d076cca2ad973fe967afe4850701133bb658e84c79f",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-avanzado-24",
+      "content_sha256": "ee33f5e4a4740ee9b57a8a23b75470ab77b04c73bad5d1beeed41469307ea6ef",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-class-avanzado-25",
+      "content_sha256": "668f10d15e827695155bf6f4daa7361dbc6d17f70491c4ea79c1bffb20e71683",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-class-avanzado-1",
+      "content_sha256": "77892a36f8e3007396ce84c76beb38d5e65e7a3881d72c4fe32cf3d863ab9453",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-class-avanzado-2",
+      "content_sha256": "77b72bb169a2e2b4f9b47233e1b5f5d60a900ce46ffbd3a04a71ae17318bc4c7",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-class-avanzado-3",
+      "content_sha256": "fce36a20bd54da4a4f8c2b4820bab01e57e8dddd2cb4df2cc89445d5ec745b8a",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-class-avanzado-4",
+      "content_sha256": "2bbcebbd7d16fe992c06efbdb4b1e4c83a596f77f69bfff3105cff9773d912cb",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-class-avanzado-5",
+      "content_sha256": "e0d0d6c3450ab74b457048f19fbd9cb01dc98b746fcb7b82ab9d86b8afacfde7",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-class-avanzado-6",
+      "content_sha256": "fc2d56e03d36a7ca6f1eea20343ec3d53abd2c5fdbaedcba8cd1d5b2431556ee",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-class-avanzado-7",
+      "content_sha256": "0d57a751b7c43fed714976cad49b25678c19dd3aa4cf8c73f28ee68036dc5acb",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-class-avanzado-8",
+      "content_sha256": "fdf665254e29cacbb5145c1b71969c58a43444cdb7bd9d612c931f0d55781622",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-class-avanzado-9",
+      "content_sha256": "371c3082784c96f60f849f9e399a07ee69c536d198dec2dbad1047eeb4337137",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-class-avanzado-10",
+      "content_sha256": "bdfa0ed5d7c759435e53b7ebe8796b61450dcb79cc53f15420fc8a2d80f41da5",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-class-avanzado-11",
+      "content_sha256": "330c3e39512f98d1f6248458f7c4be75cf66d2e227ad650b1ee9cbbfc4534d97",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-class-avanzado-12",
+      "content_sha256": "dcaa3e24ccd340d5db1b9569b0ef35d8b1fd6cec4cda36c384537f5d6d1ff5d8",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-class-avanzado-13",
+      "content_sha256": "11742022191059b8bc4e90634905c686c0329eb3c023763e3c5eca58caf72a54",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-class-avanzado-14",
+      "content_sha256": "fdd1fda8b21511f727595c4d34bc1d2b82cca26b2be92f9ecba75475e03d87d9",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-class-avanzado-15",
+      "content_sha256": "dfe3b55d4c8eb1624fc3cc27af9f69e85753058cb49655f02466cba644a56fb1",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-class-avanzado-16",
+      "content_sha256": "6b8879d6f307e61cd44b03d2279f9b74940be1e92d6ca60f5dd765d1cfdb29f6",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-class-avanzado-17",
+      "content_sha256": "2c5e095d665153e4e0ccf2258d6f1f0cadde833b2a29f60f0fb3b8732ae99099",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-class-avanzado-18",
+      "content_sha256": "8002afba44ce404a929afaf14a7555c07ec78bf90fae7c8c3a58cb66840bd419",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-class-avanzado-19",
+      "content_sha256": "09f031f75f53c252aa4c539c3267dd793569dd4f264e98c1a96005af07bfdecc",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-class-avanzado-20",
+      "content_sha256": "c5a8b9d95aee9adae1636b15898127abc3e027c1941378c42049ed5931460691",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-class-avanzado-21",
+      "content_sha256": "e42e3ec935a0a346e3d49661e87f4fa224e8ca70cb11640f366111d03591f42b",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-class-avanzado-22",
+      "content_sha256": "b41a568e6787a0f32e97f5826f6b395f05756c537785c33e4bc8325635cce8d2",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-class-avanzado-23",
+      "content_sha256": "38f52c90fed89c0de776f0ed971786395cc90c1f05b02891e0116f4bd2000243",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-class-avanzado-24",
+      "content_sha256": "0fe71d71bc33621f6aa37a4b443661a49ba06eac8b52b349337d019632da0049",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-class-avanzado-25",
+      "content_sha256": "30880edac4ce2c36cd33cc5255d828ee879e395e943916f228538efea30c16f9",
+      "objective_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "m1-adeq-quiz-avanzado-26",
+      "content_sha256": "0e5e44b446302010af510e92ceb0b832213cdd8214392623ca14f166bcf42c27",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-quiz-avanzado-27",
+      "content_sha256": "8b710ef761092aa9a1dd17273b9d69d8904ba2b36e5306119cf05306017ba3cb",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-quiz-avanzado-28",
+      "content_sha256": "1343c9a14434b412f945d1663205cfb4f7e0db3e6f0135a12d1887b59998a4eb",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-quiz-avanzado-29",
+      "content_sha256": "9f660b611218dd4328a5f24b9d1ec4f306adf182583ff74ca66ba212e4fdebdb",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-quiz-avanzado-30",
+      "content_sha256": "da68f70f3b01e916b8b49eb5e612ac4a4c1d5376df2602d70f8b0ba4a3b971c8",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-quiz-avanzado-31",
+      "content_sha256": "6b991b5a88c3b696d8b6135558030d0b07f35a279e6025bf510d7e7c4aaf7052",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m1-adeq-quiz-avanzado-32",
+      "content_sha256": "e456cb773ace250c6d7671c085d0d2726251e5bca6d686bc301ae8dd77faf39c",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m1-adeq-quiz-avanzado-33",
+      "content_sha256": "6599dacdf557f3b6b19c1425f0bf586f8f306414cd898f949146dfeb834ae2d8",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m1-adeq-quiz-avanzado-34",
+      "content_sha256": "c2163b3d78193b1f535fac52c8753cfe4ff4ea60f1a965a8f77aac3d2b165b59",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m1-adeq-quiz-avanzado-35",
+      "content_sha256": "feb9a481a1dad34d86c26bcf6b93155e105d9828d316af56aca1a923e5a772a4",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m1-adeq-quiz-avanzado-36",
+      "content_sha256": "2adae4eb8027f94b25976585bd00472c78eec43dc40d3d4844ddd1014e1ecf96",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m1-adeq-quiz-avanzado-37",
+      "content_sha256": "fc96a9fbdd87750eaf9d987f57cf540255dafdd76ba4cca1efcd847f15513117",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m1-adeq-quiz-avanzado-38",
+      "content_sha256": "f16c1f67c4720237246d64b26f4ba2656accd86a8fa6b137dffc3ae01885736d",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m1-adeq-quiz-avanzado-39",
+      "content_sha256": "adce5fc4ddc058bda171414a4f4052c62194f3d0b546b5bd0dba2138656bdae8",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m1-adeq-quiz-avanzado-40",
+      "content_sha256": "1c470386e05c602582b7563c9bd2fe0cb0dcec43c63b9260aaa4060c6c3caa18",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m1-adeq-quiz-avanzado-41",
+      "content_sha256": "a4bcc7012238939497563e0375fa237ecf60205897d274552b2a79bc4d132e3c",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m1-adeq-quiz-avanzado-42",
+      "content_sha256": "316b1eb13dea28ed7f50478b9bbb2efba3827e6a164357961572aac43240abf2",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m1-adeq-quiz-avanzado-43",
+      "content_sha256": "91fa0dfe63801899e860007b89fd9794e826a2739e9274eb1f18fdec4882fc26",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m1-adeq-quiz-avanzado-44",
+      "content_sha256": "e8cb58e5ee9051bb0c2a7f3a29586a3a6bc263cd9ed543521c8989e19b5dc12b",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m1-adeq-quiz-avanzado-45",
+      "content_sha256": "dd16d970a9dcc88936f174ae0af3c7fd8f80a79792e4f6b99aa827a7e38e983f",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-avanzado-1",
+      "content_sha256": "a45f93d55ab0306775f7595f01ea308186e30e04343c2593eae82efdc18e81ea",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-avanzado-2",
+      "content_sha256": "d26dfe2c155fec09e3c81ed7287acd8ed7df75c707aa5ce984ba9464e0d490a7",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-avanzado-3",
+      "content_sha256": "1ae43c25f94d9eeece135db10382bbda087b577f0b1ed3a74ef6ac10b908de47",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-avanzado-4",
+      "content_sha256": "7adb675cdccb0b548531f6c94e3d2c1465a422d0b8796ec5233bf99bb41f9436",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-avanzado-5",
+      "content_sha256": "222f83c92cb98b073f80506b514665c2b4a628f6f47617f33b07ade78ee6a564",
+      "objective_ids": [
+        "AR-02",
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-avanzado-6",
+      "content_sha256": "40d5d81179032fafb934056c2f93989b790ba88b810dbdce6249af705be8225b",
+      "objective_ids": [
+        "AR-02",
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-avanzado-7",
+      "content_sha256": "aedafe1590a9a132e3a393e576724c5e57f96a893e8b89c95d702dc1f651ae2a",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-avanzado-8",
+      "content_sha256": "94bc0b1642042f911b3be8c04f69b337d9a6ee94b18166856c93eb1ba72fc04f",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-avanzado-9",
+      "content_sha256": "35734076ad4b733549fe0b652e9935b3c1ad4c3c55e719a3ad319ad6a30c6b22",
+      "objective_ids": [
+        "AR-02",
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-avanzado-10",
+      "content_sha256": "244985206bc3c2475c31ce2d219c793fe1fdfb0c45681c12eb289b7fe6e841ba",
+      "objective_ids": [
+        "AR-02",
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-avanzado-11",
+      "content_sha256": "3569f31b17d95a89467a728facbb774c7ad11326c3c4c6ea763ca0212e5e4710",
+      "objective_ids": [
+        "AR-02",
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-avanzado-12",
+      "content_sha256": "d2635ac1bf3026b678a41d3437d3fbb24521dc85e5bd784356e625b6ce12ef6d",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-avanzado-13",
+      "content_sha256": "df7420cd2e2ae9501cec511ba25c1481a7d8385362a25eebdba6473b5395048e",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-avanzado-14",
+      "content_sha256": "7bc18c5d8e54f867b62483804539f5dc61ce2df650d47f43743aab30964d489d",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-avanzado-15",
+      "content_sha256": "6326946d0d6917daac055e139dd07806b988c8253c102d91b2950d6e00527e47",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-avanzado-16",
+      "content_sha256": "3e1d870ec15766355a5fa0f464c15997779e1c84d7f21cf86e441e5ab6861405",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-avanzado-17",
+      "content_sha256": "a38a5dbf25eebb32052ddf9010bd3501e665570ab041cdc4fdb9a4e40957e4dc",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-avanzado-18",
+      "content_sha256": "a425ab8e527f8d837bbac435e5c35aa5d2722ae1497f78d7f2f5e904f3539b97",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-avanzado-19",
+      "content_sha256": "7f7916785ecf89e62d187eb83ccdc0c5a555a258f92ac9f371fde6a1288aa409",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-avanzado-20",
+      "content_sha256": "e5a696a157bc44245884f73ea64ee4c396711879d78b48b419bc38b7143a82fc",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-avanzado-21",
+      "content_sha256": "30cd89b7ad0d3dd1d4e4c030e11b0b39dd8a9f851c42846ac8d0e7e0858fe6ba",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-avanzado-22",
+      "content_sha256": "748ded4426b63d2cb71960df7731f2cdf858c0cbe8ede5385e5d2ecb48a77c69",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-avanzado-23",
+      "content_sha256": "2fb8a0b1f3a0b8f91d18aa7d3e4312d887252c159e6dcf10d774ec51cd29be7e",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-avanzado-24",
+      "content_sha256": "7e6544fa725877af6dbd7a873b4a8efea52c2f35e48802ec1c48f87f777709e4",
+      "objective_ids": [
+        "AR-02",
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-quiz-avanzado-25",
+      "content_sha256": "63cc7d73d9a0a35b028f14737e4541d8cfbf40edbdf0fcb4ce475e601b433186",
+      "objective_ids": [
+        "AR-02",
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-quiz-avanzado-1",
+      "content_sha256": "1e7fa1b267ce0a6ce1d3261267fd29ea825cb39aa9241de12de98d25281899e1",
+      "objective_ids": [
+        "AR-02",
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-quiz-avanzado-2",
+      "content_sha256": "35b5a815e4c2ef24c3f16f34cb1dbb02705e69d3b447483d3bbfdf6287626258",
+      "objective_ids": [
+        "AR-02",
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-quiz-avanzado-3",
+      "content_sha256": "f565573b1c1ba3b6f204ef2c3f96247c31b16027efa617696aeedd87762b07a1",
+      "objective_ids": [
+        "AR-02",
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-quiz-avanzado-4",
+      "content_sha256": "0cd2d2d6bb076c93a6146686c61af294117f186576cc5c927dd2fd20fcdbeb2e",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-quiz-avanzado-5",
+      "content_sha256": "bfd59f26344fa6854d095a3de3af73e774a57ea747f48be5bd1805b7a38c2084",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-quiz-avanzado-6",
+      "content_sha256": "c3252446a6d3c6e8f6fcadece4a92b80f1899d66bec1c740b65b5441e782fe3c",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-quiz-avanzado-7",
+      "content_sha256": "de796bd1ed45877f9f3ee0d13c32084829b7ba86144b426d87232609afa9555b",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-quiz-avanzado-8",
+      "content_sha256": "666cbc392178ec96861aa6bb667e64094021f8097c99cb9139d1540e8122c5a5",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-quiz-avanzado-9",
+      "content_sha256": "f1b11d30de2fdd4a4cd1a7e7b75e76420e57e021a7da0042b23870828734e98c",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-quiz-avanzado-10",
+      "content_sha256": "62c5cc128d40ef60bf5b600d9730c76185551317eae10f570b94e0cb09123ef4",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-quiz-avanzado-11",
+      "content_sha256": "a17753640ad2da3ebded5af78f6f89adb8e89aa4cf086b240920bbd68d210b34",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-quiz-avanzado-12",
+      "content_sha256": "7df8002d312e779ab11172280fc5e9907e541fb94201943b8d614a1eea971498",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-quiz-avanzado-13",
+      "content_sha256": "06a6decbdd857da5c23e191c83692f6fc2572bb80146f7c9193b9dd7c9eefa05",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-quiz-avanzado-14",
+      "content_sha256": "4fe3cd78c5953141b6ef2d1d07302a4855627abe31aacb72c66852481cadc46e",
+      "objective_ids": [
+        "AR-02",
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-quiz-avanzado-15",
+      "content_sha256": "0b408ea89cf17c68a779cf9891d9e556b6a480aa1467b8d77dc790ea1b8a0f08",
+      "objective_ids": [
+        "AR-02",
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-quiz-avanzado-16",
+      "content_sha256": "7d95208f14375bbdd393c40f1d898ae4d8400095e3887889a2805ade68cb11b8",
+      "objective_ids": [
+        "AR-02",
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-quiz-avanzado-17",
+      "content_sha256": "3474540d4c04c0d711bcee3210253d1820f71765b8009b485fb6efb0138ebf09",
+      "objective_ids": [
+        "AR-02",
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-quiz-avanzado-18",
+      "content_sha256": "adea38f852ffa5668b8ed08ea088d2175f609a4f8d713cff0b44e0b344654fa2",
+      "objective_ids": [
+        "AR-02",
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-quiz-avanzado-19",
+      "content_sha256": "d94d231247cc1870e6bcdc8aec0b47d0e077a42d3b3bb95a2fdaf0549606f8e2",
+      "objective_ids": [
+        "AR-02",
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-quiz-avanzado-20",
+      "content_sha256": "8aa40e803838fdccf04350c69de370a506683c22dcdbf3a0da5bfae2d5701723",
+      "objective_ids": [
+        "AR-02",
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-quiz-avanzado-21",
+      "content_sha256": "51f05a740820c88d2d212677bdf4cfafa607c1c6fe4c33325c7a3f381cb4b69a",
+      "objective_ids": [
+        "AR-02",
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-quiz-avanzado-22",
+      "content_sha256": "3ba42061265bdb81b7c743793f626cdf3fba3552a6061fdd303a8c8acc5aff96",
+      "objective_ids": [
+        "AR-02",
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-quiz-avanzado-23",
+      "content_sha256": "fcfc279bfa2b12431648efe0ec0b2d82783d89fa7e77e3bc6afcb3b5e33a0bfd",
+      "objective_ids": [
+        "AR-02",
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-quiz-avanzado-24",
+      "content_sha256": "a3297a1cf843c04c351039e50fb7869d5a3d07e8506093fcd6f27d95fdc24b17",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-quiz-avanzado-25",
+      "content_sha256": "793e3213b0902e3c0566fedcfe3cee637c824da0086747c9118a00c539452df6",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m1-adeq-build-avanzado-26",
+      "content_sha256": "d08f425c8b4a4710f52705010d712b4f2aa4b9afb00a6dbc3deca30db2506400",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-build-avanzado-27",
+      "content_sha256": "3cca85a4cebec669cbc736227e8a6166b6139efe20d3bc63cce6c6708108932a",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-build-avanzado-28",
+      "content_sha256": "2aeb949b2bf7dca5af75ef1be8cfc1e4dea610b952ac0ced34d1e3760d4291df",
+      "objective_ids": [
+        "AR-02",
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m1-adeq-build-avanzado-29",
+      "content_sha256": "ff8364442187be796ccdb433c130fbd1a44d1a336a23f17e0ce1756e7db4e387",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-build-avanzado-30",
+      "content_sha256": "b88092c850b9aadfdf0095ff5ae82447cab42ad5c671189b2d25a589d45579a7",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m1-adeq-build-avanzado-31",
+      "content_sha256": "47e451a406fecf201fb94e723400ab50e8454423ad98886eb47b5ac8ebfee684",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m1-adeq-build-avanzado-32",
+      "content_sha256": "531db2d9ee465afa08d1f500ff7b26dfd0dd8e6189129d8de065c04eaa53be31",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m1-adeq-build-avanzado-33",
+      "content_sha256": "f0e5ea21ebebb49be4e164fcfe57bc721aa23cfb4e7993a21b314f4af14f5c1c",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m1-adeq-build-avanzado-34",
+      "content_sha256": "9060ba4260cc1e8e38d121d3b496d522dfaa3d7f69c2fe1687228439f5de741c",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m1-adeq-build-avanzado-35",
+      "content_sha256": "31b706439dd52e12114c1b73ca3162bddffb2dc51a47de12c0a51f053f4ec311",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m1-adeq-build-avanzado-36",
+      "content_sha256": "65c717de12f08fe931cf173eae48625db97796caa957a77783953ea34052c67f",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m1-adeq-build-avanzado-37",
+      "content_sha256": "8ed0da8b6b0c45f836f8b52ed03df5b274085fb008179715b358a365b483ff72",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m1-adeq-build-avanzado-38",
+      "content_sha256": "7a262098f6548716145ec9fb394ee6ece80a82400e6c982f4ff674ecc0f11bee",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m1-adeq-build-avanzado-39",
+      "content_sha256": "8e3c67d12b2acfcbfc3b50781352ba4bc775895a41c04532e18b251fc2d1fb67",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m1-adeq-build-avanzado-40",
+      "content_sha256": "850c59251a46f585c81c7b5530d3dadfa8a3b846f93209b31603ef82185d7389",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m1-adeq-build-avanzado-41",
+      "content_sha256": "277b6c010155122a5f9d7c23813f3508eeb9888207e8714f89f67963613256b9",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m1-adeq-build-avanzado-42",
+      "content_sha256": "475b15927430cd40790e18cd3b014e455af1fbb3fb3bb64efc757ade188aef89",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m1-adeq-build-avanzado-43",
+      "content_sha256": "26e7d1765fa74d798e86c6f9d5cb5f7c64fbeb818de622e45112d5ff76bddf8d",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m1-adeq-build-avanzado-44",
+      "content_sha256": "2162c7c707b3d64511133f54cb2a5fe455b57447042adf3b929783d4ee210211",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m1-adeq-build-avanzado-45",
+      "content_sha256": "24f3a078024612166033c01695ec34d275dea1558f04876ab1fc92569acb2cad",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-avanzado-1",
+      "content_sha256": "40f1b88cae4a83d9bd791c5502d49fa8a087c912522802c8ba0a739305e2c6e3",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-avanzado-2",
+      "content_sha256": "084c2a9aeb814d554843cca4ccbb2024d5110a5e3fe3863f7db362997cbc7636",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-avanzado-3",
+      "content_sha256": "c4df30f4a878279aa8b4e485401de8f90ec520042d5b5c88d0c422040a6f2534",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-avanzado-4",
+      "content_sha256": "951849b818f1254114a0f16d7cbd3a3c6181447c75849e7dfdb73e7023a00c45",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-avanzado-5",
+      "content_sha256": "f158bbb35741ae9093cab1239dd376c961627ec479ca1a85cce899b2881f3e7f",
+      "objective_ids": [
+        "AR-02",
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-avanzado-6",
+      "content_sha256": "976fb09d66f95cb41f65b31077bf004438a14505316e2192d2abd54e6aa5a369",
+      "objective_ids": [
+        "AR-02",
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-avanzado-7",
+      "content_sha256": "67b1a9ff37d3b7a012f9ba44390aca137953c1d0179187e316b788855d4922f8",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-avanzado-8",
+      "content_sha256": "93862db9f7b4f54397b3560a2f7fb4e9677cb17832dbcb74d198742137c30e3f",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-avanzado-9",
+      "content_sha256": "74735e142fea1cb2bff57321a0a7d5e67373c16b149b01e5291071b38e35a227",
+      "objective_ids": [
+        "AR-02",
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-avanzado-10",
+      "content_sha256": "2e17b8769dd7e95826a17e86e3ffe7160bdb142096e5dc2f7b52c05882ecabda",
+      "objective_ids": [
+        "AR-02",
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-avanzado-11",
+      "content_sha256": "6fef5edeca545ff2d58b960fbe318b52b4348ca9c72786ae069658f5e4fc2ca5",
+      "objective_ids": [
+        "AR-02",
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-avanzado-12",
+      "content_sha256": "c78cf36fa17786b3c634e7aeef568197a11c7b7c6ed76b8e5099860cf278d45d",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-avanzado-13",
+      "content_sha256": "341ecac5d713c67fa0bbafe8e804e44e7b0e98bb61e25ba7aae2e4c4c8423efe",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-avanzado-14",
+      "content_sha256": "16491b58dee90e9c36301de4cb9a6245ce2386b736007f56732933fecdccd72a",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-avanzado-15",
+      "content_sha256": "1bd752fe5ba4fe9bb5a3f5406f7666ed87209dcac3b18822b55f626f97e4cb80",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-avanzado-16",
+      "content_sha256": "d2b1e29bb7340ed9b8d6609cda248bb0598bcb60203189bd3f865de250f69e63",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-avanzado-17",
+      "content_sha256": "3a52dff3aa6d21480fa1f8fb482f89606df98ec72e87f5db5ce7009d348b2a7f",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-avanzado-18",
+      "content_sha256": "93e1262f240f338ad0aaa6ca890afeba7e957b0d64eabb5f3f0e65915463cd70",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-avanzado-19",
+      "content_sha256": "356b8a7152c73bcb135ca7662898c030cd7eaaa1e4f7246b3ccd864cdf527363",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-avanzado-20",
+      "content_sha256": "06fa791a2d2ada8b1a7471864a9c51955d27b66c20a6e7ff0fc93203776f53a6",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-avanzado-21",
+      "content_sha256": "92f6d92e47eb647ae55de3f65b6cb0a3cc6b9fb825044d07c7bf93c3308b7b02",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-avanzado-22",
+      "content_sha256": "c114d01680b0d5c10d634bf2e03b66c79ff73554e327fb618700cedf1b64fba3",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-avanzado-23",
+      "content_sha256": "17dba017aaf527f1d347ad3bae1353b0d5586dd73b9aebf68d76472212b905e1",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-avanzado-24",
+      "content_sha256": "815319bc19299273ad115ec8af92fcfd68f1b1d47eb584dbd44f4d16075a1c65",
+      "objective_ids": [
+        "AR-02",
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m2-adecuacion-y-referente-build-avanzado-25",
+      "content_sha256": "6123637db4569afa00667fc4dcda0569dc0a6cae30c284f59e2d2aaa6a3accb9",
+      "objective_ids": [
+        "AR-02",
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-build-avanzado-1",
+      "content_sha256": "ab0f69735f17068800a69800d7fbaf250457ed59d2342051610c398c8afcd563",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-build-avanzado-2",
+      "content_sha256": "5880879787cfeac64f972d0e738be82fdcba87088060324470345543ab4f296a",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-build-avanzado-3",
+      "content_sha256": "69e32d13cd12dec3b1f85bb4199f2a9a8000e3a836df16ff5d5816d736531205",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-build-avanzado-4",
+      "content_sha256": "a488de3b6d3ee0585344a02d185af347beeee8aac69d3d28207f8d0e9f048703",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-build-avanzado-5",
+      "content_sha256": "bab0ed2f410d7df6aa38e2fed81551a9af523061bcabe5d92d0e902254c7b010",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-build-avanzado-6",
+      "content_sha256": "a40817362b94e9c388572fca6116de54fe576b9d9c603135f220d936a9ba692c",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-build-avanzado-7",
+      "content_sha256": "e15779900f560e648d7a94b4b7c7153fd81eb6fa6670d6c51939281e623c3706",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-build-avanzado-8",
+      "content_sha256": "43ebda72b161389ef8f4fb9f32a9cf50ee614ef2abdd30f958c23531dcb48180",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-build-avanzado-9",
+      "content_sha256": "a8cfb1ca5c83e3f8eaffe3144650d0be93ae9a8938c584f48f120e7ef5e16405",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-build-avanzado-10",
+      "content_sha256": "aa1d003f8bdf0cff596c063b3bb65979cb8cff986d970b2847d68dd9c7a78972",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-build-avanzado-11",
+      "content_sha256": "d7262fa829ef574fbe82bb7832c00b81f61a71c1b96f221861e026dd49b91b01",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-build-avanzado-12",
+      "content_sha256": "30ad7d4741792ddd772863f5184021048c61b271ca4c11867db10739025cc9ab",
+      "objective_ids": [
+        "AR-02",
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-build-avanzado-13",
+      "content_sha256": "f9c6f1c3cb8e0160db59f395e355eae20e908d0198cca0e44ff3b16e23fe413e",
+      "objective_ids": [
+        "AR-02",
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-build-avanzado-14",
+      "content_sha256": "1447064686919ee187b77b8a6a9fbd3d27032d1d00af037cb2830ab9063943b2",
+      "objective_ids": [
+        "AR-02",
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-build-avanzado-15",
+      "content_sha256": "bc12825dbd3b00612a9a1521ce3506bc621301df61d177c30ea7e6aab1a50590",
+      "objective_ids": [
+        "AR-02"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-build-avanzado-16",
+      "content_sha256": "fbe5696dd20360e9ebf4262177e681dc9ff0934c776942736b2d26972977247f",
+      "objective_ids": [
+        "AR-02",
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-build-avanzado-17",
+      "content_sha256": "5e9e6f891df9b48f70ed02081bbf10a2e89d3c11b5a30a87d8db043b63fa18f2",
+      "objective_ids": [
+        "AR-02",
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-build-avanzado-18",
+      "content_sha256": "1b1ae1d478f5d47f4b98c8a70476270c1681c19f73d8d1d82453b81e67676f4c",
+      "objective_ids": [
+        "AR-02",
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-build-avanzado-19",
+      "content_sha256": "5581255a0b0e930dd7f6641849621ecd63e7daae650c557bff4f056a489960d8",
+      "objective_ids": [
+        "AR-02",
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-build-avanzado-20",
+      "content_sha256": "eb2eac782b9d4d58a6f05a9776323bfa3f44a80a70c4c922a49577ecf6c4bbb6",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-build-avanzado-21",
+      "content_sha256": "56aae2c12cc1ea53c9b8be47527b3c0596433532abd2f7405929c11e0cf34dd9",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-build-avanzado-22",
+      "content_sha256": "449bc972de536f1a7f46c859198ff6377223aaef4be8ff53d2f46631532c2701",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-build-avanzado-23",
+      "content_sha256": "25a4e31aeea3a79b11ee5597632116da3d0fd8bb96cd9ac304961f649f073e0f",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-build-avanzado-24",
+      "content_sha256": "318813a52dbc73d1da190628039446a87ea622e59161fa70fb5de839150ddb95",
+      "objective_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "m3-adecuacion-y-referente-build-avanzado-25",
+      "content_sha256": "81744ed84712d979d9b2be16eb748dc58241e106dc249b4b12357446361dcdab",
+      "objective_ids": [
+        "AR-03"
+      ]
+    }
+  ],
+  "batch_id": "ESPANOL-02-Adequacy-450"
+}
