@@ -1,0 +1,81 @@
+{
+  "scope": {
+    "area": "espanol",
+    "topic": "Gramática y semántica",
+    "subtopic": "Adecuación y referente"
+  },
+  "checkout": "c868b61c5bbde8578599e069beb3b462dbbd7d1d",
+  "native_ci": {
+    "run": 53258427064,
+    "checkout": "c868b61c5bbde8578599e069beb3b462dbbd7d1d",
+    "status": "SUCCESS",
+    "job": 164931768250,
+    "artifact": 18449802388,
+    "digest": "51c16c90d0681174d2ee6a7e03bfb172a45bb567c2dacc3f60158245adfd56d1",
+    "report_sha256": "8c2fcb83de955ecf4c0fc3a2e7cbee385451680dab408e79092230a6594b74f3"
+  },
+  "native_pages": {
+    "run": 53259858134,
+    "checkout": "c868b61c5bbde8578599e069beb3b462dbbd7d1d",
+    "marker": "c868b61c5bbde8578599e069beb3b462dbbd7d1d",
+    "status": "SUCCESS",
+    "build_job": 164936161194,
+    "deploy_job": 164937046264,
+    "artifact": 18450556956,
+    "digest": "2c015a8e693fc54d3e1a6c89a458c582f72bca0df8927987a98d5027ad80d500"
+  },
+  "records": [
+    {
+      "scope": "adequacy",
+      "engine": "chromium",
+      "profile": "desktop",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "adequacy",
+      "engine": "chromium",
+      "profile": "mobile",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "adequacy",
+      "engine": "firefox",
+      "profile": "desktop",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "adequacy",
+      "engine": "firefox",
+      "profile": "mobile",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    }
+  ],
+  "teacher_status": "PENDING",
+  "empirical_status": "NOT_RUN",
+  "physical_device": "NOT_RUN",
+  "screen_reader": "NOT_RUN"
+}
