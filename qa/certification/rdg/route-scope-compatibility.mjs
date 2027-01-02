@@ -151,6 +151,24 @@ export function scopedReviewDependency(scope,path,expected,read=readFileSync){
   },
 `;
   let src=actual.toString("utf8");
+  const adequacy = `  {
+    id: "adequacy",
+    area: "espanol",
+    topic: "Gramática y semántica",
+    title: "Adecuación y referente",
+    Preview: reviewPreview(
+      "adequacy",
+      () => import("@/lib/rdg/adequacy-candidate").then((m) => m.ADEQUACY_REVIEW),
+    ),
+  },
+`;
+  if(src.split(adequacy).length===2){
+   const prior=Buffer.from(src.replace(adequacy,""));
+   if(hash(prior)==="02afa355c2f0ff1b700b80f414dade8a3262be3bbff8efad1db812e655204c9e"){
+    if(hash(prior)===expected)return prior;
+    src=prior.toString("utf8");
+   }
+  }
   const hypernymy = `  {
     id: "hypernymy",
     area: "espanol",

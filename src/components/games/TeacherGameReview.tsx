@@ -1,3 +1,4 @@
+import {AdequacyCard,adequacyPool} from "./AdequacyCard";
 import {HypernymyCard,hypernymyPool} from "./HypernymyCard";
 import {HomonymyCard,homonymyPool} from "./HomonymyCard";
 import {MorphosyntaxCard,morphosyntaxPool} from "./MorphosyntaxCard";
@@ -24,7 +25,7 @@ import {createProportionsPreviewProvider,type ProportionsGameCandidate} from "..
 type ReadingCandidate=ComponentProps<typeof ReadingInference>["item"];
 type CandidateScope="Fracciones · candidatos"|"Proporciones · candidatos"|"Idea principal · candidatos"|"Vocabulario en contexto · candidatos";
 const vocabularyScope="Vocabulario en contexto · dos y tres fuentes";
-type ReviewScope="Hiperonimia"|"Homonimia y polisemia"|"Morfosintaxis"|"Cohesión y coherencia"|"Sinónimos y antónimos"|"Categorías gramaticales"|"Análisis de textos"|"Lectura comparada"|"Lenguaje figurado"|"Lectura crítica"|"Inferencias"|"Vocabulario en contexto"|"Porcentajes"|TeacherGameScope|CandidateScope|typeof vocabularyScope;
+type ReviewScope="Adecuación y referente"|"Hiperonimia"|"Homonimia y polisemia"|"Morfosintaxis"|"Cohesión y coherencia"|"Sinónimos y antónimos"|"Categorías gramaticales"|"Análisis de textos"|"Lectura comparada"|"Lenguaje figurado"|"Lectura crítica"|"Inferencias"|"Vocabulario en contexto"|"Porcentajes"|TeacherGameScope|CandidateScope|typeof vocabularyScope;
 declare const ADM_TEACHER_CANDIDATE_BATCH:{percentages:readonly ProportionsGameCandidate[];fractions:readonly ProportionsGameCandidate[];proportions:readonly ProportionsGameCandidate[];idea:readonly ReadingCandidate[];vocabulary:readonly ReadingCandidate[];contrasts:readonly ReadingCandidate[]};
 const batch=typeof ADM_TEACHER_CANDIDATE_BATCH==="undefined"?{percentages:[],fractions:[],proportions:[],idea:[],vocabulary:[],contrasts:[]}:ADM_TEACHER_CANDIDATE_BATCH;
 const selectedProportions=createProportionsPreviewProvider([...batch.proportions,...batch.percentages]);
@@ -45,6 +46,7 @@ export function TeacherGameReview(){
  const [revision,setRevision]=useState(0);
  const [done,setDone]=useState(false);
  const pool=useMemo(()=>{
+   if(scope==="Adecuación y referente")return {kind:"adequacy" as const,rows:adequacyPool(level,mode)};
    if(scope==="Hiperonimia")return {kind:"hypernymy" as const,rows:hypernymyPool(level,mode)};
    if(scope==="Homonimia y polisemia")return {kind:"homonymy" as const,rows:homonymyPool(level,mode)};
    if(scope==="Morfosintaxis")return {kind:"morphosyntax" as const,rows:morphosyntaxPool(level,mode)};
@@ -85,7 +87,7 @@ export function TeacherGameReview(){
   <h1 className="text-3xl font-black">Revisión integral de Juegos</h1>
   <p>Recorre cada reactivo del banco de juego utilizado por la aplicación, sin selección aleatoria. Puedes probar sus alternativas y volver a cualquier ID. La revisión conserva el historial del estudiante y no concede certificación. En Vocabulario en contexto, elige la modalidad y el nivel para recorrer los 450 juegos. La selección «dos y tres fuentes» conserva los 36 contrastes anteriores. En Fracciones y Proporciones puedes revisar 450 candidatos por subtema. Filtra por nivel y modalidad. Elige «Proporciones · candidatos» para contrastar las mismas fichas de la sesión docente sin modificar el historial.</p>
   <div className="grid gap-3 sm:grid-cols-3">
-   <label className="block" htmlFor="teacher-scope">Subtema<select id="teacher-scope" aria-label="Subtema" className="tile block w-full bg-card" value={scope} onChange={e=>selectScope(e.target.value as ReviewScope)}>{teacherGameScopes.map(s=><option key={s.name} value={s.name}>{s.name}</option>)}<option value="Hiperonimia">Hiperonimia</option><option value="Homonimia y polisemia">Homonimia y polisemia</option><option value="Morfosintaxis">Morfosintaxis</option><option value="Cohesión y coherencia">Cohesión y coherencia</option><option value="Sinónimos y antónimos">Sinónimos y antónimos</option><option value="Categorías gramaticales">Categorías gramaticales</option><option value="Análisis de textos">Análisis de textos</option><option value="Lectura comparada">Lectura comparada</option><option value="Lenguaje figurado">Lenguaje figurado</option><option value="Lectura crítica">Lectura crítica</option><option value="Inferencias">Inferencias</option><option value="Vocabulario en contexto">Vocabulario en contexto</option>{batch.contrasts.length>0&&<option value={vocabularyScope}>{vocabularyScope}</option>}{batch.percentages.length>0&&<option value="Porcentajes">Porcentajes</option>}{batch.fractions.length>0&&<option value="Fracciones · candidatos">Fracciones · candidatos</option>}{batch.proportions.length>0&&candidateScopes.map(s=><option key={s} value={s}>{s}</option>)}</select></label>
+   <label className="block" htmlFor="teacher-scope">Subtema<select id="teacher-scope" aria-label="Subtema" className="tile block w-full bg-card" value={scope} onChange={e=>selectScope(e.target.value as ReviewScope)}>{teacherGameScopes.map(s=><option key={s.name} value={s.name}>{s.name}</option>)}<option value="Adecuación y referente">Adecuación y referente</option><option value="Hiperonimia">Hiperonimia</option><option value="Homonimia y polisemia">Homonimia y polisemia</option><option value="Morfosintaxis">Morfosintaxis</option><option value="Cohesión y coherencia">Cohesión y coherencia</option><option value="Sinónimos y antónimos">Sinónimos y antónimos</option><option value="Categorías gramaticales">Categorías gramaticales</option><option value="Análisis de textos">Análisis de textos</option><option value="Lectura comparada">Lectura comparada</option><option value="Lenguaje figurado">Lenguaje figurado</option><option value="Lectura crítica">Lectura crítica</option><option value="Inferencias">Inferencias</option><option value="Vocabulario en contexto">Vocabulario en contexto</option>{batch.contrasts.length>0&&<option value={vocabularyScope}>{vocabularyScope}</option>}{batch.percentages.length>0&&<option value="Porcentajes">Porcentajes</option>}{batch.fractions.length>0&&<option value="Fracciones · candidatos">Fracciones · candidatos</option>}{batch.proportions.length>0&&candidateScopes.map(s=><option key={s} value={s}>{s}</option>)}</select></label>
    <label className="block" htmlFor="teacher-level">Nivel<select id="teacher-level" aria-label="Nivel" className="tile block w-full bg-card" value={level} onChange={e=>{setLevel(e.target.value as Level);choose(0);}}>{levels.map(l=><option key={l.value} value={l.value}>{l.label}</option>)}</select></label>
    <label className="block" htmlFor="teacher-mode">Modalidad<select id="teacher-mode" aria-label="Modalidad" className="tile block w-full bg-card" value={mode} onChange={e=>{setMode(e.target.value as Mode);choose(0);}}>{modes.map(m=><option key={m.value} value={m.value} disabled={(scope===vocabularyScope||scope==="Idea principal · candidatos"||scope==="Vocabulario en contexto · candidatos")&&m.value!=="quiz"}>{m.label}</option>)}</select></label>
   </div>
@@ -101,6 +103,7 @@ export function TeacherGameReview(){
     <button className="tile bg-card" disabled={index===pool.rows.length-1} onClick={()=>choose(index+1)}>Siguiente reactivo</button>
    </div>
    {done?<p role="status">Fin del estrato. Puedes volver a cualquier reactivo o seleccionar otro nivel o modalidad.</p>:
+    pool.kind==="adequacy"?<AdequacyCard key={cardKey} item={pool.rows[index]} report={()=>{}} next={advance}/>:
     pool.kind==="hypernymy"?<HypernymyCard key={cardKey} item={pool.rows[index]} report={()=>{}} next={advance}/>:
     pool.kind==="homonymy"?<HomonymyCard key={cardKey} item={pool.rows[index]} report={()=>{}} next={advance}/>:
     pool.kind==="morphosyntax"?<MorphosyntaxCard key={cardKey} item={pool.rows[index]} report={()=>{}} next={advance}/>:

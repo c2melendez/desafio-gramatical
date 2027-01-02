@@ -30175,5 +30175,98 @@
       "src/test/rdg-hypernymy.test.ts": "60a4ce5d724888c59cbedca7e83eb73fa77d656e",
       "qa/certification/rdg/continuity-v244.json": "dad62e9a7102b6a0201ba5dfafeafd35b8a7a230"
     }
+  },
+  "ar_m1": {
+    "project": "ADM",
+    "consumer": "AP",
+    "repository": "c2melendez/desafio-gramatical",
+    "branch": "main",
+    "observed_sha": "71ce00c8cb02e9a8208c251a2eaad12b5259c58e",
+    "date": "2027-01-02T05:54:41.289410+00:00",
+    "authority": "ADM/STEM v2.2",
+    "scope": "Adecuación y referente",
+    "planner": "REVIEW_FULL_NATIVE_SCOPE",
+    "sources": {
+      ".github/workflows/pages-docente.yml": "2f7fea2b283d7f37d3abaa56c27797b8c5015bdf8d27b0eaa4b1e8e8e041ea1a",
+      "qa/certification/rdg/ar-games.mjs": "860cc88407896ccf0b9fd2dbd6a790b6b7392e3ce61ca093cd5c104b692992d6",
+      "qa/certification/rdg/architecture.json": "eb1aa817e7ea491d7014f9666947315b84111c14d3843170977cd052eb37912e",
+      "qa/certification/rdg/plans/ESPANOL-02-Adequacy.json": "301950f85e5db2ba8fee59f96154d6a9b56b72d3f7536ae74fcc6629501b97f9",
+      "qa/certification/rdg/route-scope-compatibility.mjs": "dc0796b44f5a4b690d7d03e6e3f6a3946bf40c8976cc0fcbe854244b8bf103ee",
+      "qa/certification/rdg/validate.mjs": "6c1d73bade05e887e61f532dd7dc0e370ab03f4605497ca678fbc518821a0330",
+      "scripts/audit-shared-review-browser.mjs": "1e2cfdcae75d15c83ac82fe791e2714804b7129f566221aba08060b2e213c3c5",
+      "scripts/rdg-shared-review-browser-entry.tsx": "e348b956b67635a9f84b24d8c3ecaeb8bd393b7f5cecbb43f83749c7c2b7322d",
+      "src/components/games/AdequacyCard.tsx": "c8213f92396c8eb313f9ef8cd6be87f676dc3f2ba1812a01bf74aaacbc35554d",
+      "src/components/games/TeacherGameReview.tsx": "969cdba90eb5d9843261debb7755b1b70207b2e3575382bf00a0d9c8377f888a",
+      "src/components/review/ReviewEntry.tsx": "4b8ad26adb009c60cc2d2b93560dd523c958c8141bd0ae16bb0f52b0db9a2ef4",
+      "src/lib/grammar-m1-next-activities.ts": "4a088eab5fd02992d8c4b76bd42e6c582d675f5eb6ab50e38ad02073e051cdb6",
+      "src/lib/m1-adecuacion-contexts.ts": "725e3da558a5135c049544ebba0a3db5af226baa55ea77b97083c4579ca83cef",
+      "src/lib/m1-referentes-contexts.ts": "ccc713ea97cd4127d07f05a8039d9e76c1bb1da4ee2ff7d5a34575503fa140cd",
+      "src/lib/m2-grammar.ts": "a7e914e50684685156b3f98b15130a5906e176655cd8ba188824ce202a67c010",
+      "src/lib/m3-grammar.ts": "d6209f7fe881bd60b6be9bfbd96a045596e94f91a2df385fe1526355183d71ae",
+      "src/lib/phuma-catalog.ts": "35e32f3f0335297365432965a1e84ace22395c76dd54376d3ae6bd506e49a777",
+      "src/lib/rdg/adequacy-candidate.ts": "6beadebab8276f8232424285684ca595a349feb4607bc1cc0ffe40535109031e",
+      "src/test/rdg-adequacy.test.ts": "044d05dbcbeffa43b3ec33576459c928526b5d7c767fed0c59ff7a884f37bd84"
+    },
+    "measurement": {
+      "line": "ADM",
+      "scope": "Adecuación y referente",
+      "repository": "c2melendez/desafio-gramatical",
+      "criterion": "Juegos A-H 7.11",
+      "cohort_sha256": "52d5cbaef3faccb274004fbaa14d3d3de866feb03df1076a8c504a91af62c7bf",
+      "before_sha": "71ce00c8cb02e9a8208c251a2eaad12b5259c58e",
+      "after_sha": "71ce00c8cb02e9a8208c251a2eaad12b5259c58e",
+      "source_kind": "REVIEWED_LOCAL_LEDGER",
+      "denominator": 450,
+      "accepted_before": [],
+      "accepted_after": [],
+      "start": "2027-01-02T05:50:49.520276+00:00",
+      "end": "2027-01-02T05:54:41.289410+00:00",
+      "evidence_ref": "qa/certification/rdg/ar-games.mjs"
+    },
+    "sac": [
+      {
+        "line": "ADM",
+        "repository": "c2melendez/desafio-gramatical",
+        "scope": "Adecuación y referente",
+        "criterion": "Juegos A-H 7.11",
+        "cohort_sha256": "52d5cbaef3faccb274004fbaa14d3d3de866feb03df1076a8c504a91af62c7bf",
+        "before_sha": "71ce00c8cb02e9a8208c251a2eaad12b5259c58e",
+        "after_sha": "71ce00c8cb02e9a8208c251a2eaad12b5259c58e",
+        "start": "2027-01-02T05:50:49.520276+00:00",
+        "end": "2027-01-02T05:54:41.289410+00:00",
+        "evidence_ref": "qa/certification/rdg/ar-games.mjs",
+        "signals": [],
+        "action": "MEASURE_AND_CONTINUE",
+        "continue_independent": null,
+        "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH"
+      }
+    ],
+    "coordinator": {
+      "run": 53255204982,
+      "artifact": 18448202140,
+      "head": "6a918f5f25be8de185ac1ab7a7545989fd85ca16",
+      "consumer_sha": "71ce00c8cb02e9a8208c251a2eaad12b5259c58e",
+      "contract": "INTEROPERABILITY_VERIFIED",
+      "vigence": {
+        "STEM-01": "REVALIDACIÓN PENDIENTE",
+        "STEM-02": "PARCIAL",
+        "STEM-03": "PARCIAL",
+        "STEM-04": "REVALIDACIÓN PENDIENTE",
+        "STEM-05": "PARCIAL",
+        "STEM-06": "PARCIAL",
+        "STEM-07": "PARCIAL",
+        "STEM-08": "PARCIAL",
+        "STEM-09": "PARCIAL",
+        "STEM-10": "PARCIAL",
+        "STEM-11": "PARCIAL",
+        "STEM-12": "PARCIAL",
+        "STEM-13": "PARCIAL",
+        "STEM-14": "PARCIAL",
+        "STEM-15": "PARCIAL"
+      }
+    },
+    "finding": "H11-10 · H14-03 · H15-03 · AP. Faltaba Repaso para 450 juegos existentes. Validación --uni y ar-games.mjs. 35 tareas mixtas requieren dos vínculos. Contrastar por registro, propósito y antecedente en M4 y comprobar la cola anterior de 14400. M1 sin admisiones. Verificar marcador y H antes de adjudicar. 7.11 REVIEW_FULL_NATIVE_SCOPE. SAC MEASURE_AND_CONTINUE. Sin horas activas ni ahorro comparable. Coordinador 53255204982, proyección de fichas pendiente. Sin aval docente ni prueba física.",
+    "projection": "PENDING",
+    "new_pass": 0
   }
 }
