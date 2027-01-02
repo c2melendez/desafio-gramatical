@@ -1,0 +1,872 @@
+{
+  "schema_version": "7.8",
+  "block_id": "ESPANOL-02",
+  "architecture_sha256": "eb1aa817e7ea491d7014f9666947315b84111c14d3843170977cd052eb37912e",
+  "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+  "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+  "route_scope": {
+    "area": "espanol",
+    "topic": "Gramática y semántica",
+    "subtopic": "Homonimia y polisemia"
+  },
+  "route_specs": [
+    {
+      "scope": {
+        "area": "espanol",
+        "topic": "Gramática y semántica",
+        "subtopic": "Homonimia y polisemia"
+      },
+      "sources": [
+        {
+          "source_id": "PHUMA-UNAH-2026",
+          "sha256": "cd248afe2a90605b1037f3b2fa6d32f070a6a457a6c4830d24b6c6784eaeabf0",
+          "pages": [
+            6
+          ],
+          "finding": "Guía PRE-U UNAH 2026, página física 6. Homonimia y polisemia como recursos para la comprensión de textos cotidianos y profesionales."
+        }
+      ],
+      "didactic_evidence": [
+        {
+          "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+          "accessed_at": "2026-12-11",
+          "finding": "Evidencia moderada para alternar ejemplos resueltos y problemas a resolver.",
+          "limitations": "Sin estimación propia de comprensión, retención o transferencia."
+        }
+      ],
+      "objectives": [
+        {
+          "id": "HP-01",
+          "statement": "Interpretar una palabra por sus indicios en contexto.",
+          "operation": "Sustituye la palabra por un significado posible. Comprueba que la acción y los objetos conserven el sentido de la frase.",
+          "depth": "Interpretar una palabra por sus indicios",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        },
+        {
+          "id": "HP-02",
+          "statement": "Contrastar dos usos de la misma forma en contexto.",
+          "operation": "En la polisemia, una palabra tiene varios sentidos relacionados. En la homonimia, palabras distintas coinciden en su forma. Para comprender una frase, contrasta ambos usos sin suponer que la grafía decide el significado.",
+          "depth": "Contrastar dos usos de la misma forma",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        },
+        {
+          "id": "HP-03",
+          "statement": "Justificar una lectura y descartar otra en contexto.",
+          "operation": "Identifica el ámbito del texto y comprueba qué pista excluye la segunda lectura. Si se pregunta por homonimia o polisemia, consulta las entradas y acepciones del diccionario.",
+          "depth": "Justificar una lectura y descartar otra",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        }
+      ],
+      "foundations": [
+        "Sustituye la palabra por un significado posible. Comprueba que la acción y los objetos conserven el sentido de la frase.",
+        "En la polisemia, una palabra tiene varios sentidos relacionados. En la homonimia, palabras distintas coinciden en su forma. Para comprender una frase, contrasta ambos usos sin suponer que la grafía decide el significado.",
+        "Identifica el ámbito del texto y comprueba qué pista excluye la segunda lectura. Si se pregunta por homonimia o polisemia, consulta las entradas y acepciones del diccionario."
+      ],
+      "bridges": [
+        "Al coser un botón, el hilo pasa por el ojo de la aguja. Aquí ojo se refiere al orificio.",
+        "La entrada del túnel y la entrada de la casa permiten el paso. En cambio, una entrada de cine es el billete de acceso.",
+        "En una guía de informática, la instrucción de arrastrar el ratón hasta un icono alude al dispositivo. El icono descarta la lectura zoológica."
+      ],
+      "common_errors": [
+        "Un código permite acceder a datos.",
+        "Un grifo regula el paso del agua.",
+        "La tuerca se ajusta sin abrir una puerta.",
+        "La partitura corresponde al segundo caso.",
+        "La primera hoja se corta en el jardín.",
+        "La segunda lleva música escrita.",
+        "La capacidad no identifica al agente.",
+        "El horario no determina quién actúa.",
+        "El precio no permite atribuir la acción."
+      ],
+      "activities": [
+        {
+          "id": "HP-A1",
+          "objective_ids": [
+            "HP-01"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Predecir, consultar el ejemplo si hace falta y justificar la lectura.",
+          "representation": "Contraste de sentidos en contextos. Interpretar una palabra por sus indicios",
+          "prompt": "En el taller, Inés apretó la tuerca con una llave. ¿Qué es la llave?",
+          "expected_reasoning": "Apretar una tuerca exige una herramienta que se ajuste a ella.",
+          "feedback": "Un código permite acceder a datos. Un grifo regula el paso del agua. La tuerca se ajusta sin abrir una puerta.",
+          "help": "Busca qué se hace con el objeto.",
+          "acceptance": "Una decisión sustentada, explicación de la causa del error y salida voluntaria."
+        },
+        {
+          "id": "HP-A2",
+          "objective_ids": [
+            "HP-02"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Predecir, consultar el ejemplo si hace falta y justificar la lectura.",
+          "representation": "Contraste de sentidos en contextos. Contrastar dos usos de la misma forma",
+          "prompt": "El jardinero cortó una hoja del rosal y el músico leyó una hoja de la partitura. ¿Qué par respeta el orden?",
+          "expected_reasoning": "El jardín orienta al sentido vegetal y la partitura al papel escrito.",
+          "feedback": "La partitura corresponde al segundo caso. La primera hoja se corta en el jardín. La segunda lleva música escrita.",
+          "help": "Prueba cada interpretación en ambas oraciones.",
+          "acceptance": "Una decisión sustentada, explicación de la causa del error y salida voluntaria."
+        },
+        {
+          "id": "HP-A3",
+          "objective_ids": [
+            "HP-03"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Predecir, consultar el ejemplo si hace falta y justificar la lectura.",
+          "representation": "Contraste de sentidos en contextos. Justificar una lectura y descartar otra",
+          "prompt": "En una crónica se lee que la sala aplaudió de pie. ¿Qué dato permite interpretar «sala» como el público?",
+          "expected_reasoning": "Solo las personas presentes pueden ponerse de pie y aplaudir.",
+          "feedback": "La capacidad no identifica al agente. El horario no determina quién actúa. El precio no permite atribuir la acción.",
+          "help": "Comprueba qué dato perdería sentido al intercambiar las lecturas.",
+          "acceptance": "Una decisión sustentada, explicación de la causa del error y salida voluntaria."
+        }
+      ],
+      "worked_examples": [
+        "Al coser un botón, el hilo pasa por el ojo de la aguja. Aquí ojo se refiere al orificio.",
+        "La entrada del túnel y la entrada de la casa permiten el paso. En cambio, una entrada de cine es el billete de acceso.",
+        "En una guía de informática, la instrucción de arrastrar el ratón hasta un icono alude al dispositivo. El icono descarta la lectura zoológica."
+      ],
+      "transfer_tasks": [
+        {
+          "prompt": "El mecánico cambió la bujía del motor. ¿Qué significa «motor» aquí?",
+          "solution": "Máquina.",
+          "oracle": "La bujía es una pieza de una máquina de combustión.",
+          "objective_ids": [
+            "HP-01"
+          ]
+        },
+        {
+          "prompt": "El fotógrafo retiró el objetivo de la cámara. La atleta cumplió su objetivo. ¿Qué sentidos aparecen en ese orden?",
+          "solution": "Lente y meta.",
+          "oracle": "La cámara admite una lente intercambiable y la atleta alcanza un propósito.",
+          "objective_ids": [
+            "HP-02"
+          ]
+        },
+        {
+          "prompt": "Un editor pidió recortar la columna para que cupiera en la página. ¿Qué indicio descarta una pieza arquitectónica?",
+          "solution": "El espacio en la página.",
+          "oracle": "La página limita la extensión de un texto periodístico.",
+          "objective_ids": [
+            "HP-03"
+          ]
+        }
+      ],
+      "games": [
+        {
+          "mode": "clasificar",
+          "level": "principiante",
+          "objective_ids": [
+            "HP-01"
+          ],
+          "operation": "Vincular cada frase a un significado. Sustituye la palabra por un significado posible. Comprueba que la acción y los objetos conserven el sentido de la frase."
+        },
+        {
+          "mode": "quiz",
+          "level": "principiante",
+          "objective_ids": [
+            "HP-01"
+          ],
+          "operation": "Elegir la interpretación compatible con todas las pistas. Sustituye la palabra por un significado posible. Comprueba que la acción y los objetos conserven el sentido de la frase."
+        },
+        {
+          "mode": "construir",
+          "level": "principiante",
+          "objective_ids": [
+            "HP-01"
+          ],
+          "operation": "Ordenar las evidencias y el significado. Sustituye la palabra por un significado posible. Comprueba que la acción y los objetos conserven el sentido de la frase."
+        },
+        {
+          "mode": "clasificar",
+          "level": "intermedio",
+          "objective_ids": [
+            "HP-02"
+          ],
+          "operation": "Vincular cada frase a un significado. En la polisemia, una palabra tiene varios sentidos relacionados. En la homonimia, palabras distintas coinciden en su forma. Para comprender una frase, contrasta ambos usos sin suponer que la grafía decide el significado."
+        },
+        {
+          "mode": "quiz",
+          "level": "intermedio",
+          "objective_ids": [
+            "HP-02"
+          ],
+          "operation": "Elegir la interpretación compatible con todas las pistas. En la polisemia, una palabra tiene varios sentidos relacionados. En la homonimia, palabras distintas coinciden en su forma. Para comprender una frase, contrasta ambos usos sin suponer que la grafía decide el significado."
+        },
+        {
+          "mode": "construir",
+          "level": "intermedio",
+          "objective_ids": [
+            "HP-02"
+          ],
+          "operation": "Ordenar las evidencias y el significado. En la polisemia, una palabra tiene varios sentidos relacionados. En la homonimia, palabras distintas coinciden en su forma. Para comprender una frase, contrasta ambos usos sin suponer que la grafía decide el significado."
+        },
+        {
+          "mode": "clasificar",
+          "level": "avanzado",
+          "objective_ids": [
+            "HP-03"
+          ],
+          "operation": "Vincular cada frase a un significado. Identifica el ámbito del texto y comprueba qué pista excluye la segunda lectura. Si se pregunta por homonimia o polisemia, consulta las entradas y acepciones del diccionario."
+        },
+        {
+          "mode": "quiz",
+          "level": "avanzado",
+          "objective_ids": [
+            "HP-03"
+          ],
+          "operation": "Elegir la interpretación compatible con todas las pistas. Identifica el ámbito del texto y comprueba qué pista excluye la segunda lectura. Si se pregunta por homonimia o polisemia, consulta las entradas y acepciones del diccionario."
+        },
+        {
+          "mode": "construir",
+          "level": "avanzado",
+          "objective_ids": [
+            "HP-03"
+          ],
+          "operation": "Ordenar las evidencias y el significado. Identifica el ámbito del texto y comprueba qué pista excluye la segunda lectura. Si se pregunta por homonimia o polisemia, consulta las entradas y acepciones del diccionario."
+        }
+      ],
+      "acceptance": [
+        "Comprobar una única solución a partir del estímulo.",
+        "Revisar cada alternativa con una explicación específica.",
+        "Retirar pistas durante la transferencia.",
+        "Validar el regreso al contexto y la navegación con teclado."
+      ],
+      "external_research": {
+        "status": "CALIBRACION_CUALITATIVA",
+        "searches": [
+          {
+            "query": "polisemia homonimia actividades site:intef.es",
+            "date": "2027-01-01",
+            "channel": "web",
+            "results_reviewed": 1,
+            "finding": "Contrastar los sentidos de una palabra con la situación de uso."
+          },
+          {
+            "query": "site:descargas.intef.es \"Palabras homónimas\" homógrafas",
+            "date": "2027-01-01",
+            "channel": "web",
+            "results_reviewed": 1,
+            "finding": "Contrastar la identidad de escritura con los significados distintos."
+          }
+        ],
+        "resources": [
+          {
+            "id": "hp-polisemia",
+            "url": "https://descargas.intef.es/recursos_educativos/It_didac/Leng_Pri/5/04/03_Palabras_monosemicas_polisemicas_homonimas/palabras_polismicas.html",
+            "title": "Palabras polisémicas",
+            "producer": "INTEF",
+            "lineage": "hp-polisemia",
+            "kind": "GUIA",
+            "scope": "DIDACTICO",
+            "access": "CONSULTADO",
+            "locator": "Palabras polisémicas",
+            "finding": "Contrastar los sentidos de una palabra con la situación de uso.",
+            "quality": "Recurso didáctico institucional",
+            "limitations": "Ejemplos de edades variadas; no calibración PHUMA. No se reprodujeron audios.",
+            "decision": "REFUERZA"
+          },
+          {
+            "id": "hp-homonimia",
+            "url": "https://descargas.intef.es/recursos_educativos/It_didac/Leng_Pri/3/04/03_Palabras_homonimas_paronimas/homnimos_y_parnimos.html",
+            "title": "Homónimos y parónimos",
+            "producer": "INTEF",
+            "lineage": "hp-homonimia",
+            "kind": "GUIA",
+            "scope": "DIDACTICO",
+            "access": "CONSULTADO",
+            "locator": "Homónimos y parónimos",
+            "finding": "Contrastar la identidad de escritura con los significados distintos.",
+            "quality": "Recurso didáctico institucional",
+            "limitations": "No se reprodujo video ni se comprobó dificultad de admisión.",
+            "decision": "REFUERZA"
+          }
+        ],
+        "coverage_note": "Interpretación de sentidos y contraste de usos homónimos.",
+        "stop_reason": "La guía delimita el contenido y dos recursos apoyan la secuencia de ejercicios.",
+        "limitations": "Sin estimación de frecuencia oficial ni calibración empírica.",
+        "profiles": [
+          {
+            "level": "principiante",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "hp-polisemia",
+              "hp-homonimia"
+            ],
+            "operation": "Interpretar una palabra por sus indicios",
+            "reasoning_steps": "Sustituye la palabra por un significado posible. Comprueba que la acción y los objetos conserven el sentido de la frase.",
+            "prerequisites": "Reconocer palabras y límites de una oración.",
+            "representations": "Contraste de sentidos en contextos. Interpretar una palabra por sus indicios",
+            "reading_load": "Consigna breve con vocabulario cotidiano.",
+            "distractors": "Un código permite acceder a datos. Un grifo regula el paso del agua. La tuerca se ajusta sin abrir una puerta.",
+            "format": "Cuatro versiones con elección única y contraste contextual.",
+            "autonomy": "Ejemplo y apoyo voluntario; transferencia distinta sin ayuda.",
+            "time_basis": "Sin medición. Calibración cualitativa.",
+            "phuma_relation": "PREPARATORIO",
+            "original_example": "Al coser un botón, el hilo pasa por el ojo de la aguja. Aquí ojo se refiere al orificio.",
+            "decision": "Contrastar cada lectura con una pista concreta y descartar la afirmación que la excede."
+          },
+          {
+            "level": "intermedio",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "hp-polisemia",
+              "hp-homonimia"
+            ],
+            "operation": "Contrastar dos usos de la misma forma",
+            "reasoning_steps": "En la polisemia, una palabra tiene varios sentidos relacionados. En la homonimia, palabras distintas coinciden en su forma. Para comprender una frase, contrasta ambos usos sin suponer que la grafía decide el significado.",
+            "prerequisites": "Reconocer palabras y límites de una oración.",
+            "representations": "Contraste de sentidos en contextos. Contrastar dos usos de la misma forma",
+            "reading_load": "Consigna breve con vocabulario cotidiano.",
+            "distractors": "La partitura corresponde al segundo caso. La primera hoja se corta en el jardín. La segunda lleva música escrita.",
+            "format": "Cuatro versiones con elección única y contraste contextual.",
+            "autonomy": "Ejemplo y apoyo voluntario; transferencia distinta sin ayuda.",
+            "time_basis": "Sin medición. Calibración cualitativa.",
+            "phuma_relation": "PREPARATORIO",
+            "original_example": "La entrada del túnel y la entrada de la casa permiten el paso. En cambio, una entrada de cine es el billete de acceso.",
+            "decision": "Contrastar cada lectura con una pista concreta y descartar la afirmación que la excede."
+          },
+          {
+            "level": "avanzado",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "hp-polisemia",
+              "hp-homonimia"
+            ],
+            "operation": "Justificar una lectura y descartar otra",
+            "reasoning_steps": "Identifica el ámbito del texto y comprueba qué pista excluye la segunda lectura. Si se pregunta por homonimia o polisemia, consulta las entradas y acepciones del diccionario.",
+            "prerequisites": "Reconocer palabras y límites de una oración.",
+            "representations": "Contraste de sentidos en contextos. Justificar una lectura y descartar otra",
+            "reading_load": "Consigna breve con vocabulario cotidiano.",
+            "distractors": "La capacidad no identifica al agente. El horario no determina quién actúa. El precio no permite atribuir la acción.",
+            "format": "Cuatro versiones con elección única y contraste contextual.",
+            "autonomy": "Ejemplo y apoyo voluntario; transferencia distinta sin ayuda.",
+            "time_basis": "Sin medición. Calibración cualitativa.",
+            "phuma_relation": "COMPARABLE",
+            "original_example": "En una guía de informática, la instrucción de arrastrar el ratón hasta un icono alude al dispositivo. El icono descarta la lectura zoológica.",
+            "decision": "Contrastar cada lectura con una pista concreta y descartar la afirmación que la excede."
+          }
+        ],
+        "decisions": [
+          {
+            "objective_ids": [
+              "HP-01"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "resource_ids": [
+              "hp-polisemia",
+              "hp-homonimia"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Sustituye la palabra por un significado posible. Comprueba que la acción y los objetos conserven el sentido de la frase. Se compara con el contexto."
+          },
+          {
+            "objective_ids": [
+              "HP-02"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "resource_ids": [
+              "hp-polisemia",
+              "hp-homonimia"
+            ],
+            "action": "REFUERZA",
+            "rationale": "En la polisemia, una palabra tiene varios sentidos relacionados. En la homonimia, palabras distintas coinciden en su forma. Para comprender una frase, contrasta ambos usos sin suponer que la grafía decide el significado. Se compara con el contexto."
+          },
+          {
+            "objective_ids": [
+              "HP-03"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "resource_ids": [
+              "hp-polisemia",
+              "hp-homonimia"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Identifica el ámbito del texto y comprueba qué pista excluye la segunda lectura. Si se pregunta por homonimia o polisemia, consulta las entradas y acepciones del diccionario. Se compara con el contexto."
+          }
+        ]
+      },
+      "uni_review": {
+        "policy": "REPASO-UNI-1.0",
+        "source": {
+          "repository": "c2melendez/Academia_Play",
+          "path": "sistema-maestro/PROMPT_MAESTRO.md",
+          "blob": "af0da7c8785b991053ddbd81dc1025bc33d7107b"
+        },
+        "research": [
+          {
+            "id": "wwc-2007",
+            "status": "CONSULTED",
+            "topic": "Ejemplos resueltos alternados con resolución",
+            "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+            "date": "2026-12-11",
+            "study_type": "Guía de práctica con revisión de evidencia",
+            "population": "Contextos escolares de instrucción con contenidos; sin muestra local.",
+            "context": "Alternancia entre ejemplos resueltos, práctica propia y mayor autonomía.",
+            "findings": "Evidencia moderada para alternar ejemplos resueltos y problemas a resolver.",
+            "contradictions": "La guía no compara los tres diseños de esta ruta de lectura comparada.",
+            "confidence": "Moderada en la recomendación general. Pertinencia local por comprobar.",
+            "decision": "Alternar ejemplo y aplicación guiada con una transferencia sin pista.",
+            "limitations": "Sin estimación propia de comprensión, retención o transferencia."
+          }
+        ],
+        "profiles": [
+          {
+            "id": "HP-01-familia",
+            "objective_ids": [
+              "HP-01"
+            ],
+            "observable": "Interpretar una palabra por sus indicios en contexto.",
+            "depth": "Sustituye la palabra por un significado posible. Comprueba que la acción y los objetos conserven el sentido de la frase.",
+            "diagnosis": "En el taller, Inés apretó la tuerca con una llave. ¿Qué es la llave?",
+            "recovery": "Sustituye la palabra por un significado posible. Comprueba que la acción y los objetos conserven el sentido de la frase.",
+            "return_path": "Ofrecer retorno voluntario con nivel y modalidad de origen.",
+            "clarity": "Contrastar la opción con el contexto y explicar el cambio.",
+            "feedback": "Un código permite acceder a datos. Un grifo regula el paso del agua. La tuerca se ajusta sin abrir una puerta.",
+            "worked_example": "Al coser un botón, el hilo pasa por el ojo de la aguja. Aquí ojo se refiere al orificio.",
+            "fading": "Mostrar un ejemplo al inicio. La práctica guiada permite consultar un apoyo; la transferencia nueva retira el apoyo y conserva solo el estímulo.",
+            "independent_oracle": "La bujía es una pieza de una máquina de combustión.",
+            "transfer": "HP-T1",
+            "review": "Busca qué se hace con el objeto.",
+            "progress": "Guardar posición por identidad y revisión. Verificar recarga y salida. No usar respuesta persistida para reconstruir la solución.",
+            "hypothesis": "Variar la oración ayudará a distinguir sentidos.",
+            "indicator": "Resolver el caso nuevo sin apoyo y justificar la clasificación.",
+            "representation": "Contraste de sentidos en contextos. Interpretar una palabra por sus indicios",
+            "representation_limit": "Solo usos contextualizados del español.",
+            "sequence_rationale": "Pasar del contraste guiado a la clasificación autónoma.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Reconocer palabras y límites de una oración.",
+                "depth": "Interpretar una palabra por sus indicios",
+                "provenance": "PHUMA 2026, página física 6",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "foundation",
+                "type": "FUNDAMENTO",
+                "description": "Sustituye la palabra por un significado posible. Comprueba que la acción y los objetos conserven el sentido de la frase.",
+                "depth": "Interpretar una palabra por sus indicios",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "bridge",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Al coser un botón, el hilo pasa por el ojo de la aguja. Aquí ojo se refiere al orificio.",
+                "depth": "Interpretar una palabra por sus indicios",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "objective",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Interpretar una palabra por sus indicios",
+                "depth": "Interpretar una palabra por sus indicios",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "transfer",
+                "type": "TRANSFERENCIA",
+                "description": "El mecánico cambió la bujía del motor. ¿Qué significa «motor» aquí?",
+                "depth": "Interpretar una palabra por sus indicios",
+                "provenance": "PHUMA 2026, página física 6"
+              }
+            ],
+            "links": [
+              {
+                "to": "foundation",
+                "reason": "Busca qué se hace con el objeto.",
+                "provenance": "HP-01",
+                "from": "pre"
+              },
+              {
+                "to": "bridge",
+                "reason": "Busca qué se hace con el objeto.",
+                "provenance": "HP-01",
+                "from": "foundation"
+              },
+              {
+                "to": "objective",
+                "reason": "Busca qué se hace con el objeto.",
+                "provenance": "HP-01",
+                "from": "bridge"
+              },
+              {
+                "to": "transfer",
+                "reason": "Busca qué se hace con el objeto.",
+                "provenance": "HP-01",
+                "from": "objective"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "simulation": false,
+                "design": "D1 · Interpretar una palabra por sus indicios con ejemplo resuelto.",
+                "learning": "Relacionar la categoría con su función en el enunciado.",
+                "cognitive_load": "Una sola situación y dos unidades etiquetadas durante la enseñanza.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Texto en orden y botones nativos para consultar cada apoyo.",
+                "cost": "Configurar el organizador textual de SharedReview.",
+                "verifiability": "Comprobar apertura, cierre, foco y desaparición del apoyo en transferencia."
+              },
+              {
+                "id": "D2",
+                "simulation": false,
+                "design": "D2 · Interpretar una palabra por sus indicios con ejemplo resuelto.",
+                "learning": "Relacionar la categoría con su función en el enunciado.",
+                "cognitive_load": "Aumenta la necesidad de revisar el párrafo entero en pantalla pequeña.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Anotaciones textuales junto a cada opción.",
+                "cost": "Reutilizar las tarjetas de síntesis y comprobar la transición de foco.",
+                "verifiability": "Comparar una revisión válida y otra que cambie el sentido."
+              },
+              {
+                "id": "D3",
+                "simulation": false,
+                "design": "D3 · Interpretar una palabra por sus indicios con ejemplo resuelto.",
+                "learning": "Relacionar la categoría con su función en el enunciado.",
+                "cognitive_load": "Añade una segunda operación de selección con costo de navegación.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Botones explícitos con estado seleccionado y sin arrastre obligatorio.",
+                "cost": "Extender el control de emparejamiento y verificar secuencia completa.",
+                "verifiability": "Comprobar un emparejamiento válido y dos cruces incompatibles."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "El texto permite observar la posición de cada palabra.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Completar la ruta con Tab y Enter. Verificar foco tras comprobar y volver.",
+              "screen_reader": "Nombre y orden de controles y alternativas. Prueba con lector pendiente.",
+              "mobile": "A 390 px leer los dos segmentos y las cuatro alternativas antes y después de retirar la ayuda.",
+              "low_bandwidth": "Texto y componentes locales. Sin archivos multimedia necesarios."
+            }
+          },
+          {
+            "id": "HP-02-familia",
+            "objective_ids": [
+              "HP-02"
+            ],
+            "observable": "Contrastar dos usos de la misma forma en contexto.",
+            "depth": "En la polisemia, una palabra tiene varios sentidos relacionados. En la homonimia, palabras distintas coinciden en su forma. Para comprender una frase, contrasta ambos usos sin suponer que la grafía decide el significado.",
+            "diagnosis": "El jardinero cortó una hoja del rosal y el músico leyó una hoja de la partitura. ¿Qué par respeta el orden?",
+            "recovery": "En la polisemia, una palabra tiene varios sentidos relacionados. En la homonimia, palabras distintas coinciden en su forma. Para comprender una frase, contrasta ambos usos sin suponer que la grafía decide el significado.",
+            "return_path": "Ofrecer retorno voluntario con nivel y modalidad de origen.",
+            "clarity": "Contrastar la opción con el contexto y explicar el cambio.",
+            "feedback": "La partitura corresponde al segundo caso. La primera hoja se corta en el jardín. La segunda lleva música escrita.",
+            "worked_example": "La entrada del túnel y la entrada de la casa permiten el paso. En cambio, una entrada de cine es el billete de acceso.",
+            "fading": "Mostrar un ejemplo al inicio. La práctica guiada permite consultar un apoyo; la transferencia nueva retira el apoyo y conserva solo el estímulo.",
+            "independent_oracle": "La cámara admite una lente intercambiable y la atleta alcanza un propósito.",
+            "transfer": "HP-T2",
+            "review": "Prueba cada interpretación en ambas oraciones.",
+            "progress": "Guardar posición por identidad y revisión. Verificar recarga y salida. No usar respuesta persistida para reconstruir la solución.",
+            "hypothesis": "Variar la oración ayudará a distinguir sentidos.",
+            "indicator": "Resolver el caso nuevo sin apoyo y justificar la clasificación.",
+            "representation": "Contraste de sentidos en contextos. Contrastar dos usos de la misma forma",
+            "representation_limit": "Solo usos contextualizados del español.",
+            "sequence_rationale": "Pasar del contraste guiado a la clasificación autónoma.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Reconocer palabras y límites de una oración.",
+                "depth": "Contrastar dos usos de la misma forma",
+                "provenance": "PHUMA 2026, página física 6",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "foundation",
+                "type": "FUNDAMENTO",
+                "description": "En la polisemia, una palabra tiene varios sentidos relacionados. En la homonimia, palabras distintas coinciden en su forma. Para comprender una frase, contrasta ambos usos sin suponer que la grafía decide el significado.",
+                "depth": "Contrastar dos usos de la misma forma",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "bridge",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "La entrada del túnel y la entrada de la casa permiten el paso. En cambio, una entrada de cine es el billete de acceso.",
+                "depth": "Contrastar dos usos de la misma forma",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "objective",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Contrastar dos usos de la misma forma",
+                "depth": "Contrastar dos usos de la misma forma",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "transfer",
+                "type": "TRANSFERENCIA",
+                "description": "El fotógrafo retiró el objetivo de la cámara. La atleta cumplió su objetivo. ¿Qué sentidos aparecen en ese orden?",
+                "depth": "Contrastar dos usos de la misma forma",
+                "provenance": "PHUMA 2026, página física 6"
+              }
+            ],
+            "links": [
+              {
+                "to": "foundation",
+                "reason": "Prueba cada interpretación en ambas oraciones.",
+                "provenance": "HP-02",
+                "from": "pre"
+              },
+              {
+                "to": "bridge",
+                "reason": "Prueba cada interpretación en ambas oraciones.",
+                "provenance": "HP-02",
+                "from": "foundation"
+              },
+              {
+                "to": "objective",
+                "reason": "Prueba cada interpretación en ambas oraciones.",
+                "provenance": "HP-02",
+                "from": "bridge"
+              },
+              {
+                "to": "transfer",
+                "reason": "Prueba cada interpretación en ambas oraciones.",
+                "provenance": "HP-02",
+                "from": "objective"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "simulation": false,
+                "design": "D1 · Contrastar dos usos de la misma forma con ejemplo resuelto.",
+                "learning": "Relacionar la categoría con su función en el enunciado.",
+                "cognitive_load": "Una sola situación y dos unidades etiquetadas durante la enseñanza.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Texto en orden y botones nativos para consultar cada apoyo.",
+                "cost": "Configurar el organizador textual de SharedReview.",
+                "verifiability": "Comprobar apertura, cierre, foco y desaparición del apoyo en transferencia."
+              },
+              {
+                "id": "D2",
+                "simulation": false,
+                "design": "D2 · Contrastar dos usos de la misma forma con ejemplo resuelto.",
+                "learning": "Relacionar la categoría con su función en el enunciado.",
+                "cognitive_load": "Aumenta la necesidad de revisar el párrafo entero en pantalla pequeña.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Anotaciones textuales junto a cada opción.",
+                "cost": "Reutilizar las tarjetas de síntesis y comprobar la transición de foco.",
+                "verifiability": "Comparar una revisión válida y otra que cambie el sentido."
+              },
+              {
+                "id": "D3",
+                "simulation": false,
+                "design": "D3 · Contrastar dos usos de la misma forma con ejemplo resuelto.",
+                "learning": "Relacionar la categoría con su función en el enunciado.",
+                "cognitive_load": "Añade una segunda operación de selección con costo de navegación.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Botones explícitos con estado seleccionado y sin arrastre obligatorio.",
+                "cost": "Extender el control de emparejamiento y verificar secuencia completa.",
+                "verifiability": "Comprobar un emparejamiento válido y dos cruces incompatibles."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "El texto permite observar la posición de cada palabra.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Completar la ruta con Tab y Enter. Verificar foco tras comprobar y volver.",
+              "screen_reader": "Nombre y orden de controles y alternativas. Prueba con lector pendiente.",
+              "mobile": "A 390 px leer los dos segmentos y las cuatro alternativas antes y después de retirar la ayuda.",
+              "low_bandwidth": "Texto y componentes locales. Sin archivos multimedia necesarios."
+            }
+          },
+          {
+            "id": "HP-03-familia",
+            "objective_ids": [
+              "HP-03"
+            ],
+            "observable": "Justificar una lectura y descartar otra en contexto.",
+            "depth": "Identifica el ámbito del texto y comprueba qué pista excluye la segunda lectura. Si se pregunta por homonimia o polisemia, consulta las entradas y acepciones del diccionario.",
+            "diagnosis": "En una crónica se lee que la sala aplaudió de pie. ¿Qué dato permite interpretar «sala» como el público?",
+            "recovery": "Identifica el ámbito del texto y comprueba qué pista excluye la segunda lectura. Si se pregunta por homonimia o polisemia, consulta las entradas y acepciones del diccionario.",
+            "return_path": "Ofrecer retorno voluntario con nivel y modalidad de origen.",
+            "clarity": "Contrastar la opción con el contexto y explicar el cambio.",
+            "feedback": "La capacidad no identifica al agente. El horario no determina quién actúa. El precio no permite atribuir la acción.",
+            "worked_example": "En una guía de informática, la instrucción de arrastrar el ratón hasta un icono alude al dispositivo. El icono descarta la lectura zoológica.",
+            "fading": "Mostrar un ejemplo al inicio. La práctica guiada permite consultar un apoyo; la transferencia nueva retira el apoyo y conserva solo el estímulo.",
+            "independent_oracle": "La página limita la extensión de un texto periodístico.",
+            "transfer": "HP-T3",
+            "review": "Comprueba qué dato perdería sentido al intercambiar las lecturas.",
+            "progress": "Guardar posición por identidad y revisión. Verificar recarga y salida. No usar respuesta persistida para reconstruir la solución.",
+            "hypothesis": "Variar la oración ayudará a distinguir sentidos.",
+            "indicator": "Resolver el caso nuevo sin apoyo y justificar la clasificación.",
+            "representation": "Contraste de sentidos en contextos. Justificar una lectura y descartar otra",
+            "representation_limit": "Solo usos contextualizados del español.",
+            "sequence_rationale": "Pasar del contraste guiado a la clasificación autónoma.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Reconocer palabras y límites de una oración.",
+                "depth": "Justificar una lectura y descartar otra",
+                "provenance": "PHUMA 2026, página física 6",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "foundation",
+                "type": "FUNDAMENTO",
+                "description": "Identifica el ámbito del texto y comprueba qué pista excluye la segunda lectura. Si se pregunta por homonimia o polisemia, consulta las entradas y acepciones del diccionario.",
+                "depth": "Justificar una lectura y descartar otra",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "bridge",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "En una guía de informática, la instrucción de arrastrar el ratón hasta un icono alude al dispositivo. El icono descarta la lectura zoológica.",
+                "depth": "Justificar una lectura y descartar otra",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "objective",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Justificar una lectura y descartar otra",
+                "depth": "Justificar una lectura y descartar otra",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "transfer",
+                "type": "TRANSFERENCIA",
+                "description": "Un editor pidió recortar la columna para que cupiera en la página. ¿Qué indicio descarta una pieza arquitectónica?",
+                "depth": "Justificar una lectura y descartar otra",
+                "provenance": "PHUMA 2026, página física 6"
+              }
+            ],
+            "links": [
+              {
+                "to": "foundation",
+                "reason": "Comprueba qué dato perdería sentido al intercambiar las lecturas.",
+                "provenance": "HP-03",
+                "from": "pre"
+              },
+              {
+                "to": "bridge",
+                "reason": "Comprueba qué dato perdería sentido al intercambiar las lecturas.",
+                "provenance": "HP-03",
+                "from": "foundation"
+              },
+              {
+                "to": "objective",
+                "reason": "Comprueba qué dato perdería sentido al intercambiar las lecturas.",
+                "provenance": "HP-03",
+                "from": "bridge"
+              },
+              {
+                "to": "transfer",
+                "reason": "Comprueba qué dato perdería sentido al intercambiar las lecturas.",
+                "provenance": "HP-03",
+                "from": "objective"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "simulation": false,
+                "design": "D1 · Justificar una lectura y descartar otra con ejemplo resuelto.",
+                "learning": "Relacionar la categoría con su función en el enunciado.",
+                "cognitive_load": "Una sola situación y dos unidades etiquetadas durante la enseñanza.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Texto en orden y botones nativos para consultar cada apoyo.",
+                "cost": "Configurar el organizador textual de SharedReview.",
+                "verifiability": "Comprobar apertura, cierre, foco y desaparición del apoyo en transferencia."
+              },
+              {
+                "id": "D2",
+                "simulation": false,
+                "design": "D2 · Justificar una lectura y descartar otra con ejemplo resuelto.",
+                "learning": "Relacionar la categoría con su función en el enunciado.",
+                "cognitive_load": "Aumenta la necesidad de revisar el párrafo entero en pantalla pequeña.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Anotaciones textuales junto a cada opción.",
+                "cost": "Reutilizar las tarjetas de síntesis y comprobar la transición de foco.",
+                "verifiability": "Comparar una revisión válida y otra que cambie el sentido."
+              },
+              {
+                "id": "D3",
+                "simulation": false,
+                "design": "D3 · Justificar una lectura y descartar otra con ejemplo resuelto.",
+                "learning": "Relacionar la categoría con su función en el enunciado.",
+                "cognitive_load": "Añade una segunda operación de selección con costo de navegación.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Botones explícitos con estado seleccionado y sin arrastre obligatorio.",
+                "cost": "Extender el control de emparejamiento y verificar secuencia completa.",
+                "verifiability": "Comprobar un emparejamiento válido y dos cruces incompatibles."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "El texto permite observar la posición de cada palabra.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Completar la ruta con Tab y Enter. Verificar foco tras comprobar y volver.",
+              "screen_reader": "Nombre y orden de controles y alternativas. Prueba con lector pendiente.",
+              "mobile": "A 390 px leer los dos segmentos y las cuatro alternativas antes y después de retirar la ayuda.",
+              "low_bandwidth": "Texto y componentes locales. Sin archivos multimedia necesarios."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

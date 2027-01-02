@@ -170,6 +170,16 @@ export const teacherReviewCandidates = [
     ),
   },
   {
+    id: "homonymy",
+    area: "espanol",
+    topic: "Gramática y semántica",
+    title: "Homonimia y polisemia",
+    Preview: reviewPreview(
+      "homonymy",
+      () => import("@/lib/rdg/homonymy-candidate").then((m) => m.HOMONYMY_REVIEW),
+    ),
+  },
+  {
     id: "morphosyntax",
     area: "espanol",
     topic: "Gramática y semántica",
