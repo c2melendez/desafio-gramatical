@@ -1,0 +1,132 @@
+{
+  "authority": "ISOLATED_SHARED_REVIEW_BROWSER_NO_RDG_READY",
+  "checkout": "681791ae45e201de721aebcbf88a0ae2cc74b25a",
+  "publication": {
+    "run": 53244145429,
+    "build_job": 164900756323,
+    "deploy_job": 164901641929,
+    "marker": "681791ae45e201de721aebcbf88a0ae2cc74b25a",
+    "pages_artifact": 18445218722,
+    "pages_artifact_sha256": "94d7510e28d0abd061ef223f521a992524aa7f7fc3a6a7a65e8ba0af21437752"
+  },
+  "M4": {
+    "run": 53242508393,
+    "job": 164881013268,
+    "artifact": 18442769510,
+    "artifact_sha256": "7f5685bb55cf4fb79c4ae189d00f5a8e5c61ce499e1147e9cbbfca12036834d6",
+    "report_path": "m4-rdg-shared-candidate-evidence/report.json",
+    "report_sha256": "96f17d45737cca042709422ec70ddb71cbf7b29fb3f84e35daab80ca951f15e7",
+    "records": [
+      {
+        "scope": "hypernymy",
+        "engine": "chromium",
+        "profile": "desktop",
+        "guided": 3,
+        "transfer": 3,
+        "retries": 1,
+        "optional": 2,
+        "resume": true,
+        "answerPersistence": false,
+        "new_pass": 0
+      },
+      {
+        "scope": "hypernymy",
+        "engine": "chromium",
+        "profile": "mobile",
+        "guided": 3,
+        "transfer": 3,
+        "retries": 1,
+        "optional": 2,
+        "resume": true,
+        "answerPersistence": false,
+        "new_pass": 0
+      },
+      {
+        "scope": "hypernymy",
+        "engine": "firefox",
+        "profile": "desktop",
+        "guided": 3,
+        "transfer": 3,
+        "retries": 1,
+        "optional": 2,
+        "resume": true,
+        "answerPersistence": false,
+        "new_pass": 0
+      },
+      {
+        "scope": "hypernymy",
+        "engine": "firefox",
+        "profile": "mobile",
+        "guided": 3,
+        "transfer": 3,
+        "retries": 1,
+        "optional": 2,
+        "resume": true,
+        "answerPersistence": false,
+        "new_pass": 0
+      }
+    ]
+  },
+  "G": {
+    "method": "450 estímulos distintos. Contraste de las tres modalidades con hy-games.mjs.",
+    "pair_index": "ebdea8259d11f6adf168a0bf70a415fc16a6363af2d132a29ff0e00004355782",
+    "run": 53242508393
+  },
+  "new_pass": 0,
+  "native_pages": {
+    "marker": "681791ae45e201de721aebcbf88a0ae2cc74b25a",
+    "digest": "94d7510e28d0abd061ef223f521a992524aa7f7fc3a6a7a65e8ba0af21437752",
+    "run": 53244145429,
+    "deploy_job": 164901641929
+  },
+  "records": [
+    {
+      "scope": "hypernymy",
+      "engine": "chromium",
+      "profile": "desktop",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "hypernymy",
+      "engine": "chromium",
+      "profile": "mobile",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "hypernymy",
+      "engine": "firefox",
+      "profile": "desktop",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "hypernymy",
+      "engine": "firefox",
+      "profile": "mobile",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    }
+  ]
+}

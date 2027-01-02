@@ -1,0 +1,52 @@
+{
+  "schema_version": "7.8",
+  "block_id": "ESPANOL-02",
+  "revision": "1",
+  "status": "RDG_READY",
+  "subtopic_scope": {
+    "area": "espanol",
+    "topic": "Gramática y semántica",
+    "subtopic": "Hiperonimia"
+  },
+  "route_path": "src/routes/index.tsx",
+  "route_sha256": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+  "plan_path": "qa/certification/rdg/plans/ESPANOL-02-Hypernymy.json",
+  "plan_sha256": "802fb4539d373011b783cdcaa3396e87f6e11e90dac8c24fc2d7c7191bb3ba9a",
+  "data_path": "src/lib/rdg/hypernymy-candidate.ts",
+  "data_sha256": "8f88bd7cfb186a21b2560c2480e535f9912330485fd7a00df29af7c2c80d50e4",
+  "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+  "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+  "dependency_hashes": {
+    "src/routes/index.tsx": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+    "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+    "src/components/review/ReviewEntry.tsx": "02afa355c2f0ff1b700b80f414dade8a3262be3bbff8efad1db812e655204c9e",
+    "src/components/review/SharedReview.tsx": "cf9948e30e10a36742364fc74462cd6a46a0e5550fa25828acd1d96116dba8c2",
+    "src/pages-client.tsx": "eefd5fe623f82ed71e438c4a8caec80417f5410b7d40b8655a92a27e91de06ae",
+    "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+    "qa/certification/rdg/plans/ESPANOL-02-Hypernymy.json": "802fb4539d373011b783cdcaa3396e87f6e11e90dac8c24fc2d7c7191bb3ba9a",
+    "src/lib/rdg/hypernymy-candidate.ts": "8f88bd7cfb186a21b2560c2480e535f9912330485fd7a00df29af7c2c80d50e4"
+  },
+  "objective_ids": [
+    "HY-01",
+    "HY-02",
+    "HY-03"
+  ],
+  "evidence_ref": "qa/certification/rdg/evidence/ESPANOL-02-Hypernymy-R1-pages.json",
+  "readiness_limit": "Guía PRE-U p. 6. Inclusión de ejemplos en una clase y contraste de categorías. Dos perfiles web por motor. Sin aval docente.",
+  "teacher_status": "PENDING",
+  "empirical_status": "NOT_RUN",
+  "gate_evidence": {
+    "ci_run": 53242508393,
+    "ci": "SUCCESS",
+    "tested_sha": "681791ae45e201de721aebcbf88a0ae2cc74b25a",
+    "head_sha": "681791ae45e201de721aebcbf88a0ae2cc74b25a",
+    "event": "push",
+    "browser_artifact": 18442769510,
+    "browser_artifact_sha256": "7f5685bb55cf4fb79c4ae189d00f5a8e5c61ce499e1147e9cbbfca12036834d6",
+    "pages_run": 53244145429,
+    "pages_deploy_job": 164901641929,
+    "pages": "LIVE_WHEN_OBSERVED",
+    "pages_sha": "681791ae45e201de721aebcbf88a0ae2cc74b25a",
+    "observed_browser_evidence_sha256": "417f14759f8425ced3dee47f2a6d7243a0b8378bd5b522279a8058911b3380cf"
+  }
+}
