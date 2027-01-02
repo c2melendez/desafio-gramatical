@@ -2044,6 +2044,18 @@ class HomonymyM1Test(unittest.TestCase):
             with patch.object(subject, "stem09_bytes", lambda r, p: b"{}" if str(p)==path else original(r, p)):
                 self.assertEqual(subject.observe_hp_e1(root), "REVIEW", path)
 
+    def test_hy_e1(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        import implementation_audit as subject
+        root = Path(__file__).resolve().parents[2]
+        self.assertEqual(subject.observe_hy_e1(root), "MATCHED")
+        self.assertEqual(subject.observe_hp_m1(root), "MATCHED")
+        original = subject.stem09_bytes
+        for path in ['qa/certification/rdg/continuity-v244.json', '.github/workflows/pages-docente.yml', 'qa/certification/rdg/architecture.json', 'qa/certification/rdg/contracts/ESPANOL-02-Hypernymy-R1.json', 'qa/certification/rdg/criterion-impact.mjs', 'qa/certification/rdg/evidence/ESPANOL-02-Hypernymy-450-pass.json', 'qa/certification/rdg/evidence/ESPANOL-02-Hypernymy-R1-pages.json', 'qa/certification/rdg/hy-admission.mjs', 'qa/certification/rdg/hy-games.mjs', 'qa/certification/rdg/incremental-index.mjs', 'qa/certification/rdg/plans/ESPANOL-02-Hypernymy.json', 'qa/certification/rdg/route-scope-compatibility.mjs', 'qa/certification/rdg/selections/ESPANOL-02-Hypernymy-450.json', 'qa/certification/rdg/validate.mjs', 'qa/certification/rdg/vocabulary-r242.mjs', 'scripts/audit-shared-review-browser.mjs', 'scripts/rdg-shared-review-browser-entry.tsx', 'src/components/games/HypernymyCard.tsx', 'src/components/games/TeacherGameReview.tsx', 'src/components/review/ReviewEntry.tsx', 'src/lib/phuma-catalog.ts', 'src/lib/rdg/hypernymy-candidate.ts', 'src/test/rdg-hypernymy.test.ts']+['.github/workflows/pages-docente.yml', 'qa/certification/rdg/criterion-impact.mjs', 'qa/certification/rdg/hy-games.mjs', 'qa/certification/rdg/plans/ESPANOL-02-Hypernymy.json', 'qa/certification/rdg/route-scope-compatibility.mjs', 'scripts/audit-shared-review-browser.mjs', 'scripts/rdg-shared-review-browser-entry.tsx', 'src/components/games/HypernymyCard.tsx', 'src/components/games/TeacherGameReview.tsx', 'src/components/review/ReviewEntry.tsx', 'src/lib/rdg/hypernymy-candidate.ts', 'src/test/rdg-hypernymy.test.ts', 'qa/certification/rdg/validate.mjs', 'qa/certification/rdg/architecture.json', 'src/lib/phuma-catalog.ts', 'qa/certification/stem-adm-matrix-2026-12-16.json']:
+            with patch.object(subject, "stem09_bytes", lambda r, p: b"{}" if str(p)==path else original(r, p)):
+                self.assertEqual(subject.observe_hy_e1(root), "REVIEW", path)
+
     def test_hy_m1(self):
         from pathlib import Path
         from unittest.mock import patch

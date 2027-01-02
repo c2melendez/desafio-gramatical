@@ -1,0 +1,3214 @@
+{
+  "schema_version": "7.8",
+  "block_id": "ESPANOL-02",
+  "subtopic_scope": {
+    "area": "espanol",
+    "topic": "Gramática y semántica",
+    "subtopic": "Hiperonimia"
+  },
+  "rdg_contract": {
+    "schema_version": "7.8",
+    "block_id": "ESPANOL-02",
+    "revision": "1",
+    "status": "RDG_READY",
+    "subtopic_scope": {
+      "area": "espanol",
+      "topic": "Gramática y semántica",
+      "subtopic": "Hiperonimia"
+    },
+    "route_path": "src/routes/index.tsx",
+    "route_sha256": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+    "plan_path": "qa/certification/rdg/plans/ESPANOL-02-Hypernymy.json",
+    "plan_sha256": "802fb4539d373011b783cdcaa3396e87f6e11e90dac8c24fc2d7c7191bb3ba9a",
+    "data_path": "src/lib/rdg/hypernymy-candidate.ts",
+    "data_sha256": "8f88bd7cfb186a21b2560c2480e535f9912330485fd7a00df29af7c2c80d50e4",
+    "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+    "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+    "dependency_hashes": {
+      "src/routes/index.tsx": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+      "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+      "src/components/review/ReviewEntry.tsx": "02afa355c2f0ff1b700b80f414dade8a3262be3bbff8efad1db812e655204c9e",
+      "src/components/review/SharedReview.tsx": "cf9948e30e10a36742364fc74462cd6a46a0e5550fa25828acd1d96116dba8c2",
+      "src/pages-client.tsx": "eefd5fe623f82ed71e438c4a8caec80417f5410b7d40b8655a92a27e91de06ae",
+      "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+      "qa/certification/rdg/plans/ESPANOL-02-Hypernymy.json": "802fb4539d373011b783cdcaa3396e87f6e11e90dac8c24fc2d7c7191bb3ba9a",
+      "src/lib/rdg/hypernymy-candidate.ts": "8f88bd7cfb186a21b2560c2480e535f9912330485fd7a00df29af7c2c80d50e4"
+    },
+    "objective_ids": [
+      "HY-01",
+      "HY-02",
+      "HY-03"
+    ],
+    "evidence_ref": "qa/certification/rdg/evidence/ESPANOL-02-Hypernymy-R1-pages.json",
+    "readiness_limit": "Guía PRE-U p. 6. Inclusión de ejemplos en una clase y contraste de categorías. Dos perfiles web por motor. Sin aval docente.",
+    "teacher_status": "PENDING",
+    "empirical_status": "NOT_RUN",
+    "gate_evidence": {
+      "ci_run": 53242508393,
+      "ci": "SUCCESS",
+      "tested_sha": "681791ae45e201de721aebcbf88a0ae2cc74b25a",
+      "head_sha": "681791ae45e201de721aebcbf88a0ae2cc74b25a",
+      "event": "push",
+      "browser_artifact": 18442769510,
+      "browser_artifact_sha256": "7f5685bb55cf4fb79c4ae189d00f5a8e5c61ce499e1147e9cbbfca12036834d6",
+      "pages_run": 53244145429,
+      "pages_deploy_job": 164901641929,
+      "pages": "LIVE_WHEN_OBSERVED",
+      "pages_sha": "681791ae45e201de721aebcbf88a0ae2cc74b25a",
+      "observed_browser_evidence_sha256": "417f14759f8425ced3dee47f2a6d7243a0b8378bd5b522279a8058911b3380cf"
+    }
+  },
+  "items": [
+    {
+      "id": "m1-hyper-class-principiante-1",
+      "content_sha256": "5cd5693655fd99d6522cb4e144778563248de1652519448e6f1879a95fcd90a1",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m1-hyper-class-principiante-2",
+      "content_sha256": "35bae9a3e721aa43bb4945dc72bc9d79b423b1b4f24776f201a6577e5cec6274",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m1-hyper-class-principiante-3",
+      "content_sha256": "55f5957920448d040463738868847af15a008a55da98b201adace2903d49895b",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m1-hyper-class-principiante-4",
+      "content_sha256": "6221704248b3d6bfdb8fc17d1e52b33e517d9d5bd118a8a8b092fcfdd5802603",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m1-hyper-class-principiante-5",
+      "content_sha256": "791c7df12033e88af20194604feaf07bdaabb68b396b04b2c021564c779dd003",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m1-hyper-class-principiante-6",
+      "content_sha256": "b5450a8676370ad4c5321cbc2838141c054f0197d36a4baac442c9646812981f",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m1-hyper-class-principiante-7",
+      "content_sha256": "fdd69d8e0984426c03a2d1826af5564755ed858c475411de7d23b8e97463b608",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m1-hyper-class-principiante-8",
+      "content_sha256": "bcdb58ebb7b2201858fb907d1242a0b2953029dcce08867a1a35ca077e7c0546",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m1-hyper-class-principiante-9",
+      "content_sha256": "df12a8035f7d07110a2e19e718c11d981db46411d320e3e0c5410d8daf69e1c7",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m1-hyper-class-principiante-10",
+      "content_sha256": "d0840510782ba66f0fe898a16684ecee4d2bef797e1c227b89339a054020c44b",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-principiante-1",
+      "content_sha256": "df3beff6c876a1ba92779e54b8a0c634025fcc78adc5f93f70cf12d04d039be7",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-principiante-2",
+      "content_sha256": "738e22f371b81de39b9ec16975874e49818b9313d179ea667ab55f9b436edbd4",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-principiante-3",
+      "content_sha256": "15a7f97f2615afe69c7e4f42c1c7e555b461928b859fc3af9626e1fed8558d46",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-principiante-4",
+      "content_sha256": "30b81b47dc9bb2b6a9eced88d73dc915bd34dda391144bf8994e024baa7f2a3b",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-principiante-5",
+      "content_sha256": "244b22bdab8ef7cbf6a05024348809e9e2a84f17f416374d8318dd7412a4c826",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-principiante-6",
+      "content_sha256": "a972fec98deb827d639ef25371ef1537ca415fbe4da572fbd7fa3171f4d47516",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-principiante-7",
+      "content_sha256": "7765a80d21edc57600c382cff7395abec48dd4c5e99ba4c4615f6b8aa77f6923",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-principiante-8",
+      "content_sha256": "0d03b951d485b626899b96366ff0f40c0f17482decbce2622cafff73da0e7416",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-principiante-9",
+      "content_sha256": "4b643ce089ce8270065c2424b51260cf669c0b52576fc7a76476160cde1b8f77",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-principiante-10",
+      "content_sha256": "bfc8fc178a2d8059204eeac1236fcad048f5a4decbd4dc63204071f611f7d868",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-class-principiante-1",
+      "content_sha256": "4f748bd33a13574ee7aeb8ff8bbef75fe00fb1cc440138a8893823ed3a5c081e",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-class-principiante-2",
+      "content_sha256": "c8a632b65a6576778d62c27fa6a90a2e78cdd049d80cfa21bce0e6ea06ac62c9",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-class-principiante-3",
+      "content_sha256": "72c9d0d5f47b368f1a51ea3be5cb266502ebf787fbbd1e2db1b05d5100285820",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-class-principiante-4",
+      "content_sha256": "68d0e598348325f2226271aaa2ed9d2e7c40df1f7d2fac92c628e5ed3262db35",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-class-principiante-5",
+      "content_sha256": "b3ab0aa0eeec8916fb66edd589818e4ee3b19f46c222034ebf42befa96e37877",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-class-principiante-6",
+      "content_sha256": "156fc6844d658390b416edab00cfdc3b2072b9b9552ab59a4b5020c01e8dec66",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-class-principiante-7",
+      "content_sha256": "c2a5960dc032bc4bfeb4b24fdd679470e8b1164f0bd410febd4d7eff8e6530c8",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-class-principiante-8",
+      "content_sha256": "4d2546e4d0b95fa42f75a48770ae60e805b1a8ed178ef31c3ff11149b24cbb33",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-class-principiante-9",
+      "content_sha256": "78dae6cf2d1da69aeaca24189497b95148721dbe66dbe4e5372439d3a47c0b75",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-class-principiante-10",
+      "content_sha256": "b33ae66729f1f2445a592433d355636ae1c83a880675ea3b6bed1dd8bc7d4bd2",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m1-hyper-quiz-principiante-1",
+      "content_sha256": "a2ffe8637e641146a2b804a198d0f1ae132af768ed27631e84dd64e898bc30e3",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m1-hyper-quiz-principiante-2",
+      "content_sha256": "57baf83f3e4cddf14099db14b546ef11227fad562ae9d47047abd1facedbf113",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m1-hyper-quiz-principiante-3",
+      "content_sha256": "af882af7405447b7fb0dbc4992bd27e100c3234c80e338a232de63498ad9a977",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m1-hyper-quiz-principiante-4",
+      "content_sha256": "dd381cac7cfdc1d9bfc7f40f7cd0061d749a53d18a54eecbb150b6f83c12a6f3",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m1-hyper-quiz-principiante-5",
+      "content_sha256": "641d6728b12b258ebf1100e3f218b09d111352b4bbb7b94b6c585c8246603a88",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m1-hyper-quiz-principiante-6",
+      "content_sha256": "d633b6f18331671c1136ee7c0db62aeaf160b1d4c9c677c511f0ac46a5a7549e",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m1-hyper-quiz-principiante-7",
+      "content_sha256": "9b9fc5df7b0497a1e47d1b8222eeda6a9aa79d46f577306a21e59618ffa474b8",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m1-hyper-quiz-principiante-8",
+      "content_sha256": "4d300badc608306906e32161879e04ee2d21d0903d4b6eab8f6fa45ec95780b4",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m1-hyper-quiz-principiante-9",
+      "content_sha256": "673b412324666dba2cb664fb826ae501dc046c0606296aec310c8f6a295fad50",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m1-hyper-quiz-principiante-10",
+      "content_sha256": "02276182f83af04799e64aeddff7eca06f42d3956b73dc5baad9450f4d1a0eb9",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-principiante-1",
+      "content_sha256": "a3beab595f600863e11233d9be1b54449d60e6f1e8ca6a4571056f81a2a89427",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-principiante-2",
+      "content_sha256": "2cdb26ccef13357da8a273ba6a56a59bac4061c8bac566dc70daa9eb8471ba7e",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-principiante-3",
+      "content_sha256": "d77f7ea7bd9fac0e504dd62c90f075bb994db805441f417658ba930bec2f48e1",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-principiante-4",
+      "content_sha256": "9934e5a8e8541647c04b704921e3ef230381583257d2aeec85d02c112e84152f",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-principiante-5",
+      "content_sha256": "bf0b4728f3e531b35586913926cd42737f88a686184fc82e28385ab66ee831ff",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-principiante-6",
+      "content_sha256": "0cf27fc2561b27c4c70ccac95dab51eb2044706a6b070a42e923769d3c24c4ce",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-principiante-7",
+      "content_sha256": "4e23da5db11bcb476591c7a5918bff0fc4aebfcb137c8d56c79e7500d880b5ec",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-principiante-8",
+      "content_sha256": "756496909c13efb2fcd1f6b03b59b88c3e6b0cb4cd28b6a533db59cbcac0dce8",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-principiante-9",
+      "content_sha256": "0b19ce16939b7a06f8cc540fb01c88d9b80fd5d61f787e354366535832fd57f7",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-principiante-10",
+      "content_sha256": "c6059fc48bb2bacf2abe9564dbdd3568a20653caaad9afe2f9be7250a40bb8a3",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-quiz-principiante-1",
+      "content_sha256": "d16cee1b7a705cf1f7410ee443c6c5990e9f8e86f3e211a16100337fda146f22",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-quiz-principiante-2",
+      "content_sha256": "16d27c64c5a7b9480706b139fedc19c14e9363cbfb78fb9684d52c230f3aa94a",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-quiz-principiante-3",
+      "content_sha256": "788a7c3393c4438e76d6db4141c1bbb3a1335901c01f6b52df8f735b9d20f7cc",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-quiz-principiante-4",
+      "content_sha256": "18ad687f387e1c30117d2f0d091ee587597a14e327de10c023c5f5142c6e801b",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-quiz-principiante-5",
+      "content_sha256": "d7204de661bc810a6378beee66cd8989e67f153b3abdb91fe65dd30d15dbe7ec",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-quiz-principiante-6",
+      "content_sha256": "fcb3d889307ebbb2f5922ddcabd82a159ba468520db3cebff9e6c0bcde6d9134",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-quiz-principiante-7",
+      "content_sha256": "28fceb621827d087409755338072463071aa5de0d9a42c46116d337630a968fc",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-quiz-principiante-8",
+      "content_sha256": "c039f2b381d48f9a504f99262891f8d22c324495783ccb27ccc2663b7b390350",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-quiz-principiante-9",
+      "content_sha256": "9211ad75712eb8d2c73307a3b33502660dd82db67dcaf213cc95b5c0b77058cf",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-quiz-principiante-10",
+      "content_sha256": "743eb17930daeb1f1f931a7c23fcddce7cd3a44ec0811f000781d58c84c82308",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m1-hyper-build-principiante-1",
+      "content_sha256": "f29a1ac6c98b0cf3d8e63c26eb0ca50cbb3dbe65c164f3012f04666d131255e1",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m1-hyper-build-principiante-2",
+      "content_sha256": "d88823e4be0f3aad37098a1fd009ef3eac35357209c6c5bebf66730bdb918097",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m1-hyper-build-principiante-3",
+      "content_sha256": "6875afee31905b53fc36541b4fc1d127cef59d2e78c52e094be4f71d6cdb7056",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m1-hyper-build-principiante-4",
+      "content_sha256": "d83331f21f3aedd2125b5351a141c4fd66c5c4961395f77ae1e169e248a23e0f",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m1-hyper-build-principiante-5",
+      "content_sha256": "92a3723529375c2566131af948fe5819ebd38b1e055d9ca3824b3962b738c9fa",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m1-hyper-build-principiante-6",
+      "content_sha256": "b1d8ae39ff4a1c5612a7ae9ebdb68ab1e103eb29ba093a28b202dc4f2529a409",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m1-hyper-build-principiante-7",
+      "content_sha256": "126a305f79f07d520f2f1ae2c667e1249effa064f53a9dedfccf944ed985d0e9",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m1-hyper-build-principiante-8",
+      "content_sha256": "42e235863e9a57d81e73d08cdd1548ee39b619f5f35b0fa90583975a76dd300e",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m1-hyper-build-principiante-9",
+      "content_sha256": "88b38b62fb9e007c5853d1309cd9db9fe068fb7b3843dc2645b20ee097d83bda",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m1-hyper-build-principiante-10",
+      "content_sha256": "6e8bec2bb89a4ab9d4f99c9df471d546bd544efc03802ddd5a1cc67a308dbc30",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-principiante-1",
+      "content_sha256": "0c075787c98021211d1ee4748a1181384930ece51f858f9c3bb3789a3acd5902",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-principiante-2",
+      "content_sha256": "e11be3751ff2ab4d5f9787c185e01cc7820bc9e38823c378de575c60ccb87e2b",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-principiante-3",
+      "content_sha256": "7d6378f63963cf115896fe8b328da95c285bf42ec2204f698d54f509ad72179f",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-principiante-4",
+      "content_sha256": "5d87528ae456721b3ae7705f46ec8885720866e497957d8acaf1b87aa324915c",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-principiante-5",
+      "content_sha256": "9be7fe26f579bd72856833e06a0532e741f882daca8874388500dcb7974a5184",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-principiante-6",
+      "content_sha256": "74fbd2c617d9fea87897488c3af566003923158ad8b451c2e3c1c6779d25f5d3",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-principiante-7",
+      "content_sha256": "ed339417fd40f4d24aba097cdf34fbe5499f193ca8293811fcf830f90810fd66",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-principiante-8",
+      "content_sha256": "bfb2347c4527a2412ac830598611024b513914bd4315ca7fc05b460e7cb0c20b",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-principiante-9",
+      "content_sha256": "dfa33d073548b50909f6afa33e0f09826508a00700e72b6c40ffe341e854f184",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-principiante-10",
+      "content_sha256": "02592ef5ae8c316a2fa026a256205ccc96970217240c6ba0d00ea049557ebfda",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-build-principiante-1",
+      "content_sha256": "d184b36d002bce589dfe102317740ec20f8f940e7ca8e69d285ef32e7c36d2d8",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-build-principiante-2",
+      "content_sha256": "32d44ae9a9fb502e3a42fd5c3ea354ef1d1d1e38865d857a76e60207bee2642c",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-build-principiante-3",
+      "content_sha256": "8d990cf0a48cdcce7eebed19c3096e262a4672628a5576a13f672a2f331ceccb",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-build-principiante-4",
+      "content_sha256": "17e29323c5e16528bb914ba7872da91dab02614c1d92587cb6bb53d39cff5a68",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-build-principiante-5",
+      "content_sha256": "1ac705cce397acd9809001cb6c9851bd2a10e557f59b9e509192ad19de41d066",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-build-principiante-6",
+      "content_sha256": "171c676e1ac18e1a3659c3650623f584d61d2682ac7e184f5e73ea56f721188b",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-build-principiante-7",
+      "content_sha256": "e1f432eac7af1e44b4a5e16e37f5a36d8c7da6526b7603ef2dfa52095ff16c6a",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-build-principiante-8",
+      "content_sha256": "d38b178732e4b9c151867ca92866dc80fcec6fab75521096ec6e3cd9d6ace782",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-build-principiante-9",
+      "content_sha256": "ea7ce4c9ab14b1534e6b535a55eaed968c0fbaf7772c7296721acba1b11592d7",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-build-principiante-10",
+      "content_sha256": "519923472bb3fb4af94fb35e7dda7b384ecbd11108399c82f4512b69fb46a30f",
+      "objective_ids": [
+        "HY-01"
+      ]
+    },
+    {
+      "id": "m1-hyper-class-intermedio-11",
+      "content_sha256": "03ddbb5d2ce1ca671c61029a26a9a27d230d4b5e25625b3bc6bdec50f3f3f9b1",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m1-hyper-class-intermedio-12",
+      "content_sha256": "51edc95e9db353377e69cd12a5d724f54625866f3a0ae9ccd97a46201a220c24",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m1-hyper-class-intermedio-13",
+      "content_sha256": "760f054f89a8aba22feec253c41e2f70b8d8010728b4f599944998b61032a0e4",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m1-hyper-class-intermedio-14",
+      "content_sha256": "e5dd6b3fa48c5dcea4cd7f35adeddd9d69411d191a72a890ed397c7677a269de",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m1-hyper-class-intermedio-15",
+      "content_sha256": "051848ff365312af7ccce765c85cfeb836a03c1b6ab047beb4afcfe445c68f91",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m1-hyper-class-intermedio-16",
+      "content_sha256": "d831912dd2e5cf20f9397dad6d09e136edd04a825a7e55327839a67124a64499",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m1-hyper-class-intermedio-17",
+      "content_sha256": "76b5e626b72e3a73aeeac0e15dbb5cf7446c310987394f8eb88994e7f8525d67",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m1-hyper-class-intermedio-18",
+      "content_sha256": "462918d56ffaa4eb8a12665da494ecd94f4998a78194bedd1d48cc77d90a801f",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m1-hyper-class-intermedio-19",
+      "content_sha256": "06ca79c3e598f27e2ea39e1d4fbd4f86ad946631a2e92813b374ce0942098cb0",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m1-hyper-class-intermedio-20",
+      "content_sha256": "adee610164be2991d639b93d7208d737fad2a103442ced15c857a6d5d983d597",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m1-hyper-class-intermedio-21",
+      "content_sha256": "4307a6815dd9d7aaa18716bfb99da03f258d6423183861858fa4885079afd331",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m1-hyper-class-intermedio-22",
+      "content_sha256": "4103826312fca49dc1f3bb3343524d82909d32c0173f0d1d8f62c7401635a2cd",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m1-hyper-class-intermedio-23",
+      "content_sha256": "0a24587e6ad81c1c971904c6643c65ead79a5f1341a1b2fa39672171d3085b1b",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m1-hyper-class-intermedio-24",
+      "content_sha256": "3fa09f600a5709c24e664bd89d13d4ed1f8843a2c65794b2677a3f1c435d56fb",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m1-hyper-class-intermedio-25",
+      "content_sha256": "6c12dcb48dc13abc44382c99e16fd28b30601d23921407e8fb66c64490f704af",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-intermedio-1",
+      "content_sha256": "6749af2b1229c80fbbd6721e5cc95383d237e0da91d2589b5b0fb6d7270413b4",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-intermedio-2",
+      "content_sha256": "f46a095cf53fc767f38ac56656413d0342ecf277e22c18926937def80ffaedff",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-intermedio-3",
+      "content_sha256": "f7b1a2bcaab8ddcb9ccb515b5c42a73a1073424a4e2b354ae6fcf457b10a8b6e",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-intermedio-4",
+      "content_sha256": "d978dccdbaf097b544e7495624bc31f340cf730082744dcec7ad3840d8ee26cd",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-intermedio-5",
+      "content_sha256": "62ce98f1233f5af730e0914dc6bc2d55b7d751ecdda622fdf60fa646186bce8d",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-intermedio-6",
+      "content_sha256": "8a51be6eb82e84cf3d306ba9140de4def576dd9f79c3e27f2333cbc1d625fbff",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-intermedio-7",
+      "content_sha256": "9af9e1baf21966803218e0f47e01977c810e5932e34da2b4e8d199494da98eba",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-intermedio-8",
+      "content_sha256": "3a21a8d131eb061cab2cc4a525cca4aa638dc46c1bdf97b9e8cd5aa16d8e3cdb",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-intermedio-9",
+      "content_sha256": "a297bc12f1f575cfeeaece1ba1ad13c7d11724a7e1ee4a57a911b5389380f122",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-intermedio-10",
+      "content_sha256": "962513f78fb21fcae3c210d92a69b70d1e8163247d4cc059db14a250dd93fd7b",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-intermedio-11",
+      "content_sha256": "1b984876f168e731ba09656f7ce442e2142c2efc9694145888b29526bbce69a6",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-intermedio-12",
+      "content_sha256": "3c9519ba4028a142f8728c6daadf33a77acdaeef322ea74de8f53b12127badbc",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-intermedio-13",
+      "content_sha256": "86f18ff6fc694c21460750345b509998b0c7c9ded9d87bedce910aa532fde289",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-intermedio-14",
+      "content_sha256": "f69fc853db5405cdebab8a1c9cef444634cf2b574b7e6753589e289974295138",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-intermedio-15",
+      "content_sha256": "8ffc9705f38ea216a662abc3a4eeccaf7624d0cf9d49157a5f04710fc335010f",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-intermedio-16",
+      "content_sha256": "6e3d32c22d3ff1edfc4a52f6ac166d0b98df6cfc42cc9ac4cfbfc5c72ce320b6",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-intermedio-17",
+      "content_sha256": "6b743b3332e3c045e869529ae53ad8d767f06795e988961ff9fb7f60026f8d0c",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-intermedio-18",
+      "content_sha256": "157a5927282fd55f9406af907d9a92a920bb3c7f9bf4f9c92564c6a9f1a54a2f",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-intermedio-19",
+      "content_sha256": "9954ed4f45449c1930cdda8718661a8624dd49ace83c6c5637655312ce912156",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-intermedio-20",
+      "content_sha256": "375c564bc1bb128483c31a51ed3d2ca7dadd9540888ae0d92950e53da5857d27",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-class-intermedio-1",
+      "content_sha256": "bf0cef141408d54cc5b60e5fdeff922f4c363114481fbfd5c1d8a2be1956c4bd",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-class-intermedio-2",
+      "content_sha256": "1bb6f8ae381cf2de9c58f4d8dcb9c15567856bfb4fa62c9dd29e40b63c51f329",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-class-intermedio-3",
+      "content_sha256": "4f7571dd6191e53b7c977e9515b4ec2c78455254bcd8b2a8ca69e74f766b35ff",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-class-intermedio-4",
+      "content_sha256": "513f47e9ec1e163cab1532fc0da19d4daa7a535affbdb89562b166c4648b0588",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-class-intermedio-5",
+      "content_sha256": "f09f94ef2fb7bdd8f8a3ab4106a91eb578c07d2e2b30bb9c529bc1fde6b14b86",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-class-intermedio-6",
+      "content_sha256": "0de57e330255c687cd6f566e30d2a363c6e5a755fa9a8ebb841eda1aba06c294",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-class-intermedio-7",
+      "content_sha256": "5470fb88ffdd45930294560c1383686b371129245b65d33e2149c34d5f825a86",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-class-intermedio-8",
+      "content_sha256": "dfa4f299a25155d674045506f252075b0576c542025be2cdb32c05156190370c",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-class-intermedio-9",
+      "content_sha256": "7345e3d65619d74b1f1fc7b11bea458fbb1ca18289f3afa4db6130398b1b4943",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-class-intermedio-10",
+      "content_sha256": "cee136887477c209b404c8588c71fb6dfff92c82046d45ba5a0852d92ac9a1c6",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-class-intermedio-11",
+      "content_sha256": "913a56166bcc3cdb80749bed52d6b551cb79a37e62dbcead27c0d5cad67bec62",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-class-intermedio-12",
+      "content_sha256": "9da730212d3ab97aae0ba1b69c0dedb787a98b45ebbecb92cf64198e471f4220",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-class-intermedio-13",
+      "content_sha256": "333dd81af925776067d6a7b7896b1cb2cd1f0c0b59312fa38417e4ab090725ad",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-class-intermedio-14",
+      "content_sha256": "d2458669fe0a57b8809f4d2163e0fc2be6a16fa28af6460082b5a5b86dcf58e5",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-class-intermedio-15",
+      "content_sha256": "7f197ab15cfe3b7433d92ea181a81b31edcdb266c54bacd4278a448a9e44bdf0",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m1-hyper-quiz-intermedio-11",
+      "content_sha256": "c68eff32e3d10603743525353f88b14e6bfbddb124c64f866a192304f53c4f77",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m1-hyper-quiz-intermedio-12",
+      "content_sha256": "429e4c1606a30046ad4a9a53aa6119e2286c34a02660ba7697ce3ec97f50cee9",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m1-hyper-quiz-intermedio-13",
+      "content_sha256": "5801922b25ef22f231fe84b7e9b8d015ac54bc3f370f48548704cce3196129a8",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m1-hyper-quiz-intermedio-14",
+      "content_sha256": "fd1ce6a14d2c0b82fd902337e92a28cfcedcca1b6acd3a014d525009b3080a66",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m1-hyper-quiz-intermedio-15",
+      "content_sha256": "b621e651c1ddf35725ca897a167fa07ebf227c5c1e96e3c15528191c134f70ff",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m1-hyper-quiz-intermedio-16",
+      "content_sha256": "e29024d9dbcf1fd7658efe57fdb048212bda77398726bc6f935afdb8a63561de",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m1-hyper-quiz-intermedio-17",
+      "content_sha256": "76dacf8d6d6d7a6670bf94d8f23af7d6d51adf9294dc8b95311e257133d13a01",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m1-hyper-quiz-intermedio-18",
+      "content_sha256": "14c55b314d7dd676b8a34c4a9fdc4782482931303130d0e3ebcd8cc88d13c643",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m1-hyper-quiz-intermedio-19",
+      "content_sha256": "ce0afdf42d3b632ab6692fc93340d6aa87ad9a106ae12733583a29954c27abc1",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m1-hyper-quiz-intermedio-20",
+      "content_sha256": "4ca0f3d99188cb2643aa479b9f21c12709d1dae43494528142aad63af1fac833",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m1-hyper-quiz-intermedio-21",
+      "content_sha256": "a47b08400c8109ae5197fb2d49d5a32a7a162164dc9d135b75ab52a084b712f4",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m1-hyper-quiz-intermedio-22",
+      "content_sha256": "a4a6b6f03f2869fab05669c84d006463ada22866ebad790a612422212b1e6e9b",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m1-hyper-quiz-intermedio-23",
+      "content_sha256": "37f196f8606829850a81411de895b30bb200e6a1c814a7b67eb224dafe6bf311",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m1-hyper-quiz-intermedio-24",
+      "content_sha256": "902058e6523f08da0a6c32d78aef153d64056cf7f0791c699221f795686cae66",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m1-hyper-quiz-intermedio-25",
+      "content_sha256": "17c71874cc42710b88c5403ccc26e648b7d4392ec19cb58bab3ba06a5c677fe5",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-intermedio-1",
+      "content_sha256": "7ace2290e9db7c9b064467774fd546afc3c3bd78ba7f77e0ad807995702387a5",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-intermedio-2",
+      "content_sha256": "161e170241ec7bb2b7950e36bc38a0c25570e715f103d8e0ddb9236989058947",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-intermedio-3",
+      "content_sha256": "c3a5178b6a663bc12425f8fcb627ce7207ca54f41be991379983d0f987592f4a",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-intermedio-4",
+      "content_sha256": "f7572a47117e1606afbe72af06efbb80f0719e8ca87687104e2e92945d281fb7",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-intermedio-5",
+      "content_sha256": "120a413eccca572e7f870a9f846eb825b2eb2cb3a4a7901444583821cd29d3ef",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-intermedio-6",
+      "content_sha256": "ff52ca6defec85daa46b308b56f527f90e20536a140ffb939caae43ae873115c",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-intermedio-7",
+      "content_sha256": "a56cddb93f024c68541be1aa4393a49945dd5713dab3f7cf98e80d1cc497ea41",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-intermedio-8",
+      "content_sha256": "94c4cc06d3553ad4a13e0534774b2461d850ff157ee1afb7ab23974da7251e5b",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-intermedio-9",
+      "content_sha256": "7ae6ac64fb4866e0f8d58c7162de43bdf4b75498ef9168fba4c7fd1c9681f8bc",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-intermedio-10",
+      "content_sha256": "8ce793653cc59a6c1962a711cfe4ea0725b6668ad4d4605b7fab1020ac9cae7c",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-intermedio-11",
+      "content_sha256": "2934e2842c4808d90145b273db6a6a1d857836c04ae73b223bd10b70813df77a",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-intermedio-12",
+      "content_sha256": "e8643afdf1f23b2575c25b459ed07b304a2062ad682798fdd27baa63685af7c3",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-intermedio-13",
+      "content_sha256": "1c93e7ddce2402f9abd30f7e3b0833472715c77be870be3d84de45459535a5e5",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-intermedio-14",
+      "content_sha256": "3b253d17f6fb193e41470853fe1d3fe5e5df2faea617f45a4efd28f3a6128383",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-intermedio-15",
+      "content_sha256": "be29aead676ca0d2da74f8d399fd151cbaec163460e50f03f537369339838445",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-intermedio-16",
+      "content_sha256": "9787e6a7dda6f0b56bea0d16046f15fc09f604c9ebfb9fbebec310e7738e19a6",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-intermedio-17",
+      "content_sha256": "97b4c4668d35bb9bdfb7877e5069f6dea8e9c75e8de35bb7c9af85800230c565",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-intermedio-18",
+      "content_sha256": "befe8062def0162cce40acfd2859e20e4064b8305239e5ea18de6f8145efb938",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-intermedio-19",
+      "content_sha256": "8b945b00820febf191662288f398daaeb26b59ae154f2aab17e3b76213fdf2b3",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-intermedio-20",
+      "content_sha256": "b77cb1c1e5bbabdcbdbfc61fa8f761160e5d5258920983585ed52cf2f68543ae",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-quiz-intermedio-1",
+      "content_sha256": "13248f721c163690912adb142dfdaaa85a04db03b9e211ef06691239d9fd1863",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-quiz-intermedio-2",
+      "content_sha256": "1fdd09bee4dd769193b4b5a510986a98f8032dd0557962ed4fdf11e44de6adae",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-quiz-intermedio-3",
+      "content_sha256": "c0e72bdae5bc7ffb8c4501871daa6d5ae6e290690ee837020941b4d180629dc2",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-quiz-intermedio-4",
+      "content_sha256": "4e768038fc853b9ad85547bb27de28226a72ed27ec3b6799769869346d903032",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-quiz-intermedio-5",
+      "content_sha256": "a9d75f998d610085e5ab55331dfa008589df0dbc8e4df443af218a3adb70f69f",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-quiz-intermedio-6",
+      "content_sha256": "7694bbd9a1879b0362d5536cd00827a97cc3bccb06e691b3d42f36996e0d4c83",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-quiz-intermedio-7",
+      "content_sha256": "c2dbdab5e109a3bc3a127897d4febaa2fecc09811759a380418bdf2ffb18a567",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-quiz-intermedio-8",
+      "content_sha256": "829942d92befda85e4c64f57cc7a572dc0bf1d13fe685b425324c760f05d6c26",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-quiz-intermedio-9",
+      "content_sha256": "73951c4e5adc4402da5e1edc83790cf53031bbb4420340d212461a00b991d7d1",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-quiz-intermedio-10",
+      "content_sha256": "4ba8838da53f3007bee9a13944de6cf673dd993ffe49bfbf2afb34e956bc785e",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-quiz-intermedio-11",
+      "content_sha256": "747158ce1b5d11740a279bd51ada94672c12891d906043e218eeb12479c0d7d2",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-quiz-intermedio-12",
+      "content_sha256": "fd66111c92052d2d32d74e6800a3771065ca045b92088eb37cd8c6ba0d759d22",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-quiz-intermedio-13",
+      "content_sha256": "4d4885249947170e9c895eb15795336f170d099794d9d8db2d1d869d7f69f6ec",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-quiz-intermedio-14",
+      "content_sha256": "4e4ea959fe1f418602e723d513dd4f8d2a1bb211a2875e03d0cf3aa6e42b2888",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-quiz-intermedio-15",
+      "content_sha256": "89f6d69ba196ae5c69252332468cd4dace517834e3027a53374c66145c782426",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m1-hyper-build-intermedio-11",
+      "content_sha256": "0b800bdcb65609649c1eafeed285e361c09ae9514e697e9162f317cddfad32e4",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m1-hyper-build-intermedio-12",
+      "content_sha256": "d65666957cda87d821dd2768843dfd8980e0c05ec0ce47b565a9c66ddd8cb872",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m1-hyper-build-intermedio-13",
+      "content_sha256": "87535e82459ac05e531bcbfb5dfa58704f43a208aa738b35655f6dbcd6103e72",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m1-hyper-build-intermedio-14",
+      "content_sha256": "be3cd50c01267d4b2414d04504bb293516646d448b65f5fdf528c988d50ffed4",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m1-hyper-build-intermedio-15",
+      "content_sha256": "53b7608ed36a20906f25af9207e5ac9809b4d9865555fbddadb2792e203378c4",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m1-hyper-build-intermedio-16",
+      "content_sha256": "1fc2408dd9b5e66a24c7e52ee5a89afd799ad8548dbb22a595920ee584542e5b",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m1-hyper-build-intermedio-17",
+      "content_sha256": "cbd452539e32021eed0c7a0b8e34430b60dd4e8018722fa5efa7f095b5fe8b06",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m1-hyper-build-intermedio-18",
+      "content_sha256": "ee4d5526ef968901d948bf3c1551703af80dd892ae76137b2a1d48775b3af213",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m1-hyper-build-intermedio-19",
+      "content_sha256": "14fbd25a5837b3c5f0b6dd29e7a39e506b3328941c237b7c7266d3cfd3765883",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m1-hyper-build-intermedio-20",
+      "content_sha256": "385bebe81486e5213ca6da138e1ef8181656f86429bc6ea70e1df5584fc6822d",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m1-hyper-build-intermedio-21",
+      "content_sha256": "d1e0f6b0167734e294bd157fcedabba8dd93eab47500a7602ac517a611e775dd",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m1-hyper-build-intermedio-22",
+      "content_sha256": "67a3b0ccb24db5f1435a3a490040f3f589ff3dfd6ddf4b2aab53b374142d97ff",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m1-hyper-build-intermedio-23",
+      "content_sha256": "72a318fcee48a44174ac58e616233fad2a2c606e3b4bb8b41cec1097457ee64d",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m1-hyper-build-intermedio-24",
+      "content_sha256": "ed62909894661ba34d77e4edee6d8c3eab811f1fea78dd620f7e72faa9289765",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m1-hyper-build-intermedio-25",
+      "content_sha256": "8ebc48fa7c9286a941497b1b77cc897346bd3d1065ad857a3b9f5707256d827f",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-intermedio-1",
+      "content_sha256": "d0622fbc39487db42f89fd53b9b0a09e9d03bd63ff3cddd76d3a990768497c56",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-intermedio-2",
+      "content_sha256": "25c3cd39bfd05d4179f4d71d1108e58370723282872264157f3ec4a266c7960b",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-intermedio-3",
+      "content_sha256": "fb8aaefdb7589a76af01e383a124e8ab8cbc7de7e7f91dabf8e1c208b3264e00",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-intermedio-4",
+      "content_sha256": "f72cbc5a52a7d9f07075e4f7661c9e7418f954c41a238aced3625696d229515e",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-intermedio-5",
+      "content_sha256": "6adacd144149363c47df75dcc1dac2a57fa0464ababda56c84bbdf9e7af555e7",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-intermedio-6",
+      "content_sha256": "8a14a8d712b2e43693203fb50eddea3f09cdb9372a29d9c4f0fba08159f6f1e8",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-intermedio-7",
+      "content_sha256": "e79af7111b7d8dc051edf0dad75711f51d2f2ed37563cdb7cf90b7cbba5c2f30",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-intermedio-8",
+      "content_sha256": "c5373dea600a5e8e1cca0dfe9db5a2b52c86a4ceca8428c2ad6e4a75af751346",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-intermedio-9",
+      "content_sha256": "d7d7ae155800501a0f5fde9df5392df6a9eefb34442b6745ceddb4c5c3ed87c9",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-intermedio-10",
+      "content_sha256": "2d59198af8e060f460ff6a2824ebff96ecd5c9a3aca8336e7220b6ab9cf1e80d",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-intermedio-11",
+      "content_sha256": "fee7034658104a92ae563fdd489d21f984d6b981e6d710bcba7b07078cd8d6d6",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-intermedio-12",
+      "content_sha256": "ed7da26e5f8abad1f02b3284f63091e0e9bce5f988277ce61689c322f82381e8",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-intermedio-13",
+      "content_sha256": "3deea04fe646dffab776d93f9f845d2e9ee6e144c769716bd34726695b4c2e76",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-intermedio-14",
+      "content_sha256": "e18ab160b53ab5b405b8ef45ed4d88a878957d33b03cf077690b3ea6dabffc50",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-intermedio-15",
+      "content_sha256": "4dd97f3d287aa1ac3a5b50ce09bd4edda814a7ed087db1f162456cabaf372ac8",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-intermedio-16",
+      "content_sha256": "efce6e51401167d0a520f635e96208131d7536b785025ab432fb7bf3ec4e00c5",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-intermedio-17",
+      "content_sha256": "b74cf4c70f53f3d8bd1b81712ae6b1c14699779bb14e0c7f07173971d0a81766",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-intermedio-18",
+      "content_sha256": "ec176e46276cefdbbd30303df81d1cb54d1a0998eeac4c72c25a7d2b794a0790",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-intermedio-19",
+      "content_sha256": "5cd9c336a3a6ea32013f39d8b6883eca80668fa3abf9f581693ab327b68be0e5",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-intermedio-20",
+      "content_sha256": "34b554d4828414ee98473ee51f14cba011015471981face3921735efa7735537",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-build-intermedio-1",
+      "content_sha256": "9025d2ec56edba4265c697bb7a3d595382a5012ac2d7c1c62d58b5798133fbf3",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-build-intermedio-2",
+      "content_sha256": "1aad8ac7cca4f1d7a657cc7fc0aef7535a7f448bd640134444dc8e8d61708e10",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-build-intermedio-3",
+      "content_sha256": "ee9da6867d44e2eb7e9161783911464d9727b02ab5e8d6bb9a84a0c6888940cf",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-build-intermedio-4",
+      "content_sha256": "2cb4c6edb07b8bc9a23439b723636c80edacc86bd77a03b1ac6d4c047960c217",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-build-intermedio-5",
+      "content_sha256": "cd86b6db2af3480222828915e9b72b00e275ffb0a85206b35c9e4d2661f8e7de",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-build-intermedio-6",
+      "content_sha256": "a9784ec257d099b59aed09f9653741f384618d2cf4509fd2231acd03d981061d",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-build-intermedio-7",
+      "content_sha256": "d9625d23191e1853ac81d4edcdc18163f1d4f9b9414f83b4e6b9fabac1acc759",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-build-intermedio-8",
+      "content_sha256": "a176dd401bda0f5d313316ea57e32463f3c4bd0b2de87e9af76b4f4af521e6b2",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-build-intermedio-9",
+      "content_sha256": "171f3cfc7914ea85f3de9ad8974f3e2f775d776c7d002e3aa8a80b1acdc658b7",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-build-intermedio-10",
+      "content_sha256": "5dc233600671e22295080df58a3106430a2bb158a0d4e495bd4379a83f90325d",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-build-intermedio-11",
+      "content_sha256": "29c124269101a5a937339fa5257c1cc6a71a47e6fc8bf8698f66eda0766d3177",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-build-intermedio-12",
+      "content_sha256": "6046f1f54617769af6c8d28c50d9b1bcdd91cd3d5b2887b3545d51498d089112",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-build-intermedio-13",
+      "content_sha256": "10e82f408411196a1a2e593da8499ad6d505edc1afec1149336a5a0f0f0e2728",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-build-intermedio-14",
+      "content_sha256": "74fcc9bf716201b725ef2618d4facb3b3de29eb40c420213b38209271629949a",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-build-intermedio-15",
+      "content_sha256": "c91864e19477cf8648a5cd19fd0d064ca766276d54c3965b4e9b9b4d660fb3ff",
+      "objective_ids": [
+        "HY-02"
+      ]
+    },
+    {
+      "id": "m1-hyper-class-avanzado-26",
+      "content_sha256": "8daf7be5608e4f5a61da75514adaf8c7288056e4d0c2d4b83e06fc7864f8e386",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-class-avanzado-27",
+      "content_sha256": "73b590316cfb9e4c09902462069a1cd35cc3c88316ed302c34e2eac8210eec84",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-class-avanzado-28",
+      "content_sha256": "3d9ea5f7f1c4ee59f8e9b156f6b7ef95f8e9234236b359cff60fee12d5890060",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-class-avanzado-29",
+      "content_sha256": "3cf994a83f59430f877a26e1dae351981d96ab35fce2c598fba1f3d5c9e31170",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-class-avanzado-30",
+      "content_sha256": "b57d570336d6199a743555b0bc81f630efa721f33f9d273b52b7c8b839241443",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-class-avanzado-31",
+      "content_sha256": "0437ef760eb0fe35ad73aca9225503f317eb5373b7bf93c5c9078f04e1399779",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-class-avanzado-32",
+      "content_sha256": "b295b60b589e3054319faef16d0c39d5ca9f2a25c5fb118185d8f98c89f5f85d",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-class-avanzado-33",
+      "content_sha256": "666069a4f9fa7e5167efae3ca4e85483e49ef28772a70a461b709bb128b27f53",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-class-avanzado-34",
+      "content_sha256": "dff77b48442317c5d7c4afba96922be75ec00f194e8edeeb8d6d2d6af3a5d003",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-class-avanzado-35",
+      "content_sha256": "cb247dd98658c451cf1bedac8b277964747ca57fbe166d3f1053d5e9492db178",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-class-avanzado-36",
+      "content_sha256": "b714375f38ed47b1e908aa3d0ba406ac111d187e9d22bc27903eff0e92f3b7f9",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-class-avanzado-37",
+      "content_sha256": "0f9f320e786fdca9b75bd58a765fd13b06fcf70ee9b19f063d166e8ac7511c05",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-class-avanzado-38",
+      "content_sha256": "e1c4c1702dfbac07ed6051a461b27f1697b7c610418bd696666bdcaacf8da2de",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-class-avanzado-39",
+      "content_sha256": "b16c470e8e2aea7e334c57e57e4f1d70cedf93be47a3f698d804c8644735c295",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-class-avanzado-40",
+      "content_sha256": "57b784824da6cfeac6ff20ea29b09b75156cec471b67b12a22701562267e1b24",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-class-avanzado-41",
+      "content_sha256": "98f1f3a9f7f15a4f708b062c644ce44acd8c9865b98670544b3c376ee14daa64",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-class-avanzado-42",
+      "content_sha256": "8d62cd2ab479229cf837647d62c6d3356f0d5fc862e9a5fccb172e4fae34072a",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-class-avanzado-43",
+      "content_sha256": "d675cbd71be31456715e35c49906b63e43e27e53972c4e5005769a7c9481af89",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-class-avanzado-44",
+      "content_sha256": "43c636e1d53bd93dbdf1e9b2c65c21a952f3205d5a8c38b2c60cc77fe9a90be8",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-class-avanzado-45",
+      "content_sha256": "95cc4d8e0409484abf6003e1ecb545f0ab725d5add75e578f1ab1413131cb1ea",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-avanzado-1",
+      "content_sha256": "562840d9755dbb29779e2b4f00897b3d12b0ea7eeed15b8599a2df965762051e",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-avanzado-2",
+      "content_sha256": "2d3a1310bfd47777be7eb7bb104ce3441b736f7405808dcc7be6b995f27a2700",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-avanzado-3",
+      "content_sha256": "cae098133225b961e28b640d506accc45476d1fe27fa118cc56075add76060af",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-avanzado-4",
+      "content_sha256": "80f3a195d9105758a7c8c5db79a55c8e5529868c39b4fe3d4601d8a83f896fbf",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-avanzado-5",
+      "content_sha256": "b466e449f5501b74c134f28fcf046d98bb8e123cab8bda1d6a7ec95d0c3baa44",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-avanzado-6",
+      "content_sha256": "2855a542d490dfdcb92b3a651aa151f96eea898c0c705e4dd5e5262255d09e0b",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-avanzado-7",
+      "content_sha256": "7d0f954251e9f574100d4130defb033a2e92f8695c7ff038b371e0225190c62c",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-avanzado-8",
+      "content_sha256": "e490c97f5410c1a3072937b40cc41e95a02d2778ca179e2048ef898000da76c7",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-avanzado-9",
+      "content_sha256": "9f2fc692f95078a72a06532a9b9188470d9cc8504920d76fae4b3d1a6a7311da",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-avanzado-10",
+      "content_sha256": "9665c791d2fc5e791d7edb663e26a9e149ff62bebddaf789f72bc736838aa716",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-avanzado-11",
+      "content_sha256": "8be9fc0e5b7d5f7c8ea68e1c1263ffa33660f317676939c966cf90e3ce6bf769",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-avanzado-12",
+      "content_sha256": "cbfd733e2c8a6f9fb7d7e95e5ab78d0a6ed97a79b2218f7f69f2015295b6f975",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-avanzado-13",
+      "content_sha256": "f8bf3f4ee567a89ad8f117fa1065b25287b831f0fed1e4b1ead9e83d9a4c320d",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-avanzado-14",
+      "content_sha256": "8db4508bbfcafa2a06b0061253db149a0a96abe944e30f84505586ad5b201ac4",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-avanzado-15",
+      "content_sha256": "fbe37699684db113db65cea58990ec000a943ed9f2cc08a274cf5107149c0ae6",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-avanzado-16",
+      "content_sha256": "45ce36f6971913890f3e80f20db723d2dd11122ecae1094375b85701af4601bc",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-avanzado-17",
+      "content_sha256": "f578eae4486caec21444d1cc2eee0e44b9c74edbce0d2a3b74f20c20d9265a66",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-avanzado-18",
+      "content_sha256": "a627666cd807cfba7482de3fa41f30649d476c7220508ddccdb80d8ebf864720",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-avanzado-19",
+      "content_sha256": "8af1c922444e0271115b5d43a1fa9fb0268204f8280fadfee7d24791853381d3",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-avanzado-20",
+      "content_sha256": "6fec6a9c6f1d8544becc52e7e11fe75d3eba65c7882750293900fe0c2be277a2",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-avanzado-21",
+      "content_sha256": "2738de5e02bbc245268e9f7494697aadf5e16bbb4208821b04f85509f39b0524",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-avanzado-22",
+      "content_sha256": "d51bcd3c30e30ac3483fdf00cbc8521921aaf5b11179cfeb1b4a880ae574a7f2",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-avanzado-23",
+      "content_sha256": "8fbb0955fb440559137ad1e7070627f924933a459affbd975ea862fa2b781e54",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-avanzado-24",
+      "content_sha256": "9d0e1431ae7c76cb7ec514380974d39bb03f0aebe21a87d03e4e3590b0d1b04c",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-class-avanzado-25",
+      "content_sha256": "92af1cdab4c24ec0e348fc4043c17605accffa3a1292d285846d4804f09e7353",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-class-avanzado-1",
+      "content_sha256": "c98e48efb46a9f22e6057c3c0080b2d7d928ce3018d556f160fe59c377b2bdfb",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-class-avanzado-2",
+      "content_sha256": "f264fb190b0aac72ecdae09b610115c4bd2156b89bc704f64c142d8bc32befde",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-class-avanzado-3",
+      "content_sha256": "34edd6598f28015ac79a1aa65ea33dd39ec31fbb9015805a63c93cfe1e555bf8",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-class-avanzado-4",
+      "content_sha256": "2d097f6af1e623b35a8c4c69c4e26b6ffe801c8aea4db674d2c9fed1b8e1a085",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-class-avanzado-5",
+      "content_sha256": "3ab3a7c02b094015ba0669afc9bd19f8a5ffba5b6627c71f2ea3eaa43d6f35a2",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-class-avanzado-6",
+      "content_sha256": "1ce5d5a80c8f83d3cd5d315aab0b990627ef0a3698a2bbf359c5481deeee16b2",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-class-avanzado-7",
+      "content_sha256": "7cfa254ebd32c8aa0469a06d1bc5eec95ef4e9166ad71850c5b65095d5da077c",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-class-avanzado-8",
+      "content_sha256": "1b40c9b61286b1f10adb6fda4b808461574a056bbc9243192cbb4e7e207e46c5",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-class-avanzado-9",
+      "content_sha256": "8b2d7d30e208423786f8c275fabca096ec6b2b01b1e27d7f3c69f8610e63448d",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-class-avanzado-10",
+      "content_sha256": "20fab85f000162128231df0a13f9238e57b52665866e9b02d9f6599ff7639518",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-class-avanzado-11",
+      "content_sha256": "e3589bffbcd095b0666f9ba213f61d4eb75cd60d5b26af56a6cf5de0338a43ed",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-class-avanzado-12",
+      "content_sha256": "28189ebaa93aca198a912f84478563b63bde60b45c3811684771cf5e41beb701",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-class-avanzado-13",
+      "content_sha256": "ea63e28db0977b8b4083b848e776f0ee301b0618bf48662aa0cc85d04798bb78",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-class-avanzado-14",
+      "content_sha256": "659dbd86bb54abc36e6e9981c0e06f771b6ce3df1414948d4174c74085a6fe32",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-class-avanzado-15",
+      "content_sha256": "6ce66d2ea71603ba1be3fa9d3ae6b1d96f55fa2686885ccee7679e95bb3c1098",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-class-avanzado-16",
+      "content_sha256": "9428bc1aa8b5a586765fa467d739d7ff2901d158080bf82ca8236187b31c7b35",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-class-avanzado-17",
+      "content_sha256": "204c770744f2e2c104a3a85449f71c501a37801ad29e92ef8d04caf5a93a9c3f",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-class-avanzado-18",
+      "content_sha256": "c3bd2b218bfdac888372718ff974c82f02977e9f3114bce94fd5dcd14481cfd4",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-class-avanzado-19",
+      "content_sha256": "45ae7718041b6df28cf8508195c58d9c3464ecb734ba01384a8603748b567ec5",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-class-avanzado-20",
+      "content_sha256": "1c0bdce6a2eb2341dbb53e7d8a4758b1d5dcb59cf738c54afec8f48ee4f882e7",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-class-avanzado-21",
+      "content_sha256": "1fcb0f604c49ae2b1c3fef869ad9ec015eeab9c2f708c24f5cce66fa44361811",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-class-avanzado-22",
+      "content_sha256": "2a3c9052407acbba661211365e5fc951c5ea1ba0b80be417434143be1cc98980",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-class-avanzado-23",
+      "content_sha256": "381890da7c30b870f8d1adabb77fd16ae776897fbd71930feac0bd51bb72c185",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-class-avanzado-24",
+      "content_sha256": "0dd68738fa781641245e29b7d070289394ca042d9a7b9337cb1077f43d0c2c12",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-class-avanzado-25",
+      "content_sha256": "a6b6a248c2fbccb0bf8871a4b3ecbd70e0745c94e1e730e630e89207a3bc7f60",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-quiz-avanzado-26",
+      "content_sha256": "d8a4005dcce65ae0f6c8c0fe1b6ca8979d8826972b7ee7a8a2969dba6de5e0d4",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-quiz-avanzado-27",
+      "content_sha256": "750454ccbbd6b77ceb38c79c8dc692d6a3ea2a5f9a4af5d5b75b7732cd1f7bf8",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-quiz-avanzado-28",
+      "content_sha256": "69bc98cc86cc65db6b7cc5438acd7c50e3a06c1df52a2d59122cce6acbe528a4",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-quiz-avanzado-29",
+      "content_sha256": "5b9318241cb555f843883a6c7e69f61a497d2d17822b95c222c9c8ecf3c03af2",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-quiz-avanzado-30",
+      "content_sha256": "615400c954d7518487ef5509076fefc829a6afb6b406fd94c1540abff04fc1e7",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-quiz-avanzado-31",
+      "content_sha256": "67d06dc1b59a69c591e5a7007590124a941e3032d963a2cdbcddec8196d2152f",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-quiz-avanzado-32",
+      "content_sha256": "ef234571331483fa5fda90384dd4beb54cd3ddb9271dfb1eb47e4aba0619589e",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-quiz-avanzado-33",
+      "content_sha256": "4bf94e6c6d5a0a94c62655dad7d14ed7c9f4bd54da2906f3f09ca27e4a24a682",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-quiz-avanzado-34",
+      "content_sha256": "11ed72e9568003185de84373213371d7b0007e47586c42b8fd232aa79e346453",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-quiz-avanzado-35",
+      "content_sha256": "d4414cdc2030a7f9b5edaa391ee6cdc8bc1139692d919a4212efb9d6386a3326",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-quiz-avanzado-36",
+      "content_sha256": "40dacce7f8e720c29fffaf83a9f30f58f3408d640ac90621c3d1161031829f59",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-quiz-avanzado-37",
+      "content_sha256": "dc4c864bdb37f974182500304ecac0cb4cc7a1a93932828f4fa689cfc9788bf0",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-quiz-avanzado-38",
+      "content_sha256": "c5f06c40c97690493757580b44b652f599ed044612e2ceb87a7ae5f5952d4e52",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-quiz-avanzado-39",
+      "content_sha256": "4a994871cbdf5d38eb65d1bee2cc813631b27eb508a6be719cbde50a3c328668",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-quiz-avanzado-40",
+      "content_sha256": "c5471d7c676973da3b3f6ecc25b090b620b931936257b44a038979ea4358e88e",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-quiz-avanzado-41",
+      "content_sha256": "240a9479eead76f0adfff3bf8dd38dfed9b185587d96142696dd516dd97e37a9",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-quiz-avanzado-42",
+      "content_sha256": "3914d893309c27d1b5cdf46a4296d15119d9a5517ba9e3ff81064838c5fa92ec",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-quiz-avanzado-43",
+      "content_sha256": "c71884ee41fddae71ebe69e6eb48e609c28f2cd48acf74585aedaf2f5a2578a8",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-quiz-avanzado-44",
+      "content_sha256": "cf409667bb7aec0b87b899f486ef6e68230c85bcfe257f17d6697808070bced3",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-quiz-avanzado-45",
+      "content_sha256": "489b7355ca6d783f1cd1555f67e26504c4d5a4e3d5405d7add6d701e393f65b9",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-avanzado-1",
+      "content_sha256": "4fad145d548ced30870470a79239dbd9c180ea846b8477b497049c9599990f96",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-avanzado-2",
+      "content_sha256": "3ad446895afca7a6cddacf9d82cc96b6688bb7cdf632c77786d393c6c0b1d2bf",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-avanzado-3",
+      "content_sha256": "3e1ffd8ed40a186125afb4f988e9ddf5a16709ba5df7700f12435354a6eb57e3",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-avanzado-4",
+      "content_sha256": "917b885ba713e342698802670a33e80d2611c48fc61b085af4df74cef31e7513",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-avanzado-5",
+      "content_sha256": "0998dcea3ff44c773d4893e294ba6a9d0844027a06c0e97b653a9b8c633b6c66",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-avanzado-6",
+      "content_sha256": "b232806294b43de65118062b7c7704c80cb8ff935dc1a02d05b8e9594d9f67ad",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-avanzado-7",
+      "content_sha256": "01cdf9da193364a80f6358a1e3fdb7782fe194d0ba57855a03af49e116e040a7",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-avanzado-8",
+      "content_sha256": "c7620a8279a3c0d1c8824f4d21366937c8223d32584cc43ab22848b869c29d16",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-avanzado-9",
+      "content_sha256": "5a3ec27d9a79647bedf6e20bae66cf168af3e00b442cebbf8271763c1b038c81",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-avanzado-10",
+      "content_sha256": "8736f2fbd402fd1df922da46ab1c6d6aa05c6ab8c3b0cf342f714157f7965b04",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-avanzado-11",
+      "content_sha256": "da9454a15ea8b925d44acba4fe60fb39cb9ad8ddc0e3d1446dc72733252c3bc7",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-avanzado-12",
+      "content_sha256": "16efdb591f2b932c3ae573bd8df4b8e3ebdcd2c8876ce5e86fb0da4a991ef295",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-avanzado-13",
+      "content_sha256": "d0670c680b10e32d613d0db7bfd98080dc998fd24c642e2aa7be79e82a760123",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-avanzado-14",
+      "content_sha256": "1ff3c43dd4cea5e8d5799c7063fe594a6c8431cf8e007e94f954d63f693aa348",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-avanzado-15",
+      "content_sha256": "fd4fdbeee213659d249581d6bfda29c9920d197ed4125a3e14dbd07b942cf4ff",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-avanzado-16",
+      "content_sha256": "18d01218bbd1f30a007e0108921326a37b978d44c102e07b76cc964ffbe3ee8e",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-avanzado-17",
+      "content_sha256": "a86128b7e377d01a1284c453e5b846d4f05fd946034faf1a6c84e9c7050188eb",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-avanzado-18",
+      "content_sha256": "789b8f09849ec3d3972fbfe309f1e8e63dc35c098b9a53ad4043dd1d7decd720",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-avanzado-19",
+      "content_sha256": "6866f61b612bb135e896654a2f93cebfdfff8232a541f8c74a9abf9c81d438cf",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-avanzado-20",
+      "content_sha256": "e0d276e085ef327bcceb679121f20b3d9997995f054e1b0aeab4f86778648ab3",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-avanzado-21",
+      "content_sha256": "b47153e2b8b7ff614468d6347b5b88409e12f525ba2dee038237d5d59e62b0c1",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-avanzado-22",
+      "content_sha256": "635e71fe0a9fed2b6bd901a6dd0e9eff6d7886ce25315cadd32f083ec586b5a3",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-avanzado-23",
+      "content_sha256": "2456d0ffd6ec929c0dcd2e48d9b451b6f9de89ecf5865c2ee5c49d280a9e20ea",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-avanzado-24",
+      "content_sha256": "03148d1681139962e97494c26fb7328dedd9e644d881038678957aa8d45ce6b0",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-quiz-avanzado-25",
+      "content_sha256": "b967477785f350e7cf2f8c64da013f98d97ae268661415ce996a49d0fa59e44d",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-quiz-avanzado-1",
+      "content_sha256": "cf1c8e1e98456b38792ebe36e88d34c67c9d725f667183058ac96af978e57757",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-quiz-avanzado-2",
+      "content_sha256": "e2f07f4772584c6f1bd97345748c49b0ea93c2fc035a37a2bc053ee7aa7b9d09",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-quiz-avanzado-3",
+      "content_sha256": "f4ef4b9959b01959cb947aadb7d751cf7a8e86a1bf7b085c99bfffa945b5fd17",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-quiz-avanzado-4",
+      "content_sha256": "02a9664f04557fa38a89d57fe4281346f93240d6af38e2f83604006c52fb1307",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-quiz-avanzado-5",
+      "content_sha256": "75a65817ca3be9779b88f3f9c170064e9a655af88bb1c4beecd0138f5d89b1a3",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-quiz-avanzado-6",
+      "content_sha256": "ad51fc081e77ed5d4fe4d8f0d963ce476e39a30d029d0af604b3971c90d5c8f2",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-quiz-avanzado-7",
+      "content_sha256": "3d33f57855014c49346dc94c2e86884e773ab818add0a64f5433a4fd0bde89fb",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-quiz-avanzado-8",
+      "content_sha256": "6dfb636537a6fdd19c6c3cc8e340f33e2fbfaf24d7788c134bdd534136c640f3",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-quiz-avanzado-9",
+      "content_sha256": "88bcc4e2262777509e787b609bcb3e98848266d1654d7611227a31499e7be178",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-quiz-avanzado-10",
+      "content_sha256": "d7b6709e2fcff2aa0db1180ba7d1dc0a9970b681efebbf4bda2f8d3ea36de6e6",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-quiz-avanzado-11",
+      "content_sha256": "20604dc6fd0837cf115429e7e60687edc739d1647798ca4cebe08836f6341fb0",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-quiz-avanzado-12",
+      "content_sha256": "6038af355b1f6631963f861bd4047786d28854be655cf459cbaad6b8a31a4434",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-quiz-avanzado-13",
+      "content_sha256": "d8e7af9c7342ef8fdb19d656bfed48a113f51161842a3b9b4c6851a850611890",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-quiz-avanzado-14",
+      "content_sha256": "cb23e6205141d3f84db1b183ee34d820060c9dc8b5e8b80a7fb41a8c8d4284b0",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-quiz-avanzado-15",
+      "content_sha256": "9d164c1cdf3ae1bd49e19d65cec4666033adbae84ceb4b55bdc0d719113ee9e4",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-quiz-avanzado-16",
+      "content_sha256": "6165e1a0fd779603f75076a8cb6ae96b3fc381a69f33db05e4fdcfad4834f470",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-quiz-avanzado-17",
+      "content_sha256": "afd264bd23bf1e53cf306306652c58002feb15a4e5d58e023a42d6304671cb43",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-quiz-avanzado-18",
+      "content_sha256": "1bb050be9c288517200ae0ee89f44b321993cce625404f0d9e32f395b89059b3",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-quiz-avanzado-19",
+      "content_sha256": "1744da1df78528e838db455239a2ec938382cc3a3a45bbb41dff13a7b72a54de",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-quiz-avanzado-20",
+      "content_sha256": "cb51efd204f5e86d9841675912b0604017eb93f99fcb356c55bc99aa806cb01b",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-quiz-avanzado-21",
+      "content_sha256": "7be84487079487068c18f226900ebe2afd336e38f0821277fb5da136ae505cd2",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-quiz-avanzado-22",
+      "content_sha256": "af7f5ba0e20c12bb61a6f0b22a4a218f25f25ef4a08c0d9b8b37d152b1a2c36e",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-quiz-avanzado-23",
+      "content_sha256": "7793ad8aa34d92004f8a7cd66a477883b1008bc0a758ef77b277025af718cfe8",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-quiz-avanzado-24",
+      "content_sha256": "c19a7cac234d666295d6c8a2dde9d6ad55052ca1f0aedc7b93e1f6e7ee833c4e",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-quiz-avanzado-25",
+      "content_sha256": "49419ca814eeeeca423d40f847f7150577b2165b96e5088a08a698ef112da674",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-build-avanzado-26",
+      "content_sha256": "12bc979261268bbe06a7b6dfa3522915417940ccc4d98d5be90c2b1b3b69c826",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-build-avanzado-27",
+      "content_sha256": "4d7c835714a9bc88786c2a4705fadaf53822064364e9f811796cc79a99f9cd42",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-build-avanzado-28",
+      "content_sha256": "12e70ac6f9924d1b98c683b59d28a84a941113ab682193e95a1596855b773982",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-build-avanzado-29",
+      "content_sha256": "a186348ed84862bd8e2970e7edf403429027ad50c5c1f7fee68831502bbeb913",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-build-avanzado-30",
+      "content_sha256": "a9bf8d68e1eb854430ed6e3b9c3c5def243fdacb5fa5aa88af28f884bdae5a93",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-build-avanzado-31",
+      "content_sha256": "fea80c29650c9ed7ef11ae2cb9c3b0b036f40cd8e7fb2dff6435c33812882197",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-build-avanzado-32",
+      "content_sha256": "80a50d7f2320fd114516928e3789ac26e25238ce1c1ee4baa459eba216fe9ad8",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-build-avanzado-33",
+      "content_sha256": "09da50d39a78bfc8bbe0639f0195e5cc8ff977975b3b9d14bd4709dc5f1e30fd",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-build-avanzado-34",
+      "content_sha256": "c7f6c75e956c85df0229ed1aa87b78ae8fef7b0d83950880e965f1907b99639b",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-build-avanzado-35",
+      "content_sha256": "cc3661a9a12f602a8015e1c56d198d75fc56acbf63e8f483e5c37e4e902404b0",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-build-avanzado-36",
+      "content_sha256": "a42b20af1639724b32c83e8b1f98262bad05326e3aec2c759fda41f9553b6ec1",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-build-avanzado-37",
+      "content_sha256": "43bc79fc89ba91d6760c5af4e7797840c79cbfcfe235f73b22d598416ec453a0",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-build-avanzado-38",
+      "content_sha256": "d8027857609e1634c47b008a62bc59cab5417f823295ac892c565a0cb0eee326",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-build-avanzado-39",
+      "content_sha256": "56f3dcbce1f55fc3fbe243da45b12c99ec8798d170b76bc4ee25fe267810d93a",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-build-avanzado-40",
+      "content_sha256": "d069f74dd99955f80683953c78f043b732bb468309218027ba5a90a7f56b9566",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-build-avanzado-41",
+      "content_sha256": "690a6e1a3ad53022c08d824ce8740d069ad912982184229cd227f4ee2d7f213b",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-build-avanzado-42",
+      "content_sha256": "ffe7d06ab3a5d03ebe8b68ffe3f9a1c8e1eac32e73df11b4df980f6117f281a6",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-build-avanzado-43",
+      "content_sha256": "16a721c0e1de03a5a2b306721846d474ed76e5ba19da4cb6ffc0eb9c4c6df418",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-build-avanzado-44",
+      "content_sha256": "d80a43017547f8f7956119f9645bd2f1ecc9695e77be539bb6991d1a3b4cee49",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m1-hyper-build-avanzado-45",
+      "content_sha256": "26c3dbcb607fd1b6f2fda8518f404148a48322d0c3ab87456c4488faef17a65f",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-avanzado-1",
+      "content_sha256": "88f5a59da6ed3b502db1ea301a27f5303783618123a7e1c8d410348a56646861",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-avanzado-2",
+      "content_sha256": "43976260de71f27c0275020090f1299c95aed07d3776b5e42b8971246d55a74d",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-avanzado-3",
+      "content_sha256": "4acddac0b9b16f4c665a961cd754429a1e59406ca6a7fbcedbcf86388dec0eb8",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-avanzado-4",
+      "content_sha256": "9a96a72f0ddaa60d866c01a3662a23d9f6de005515a128fbdb317895777c5af4",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-avanzado-5",
+      "content_sha256": "a2cc76602bbba5c1127030ffe8d6cd627316be1e72558472e985a50581b94626",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-avanzado-6",
+      "content_sha256": "d510cb5e377e05dd901f1140c02960e4b2a4c3bcbb2c36a4da408674da0e9f74",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-avanzado-7",
+      "content_sha256": "1103c887b1a70dbd0811e18647fd42c7feeb3084f20986e84c998b93474f9fbe",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-avanzado-8",
+      "content_sha256": "198589a4829c2ed3b4beb8601a0fbc46c536fea171afc49cb994c7d95bd07fd0",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-avanzado-9",
+      "content_sha256": "130927813a0bb57f0420fcbaf06534cf66a1ed4c28d7b50ef388844e7ee44df8",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-avanzado-10",
+      "content_sha256": "14444ffe62167de40a36a0fb16e03790439f05feff1d166a2e0b91359006869e",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-avanzado-11",
+      "content_sha256": "974a940d6e7311b74d67c45da55256b6edce9f8a396471a8901f7372e27f3ae4",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-avanzado-12",
+      "content_sha256": "0131d5c3c0f4f4a98d77a9f6bf8654b6a935858a78491afcd95ffc0ddb68c1ab",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-avanzado-13",
+      "content_sha256": "e05043007cf6ab472bfd9b0e740850783512d4ab8ee9d92c564b7b44e259bca4",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-avanzado-14",
+      "content_sha256": "07ded2a05d4d1d842bfd48e337f74aa2434135fa89bfd9e39b442a4cbb374264",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-avanzado-15",
+      "content_sha256": "26cd281ecb7ae863e1aeaa7526d32d2976c4bd9f624f0a1c8b69199a2bceff97",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-avanzado-16",
+      "content_sha256": "efeb4ebdb705a22f0146fa7a020c6582c87174bb38fe99c387805102aae36b0e",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-avanzado-17",
+      "content_sha256": "a4a4242e582dddcce72313d2250daa2f955e101d46e698580bcaf27bf4ebe9c4",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-avanzado-18",
+      "content_sha256": "9432143bede0773a4d81b7778972f578ac2f4a0a216239fa94bb29f2ec5a3c83",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-avanzado-19",
+      "content_sha256": "2606129aa7b4cd05371adc6c6333f02c070418257eed214bc495da05a8fc771a",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-avanzado-20",
+      "content_sha256": "d5c288d8dc89bdbee4c275e8509598a8bc7fec41cbf12ea292157b9b17038820",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-avanzado-21",
+      "content_sha256": "6932910b9b64743511ac5d8382a37db036b48f62020098685fd0ad0eb27d75df",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-avanzado-22",
+      "content_sha256": "d4433d80b8b42216673ae399b76346195999eff08e4240c2dc1d4b0d24cab13a",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-avanzado-23",
+      "content_sha256": "b206444aa8c61cb2b68a693d7de42c848b7a980d0fb0635f3e0ac8a45607fff9",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-avanzado-24",
+      "content_sha256": "a1cc19f8351b836bfdfc82abc9d2fb07f604bac93d4b8b2de435b64437ecad25",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m2-hiperonimia-build-avanzado-25",
+      "content_sha256": "c81a3ba74a1ec1c937bfdaa5a5ba1899267fbdff4ddbe8772e1800d4eaeefd6c",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-build-avanzado-1",
+      "content_sha256": "f9cf6ff5c755623ed60d20256f750174e036aaa8c3ba3749c5d5c2e238afe16f",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-build-avanzado-2",
+      "content_sha256": "c1ca3153bc35a8fbd1249c408747c2f9f014d788fb24d4f72b60835dbf092fc2",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-build-avanzado-3",
+      "content_sha256": "1ea55916680c61f0ec27dfe39ad75fd89bf78d00a77b84163de1817a8b05532e",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-build-avanzado-4",
+      "content_sha256": "3b4a23e1f0929a9447c81d8cbaf1352e9bbd4c78070d2ad16db8e582b2335795",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-build-avanzado-5",
+      "content_sha256": "89c59c6cab9166c6deaf1623e73654f188da561ef8c2677379b1092e570b3cb6",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-build-avanzado-6",
+      "content_sha256": "3212e4ba0b20c5c7a396e2d6585fa31e300130495c4c5d0ef05d1b669c58891b",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-build-avanzado-7",
+      "content_sha256": "d98522ff81d988bf6fc4747f486439656bc4502b4bcce8fe2d151e99356be477",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-build-avanzado-8",
+      "content_sha256": "d805913fa5848edf967916d5371bca84605b580c2d2d9b5553f1744ef3196c8e",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-build-avanzado-9",
+      "content_sha256": "3056dd676b887957ce72f1ba9398dd1b8e137384b1c1500c25530db2f14d45cd",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-build-avanzado-10",
+      "content_sha256": "ba9ca8f0685d9b3aa01032d74da154f1d0ad143e3324c9a62726d37036f08736",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-build-avanzado-11",
+      "content_sha256": "b5c924d2343f65679c4f41a035c0855ed6e38e9862e28e79b0c418aca62830b6",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-build-avanzado-12",
+      "content_sha256": "1521fc8053e033107d28e0d931ce644bcadba3ed7a39a5dd8278391a42e00bfc",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-build-avanzado-13",
+      "content_sha256": "07791dad07aae36ca66bf09c96d99c3b4796ced0922fc109c4debb9b06765358",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-build-avanzado-14",
+      "content_sha256": "9da16b02d0e0a800f6ffb0cfa1bbf948d0edb540f6f34b29bac50e075f0ce2d3",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-build-avanzado-15",
+      "content_sha256": "42ab754a6e073dc057b02c21c5fc00c20dfec55519a5500d83d21d10febc9ffe",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-build-avanzado-16",
+      "content_sha256": "7a7397acf01b804897f6b4533424046cec10b49b723b006012b4828fd90bf013",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-build-avanzado-17",
+      "content_sha256": "bc4ab17cb319ab546cf47e5b7640980dcf2a48e56371d29ad9f81acb9ed6abce",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-build-avanzado-18",
+      "content_sha256": "e2e9485037cf81f4d878019ada6b6d997504a5317e3cc5444ee7700816b3478b",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-build-avanzado-19",
+      "content_sha256": "0f32fe94ea0d3c366433a9fe0cfc4572c58d81efcd1c1386fefa1443f81715ff",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-build-avanzado-20",
+      "content_sha256": "985797f7f9c6cc7f766ce8bfb853938a709448b50691cf5351321ad7f314fa58",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-build-avanzado-21",
+      "content_sha256": "eeda9be93ded344f85fbd981b102a214b0b7fa7afd223a62140729058ce29b8e",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-build-avanzado-22",
+      "content_sha256": "5a6cbe6fcad96739e8273b911762efc37ef57f194ea38dceb2dcca1a4a9d254d",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-build-avanzado-23",
+      "content_sha256": "9701820e9787dcbf4863b070cf5c4a09fda57bdfd1d36071ad58a9b12f6c9252",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-build-avanzado-24",
+      "content_sha256": "ce1bad1c870af114ff53f704f826b5aaebe61595ed6e7771a9488b14969bafa2",
+      "objective_ids": [
+        "HY-03"
+      ]
+    },
+    {
+      "id": "m3-hiperonimia-build-avanzado-25",
+      "content_sha256": "6ce2f6e7447612b4a0fd4f4c30bded90c2ad0054f87ba063653d5cf6c3ab9957",
+      "objective_ids": [
+        "HY-03"
+      ]
+    }
+  ],
+  "batch_id": "ESPANOL-02-Hypernymy-450"
+}
