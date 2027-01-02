@@ -170,6 +170,16 @@ export const teacherReviewCandidates = [
     ),
   },
   {
+    id: "adequacy",
+    area: "espanol",
+    topic: "Gramática y semántica",
+    title: "Adecuación y referente",
+    Preview: reviewPreview(
+      "adequacy",
+      () => import("@/lib/rdg/adequacy-candidate").then((m) => m.ADEQUACY_REVIEW),
+    ),
+  },
+  {
     id: "hypernymy",
     area: "espanol",
     topic: "Gramática y semántica",

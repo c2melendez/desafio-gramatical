@@ -2001,14 +2001,30 @@ def observe_hy_e1(root):
         ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["hy_e1"]
         if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "4300a408ce7da4cfb86fc39d732310955cdfbd0b294364723fe856a51549b4ea":
             return "REVIEW"
-        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in hy_m1_pins(ref["sources"]).items()):
             return "REVIEW"
         return observe_reading_e1(root, "Hiperonimia", "hy_e1", 12)
     except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
         return "REVIEW"
 
 
+def observe_ar_m1(root):
+    try:
+        ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["ar_m1"]
+        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "b962da98e83de1edc3e8dab499bc60eeb19874f29a307e8263da809333b5dee7":
+            return "REVIEW"
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
+            return "REVIEW"
+        return "MATCHED"
+    except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
+        return "REVIEW"
+
+
 def hy_m1_pins(pins, blobs=False):
+    changes = {'qa/certification/rdg/route-scope-compatibility.mjs': ('4f8b6216a0e69b1550df69293d425315d547530f', '7d3ab378915e2a5ea1b9c7e5c329d4ba2d3aeed2'), 'scripts/audit-shared-review-browser.mjs': ('0fc02e255131dda8924ed76d8db7efb9687baacc', 'f5a3b7026025815d0af4b6801e3e40756aa11e26'), 'scripts/rdg-shared-review-browser-entry.tsx': ('c78fa933956c3f78242ce47a7646e25bfbffaa25', '8c7120085bc9d6caa18d147249cfeb4e47105e6f'), 'src/components/games/TeacherGameReview.tsx': ('51585fc901149b570a770da43ddb554bc19a2036', '64eaa1acf7deddac1ad0ff9ad5fb694de1eb62ee'), 'src/components/review/ReviewEntry.tsx': ('f4c081461b6c945c132a2240aa2abfd604465f1a', 'ae866ee612a5c985c5e245a54c06cac9448f6050')} if blobs else {'qa/certification/rdg/route-scope-compatibility.mjs': ('6392ae27375abf1def9084121ee8be4c4d19f134d6014c9cb5d19f3efd17927a', 'dc0796b44f5a4b690d7d03e6e3f6a3946bf40c8976cc0fcbe854244b8bf103ee'), 'scripts/audit-shared-review-browser.mjs': ('454b432f24bc223c241f1052c583c256aa4c6f4bc6debc93984ed1297f654f4b', '1e2cfdcae75d15c83ac82fe791e2714804b7129f566221aba08060b2e213c3c5'), 'scripts/rdg-shared-review-browser-entry.tsx': ('991c8529a2b904aad308289b3da7095206a9fdb11aa42e7a7c7658a11285bb77', 'e348b956b67635a9f84b24d8c3ecaeb8bd393b7f5cecbb43f83749c7c2b7322d'), 'src/components/games/TeacherGameReview.tsx': ('306a0383d8ce328ffb6f1c5ef610568493a65da3b52a090f7db5ce7ab9550705', '969cdba90eb5d9843261debb7755b1b70207b2e3575382bf00a0d9c8377f888a'), 'src/components/review/ReviewEntry.tsx': ('02afa355c2f0ff1b700b80f414dade8a3262be3bbff8efad1db812e655204c9e', '4b8ad26adb009c60cc2d2b93560dd523c958c8141bd0ae16bb0f52b0db9a2ef4')}
+    return {k:changes[k][1] if k in changes and changes[k][0]==v else v for k,v in prior_ar_m1_pins(pins,blobs).items()}
+
+def prior_ar_m1_pins(pins, blobs=False):
     changes = {'qa/certification/rdg/continuity-v244.json': ('473159a4ad611a6aff2a49c4128e4b26d9349fa2', 'dad62e9a7102b6a0201ba5dfafeafd35b8a7a230'), 'qa/certification/rdg/incremental-index.mjs': ('16cf9fa9607d43d06857137ed5fe790c9f2468c5', '194349eb333f14f4ed0be49f2323fa4be458dd18'), 'qa/certification/rdg/vocabulary-r242.mjs': ('5fe532f712fc6b976c062190bba283a9ecedb32d', '052436ac0608d37536592d56fc1ef07c2759f9ac')} if blobs else {'qa/certification/rdg/continuity-v244.json': ('a43f9f662fd6e0977bc5159b6cc5edc89dd373bee499792e26100476c5ea0914', 'c69ffd41d4576d9c783fd2ef0bb4453ce8c70bebe586ca4d7adc00d5ff02fe83'), 'qa/certification/rdg/incremental-index.mjs': ('efc96d3fc248db1da4c4fd72303ce3da5ebe128389475e86209f54bf75597991', 'a68d52bdbbbeb0de360da22647d239bc1437cf64dd4bc57adf5204428c1f8d29'), 'qa/certification/rdg/vocabulary-r242.mjs': ('75690b8df0c94fe7e779313e5d833f10352a80979354371eb1c7736ec50c5bd9', 'aead294b2137b488e31c7c401067743319b010bea28337b78bdd4f364f92059c')}
     return {k:changes[k][1] if k in changes and changes[k][0]==v else v for k,v in prior_hy_pins(pins,blobs).items()}
 
@@ -3372,6 +3388,7 @@ def main():
     stem15_lines.append("H15-03 · Cohesión y coherencia m1 · " + observe_ch_m1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Cohesión y coherencia e1 · " + observe_ch_e1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Hiperonimia M1 · " + observe_hy_m1(Path(".")))
+    stem15_lines.append("H15-03 · Adecuación y referente M1 · " + observe_ar_m1(Path(".")))
     stem15_lines.append("H15-03 · Hiperonimia E1 · " + observe_hy_e1(Path(".")))
     stem15_lines.append("H15-03 · Homonimia y polisemia E1 · " + observe_hp_e1(Path(".")))
     stem15_lines.append("H15-03 · Homonimia y polisemia m1 · " + observe_hp_m1(Path(".")) + " · trazabilidad.")

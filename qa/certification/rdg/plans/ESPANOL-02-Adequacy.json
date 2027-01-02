@@ -1,0 +1,874 @@
+{
+  "schema_version": "7.8",
+  "block_id": "ESPANOL-02",
+  "architecture_sha256": "eb1aa817e7ea491d7014f9666947315b84111c14d3843170977cd052eb37912e",
+  "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+  "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+  "route_scope": {
+    "area": "espanol",
+    "topic": "Gramática y semántica",
+    "subtopic": "Adecuación y referente"
+  },
+  "route_specs": [
+    {
+      "scope": {
+        "area": "espanol",
+        "topic": "Gramática y semántica",
+        "subtopic": "Adecuación y referente"
+      },
+      "sources": [
+        {
+          "source_id": "PHUMA-UNAH-2026",
+          "sha256": "cd248afe2a90605b1037f3b2fa6d32f070a6a457a6c4830d24b6c6784eaeabf0",
+          "pages": [
+            6
+          ],
+          "finding": "Guía PRE-U UNAH 2026, página física 6. Adecuación y referente como recursos para la comprensión de textos cotidianos y profesionales."
+        }
+      ],
+      "didactic_evidence": [
+        {
+          "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+          "accessed_at": "2026-12-11",
+          "finding": "Evidencia moderada para alternar ejemplos resueltos y problemas a resolver.",
+          "limitations": "Sin estimación propia de comprensión, retención o transferencia."
+        }
+      ],
+      "objectives": [
+        {
+          "id": "AR-01",
+          "statement": "Reconocer el registro a partir de ejemplos.",
+          "operation": "El registro depende de la relación entre los interlocutores y del medio. Busca marcas de trato, cortesía y cercanía.",
+          "depth": "Reconocer el registro",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        },
+        {
+          "id": "AR-02",
+          "statement": "Ajustar el mensaje al propósito a partir de ejemplos.",
+          "operation": "Identifica qué debe hacer el destinatario. Una frase cortés puede cumplir otro propósito. Ordena la acción, el asunto y los detalles.",
+          "depth": "Ajustar el mensaje al propósito",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        },
+        {
+          "id": "AR-03",
+          "statement": "Comprobar el referente y el sentido a partir de ejemplos.",
+          "operation": "Localiza el pronombre, comprueba género y número y sustituye la expresión por su antecedente. Verifica que la acción conserve su sentido.",
+          "depth": "Comprobar el referente y el sentido",
+          "source_refs": [
+            "PHUMA-UNAH-2026"
+          ],
+          "classification": "PHUMA"
+        }
+      ],
+      "foundations": [
+        "El registro depende de la relación entre los interlocutores y del medio. Busca marcas de trato, cortesía y cercanía.",
+        "Identifica qué debe hacer el destinatario. Una frase cortés puede cumplir otro propósito. Ordena la acción, el asunto y los detalles.",
+        "Localiza el pronombre, comprueba género y número y sustituye la expresión por su antecedente. Verifica que la acción conserve su sentido."
+      ],
+      "bridges": [
+        "En una carta al rector, «Le solicito una entrevista» expresa respeto. Entre amigos puede bastar «¿Nos vemos?».",
+        "Para cambiar una cita, «Solicito otra fecha para la consulta» funciona mejor que agradecer su confirmación.",
+        "En «El comité revisó las becas y las aprobó», el segundo «las» sustituye a «las becas». El comité realiza la acción."
+      ],
+      "common_errors": [
+        "Hay una confianza que no se ha indicado.",
+        "El apodo presupone trato cercano.",
+        "La llamada resulta demasiado familiar.",
+        "Da las gracias por una rebaja ya concedida.",
+        "Confirma la inscripción sin preguntar el precio.",
+        "Pregunta el costo con un trato demasiado familiar.",
+        "Es femenino singular y envía los documentos.",
+        "Es el sujeto de la segunda oración.",
+        "No se menciona ninguna oficina."
+      ],
+      "activities": [
+        {
+          "id": "AR-A1",
+          "objective_ids": [
+            "AR-01"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Predecir, consultar el ejemplo si hace falta y justificar la lectura.",
+          "representation": "Mensajes contextualizados. Reconocer el registro",
+          "prompt": "¿Qué saludo conviene para abrir una carta formal a la decana?",
+          "expected_reasoning": "El cargo y el saludo cortés corresponden a una carta institucional.",
+          "feedback": "Hay una confianza que no se ha indicado. El apodo presupone trato cercano. La llamada resulta demasiado familiar.",
+          "help": "Fíjate en la forma de dirigirse a la otra persona.",
+          "acceptance": "Una decisión sustentada, explicación de la causa del error y salida voluntaria."
+        },
+        {
+          "id": "AR-A2",
+          "objective_ids": [
+            "AR-02"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Predecir, consultar el ejemplo si hace falta y justificar la lectura.",
+          "representation": "Mensajes contextualizados. Ajustar el mensaje al propósito",
+          "prompt": "Necesitas conocer el costo de un curso. ¿Qué mensaje formal cumple el propósito?",
+          "expected_reasoning": "La pregunta cortés solicita el importe del curso.",
+          "feedback": "Da las gracias por una rebaja ya concedida. Confirma la inscripción sin preguntar el precio. Pregunta el costo con un trato demasiado familiar.",
+          "help": "Busca el verbo que expresa la acción necesaria.",
+          "acceptance": "Una decisión sustentada, explicación de la causa del error y salida voluntaria."
+        },
+        {
+          "id": "AR-A3",
+          "objective_ids": [
+            "AR-03"
+          ],
+          "function": "Aprendizaje guiado",
+          "interaction": "Predecir, consultar el ejemplo si hace falta y justificar la lectura.",
+          "representation": "Mensajes contextualizados. Comprobar el referente y el sentido",
+          "prompt": "La gerente envió los recibos al contador. Él los archivó. ¿A qué se refiere «los» en la segunda oración?",
+          "expected_reasoning": "El contador archivó los recibos. El pronombre concuerda con el objeto plural.",
+          "feedback": "Es femenino singular y envía los documentos. Es el sujeto de la segunda oración. No se menciona ninguna oficina.",
+          "help": "Prueba cada opción en el lugar del pronombre.",
+          "acceptance": "Una decisión sustentada, explicación de la causa del error y salida voluntaria."
+        }
+      ],
+      "worked_examples": [
+        "En una carta al rector, «Le solicito una entrevista» expresa respeto. Entre amigos puede bastar «¿Nos vemos?».",
+        "Para cambiar una cita, «Solicito otra fecha para la consulta» funciona mejor que agradecer su confirmación.",
+        "En «El comité revisó las becas y las aprobó», el segundo «las» sustituye a «las becas». El comité realiza la acción."
+      ],
+      "transfer_tasks": [
+        {
+          "prompt": "En un chat entre amigos, ¿qué invitación usa un registro coloquial?",
+          "solution": "¿Te apuntas?.",
+          "oracle": "El tuteo y la expresión cotidiana indican confianza.",
+          "objective_ids": [
+            "AR-01"
+          ]
+        },
+        {
+          "prompt": "Debes avisar a la dirección que el laboratorio cerrará el lunes. ¿Qué escribes?",
+          "solution": "Informo que el lunes no habrá servicio en el laboratorio.",
+          "oracle": "El aviso indica el lugar, el día y la suspensión del servicio.",
+          "objective_ids": [
+            "AR-02"
+          ]
+        },
+        {
+          "prompt": "El editor entregó las pruebas a Julia. Ella las corrigió. ¿Qué interpretación conserva ambas referencias?",
+          "solution": "Julia corrigió las pruebas.",
+          "oracle": "«Ella» identifica a Julia y «las» recupera las pruebas entregadas.",
+          "objective_ids": [
+            "AR-03"
+          ]
+        }
+      ],
+      "games": [
+        {
+          "mode": "clasificar",
+          "level": "principiante",
+          "objective_ids": [
+            "AR-01"
+          ],
+          "operation": "Distinguir trato formal y coloquial. El registro depende de la relación entre los interlocutores y del medio. Busca marcas de trato, cortesía y cercanía."
+        },
+        {
+          "mode": "quiz",
+          "level": "principiante",
+          "objective_ids": [
+            "AR-02"
+          ],
+          "operation": "Comprobar la intención y el referente de cada expresión. Identifica qué debe hacer el destinatario. Una frase cortés puede cumplir otro propósito. Ordena la acción, el asunto y los detalles."
+        },
+        {
+          "mode": "construir",
+          "level": "principiante",
+          "objective_ids": [
+            "AR-02"
+          ],
+          "operation": "Ordenar el mensaje o la justificación del antecedente. Identifica qué debe hacer el destinatario. Una frase cortés puede cumplir otro propósito. Ordena la acción, el asunto y los detalles."
+        },
+        {
+          "mode": "clasificar",
+          "level": "intermedio",
+          "objective_ids": [
+            "AR-01"
+          ],
+          "operation": "Distinguir trato formal y coloquial. El registro depende de la relación entre los interlocutores y del medio. Busca marcas de trato, cortesía y cercanía."
+        },
+        {
+          "mode": "quiz",
+          "level": "intermedio",
+          "objective_ids": [
+            "AR-02"
+          ],
+          "operation": "Comprobar la intención y el referente de cada expresión. Identifica qué debe hacer el destinatario. Una frase cortés puede cumplir otro propósito. Ordena la acción, el asunto y los detalles."
+        },
+        {
+          "mode": "construir",
+          "level": "intermedio",
+          "objective_ids": [
+            "AR-02"
+          ],
+          "operation": "Ordenar el mensaje o la justificación del antecedente. Identifica qué debe hacer el destinatario. Una frase cortés puede cumplir otro propósito. Ordena la acción, el asunto y los detalles."
+        },
+        {
+          "mode": "clasificar",
+          "level": "avanzado",
+          "objective_ids": [
+            "AR-01"
+          ],
+          "operation": "Distinguir trato formal y coloquial. El registro depende de la relación entre los interlocutores y del medio. Busca marcas de trato, cortesía y cercanía."
+        },
+        {
+          "mode": "quiz",
+          "level": "avanzado",
+          "objective_ids": [
+            "AR-02",
+            "AR-03"
+          ],
+          "operation": "Comprobar la intención y el referente de cada expresión. Identifica qué debe hacer el destinatario. Una frase cortés puede cumplir otro propósito. Ordena la acción, el asunto y los detalles. Localiza el pronombre, comprueba género y número y sustituye la expresión por su antecedente. Verifica que la acción conserve su sentido."
+        },
+        {
+          "mode": "construir",
+          "level": "avanzado",
+          "objective_ids": [
+            "AR-02",
+            "AR-03"
+          ],
+          "operation": "Ordenar el mensaje o la justificación del antecedente. Identifica qué debe hacer el destinatario. Una frase cortés puede cumplir otro propósito. Ordena la acción, el asunto y los detalles. Localiza el pronombre, comprueba género y número y sustituye la expresión por su antecedente. Verifica que la acción conserve su sentido."
+        }
+      ],
+      "acceptance": [
+        "Comprobar una única solución a partir del estímulo.",
+        "Revisar cada alternativa con una explicación específica.",
+        "Retirar pistas durante la transferencia.",
+        "Validar el regreso al contexto y la navegación con teclado."
+      ],
+      "external_research": {
+        "status": "CALIBRACION_CUALITATIVA",
+        "searches": [
+          {
+            "query": "site:intef.es adecuación registro formal informal destinatario",
+            "date": "2027-01-01",
+            "channel": "web",
+            "results_reviewed": 1,
+            "finding": "Contrastar finalidad y relación entre interlocutores."
+          },
+          {
+            "query": "site:educ.ar cohesión referencia pronombres antecedente",
+            "date": "2027-01-01",
+            "channel": "web",
+            "results_reviewed": 1,
+            "finding": "Recuperar mediante pronombres la información mencionada antes."
+          }
+        ],
+        "resources": [
+          {
+            "id": "ar-registro",
+            "url": "https://descargas.intef.es/recursos_educativos/It_didac/Leng_ESO/1/01/05_Adecuacion_situacion_comunicativa/factores_que_influyen_en_la_adecuacin.html",
+            "title": "Factores que influyen en la adecuación",
+            "producer": "INTEF",
+            "lineage": "ar-registro",
+            "kind": "GUIA",
+            "scope": "DIDACTICO",
+            "access": "CONSULTADO",
+            "locator": "Factores que influyen en la adecuación",
+            "finding": "Contrastar finalidad y relación entre interlocutores.",
+            "quality": "Recurso didáctico institucional",
+            "limitations": "Referencia cualitativa sin calibración PHUMA.",
+            "decision": "REFUERZA"
+          },
+          {
+            "id": "ar-referencia",
+            "url": "https://cdn.educ.ar/dinamico/UnidadHtml__get__1dea33e2-7a07-11e1-82d2-ed15e3c494af/index.html",
+            "title": "Cómo hacer un resumen",
+            "producer": "Educ.ar",
+            "lineage": "ar-referencia",
+            "kind": "GUIA",
+            "scope": "DIDACTICO",
+            "access": "CONSULTADO",
+            "locator": "Cómo hacer un resumen",
+            "finding": "Recuperar mediante pronombres la información mencionada antes.",
+            "quality": "Recurso didáctico institucional",
+            "limitations": "Referencia cualitativa sin calibración PHUMA.",
+            "decision": "REFUERZA"
+          }
+        ],
+        "coverage_note": "Registro, destinatario, finalidad y referencia pronominal.",
+        "stop_reason": "La guía delimita el contenido y dos recursos apoyan la secuencia de ejercicios.",
+        "limitations": "Sin estimación de frecuencia oficial ni calibración empírica.",
+        "profiles": [
+          {
+            "level": "principiante",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "ar-registro",
+              "ar-referencia"
+            ],
+            "operation": "Reconocer el registro",
+            "reasoning_steps": "El registro depende de la relación entre los interlocutores y del medio. Busca marcas de trato, cortesía y cercanía.",
+            "prerequisites": "Reconocer palabras y límites de una oración.",
+            "representations": "Mensajes contextualizados. Reconocer el registro",
+            "reading_load": "Consigna breve con vocabulario cotidiano.",
+            "distractors": "Hay una confianza que no se ha indicado. El apodo presupone trato cercano. La llamada resulta demasiado familiar.",
+            "format": "Cuatro versiones con elección única y contraste contextual.",
+            "autonomy": "Ejemplo y apoyo voluntario; transferencia distinta sin ayuda.",
+            "time_basis": "Sin medición. Calibración cualitativa.",
+            "phuma_relation": "PREPARATORIO",
+            "original_example": "En una carta al rector, «Le solicito una entrevista» expresa respeto. Entre amigos puede bastar «¿Nos vemos?».",
+            "decision": "El registro depende de la relación entre los interlocutores y del medio. Busca marcas de trato, cortesía y cercanía."
+          },
+          {
+            "level": "intermedio",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "ar-registro",
+              "ar-referencia"
+            ],
+            "operation": "Ajustar el mensaje al propósito",
+            "reasoning_steps": "Identifica qué debe hacer el destinatario. Una frase cortés puede cumplir otro propósito. Ordena la acción, el asunto y los detalles.",
+            "prerequisites": "Reconocer palabras y límites de una oración.",
+            "representations": "Mensajes contextualizados. Ajustar el mensaje al propósito",
+            "reading_load": "Consigna breve con vocabulario cotidiano.",
+            "distractors": "Da las gracias por una rebaja ya concedida. Confirma la inscripción sin preguntar el precio. Pregunta el costo con un trato demasiado familiar.",
+            "format": "Cuatro versiones con elección única y contraste contextual.",
+            "autonomy": "Ejemplo y apoyo voluntario; transferencia distinta sin ayuda.",
+            "time_basis": "Sin medición. Calibración cualitativa.",
+            "phuma_relation": "PREPARATORIO",
+            "original_example": "Para cambiar una cita, «Solicito otra fecha para la consulta» funciona mejor que agradecer su confirmación.",
+            "decision": "Identifica qué debe hacer el destinatario. Una frase cortés puede cumplir otro propósito. Ordena la acción, el asunto y los detalles."
+          },
+          {
+            "level": "avanzado",
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "external_resource_ids": [
+              "ar-registro",
+              "ar-referencia"
+            ],
+            "operation": "Comprobar el referente y el sentido",
+            "reasoning_steps": "Localiza el pronombre, comprueba género y número y sustituye la expresión por su antecedente. Verifica que la acción conserve su sentido.",
+            "prerequisites": "Reconocer palabras y límites de una oración.",
+            "representations": "Mensajes contextualizados. Comprobar el referente y el sentido",
+            "reading_load": "Consigna breve con vocabulario cotidiano.",
+            "distractors": "Es femenino singular y envía los documentos. Es el sujeto de la segunda oración. No se menciona ninguna oficina.",
+            "format": "Cuatro versiones con elección única y contraste contextual.",
+            "autonomy": "Ejemplo y apoyo voluntario; transferencia distinta sin ayuda.",
+            "time_basis": "Sin medición. Calibración cualitativa.",
+            "phuma_relation": "COMPARABLE",
+            "original_example": "En «El comité revisó las becas y las aprobó», el segundo «las» sustituye a «las becas». El comité realiza la acción.",
+            "decision": "Localiza el pronombre, comprueba género y número y sustituye la expresión por su antecedente. Verifica que la acción conserve su sentido."
+          }
+        ],
+        "decisions": [
+          {
+            "objective_ids": [
+              "AR-01"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "resource_ids": [
+              "ar-registro",
+              "ar-referencia"
+            ],
+            "action": "REFUERZA",
+            "rationale": "El registro depende de la relación entre los interlocutores y del medio. Busca marcas de trato, cortesía y cercanía. Se compara con el contexto."
+          },
+          {
+            "objective_ids": [
+              "AR-02"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "resource_ids": [
+              "ar-registro",
+              "ar-referencia"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Identifica qué debe hacer el destinatario. Una frase cortés puede cumplir otro propósito. Ordena la acción, el asunto y los detalles. Se compara con el contexto."
+          },
+          {
+            "objective_ids": [
+              "AR-03"
+            ],
+            "official_anchor_ids": [
+              "PHUMA-UNAH-2026"
+            ],
+            "resource_ids": [
+              "ar-registro",
+              "ar-referencia"
+            ],
+            "action": "REFUERZA",
+            "rationale": "Localiza el pronombre, comprueba género y número y sustituye la expresión por su antecedente. Verifica que la acción conserve su sentido. Se compara con el contexto."
+          }
+        ]
+      },
+      "uni_review": {
+        "policy": "REPASO-UNI-1.0",
+        "source": {
+          "repository": "c2melendez/Academia_Play",
+          "path": "sistema-maestro/PROMPT_MAESTRO.md",
+          "blob": "af0da7c8785b991053ddbd81dc1025bc33d7107b"
+        },
+        "research": [
+          {
+            "id": "wwc-2007",
+            "status": "CONSULTED",
+            "topic": "Ejemplos resueltos alternados con resolución",
+            "url": "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+            "date": "2026-12-11",
+            "study_type": "Guía de práctica con revisión de evidencia",
+            "population": "Contextos escolares de instrucción con contenidos; sin muestra local.",
+            "context": "Alternancia entre ejemplos resueltos, práctica propia y mayor autonomía.",
+            "findings": "Evidencia moderada para alternar ejemplos resueltos y problemas a resolver.",
+            "contradictions": "La guía no compara los tres diseños de esta ruta de lectura comparada.",
+            "confidence": "Moderada en la recomendación general. Pertinencia local por comprobar.",
+            "decision": "Alternar ejemplo y aplicación guiada con una transferencia sin pista.",
+            "limitations": "Sin estimación propia de comprensión, retención o transferencia."
+          }
+        ],
+        "profiles": [
+          {
+            "id": "AR-01-familia",
+            "objective_ids": [
+              "AR-01"
+            ],
+            "observable": "Reconocer el registro a partir de ejemplos.",
+            "depth": "El registro depende de la relación entre los interlocutores y del medio. Busca marcas de trato, cortesía y cercanía.",
+            "diagnosis": "¿Qué saludo conviene para abrir una carta formal a la decana?",
+            "recovery": "El registro depende de la relación entre los interlocutores y del medio. Busca marcas de trato, cortesía y cercanía.",
+            "return_path": "Ofrecer retorno voluntario con nivel y modalidad de origen.",
+            "clarity": "Contrastar la opción con el contexto y explicar el cambio.",
+            "feedback": "Hay una confianza que no se ha indicado. El apodo presupone trato cercano. La llamada resulta demasiado familiar.",
+            "worked_example": "En una carta al rector, «Le solicito una entrevista» expresa respeto. Entre amigos puede bastar «¿Nos vemos?».",
+            "fading": "Mostrar un ejemplo al inicio. La práctica guiada permite consultar un apoyo; la transferencia nueva retira el apoyo y conserva solo el estímulo.",
+            "independent_oracle": "El tuteo y la expresión cotidiana indican confianza.",
+            "transfer": "AR-T1",
+            "review": "Fíjate en la forma de dirigirse a la otra persona.",
+            "progress": "Guardar posición por identidad y revisión. Verificar recarga y salida. No usar respuesta persistida para reconstruir la solución.",
+            "hypothesis": "Contrastar mensajes ayudará a interpretar el propósito y la referencia.",
+            "indicator": "Resolver el caso nuevo sin apoyo y justificar la interpretación.",
+            "representation": "Mensajes contextualizados. Reconocer el registro",
+            "representation_limit": "Solo usos contextualizados del español.",
+            "sequence_rationale": "Pasar del contraste guiado a la interpretación autónoma.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Reconocer palabras y límites de una oración.",
+                "depth": "Reconocer el registro",
+                "provenance": "PHUMA 2026, página física 6",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "foundation",
+                "type": "FUNDAMENTO",
+                "description": "El registro depende de la relación entre los interlocutores y del medio. Busca marcas de trato, cortesía y cercanía.",
+                "depth": "Reconocer el registro",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "bridge",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "En una carta al rector, «Le solicito una entrevista» expresa respeto. Entre amigos puede bastar «¿Nos vemos?».",
+                "depth": "Reconocer el registro",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "objective",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Reconocer el registro",
+                "depth": "Reconocer el registro",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "transfer",
+                "type": "TRANSFERENCIA",
+                "description": "En un chat entre amigos, ¿qué invitación usa un registro coloquial?",
+                "depth": "Reconocer el registro",
+                "provenance": "PHUMA 2026, página física 6"
+              }
+            ],
+            "links": [
+              {
+                "to": "foundation",
+                "reason": "Fíjate en la forma de dirigirse a la otra persona.",
+                "provenance": "AR-01",
+                "from": "pre"
+              },
+              {
+                "to": "bridge",
+                "reason": "Fíjate en la forma de dirigirse a la otra persona.",
+                "provenance": "AR-01",
+                "from": "foundation"
+              },
+              {
+                "to": "objective",
+                "reason": "Fíjate en la forma de dirigirse a la otra persona.",
+                "provenance": "AR-01",
+                "from": "bridge"
+              },
+              {
+                "to": "transfer",
+                "reason": "Fíjate en la forma de dirigirse a la otra persona.",
+                "provenance": "AR-01",
+                "from": "objective"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "simulation": false,
+                "design": "D1 · Reconocer el registro con ejemplo resuelto.",
+                "learning": "Distinguir tono, intención y referente en contexto.",
+                "cognitive_load": "Una sola situación y dos unidades etiquetadas durante la enseñanza.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Texto en orden y botones nativos para consultar cada apoyo.",
+                "cost": "Configurar el organizador textual de SharedReview.",
+                "verifiability": "Comprobar apertura, cierre, foco y desaparición del apoyo en transferencia."
+              },
+              {
+                "id": "D2",
+                "simulation": false,
+                "design": "D2 · Reconocer el registro con ejemplo resuelto.",
+                "learning": "Distinguir tono, intención y referente en contexto.",
+                "cognitive_load": "Aumenta la necesidad de revisar el párrafo entero en pantalla pequeña.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Anotaciones textuales junto a cada opción.",
+                "cost": "Reutilizar las tarjetas de síntesis y comprobar la transición de foco.",
+                "verifiability": "Comparar una revisión válida y otra que cambie el sentido."
+              },
+              {
+                "id": "D3",
+                "simulation": false,
+                "design": "D3 · Reconocer el registro con ejemplo resuelto.",
+                "learning": "Distinguir tono, intención y referente en contexto.",
+                "cognitive_load": "Añade una segunda operación de selección con costo de navegación.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Botones explícitos con estado seleccionado y sin arrastre obligatorio.",
+                "cost": "Extender el control de emparejamiento y verificar secuencia completa.",
+                "verifiability": "Comprobar un emparejamiento válido y dos cruces incompatibles."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "La redacción permite comprobar el trato, el propósito y la referencia.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Completar la ruta con Tab y Enter. Verificar foco tras comprobar y volver.",
+              "screen_reader": "Nombre y orden de controles y alternativas. Prueba con lector pendiente.",
+              "mobile": "A 390 px leer los dos segmentos y las cuatro alternativas antes y después de retirar la ayuda.",
+              "low_bandwidth": "Texto y componentes locales. Sin archivos multimedia necesarios."
+            }
+          },
+          {
+            "id": "AR-02-familia",
+            "objective_ids": [
+              "AR-02"
+            ],
+            "observable": "Ajustar el mensaje al propósito a partir de ejemplos.",
+            "depth": "Identifica qué debe hacer el destinatario. Una frase cortés puede cumplir otro propósito. Ordena la acción, el asunto y los detalles.",
+            "diagnosis": "Necesitas conocer el costo de un curso. ¿Qué mensaje formal cumple el propósito?",
+            "recovery": "Identifica qué debe hacer el destinatario. Una frase cortés puede cumplir otro propósito. Ordena la acción, el asunto y los detalles.",
+            "return_path": "Ofrecer retorno voluntario con nivel y modalidad de origen.",
+            "clarity": "Contrastar la opción con el contexto y explicar el cambio.",
+            "feedback": "Da las gracias por una rebaja ya concedida. Confirma la inscripción sin preguntar el precio. Pregunta el costo con un trato demasiado familiar.",
+            "worked_example": "Para cambiar una cita, «Solicito otra fecha para la consulta» funciona mejor que agradecer su confirmación.",
+            "fading": "Mostrar un ejemplo al inicio. La práctica guiada permite consultar un apoyo; la transferencia nueva retira el apoyo y conserva solo el estímulo.",
+            "independent_oracle": "El aviso indica el lugar, el día y la suspensión del servicio.",
+            "transfer": "AR-T2",
+            "review": "Busca el verbo que expresa la acción necesaria.",
+            "progress": "Guardar posición por identidad y revisión. Verificar recarga y salida. No usar respuesta persistida para reconstruir la solución.",
+            "hypothesis": "Contrastar mensajes ayudará a interpretar el propósito y la referencia.",
+            "indicator": "Resolver el caso nuevo sin apoyo y justificar la interpretación.",
+            "representation": "Mensajes contextualizados. Ajustar el mensaje al propósito",
+            "representation_limit": "Solo usos contextualizados del español.",
+            "sequence_rationale": "Pasar del contraste guiado a la interpretación autónoma.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Reconocer palabras y límites de una oración.",
+                "depth": "Ajustar el mensaje al propósito",
+                "provenance": "PHUMA 2026, página física 6",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "foundation",
+                "type": "FUNDAMENTO",
+                "description": "Identifica qué debe hacer el destinatario. Una frase cortés puede cumplir otro propósito. Ordena la acción, el asunto y los detalles.",
+                "depth": "Ajustar el mensaje al propósito",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "bridge",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "Para cambiar una cita, «Solicito otra fecha para la consulta» funciona mejor que agradecer su confirmación.",
+                "depth": "Ajustar el mensaje al propósito",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "objective",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Ajustar el mensaje al propósito",
+                "depth": "Ajustar el mensaje al propósito",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "transfer",
+                "type": "TRANSFERENCIA",
+                "description": "Debes avisar a la dirección que el laboratorio cerrará el lunes. ¿Qué escribes?",
+                "depth": "Ajustar el mensaje al propósito",
+                "provenance": "PHUMA 2026, página física 6"
+              }
+            ],
+            "links": [
+              {
+                "to": "foundation",
+                "reason": "Busca el verbo que expresa la acción necesaria.",
+                "provenance": "AR-02",
+                "from": "pre"
+              },
+              {
+                "to": "bridge",
+                "reason": "Busca el verbo que expresa la acción necesaria.",
+                "provenance": "AR-02",
+                "from": "foundation"
+              },
+              {
+                "to": "objective",
+                "reason": "Busca el verbo que expresa la acción necesaria.",
+                "provenance": "AR-02",
+                "from": "bridge"
+              },
+              {
+                "to": "transfer",
+                "reason": "Busca el verbo que expresa la acción necesaria.",
+                "provenance": "AR-02",
+                "from": "objective"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "simulation": false,
+                "design": "D1 · Ajustar el mensaje al propósito con ejemplo resuelto.",
+                "learning": "Distinguir tono, intención y referente en contexto.",
+                "cognitive_load": "Una sola situación y dos unidades etiquetadas durante la enseñanza.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Texto en orden y botones nativos para consultar cada apoyo.",
+                "cost": "Configurar el organizador textual de SharedReview.",
+                "verifiability": "Comprobar apertura, cierre, foco y desaparición del apoyo en transferencia."
+              },
+              {
+                "id": "D2",
+                "simulation": false,
+                "design": "D2 · Ajustar el mensaje al propósito con ejemplo resuelto.",
+                "learning": "Distinguir tono, intención y referente en contexto.",
+                "cognitive_load": "Aumenta la necesidad de revisar el párrafo entero en pantalla pequeña.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Anotaciones textuales junto a cada opción.",
+                "cost": "Reutilizar las tarjetas de síntesis y comprobar la transición de foco.",
+                "verifiability": "Comparar una revisión válida y otra que cambie el sentido."
+              },
+              {
+                "id": "D3",
+                "simulation": false,
+                "design": "D3 · Ajustar el mensaje al propósito con ejemplo resuelto.",
+                "learning": "Distinguir tono, intención y referente en contexto.",
+                "cognitive_load": "Añade una segunda operación de selección con costo de navegación.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Botones explícitos con estado seleccionado y sin arrastre obligatorio.",
+                "cost": "Extender el control de emparejamiento y verificar secuencia completa.",
+                "verifiability": "Comprobar un emparejamiento válido y dos cruces incompatibles."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "La redacción permite comprobar el trato, el propósito y la referencia.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Completar la ruta con Tab y Enter. Verificar foco tras comprobar y volver.",
+              "screen_reader": "Nombre y orden de controles y alternativas. Prueba con lector pendiente.",
+              "mobile": "A 390 px leer los dos segmentos y las cuatro alternativas antes y después de retirar la ayuda.",
+              "low_bandwidth": "Texto y componentes locales. Sin archivos multimedia necesarios."
+            }
+          },
+          {
+            "id": "AR-03-familia",
+            "objective_ids": [
+              "AR-03"
+            ],
+            "observable": "Comprobar el referente y el sentido a partir de ejemplos.",
+            "depth": "Localiza el pronombre, comprueba género y número y sustituye la expresión por su antecedente. Verifica que la acción conserve su sentido.",
+            "diagnosis": "La gerente envió los recibos al contador. Él los archivó. ¿A qué se refiere «los» en la segunda oración?",
+            "recovery": "Localiza el pronombre, comprueba género y número y sustituye la expresión por su antecedente. Verifica que la acción conserve su sentido.",
+            "return_path": "Ofrecer retorno voluntario con nivel y modalidad de origen.",
+            "clarity": "Contrastar la opción con el contexto y explicar el cambio.",
+            "feedback": "Es femenino singular y envía los documentos. Es el sujeto de la segunda oración. No se menciona ninguna oficina.",
+            "worked_example": "En «El comité revisó las becas y las aprobó», el segundo «las» sustituye a «las becas». El comité realiza la acción.",
+            "fading": "Mostrar un ejemplo al inicio. La práctica guiada permite consultar un apoyo; la transferencia nueva retira el apoyo y conserva solo el estímulo.",
+            "independent_oracle": "«Ella» identifica a Julia y «las» recupera las pruebas entregadas.",
+            "transfer": "AR-T3",
+            "review": "Prueba cada opción en el lugar del pronombre.",
+            "progress": "Guardar posición por identidad y revisión. Verificar recarga y salida. No usar respuesta persistida para reconstruir la solución.",
+            "hypothesis": "Contrastar mensajes ayudará a interpretar el propósito y la referencia.",
+            "indicator": "Resolver el caso nuevo sin apoyo y justificar la interpretación.",
+            "representation": "Mensajes contextualizados. Comprobar el referente y el sentido",
+            "representation_limit": "Solo usos contextualizados del español.",
+            "sequence_rationale": "Pasar del contraste guiado a la interpretación autónoma.",
+            "nodes": [
+              {
+                "id": "pre",
+                "type": "PREREQUISITO",
+                "description": "Reconocer palabras y límites de una oración.",
+                "depth": "Comprobar el referente y el sentido",
+                "provenance": "PHUMA 2026, página física 6",
+                "necessity": "ESSENTIAL"
+              },
+              {
+                "id": "foundation",
+                "type": "FUNDAMENTO",
+                "description": "Localiza el pronombre, comprueba género y número y sustituye la expresión por su antecedente. Verifica que la acción conserve su sentido.",
+                "depth": "Comprobar el referente y el sentido",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "bridge",
+                "type": "PUENTE_CONCEPTUAL",
+                "description": "En «El comité revisó las becas y las aprobó», el segundo «las» sustituye a «las becas». El comité realiza la acción.",
+                "depth": "Comprobar el referente y el sentido",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "objective",
+                "type": "COMPETENCIA_CURRICULAR",
+                "description": "Comprobar el referente y el sentido",
+                "depth": "Comprobar el referente y el sentido",
+                "provenance": "PHUMA 2026, página física 6"
+              },
+              {
+                "id": "transfer",
+                "type": "TRANSFERENCIA",
+                "description": "El editor entregó las pruebas a Julia. Ella las corrigió. ¿Qué interpretación conserva ambas referencias?",
+                "depth": "Comprobar el referente y el sentido",
+                "provenance": "PHUMA 2026, página física 6"
+              }
+            ],
+            "links": [
+              {
+                "to": "foundation",
+                "reason": "Prueba cada opción en el lugar del pronombre.",
+                "provenance": "AR-03",
+                "from": "pre"
+              },
+              {
+                "to": "bridge",
+                "reason": "Prueba cada opción en el lugar del pronombre.",
+                "provenance": "AR-03",
+                "from": "foundation"
+              },
+              {
+                "to": "objective",
+                "reason": "Prueba cada opción en el lugar del pronombre.",
+                "provenance": "AR-03",
+                "from": "bridge"
+              },
+              {
+                "to": "transfer",
+                "reason": "Prueba cada opción en el lugar del pronombre.",
+                "provenance": "AR-03",
+                "from": "objective"
+              }
+            ],
+            "alternatives": [
+              {
+                "id": "D1",
+                "simulation": false,
+                "design": "D1 · Comprobar el referente y el sentido con ejemplo resuelto.",
+                "learning": "Distinguir tono, intención y referente en contexto.",
+                "cognitive_load": "Una sola situación y dos unidades etiquetadas durante la enseñanza.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Texto en orden y botones nativos para consultar cada apoyo.",
+                "cost": "Configurar el organizador textual de SharedReview.",
+                "verifiability": "Comprobar apertura, cierre, foco y desaparición del apoyo en transferencia."
+              },
+              {
+                "id": "D2",
+                "simulation": false,
+                "design": "D2 · Comprobar el referente y el sentido con ejemplo resuelto.",
+                "learning": "Distinguir tono, intención y referente en contexto.",
+                "cognitive_load": "Aumenta la necesidad de revisar el párrafo entero en pantalla pequeña.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Anotaciones textuales junto a cada opción.",
+                "cost": "Reutilizar las tarjetas de síntesis y comprobar la transición de foco.",
+                "verifiability": "Comparar una revisión válida y otra que cambie el sentido."
+              },
+              {
+                "id": "D3",
+                "simulation": false,
+                "design": "D3 · Comprobar el referente y el sentido con ejemplo resuelto.",
+                "learning": "Distinguir tono, intención y referente en contexto.",
+                "cognitive_load": "Añade una segunda operación de selección con costo de navegación.",
+                "evidence": "Ejemplo resuelto y práctica alternada, sin calibración local.",
+                "accessibility": "Botones explícitos con estado seleccionado y sin arrastre obligatorio.",
+                "cost": "Extender el control de emparejamiento y verificar secuencia completa.",
+                "verifiability": "Comprobar un emparejamiento válido y dos cruces incompatibles."
+              }
+            ],
+            "selected": "D1",
+            "selection_reason": "La redacción permite comprobar el trato, el propósito y la referencia.",
+            "research_ids": [
+              "wwc-2007"
+            ],
+            "sequence": [
+              "DIAGNOSTICAR",
+              "EXPLORAR_RAZONAR",
+              "EXPLICAR_FORMALIZAR",
+              "PREDECIR",
+              "PRACTICAR_CON_APOYOS",
+              "RETIRAR_APOYOS",
+              "TRANSFERIR",
+              "REPASAR"
+            ],
+            "accessibility": {
+              "keyboard": "Completar la ruta con Tab y Enter. Verificar foco tras comprobar y volver.",
+              "screen_reader": "Nombre y orden de controles y alternativas. Prueba con lector pendiente.",
+              "mobile": "A 390 px leer los dos segmentos y las cuatro alternativas antes y después de retirar la ayuda.",
+              "low_bandwidth": "Texto y componentes locales. Sin archivos multimedia necesarios."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
