@@ -2037,6 +2037,8 @@ class HomonymyM1Test(unittest.TestCase):
         root = Path(__file__).resolve().parents[2]
         self.assertEqual(subject.observe_hp_e1(root), "MATCHED")
         self.assertEqual(subject.observe_hp_m1(root), "MATCHED")
+        self.assertEqual(subject.observe_in_e1(root), "MATCHED")
+        self.assertEqual(subject.observe_vc_e1(root), "MATCHED")
         original = subject.stem09_bytes
         for path in ['qa/certification/rdg/continuity-v244.json', 'qa/certification/rdg/contracts/ESPANOL-02-Homonymy-R1.json', 'qa/certification/rdg/evidence/ESPANOL-02-Homonymy-450-pass.json', 'qa/certification/rdg/evidence/ESPANOL-02-Homonymy-R1-pages.json', 'qa/certification/rdg/incremental-index.mjs', 'qa/certification/rdg/hp-admission.mjs', 'qa/certification/rdg/selections/ESPANOL-02-Homonymy-450.json', 'qa/certification/rdg/vocabulary-r242.mjs', 'src/test/homonymy-c09.test.ts', 'qa/certification/rdg/validate.mjs', 'qa/certification/rdg/architecture.json', 'src/lib/phuma-catalog.ts', 'qa/certification/rdg/hp-games.mjs', 'qa/certification/rdg/plans/ESPANOL-02-Homonymy.json', 'src/lib/rdg/homonymy-candidate.ts', 'qa/certification/stem-adm-matrix-2026-12-16.json']:
             with patch.object(subject, "stem09_bytes", lambda r, p: b"{}" if str(p)==path else original(r, p)):
