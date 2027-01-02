@@ -29410,5 +29410,152 @@
     "ci": 53228653047,
     "pages": 53230367535,
     "pair_sha256": "5b4d323a67dee7dbafd579b1a10688374f1a896917593d8284c87de4c7e4ba8e"
+  },
+  "hy_m1": {
+    "project": "ADM",
+    "repository": "c2melendez/desafio-gramatical",
+    "branch": "adm/hy-m1-2e7cb3d1",
+    "observed_sha": "2e7cb3d11020b7ebb158c5a3ebb7817c41255363",
+    "date": "2027-01-01",
+    "consumer": "AP",
+    "authority": "ADM y STEM v2.2",
+    "scope": "Hiperonimia",
+    "planner": "REVIEW_FULL_NATIVE_SCOPE",
+    "sources": {
+      ".github/workflows/pages-docente.yml": "2f7fea2b283d7f37d3abaa56c27797b8c5015bdf8d27b0eaa4b1e8e8e041ea1a",
+      "qa/certification/rdg/criterion-impact.mjs": "e7066f7f9dbc4cde69542223774c191c2660416eed6a57bd076203be0e8c3189",
+      "qa/certification/rdg/hy-games.mjs": "bc2846b285f3f2582494b4238c9d9920a54ed1a3a52f5f9f958e239ef23f097d",
+      "qa/certification/rdg/plans/ESPANOL-02-Hypernymy.json": "802fb4539d373011b783cdcaa3396e87f6e11e90dac8c24fc2d7c7191bb3ba9a",
+      "qa/certification/rdg/route-scope-compatibility.mjs": "6392ae27375abf1def9084121ee8be4c4d19f134d6014c9cb5d19f3efd17927a",
+      "scripts/audit-shared-review-browser.mjs": "94350f0511dc958144695ce6bb2e842a9632c5c936b0b05c6e7195cfa3bad155",
+      "scripts/rdg-shared-review-browser-entry.tsx": "991c8529a2b904aad308289b3da7095206a9fdb11aa42e7a7c7658a11285bb77",
+      "src/components/games/HypernymyCard.tsx": "f0ab56f82698c5ceb7308bfc34850d8069f010b3fd4656015254ec1c8d30ee2a",
+      "src/components/games/TeacherGameReview.tsx": "306a0383d8ce328ffb6f1c5ef610568493a65da3b52a090f7db5ce7ab9550705",
+      "src/components/review/ReviewEntry.tsx": "02afa355c2f0ff1b700b80f414dade8a3262be3bbff8efad1db812e655204c9e",
+      "src/lib/rdg/hypernymy-candidate.ts": "8f88bd7cfb186a21b2560c2480e535f9912330485fd7a00df29af7c2c80d50e4",
+      "src/test/rdg-hypernymy.test.ts": "74c64d00a2e365930f6b43af9f8535caf1f2649d86afe276866e4db9df6ea6a6",
+      "qa/certification/rdg/validate.mjs": "6c1d73bade05e887e61f532dd7dc0e370ab03f4605497ca678fbc518821a0330",
+      "qa/certification/rdg/architecture.json": "eb1aa817e7ea491d7014f9666947315b84111c14d3843170977cd052eb37912e",
+      "src/lib/phuma-catalog.ts": "35e32f3f0335297365432965a1e84ace22395c76dd54376d3ae6bd506e49a777"
+    },
+    "dependencies": {
+      "qa/certification/rdg/route-scope-compatibility.mjs": [
+        "1a41a1c64759d07af7afe2686cdd068fb0a79ef6d7f007b881bc2e5d00927ddc",
+        "6392ae27375abf1def9084121ee8be4c4d19f134d6014c9cb5d19f3efd17927a"
+      ],
+      "scripts/audit-shared-review-browser.mjs": [
+        "98f3a290b35fffb76d462464f44a98da3978395626bac4c207963902b97fcc7c",
+        "94350f0511dc958144695ce6bb2e842a9632c5c936b0b05c6e7195cfa3bad155"
+      ],
+      "scripts/rdg-shared-review-browser-entry.tsx": [
+        "10994c29a3bf1cfdf1a8b0b1909a6fdc78d0adc879254d53c4c06a950038c827",
+        "991c8529a2b904aad308289b3da7095206a9fdb11aa42e7a7c7658a11285bb77"
+      ],
+      "src/components/games/TeacherGameReview.tsx": [
+        "db21d5f52b00f7873021c54c4e3071f51f322668e01c65448e29065bfe354a27",
+        "306a0383d8ce328ffb6f1c5ef610568493a65da3b52a090f7db5ce7ab9550705"
+      ],
+      "src/components/review/ReviewEntry.tsx": [
+        "b709e650064f024e856443d728bb6a895d46aba7c784fce6613f703ff0c8c07f",
+        "02afa355c2f0ff1b700b80f414dade8a3262be3bbff8efad1db812e655204c9e"
+      ]
+    },
+    "measurement": {
+      "line": "ADM",
+      "scope": "Hiperonimia",
+      "repository": "c2melendez/desafio-gramatical",
+      "criterion": "Juegos A-H 7.11",
+      "cohort_sha256": "ebdea8259d11f6adf168a0bf70a415fc16a6363af2d132a29ff0e00004355782",
+      "denominator": 450,
+      "before_sha": "2e7cb3d11020b7ebb158c5a3ebb7817c41255363",
+      "after_sha": "2e7cb3d11020b7ebb158c5a3ebb7817c41255363",
+      "start": "2027-01-02T03:02:04.199219+00:00",
+      "end": "2027-01-02T03:07:13.301242+00:00",
+      "evidence_ref": "qa/certification/rdg/hy-games.mjs",
+      "added": 0,
+      "revoked": 0,
+      "net": 0,
+      "coverage": 0.0,
+      "wall_hours": 0.08586167305555555,
+      "rate_wall": 0.0,
+      "rate_active": null,
+      "baseline": null,
+      "rate_basis": "rate_wall",
+      "signals": [],
+      "decision": "MEASURE",
+      "comparable_windows": 1,
+      "history_boundary": "START_OF_HISTORY",
+      "accepted_count": 0,
+      "remaining_in_cohort": 450
+    },
+    "sac": {
+      "line": "ADM",
+      "repository": "c2melendez/desafio-gramatical",
+      "scope": "Hiperonimia",
+      "criterion": "Juegos A-H 7.11",
+      "cohort_sha256": "ebdea8259d11f6adf168a0bf70a415fc16a6363af2d132a29ff0e00004355782",
+      "before_sha": "2e7cb3d11020b7ebb158c5a3ebb7817c41255363",
+      "after_sha": "2e7cb3d11020b7ebb158c5a3ebb7817c41255363",
+      "start": "2027-01-02T03:02:04.199219+00:00",
+      "end": "2027-01-02T03:07:13.301242+00:00",
+      "evidence_ref": "qa/certification/rdg/hy-games.mjs",
+      "signals": [],
+      "action": "MEASURE_AND_CONTINUE",
+      "continue_independent": null,
+      "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH"
+    },
+    "cohort": "ebdea8259d11f6adf168a0bf70a415fc16a6363af2d132a29ff0e00004355782",
+    "new_pass": 0,
+    "coordinator": {
+      "run": 53172907796,
+      "artifact": 18415068132,
+      "flow": {
+        "coverage_status": "COMPLETE_SAMPLE",
+        "observed_runs": 5,
+        "unobserved_runs": 0,
+        "distinct_heads": 5,
+        "failed_runs": 1,
+        "run_outcomes": {
+          "success": 4,
+          "failure": 1
+        },
+        "job_runner_seconds_by_outcome": {
+          "success": 5822.0,
+          "failure": 359.0
+        },
+        "runner_seconds": 6181.0,
+        "failed_job_seconds": 359.0,
+        "non_success_run_runner_seconds": 1185.0,
+        "active_academic_hours": null
+      },
+      "heads": {
+        "LITE": "b0ddeeca7f81eba774d55f477bb60aee7ddafd7d",
+        "PLUS": "8072230ac2ee02d4fd493f865681db8eb2c9dc3f",
+        "AP": "cd15c0acd980d4c34896739afff1150c3d3c598e",
+        "PLAY": "79c180c01172420f385cb9229cf7d3a6ad61ef35",
+        "SIM": "a8e05f67bb6ec2d070eb50ddc90f8beb2fb85ac6",
+        "UNI": "ed43668a84b3883aaf052da4954b891ba2a7415f"
+      },
+      "policy_signals": 94,
+      "vigence": {
+        "STEM-01": "REVALIDACIÓN PENDIENTE",
+        "STEM-02": "PARCIAL",
+        "STEM-03": "PARCIAL",
+        "STEM-04": "REVALIDACIÓN PENDIENTE",
+        "STEM-05": "PARCIAL",
+        "STEM-06": "PARCIAL",
+        "STEM-07": "PARCIAL",
+        "STEM-08": "PARCIAL",
+        "STEM-09": "PARCIAL",
+        "STEM-10": "PARCIAL",
+        "STEM-11": "PARCIAL",
+        "STEM-12": "PARCIAL",
+        "STEM-13": "PARCIAL",
+        "STEM-14": "PARCIAL",
+        "STEM-15": "PARCIAL"
+      }
+    },
+    "finding": "H11-10 · H14-03 · H15-03 · Hiperonimia M1. 450 ID y 6 tareas. Clasificación M2 con leyendas repetidas. Selección por posición con cotejo del texto, pendiente contraste M4. Corrección candidata. Sin PASS ni REUSE. Ventana local sin base comparable, horas activas y ahorro desconocidos. Coordinador 53172907796 con otros SHA de ADM. Pendientes E1 bilateral y proyección programada.",
+    "projection": "PENDING"
   }
 }
