@@ -1,0 +1,163 @@
+{
+  "authority": "OBSERVED_PUBLISHED_REVIEW_WITH_NATIVE_M4_AND_BILATERAL_VISIBLE_SCREEN_NO_PASS",
+  "checkout": "bf484e15d8db55d8306ac605b3cd3c468c3e5ab0",
+  "publication": {
+    "run": 53220239823,
+    "build_job": 164808865523,
+    "deploy_job": 164809847734,
+    "marker": "bf484e15d8db55d8306ac605b3cd3c468c3e5ab0",
+    "pages_artifact": 18434460588,
+    "pages_artifact_sha256": "d344eb61244f76ea298fb48b44c7ca63278db3693c3b46f0005ca531faad3b6b"
+  },
+  "M4": {
+    "run": 53218905396,
+    "job": 164804745402,
+    "artifact": 18433322760,
+    "artifact_sha256": "e33c3424dab1a73a665281a4172034e81936c1ef872b55f7ba13d892f0a51774",
+    "report_path": "m4-rdg-shared-candidate-evidence/report.json",
+    "report_sha256": "66c03db1fa2bd4ab17bc61ef78e36a8a77e5ad8eefd00d9ea015b5424f092296",
+    "records": [
+      {
+        "scope": "morphosyntax",
+        "engine": "chromium",
+        "profile": "desktop",
+        "guided": 3,
+        "transfer": 3,
+        "retries": 1,
+        "optional": 2,
+        "resume": true,
+        "answerPersistence": false,
+        "new_pass": 0
+      },
+      {
+        "scope": "morphosyntax",
+        "engine": "chromium",
+        "profile": "mobile",
+        "guided": 3,
+        "transfer": 3,
+        "retries": 1,
+        "optional": 2,
+        "resume": true,
+        "answerPersistence": false,
+        "new_pass": 0
+      },
+      {
+        "scope": "morphosyntax",
+        "engine": "firefox",
+        "profile": "desktop",
+        "guided": 3,
+        "transfer": 3,
+        "retries": 1,
+        "optional": 2,
+        "resume": true,
+        "answerPersistence": false,
+        "new_pass": 0
+      },
+      {
+        "scope": "morphosyntax",
+        "engine": "firefox",
+        "profile": "mobile",
+        "guided": 3,
+        "transfer": 3,
+        "retries": 1,
+        "optional": 2,
+        "resume": true,
+        "answerPersistence": false,
+        "new_pass": 0
+      }
+    ],
+    "physical_device": false,
+    "screen_reader": false
+  },
+  "G": {
+    "method": "Estímulo normalizado sin alternativas. Identidades de Juegos contrastadas con el proveedor de inventario. Comparación con ambos bancos PAA y panel docente.",
+    "positions": 40500,
+    "bank": 1042,
+    "game": 270,
+    "teacher": 5136,
+    "unique_texts": 43184,
+    "sha256": "865651461d7cc6a304fe4028260c2dce937ea66f55ed6cff354b004f6ab26475",
+    "signals": [],
+    "records": [
+      {
+        "id": "MF-A1",
+        "content_sha256": "827198415559f0134dd079bb4d4192240c208143def5f0298bd1ca4641575d70"
+      },
+      {
+        "id": "MF-A2",
+        "content_sha256": "5c44e6f9cc9ffd3471b2275369a8caaddf282ba49f5c79de89e0e08660f87278"
+      },
+      {
+        "id": "MF-A3",
+        "content_sha256": "1f3181de265831898864e8d39cd2d4695ad454657329c7df0f4a759ce313d36e"
+      },
+      {
+        "id": "MF-T1",
+        "content_sha256": "890079ae36187568d9cf5e6de813972eed92e0b430a0e7939a2723a5f98c2b80"
+      },
+      {
+        "id": "MF-T2",
+        "content_sha256": "29453d9d7ad094c83775e7f3c74b30079a379ac1874b04b78dd94a5ed055f993"
+      },
+      {
+        "id": "MF-T3",
+        "content_sha256": "3e9b27f444ccefdd32a67e4ff9b704c0ae3b80565afcb94e8754116ad695a4aa"
+      }
+    ]
+  },
+  "new_pass": 0,
+  "native_pages": {
+    "marker": "bf484e15d8db55d8306ac605b3cd3c468c3e5ab0",
+    "digest": "d344eb61244f76ea298fb48b44c7ca63278db3693c3b46f0005ca531faad3b6b"
+  },
+  "records": [
+    {
+      "scope": "morphosyntax",
+      "engine": "chromium",
+      "profile": "desktop",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "morphosyntax",
+      "engine": "chromium",
+      "profile": "mobile",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "morphosyntax",
+      "engine": "firefox",
+      "profile": "desktop",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "morphosyntax",
+      "engine": "firefox",
+      "profile": "mobile",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    }
+  ]
+}
