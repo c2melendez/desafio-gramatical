@@ -1,0 +1,52 @@
+{
+  "schema_version": "7.8",
+  "block_id": "ESPANOL-02",
+  "revision": "1",
+  "status": "RDG_READY",
+  "subtopic_scope": {
+    "area": "espanol",
+    "topic": "Gramática y semántica",
+    "subtopic": "Homonimia y polisemia"
+  },
+  "route_path": "src/routes/index.tsx",
+  "route_sha256": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+  "plan_path": "qa/certification/rdg/plans/ESPANOL-02-Homonymy.json",
+  "plan_sha256": "046e814e141646185feb783fe72c068b9a05f04c220364c2d0fc2773f9ee08a2",
+  "data_path": "src/lib/rdg/homonymy-candidate.ts",
+  "data_sha256": "a74b47255455d0a9cfa7a31438cb6823a706c8ce2f96c7251efb1e1013cb407e",
+  "source_manifest_sha256": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+  "catalog_sha256": "10d215e1fb23265040e9af5959770fb04621ce7194cfbdb42727cd6e7703cf8c",
+  "dependency_hashes": {
+    "src/routes/index.tsx": "794e3f3a4770ff59ccace2fc9ef241d51584545683dda25399ebf49ba0ded705",
+    "docs/fuentes_certificacion_paa_phuma_v6.json": "8b033a121b3200e88a2626bb527fe08c2ff6c93841577832a4fee5240a3df80f",
+    "src/components/review/ReviewEntry.tsx": "b709e650064f024e856443d728bb6a895d46aba7c784fce6613f703ff0c8c07f",
+    "src/components/review/SharedReview.tsx": "cf9948e30e10a36742364fc74462cd6a46a0e5550fa25828acd1d96116dba8c2",
+    "src/pages-client.tsx": "eefd5fe623f82ed71e438c4a8caec80417f5410b7d40b8655a92a27e91de06ae",
+    "src/lib/study-context.ts": "b355334184be8af8163a14d7f4c37de003a8ee70b1e476cccecd196e8a818cd1",
+    "qa/certification/rdg/plans/ESPANOL-02-Homonymy.json": "046e814e141646185feb783fe72c068b9a05f04c220364c2d0fc2773f9ee08a2",
+    "src/lib/rdg/homonymy-candidate.ts": "a74b47255455d0a9cfa7a31438cb6823a706c8ce2f96c7251efb1e1013cb407e"
+  },
+  "objective_ids": [
+    "HP-01",
+    "HP-02",
+    "HP-03"
+  ],
+  "evidence_ref": "qa/certification/rdg/evidence/ESPANOL-02-Homonymy-R1-pages.json",
+  "readiness_limit": "Guía PRE-U p. 6. Distinguir sentidos por contexto, contrastar usos y justificar interpretaciones. Pruebas web en dos motores y dos perfiles. Sin aval docente.",
+  "teacher_status": "PENDING",
+  "empirical_status": "NOT_RUN",
+  "gate_evidence": {
+    "ci_run": 53228653047,
+    "ci": "SUCCESS",
+    "tested_sha": "69982be3e61583b7f0f802f153b637aba8eb29bd",
+    "head_sha": "69982be3e61583b7f0f802f153b637aba8eb29bd",
+    "event": "push",
+    "browser_artifact": 18438162505,
+    "browser_artifact_sha256": "7940856e5334ea0f89bcbec59153a1d75b4a33326c737fbae30e7ac58eec8bec",
+    "pages_run": 53230367535,
+    "pages_deploy_job": 164842773872,
+    "pages": "LIVE_WHEN_OBSERVED",
+    "pages_sha": "69982be3e61583b7f0f802f153b637aba8eb29bd",
+    "observed_browser_evidence_sha256": "013a47718feb45966e1c0d90453e3485c1d82c95872bb2838504dfec8cea7df3"
+  }
+}
