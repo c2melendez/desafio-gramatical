@@ -2063,6 +2063,8 @@ class HomonymyM1Test(unittest.TestCase):
         root = Path(__file__).resolve().parents[2]
         self.assertEqual(subject.observe_ar_e1(root), "MATCHED")
         self.assertEqual(subject.observe_ar_m1(root), "MATCHED")
+        self.assertEqual(subject.observe_in_e1(root), "MATCHED")
+        self.assertEqual(subject.observe_hy_e1(root), "MATCHED")
         original = subject.stem09_bytes
         for path in ['.github/workflows/pages-docente.yml', 'qa/certification/rdg/ar-admission.mjs', 'qa/certification/rdg/ar-games.mjs', 'qa/certification/rdg/architecture.json', 'qa/certification/rdg/continuity-v244.json', 'qa/certification/rdg/contracts/ESPANOL-02-Adequacy-R1.json', 'qa/certification/rdg/criterion-impact.mjs', 'qa/certification/rdg/evidence/ESPANOL-02-Adequacy-450-pass.json', 'qa/certification/rdg/evidence/ESPANOL-02-Adequacy-R1-pages.json', 'qa/certification/rdg/incremental-index.mjs', 'qa/certification/rdg/plans/ESPANOL-02-Adequacy.json', 'qa/certification/rdg/route-scope-compatibility.mjs', 'qa/certification/rdg/selections/ESPANOL-02-Adequacy-450.json', 'qa/certification/rdg/validate.mjs', 'qa/certification/rdg/vocabulary-r242.mjs', 'scripts/audit-shared-review-browser.mjs', 'scripts/rdg-shared-review-browser-entry.tsx', 'src/components/games/AdequacyCard.tsx', 'src/components/games/TeacherGameReview.tsx', 'src/components/review/ReviewEntry.tsx', 'src/lib/grammar-m1-next-activities.ts', 'src/lib/m1-adecuacion-contexts.ts', 'src/lib/m1-referentes-contexts.ts', 'src/lib/m2-grammar.ts', 'src/lib/m3-grammar.ts', 'src/lib/phuma-catalog.ts', 'src/lib/rdg/adequacy-candidate.ts', 'src/test/rdg-adequacy.test.ts']:
             with patch.object(subject, "stem09_bytes", lambda r, p: b"{}" if str(p)==path else original(r, p)):

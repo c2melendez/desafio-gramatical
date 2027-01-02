@@ -30874,6 +30874,14 @@
       "src/lib/phuma-catalog.ts": "059cc139787d59d6342f4a5bd3a9214fc8b338ac",
       "src/lib/rdg/adequacy-candidate.ts": "392a1286baebe473127033e8a9e82f09775ddb78",
       "src/test/rdg-adequacy.test.ts": "99385fd9eb688131304d8b810ef4d1576e0a621e"
+    },
+    "recurrence": {
+      "finding": "H14-03 · H15-03 · 2 ene 2027 · ADM Play · PR #687, 07a980e5be6c1c0f9be8dfffd0d1d1907bdc5a54. Nueve controles rechazaron Inferencias al no reconocer el sucesor de vocabulary-r242.mjs. Se reprodujo REVIEW y se registró solo la huella del cambio AR. Comprobar Inferencias, Hiperonimia y rechazo de una alteración del módulo en CI. Corrección candidata. No cambia el dictamen individual ni traslada vigencia a PAA.",
+      "evidence": "https://github.com/c2melendez/desafio-gramatical/actions/runs/53260655521/job/164938681348",
+      "prior": "052436ac0608d37536592d56fc1ef07c2759f9ac",
+      "current": "b2b82f246b2ecb1f303a38327cea20c4375d2978",
+      "decision": "REVIEW_FULL_NATIVE_SCOPE",
+      "impact": "STEM-05/14/15 · Play"
     }
   }
 }
