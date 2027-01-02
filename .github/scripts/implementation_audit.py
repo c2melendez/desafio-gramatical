@@ -1999,7 +1999,7 @@ def observe_gi_m1(root):
 def observe_hy_e1(root):
     try:
         ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["hy_e1"]
-        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "3fb05d7a2e850d0eff9c54e3b44c2fc75ed7049aaf3d49d885a3cfd2926edde4":
+        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "4300a408ce7da4cfb86fc39d732310955cdfbd0b294364723fe856a51549b4ea":
             return "REVIEW"
         if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
             return "REVIEW"
@@ -2009,7 +2009,7 @@ def observe_hy_e1(root):
 
 
 def hy_m1_pins(pins, blobs=False):
-    changes = {'qa/certification/rdg/incremental-index.mjs': ('16cf9fa9607d43d06857137ed5fe790c9f2468c5', '194349eb333f14f4ed0be49f2323fa4be458dd18'), 'qa/certification/rdg/vocabulary-r242.mjs': ('5fe532f712fc6b976c062190bba283a9ecedb32d', '052436ac0608d37536592d56fc1ef07c2759f9ac')} if blobs else {'qa/certification/rdg/incremental-index.mjs': ('efc96d3fc248db1da4c4fd72303ce3da5ebe128389475e86209f54bf75597991', 'a68d52bdbbbeb0de360da22647d239bc1437cf64dd4bc57adf5204428c1f8d29'), 'qa/certification/rdg/vocabulary-r242.mjs': ('75690b8df0c94fe7e779313e5d833f10352a80979354371eb1c7736ec50c5bd9', 'aead294b2137b488e31c7c401067743319b010bea28337b78bdd4f364f92059c')}
+    changes = {'qa/certification/rdg/continuity-v244.json': ('473159a4ad611a6aff2a49c4128e4b26d9349fa2', 'dad62e9a7102b6a0201ba5dfafeafd35b8a7a230'), 'qa/certification/rdg/incremental-index.mjs': ('16cf9fa9607d43d06857137ed5fe790c9f2468c5', '194349eb333f14f4ed0be49f2323fa4be458dd18'), 'qa/certification/rdg/vocabulary-r242.mjs': ('5fe532f712fc6b976c062190bba283a9ecedb32d', '052436ac0608d37536592d56fc1ef07c2759f9ac')} if blobs else {'qa/certification/rdg/continuity-v244.json': ('a43f9f662fd6e0977bc5159b6cc5edc89dd373bee499792e26100476c5ea0914', 'c69ffd41d4576d9c783fd2ef0bb4453ce8c70bebe586ca4d7adc00d5ff02fe83'), 'qa/certification/rdg/incremental-index.mjs': ('efc96d3fc248db1da4c4fd72303ce3da5ebe128389475e86209f54bf75597991', 'a68d52bdbbbeb0de360da22647d239bc1437cf64dd4bc57adf5204428c1f8d29'), 'qa/certification/rdg/vocabulary-r242.mjs': ('75690b8df0c94fe7e779313e5d833f10352a80979354371eb1c7736ec50c5bd9', 'aead294b2137b488e31c7c401067743319b010bea28337b78bdd4f364f92059c')}
     return {k:changes[k][1] if k in changes and changes[k][0]==v else v for k,v in prior_hy_pins(pins,blobs).items()}
 
 def prior_hy_pins(pins, blobs=False):
