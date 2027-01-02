@@ -65901,7 +65901,7 @@
           "paths": 3920,
           "rdg_status": "RDG_READY",
           "plan_sha256": "046e814e141646185feb783fe72c068b9a05f04c220364c2d0fc2773f9ee08a2",
-          "contract_sha256": "7913feeec39afaf0c311064cdae58cb3727a2762d12dfd98003d4c2c3fec99b1",
+          "contract_sha256": "a537379e3488841a3c1d810214422e4c1c7b0bcb3b9fe8411f4466709b31c2cf",
           "games_index": "b2c2f1dd3df685f91ce2310364f41ed262d4c807226cff1cb69a80d0d1c0df47",
           "pair_index": "b74ad104626d603a44962e95f29213231be774fae9d0bf2ff0de109e77169833",
           "provider_contract_sha256": "6c341a15feef6aa137fe4085b16d2606c9d468d0f5653f62dc40d0d7522c6788"

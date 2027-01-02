@@ -29261,13 +29261,13 @@
     "scope": "Homonimia y polisemia",
     "planner": "REVIEW_FULL_NATIVE_SCOPE",
     "sources": {
-      "qa/certification/rdg/continuity-v244.json": "15b9c78e44f051ebfcf80b081468c8e2500c37054985a98263c105873e408f29",
-      "qa/certification/rdg/contracts/ESPANOL-02-Homonymy-R1.json": "7913feeec39afaf0c311064cdae58cb3727a2762d12dfd98003d4c2c3fec99b1",
+      "qa/certification/rdg/continuity-v244.json": "a43f9f662fd6e0977bc5159b6cc5edc89dd373bee499792e26100476c5ea0914",
+      "qa/certification/rdg/contracts/ESPANOL-02-Homonymy-R1.json": "a537379e3488841a3c1d810214422e4c1c7b0bcb3b9fe8411f4466709b31c2cf",
       "qa/certification/rdg/evidence/ESPANOL-02-Homonymy-450-pass.json": "a67a952838da279ab9859dd488184d9ffb840eed64904d5fce60b2c7b6820299",
-      "qa/certification/rdg/evidence/ESPANOL-02-Homonymy-R1-pages.json": "013a47718feb45966e1c0d90453e3485c1d82c95872bb2838504dfec8cea7df3",
+      "qa/certification/rdg/evidence/ESPANOL-02-Homonymy-R1-pages.json": "d3e6ef91739e174bd333afe3b250c1a949322e59348ea3238f5cf2d72bbdd9b4",
       "qa/certification/rdg/incremental-index.mjs": "efc96d3fc248db1da4c4fd72303ce3da5ebe128389475e86209f54bf75597991",
       "qa/certification/rdg/hp-admission.mjs": "0dba00768f073ea22d95f338099ba377d7e0dfd3a0da0b1debc8ff3ab126934d",
-      "qa/certification/rdg/selections/ESPANOL-02-Homonymy-450.json": "f40edff057af6dbe861acc40e796a51983fe5b79e1c348744a53b2943891ba16",
+      "qa/certification/rdg/selections/ESPANOL-02-Homonymy-450.json": "68c30f0c4011281d2738740a648e9e8541f8eb334c21f97aef9d10b4d3745518",
       "qa/certification/rdg/vocabulary-r242.mjs": "75690b8df0c94fe7e779313e5d833f10352a80979354371eb1c7736ec50c5bd9",
       "src/test/homonymy-c09.test.ts": "04867ada151748fa198ca6615df751a6765ea4d5cbf92f5f9bbdc85a6b77cd3e",
       "qa/certification/rdg/validate.mjs": "6c1d73bade05e887e61f532dd7dc0e370ab03f4605497ca678fbc518821a0330",
@@ -29280,7 +29280,7 @@
     "dependencies": {
       "qa/certification/rdg/continuity-v244.json": [
         "2eba5ef8b7fe070bca7e0b2c2eb17c717475a757c466451c7b476ae1f061803a",
-        "15b9c78e44f051ebfcf80b081468c8e2500c37054985a98263c105873e408f29"
+        "a43f9f662fd6e0977bc5159b6cc5edc89dd373bee499792e26100476c5ea0914"
       ],
       "qa/certification/rdg/incremental-index.mjs": [
         "75f537fc6e94a04521213434a3e559969cd5097519d02bf8d2e612c0d300108b",
@@ -29301,13 +29301,13 @@
       "before_sha": "9427c16b0603c8d8991efe274a8afeb369be0cde",
       "after_sha": "69982be3e61583b7f0f802f153b637aba8eb29bd",
       "start": "2027-01-02T01:03:12.421723+00:00",
-      "end": "2027-01-02T02:00:39.661785+00:00",
+      "end": "2027-01-02T02:05:24.940635+00:00",
       "evidence_ref": "qa/certification/rdg/evidence/ESPANOL-02-Homonymy-450-pass.json",
       "added": 0,
       "revoked": 0,
       "net": 0,
       "coverage": 0.0,
-      "wall_hours": 0.9575666838888889,
+      "wall_hours": 1.036810808888889,
       "rate_wall": 0.0,
       "rate_active": null,
       "baseline": null,
@@ -29328,7 +29328,7 @@
       "before_sha": "9427c16b0603c8d8991efe274a8afeb369be0cde",
       "after_sha": "69982be3e61583b7f0f802f153b637aba8eb29bd",
       "start": "2027-01-02T01:03:12.421723+00:00",
-      "end": "2027-01-02T02:00:39.661785+00:00",
+      "end": "2027-01-02T02:05:24.940635+00:00",
       "evidence_ref": "qa/certification/rdg/evidence/ESPANOL-02-Homonymy-450-pass.json",
       "signals": [],
       "action": "MEASURE_AND_CONTINUE",
@@ -29389,13 +29389,13 @@
     "finding": "H11-10 · 450 decisiones por ID, 3920 recorridos web, 150 prácticas y 18 reservas. H14-03 · Contrato local reconstruido con la misma revisión, plan, índice bilateral y pruebas M4. Se conserva la huella declarada por PAA en provider_contract_sha256. Invalidar ante cambio material. H15-03 · Cola 53228653047/18438040472, 13500 previos. SAC MEASURE_AND_CONTINUE, sin tasa activa. Verificar 13950 tras integración, marcador Pages y proyección. Corte transversal 53172907796 anterior a ambos consumidores. Sin prueba física ni aval docente.",
     "projection": "PENDING",
     "source_blobs": {
-      "qa/certification/rdg/continuity-v244.json": "9e3c9d83c020d7aecef3d9885789436539cf57ed",
-      "qa/certification/rdg/contracts/ESPANOL-02-Homonymy-R1.json": "f7696942d23f4a34535f9c7142f1a52a13c0bfea",
+      "qa/certification/rdg/continuity-v244.json": "473159a4ad611a6aff2a49c4128e4b26d9349fa2",
+      "qa/certification/rdg/contracts/ESPANOL-02-Homonymy-R1.json": "978706304e8fbe027d869ee362b5e3e15dc27dbb",
       "qa/certification/rdg/evidence/ESPANOL-02-Homonymy-450-pass.json": "b6bd0e68456b8915890e860430bc9ae96d5efd85",
-      "qa/certification/rdg/evidence/ESPANOL-02-Homonymy-R1-pages.json": "d2f46e8660d621b8a8ee1df0528d0cb61462b51e",
+      "qa/certification/rdg/evidence/ESPANOL-02-Homonymy-R1-pages.json": "09ac83bf1249a32c2589330a6b4578a68a668333",
       "qa/certification/rdg/incremental-index.mjs": "16cf9fa9607d43d06857137ed5fe790c9f2468c5",
       "qa/certification/rdg/hp-admission.mjs": "eeefb339955a6a87a852adbb5cd8d0b9a9a11054",
-      "qa/certification/rdg/selections/ESPANOL-02-Homonymy-450.json": "a746270cb8bc03a50cdcc2e843cb39169f2e570b",
+      "qa/certification/rdg/selections/ESPANOL-02-Homonymy-450.json": "18d41dcfcaf22ccd67e4fc76641208b7d0b5191a",
       "qa/certification/rdg/vocabulary-r242.mjs": "5fe532f712fc6b976c062190bba283a9ecedb32d",
       "src/test/homonymy-c09.test.ts": "06a257d307ed43c94608afeb9044eb9edf987245",
       "qa/certification/rdg/validate.mjs": "edb17ed102ca22d2b93520e669c9918f0f14fd6d",
@@ -29409,6 +29409,6 @@
     "sha256": "eb64fa3eb6835b717fac1e64c013906261aea1fc6bb933ce86445c6518139128",
     "ci": 53228653047,
     "pages": 53230367535,
-    "pair_sha256": "38a29dcba0ab4073c43979cd35714765841f01d2af8be91e3294894a350c2f26"
+    "pair_sha256": "5b4d323a67dee7dbafd579b1a10688374f1a896917593d8284c87de4c7e4ba8e"
   }
 }
