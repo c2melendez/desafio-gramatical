@@ -586,8 +586,12 @@ try{
        if(item.options)click(button(root,item.options[choice]));
        else{
         if(item.items){
+         const remaining=[...root.querySelectorAll('fieldset')];
+         if(remaining.length!==item.items.length)throw Error(item.id+' field count');
          for(const [j,q] of item.items.entries()){
-          const field=[...root.querySelectorAll('fieldset')][j];if(field.querySelector('legend').textContent!==q.text)throw Error(item.id);
+          const pos=remaining.findIndex(f=>f.querySelector('legend').textContent===q.text);
+          if(pos<0)throw Error(item.id+' missing '+q.text);
+          const [field]=remaining.splice(pos,1);
           click(button(field,j===choice?item.labels.find(x=>x!==q.label):q.label));
          }
         }else{

@@ -29424,10 +29424,10 @@
     "sources": {
       ".github/workflows/pages-docente.yml": "2f7fea2b283d7f37d3abaa56c27797b8c5015bdf8d27b0eaa4b1e8e8e041ea1a",
       "qa/certification/rdg/criterion-impact.mjs": "e7066f7f9dbc4cde69542223774c191c2660416eed6a57bd076203be0e8c3189",
-      "qa/certification/rdg/hy-games.mjs": "bc2846b285f3f2582494b4238c9d9920a54ed1a3a52f5f9f958e239ef23f097d",
+      "qa/certification/rdg/hy-games.mjs": "8dc338e198ab39191c7d0b1ada4e84e43f2ee6e0d9e88668d9da8dbc8775ce84",
       "qa/certification/rdg/plans/ESPANOL-02-Hypernymy.json": "802fb4539d373011b783cdcaa3396e87f6e11e90dac8c24fc2d7c7191bb3ba9a",
       "qa/certification/rdg/route-scope-compatibility.mjs": "6392ae27375abf1def9084121ee8be4c4d19f134d6014c9cb5d19f3efd17927a",
-      "scripts/audit-shared-review-browser.mjs": "94350f0511dc958144695ce6bb2e842a9632c5c936b0b05c6e7195cfa3bad155",
+      "scripts/audit-shared-review-browser.mjs": "454b432f24bc223c241f1052c583c256aa4c6f4bc6debc93984ed1297f654f4b",
       "scripts/rdg-shared-review-browser-entry.tsx": "991c8529a2b904aad308289b3da7095206a9fdb11aa42e7a7c7658a11285bb77",
       "src/components/games/HypernymyCard.tsx": "f0ab56f82698c5ceb7308bfc34850d8069f010b3fd4656015254ec1c8d30ee2a",
       "src/components/games/TeacherGameReview.tsx": "306a0383d8ce328ffb6f1c5ef610568493a65da3b52a090f7db5ce7ab9550705",
@@ -29445,7 +29445,7 @@
       ],
       "scripts/audit-shared-review-browser.mjs": [
         "98f3a290b35fffb76d462464f44a98da3978395626bac4c207963902b97fcc7c",
-        "94350f0511dc958144695ce6bb2e842a9632c5c936b0b05c6e7195cfa3bad155"
+        "454b432f24bc223c241f1052c583c256aa4c6f4bc6debc93984ed1297f654f4b"
       ],
       "scripts/rdg-shared-review-browser-entry.tsx": [
         "10994c29a3bf1cfdf1a8b0b1909a6fdc78d0adc879254d53c4c06a950038c827",
@@ -29470,13 +29470,13 @@
       "before_sha": "2e7cb3d11020b7ebb158c5a3ebb7817c41255363",
       "after_sha": "2e7cb3d11020b7ebb158c5a3ebb7817c41255363",
       "start": "2027-01-02T03:02:04.199219+00:00",
-      "end": "2027-01-02T03:07:13.301242+00:00",
+      "end": "2027-01-02T03:16:06.773321+00:00",
       "evidence_ref": "qa/certification/rdg/hy-games.mjs",
       "added": 0,
       "revoked": 0,
       "net": 0,
       "coverage": 0.0,
-      "wall_hours": 0.08586167305555555,
+      "wall_hours": 0.23404836166666668,
       "rate_wall": 0.0,
       "rate_active": null,
       "baseline": null,
@@ -29497,7 +29497,7 @@
       "before_sha": "2e7cb3d11020b7ebb158c5a3ebb7817c41255363",
       "after_sha": "2e7cb3d11020b7ebb158c5a3ebb7817c41255363",
       "start": "2027-01-02T03:02:04.199219+00:00",
-      "end": "2027-01-02T03:07:13.301242+00:00",
+      "end": "2027-01-02T03:16:06.773321+00:00",
       "evidence_ref": "qa/certification/rdg/hy-games.mjs",
       "signals": [],
       "action": "MEASURE_AND_CONTINUE",
@@ -29555,7 +29555,7 @@
         "STEM-15": "PARCIAL"
       }
     },
-    "finding": "H11-10 · H14-03 · H15-03 · Hiperonimia M1. 450 ID y 6 tareas. Clasificación M2 con leyendas repetidas. Selección por posición con cotejo del texto, pendiente contraste M4. Corrección candidata. Sin PASS ni REUSE. Ventana local sin base comparable, horas activas y ahorro desconocidos. Coordinador 53172907796 con otros SHA de ADM. Pendientes E1 bilateral y proyección programada.",
+    "finding": "H11-10 · H14-03 · H15-03 · Hiperonimia M1. 450 ID y 6 tareas. Clasificación M2 con leyendas repetidas. M4 53240237128, job 164873724179, falló en m1-hyper-class-principiante-1 porque GrammarClassification baraja las casillas. Consumir cada coincidencia una vez y rechazar categorías contradictorias. Revalidar ambos perfiles. Corrección candidata. Sin PASS ni REUSE. Ventana local sin base comparable, horas activas y ahorro desconocidos. Coordinador 53172907796 con otros SHA de ADM. Pendientes E1 bilateral y proyección programada.",
     "projection": "PENDING"
   }
 }

@@ -70,6 +70,9 @@ export function inspectHY(){
   for(const item of rows){
    let answer,order,sentence=item.prompt;
    if(item.items){
+    // Equal legends must admit the same category even when controls are shuffled.
+    const labels=new Map();
+    for(const x of item.items){if(labels.has(x.text))assert.equal(labels.get(x.text),x.label);labels.set(x.text,x.label)}
     answer=item.items.map(x=>meaning(x.text));
     assert.deepEqual(answer,item.items.map(x=>x.label));
     for(const a of answer)assert.equal(item.labels.filter(x=>x===a).length,1);
