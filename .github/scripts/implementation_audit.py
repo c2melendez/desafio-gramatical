@@ -1996,13 +1996,34 @@ def observe_gi_m1(root):
         return "REVIEW"
 
 
+def hp_e1_pins(pins, blobs=False):
+    changes = {'qa/certification/rdg/continuity-v244.json': ('2c0454b9d7bdd3c8adecc9aba51f1b3d34bf6a7c', '473159a4ad611a6aff2a49c4128e4b26d9349fa2'), 'qa/certification/rdg/incremental-index.mjs': ('355f0e4cca2beb01c1f1d91a27592409c9cf7abd', '16cf9fa9607d43d06857137ed5fe790c9f2468c5'), 'qa/certification/rdg/vocabulary-r242.mjs': ('5848f642219de48564d9f2d8035e4d7681d33075', '5fe532f712fc6b976c062190bba283a9ecedb32d')} if blobs else {'qa/certification/rdg/continuity-v244.json': ('2eba5ef8b7fe070bca7e0b2c2eb17c717475a757c466451c7b476ae1f061803a', 'a43f9f662fd6e0977bc5159b6cc5edc89dd373bee499792e26100476c5ea0914'), 'qa/certification/rdg/incremental-index.mjs': ('75f537fc6e94a04521213434a3e559969cd5097519d02bf8d2e612c0d300108b', 'efc96d3fc248db1da4c4fd72303ce3da5ebe128389475e86209f54bf75597991'), 'qa/certification/rdg/vocabulary-r242.mjs': ('3b04919c783485065b3d1eb1cbdc62f6bc28f3b1be44c59cf9a9164d7e52a18b', '75690b8df0c94fe7e779313e5d833f10352a80979354371eb1c7736ec50c5bd9')}
+    result = dict(pins)
+    for path, (previous, current) in changes.items():
+        if result.get(path) == previous:
+            result[path] = current
+    return result
+
+
+def observe_hp_e1(root):
+    try:
+        ref = json.loads(stem09_bytes(root, "qa/certification/stem-adm-matrix-2026-12-16.json"))["hp_e1"]
+        if hashlib.sha256(json.dumps(ref, sort_keys=True).encode()).hexdigest() != "706c0258d323cb553db15603cf9de4aa4773bc46313cb1423f0f3b0b61e1316a":
+            return "REVIEW"
+        if any(hashlib.sha256(stem09_bytes(root, k)).hexdigest() != v for k, v in ref["sources"].items()):
+            return "REVIEW"
+        return observe_reading_e1(root, "Homonimia y polisemia", "hp_e1", 18)
+    except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError):
+        return "REVIEW"
+
+
 def hp_m1_pins(pins, blobs=False):
     changes = {'.github/workflows/pages-docente.yml': ('17369474853e28b573d952a460c77a6f6d2708cc', 'bb6cf7a9f2971ac8b6347b2ef104f8aa68e13bf2'), 'qa/certification/rdg/criterion-impact.mjs': ('f5eebf808370bbc90ef7e5fa5d34de96b62ce6db', '31ad5623e269ed1eb28f502d2ad22189c1d3bc2b'), 'qa/certification/rdg/route-scope-compatibility.mjs': ('e0f8f6d1a1a2d2e4830cfbdfca9d16545f0b69b2', '7a65f3cdf34c347f61150a65c4a2a14e4dc4a1d2'), 'scripts/audit-shared-review-browser.mjs': ('d4b69293669c52c25c6ebef9fe5d0c0f07935b7d', '7e9a3b6684fc7045cb24567c2dc068aa1acc61b0'), 'scripts/rdg-shared-review-browser-entry.tsx': ('84374d570b952d9a0df468f7b83bcc220f19a1b0', 'f956413d21f96c03c93e5feb9b6d65989fce06d7'), 'src/components/games/TeacherGameReview.tsx': ('80fd27d76e4d662a39a1f5d4151228f45fadff1c', 'd8b3f2b7289fb4e12fe297c8002ad6e05894504f'), 'src/components/review/ReviewEntry.tsx': ('8f17d1e682f6ce38b98f333b2bd50ec8a32e2faf', 'f45640eaa52c51a070fc9c27926280545945ebc5')} if blobs else {'.github/workflows/pages-docente.yml': ['fdefaa8bdc473cf42992656be774b8d936722673a6ce92e746a58e45313b43ab', '2f7fea2b283d7f37d3abaa56c27797b8c5015bdf8d27b0eaa4b1e8e8e041ea1a'], 'qa/certification/rdg/criterion-impact.mjs': ['a2938d572a16ae133149679937d2e874a4efb84216b76b976f74bf7b66aa6950', 'e7066f7f9dbc4cde69542223774c191c2660416eed6a57bd076203be0e8c3189'], 'qa/certification/rdg/route-scope-compatibility.mjs': ['b3af7aed1c24e926d0fa1d10f9397bd741d308b6fc156f868535060123f7bf7c', '1a41a1c64759d07af7afe2686cdd068fb0a79ef6d7f007b881bc2e5d00927ddc'], 'scripts/audit-shared-review-browser.mjs': ['eed52c95d2c318c73cef2a3114c4ccea11bfad1f0a7aa009dec99f9eb04cf4e6', '98f3a290b35fffb76d462464f44a98da3978395626bac4c207963902b97fcc7c'], 'scripts/rdg-shared-review-browser-entry.tsx': ['a56db0c74c0dba1186951d8d7482a764f74e611358bab316f329f8075486b381', '10994c29a3bf1cfdf1a8b0b1909a6fdc78d0adc879254d53c4c06a950038c827'], 'src/components/games/TeacherGameReview.tsx': ['3d8b62b27c052d7f725708ecd4dc5f437f3a9567c315b0f5329277c73d3ec4e4', 'db21d5f52b00f7873021c54c4e3071f51f322668e01c65448e29065bfe354a27'], 'src/components/review/ReviewEntry.tsx': ['fec5924a1c0f1dc10e856f1507de3466699ecc2032e826cbb7a332ae11581957', 'b709e650064f024e856443d728bb6a895d46aba7c784fce6613f703ff0c8c07f']}
     result = dict(pins)
     for path, (previous, current) in changes.items():
         if result.get(path) == previous:
             result[path] = current
-    return result
+    return hp_e1_pins(result, blobs)
 
 
 def observe_hp_m1(root):
@@ -2991,7 +3012,7 @@ def observe_reading_e1(root, subtopic, key, quota):
             pins[index] = "6a714b31d22d865780d279943759b4e32c2af80c"
         if pins.get("qa/certification/rdg/incremental-index.mjs") == "6a714b31d22d865780d279943759b4e32c2af80c":
             pins["qa/certification/rdg/incremental-index.mjs"] = "a8cfadf7b6def20abffd8722dba098b4e1181a01"
-        if pins.get("qa/certification/rdg/vocabulary-r242.mjs") == "3537a28271c8b2aec0e5d6115925da783d0ac408" and stem09_blob(root, "qa/certification/rdg/vocabulary-r242.mjs") in ("ff2869ba04415bd9ca82fce9cdbde6dca5a068df", "0deb463c237762a114dcfa64ae123f9bd42cd157",  "0490e6e870f1f14028410df617e7f211b7bc6e09", "e86488d242219f982da38c7cb39104cc991029a7", "185adda0a628c6ebf7a253c3847187073a53a009", "b96fc2e37d5ad82f76ef922f382e010e38c65f3c", "e82dd7bfc5786886830696f1b303438a1bd4c6ee", "02f355020779b4878bae0aaabc8bf7433638a294", "6f7824560708cc219ddaaed4919071d5a9038d1a", "97d0aea76c7671eaf0c3535892c4257cec9eef4c", "e4f4e803b28c5d580c48a4f9280fc0c06263c18c", "ffb92c2989b549d3cbf4aa42f6106ed76f53701c", "fb900a72c3d9eb23243821e3abbbb6f9e584bcd4", "31fcc5326eb2536645e7510b993f065307e952d7", "301e30fa21de3d6ade229e99bce447c171922fe8", "e12abf3a8db8025ceb77175804326cc990340f92", "f320ab37d8bf82135d5df33bf4531abcd342ecf9", "ba97e93b2a26d4508cf12abfea3afdfd92d53b73", "7cc2b85bb22d9710d78568b3c7325e43bf06ad45", "bfda983ba0c86572a00e0b1e6fa6143298dab85c", "6d63662575dd2ce5ffab28338f651b3792a13a92", "5848f642219de48564d9f2d8035e4d7681d33075"):
+        if pins.get("qa/certification/rdg/vocabulary-r242.mjs") == "3537a28271c8b2aec0e5d6115925da783d0ac408" and stem09_blob(root, "qa/certification/rdg/vocabulary-r242.mjs") in ("ff2869ba04415bd9ca82fce9cdbde6dca5a068df", "0deb463c237762a114dcfa64ae123f9bd42cd157",  "0490e6e870f1f14028410df617e7f211b7bc6e09", "e86488d242219f982da38c7cb39104cc991029a7", "185adda0a628c6ebf7a253c3847187073a53a009", "b96fc2e37d5ad82f76ef922f382e010e38c65f3c", "e82dd7bfc5786886830696f1b303438a1bd4c6ee", "02f355020779b4878bae0aaabc8bf7433638a294", "6f7824560708cc219ddaaed4919071d5a9038d1a", "97d0aea76c7671eaf0c3535892c4257cec9eef4c", "e4f4e803b28c5d580c48a4f9280fc0c06263c18c", "ffb92c2989b549d3cbf4aa42f6106ed76f53701c", "fb900a72c3d9eb23243821e3abbbb6f9e584bcd4", "31fcc5326eb2536645e7510b993f065307e952d7", "301e30fa21de3d6ade229e99bce447c171922fe8", "e12abf3a8db8025ceb77175804326cc990340f92", "f320ab37d8bf82135d5df33bf4531abcd342ecf9", "ba97e93b2a26d4508cf12abfea3afdfd92d53b73", "7cc2b85bb22d9710d78568b3c7325e43bf06ad45", "bfda983ba0c86572a00e0b1e6fa6143298dab85c", "6d63662575dd2ce5ffab28338f651b3792a13a92", "5848f642219de48564d9f2d8035e4d7681d33075", "5fe532f712fc6b976c062190bba283a9ecedb32d"):
             pins["qa/certification/rdg/vocabulary-r242.mjs"] = "ff2869ba04415bd9ca82fce9cdbde6dca5a068df"
         if pins.get("qa/certification/rdg/main-idea-r244.mjs") == "c85c2be3918858eda1c7e876c3b3c4bc3f77d24a" and stem09_blob(root, "qa/certification/rdg/main-idea-r244.mjs") == "b09181a9b66163f241553e8de40625926d90b195":
             pins["qa/certification/rdg/main-idea-r244.mjs"] = "b09181a9b66163f241553e8de40625926d90b195"
@@ -3313,6 +3334,7 @@ def main():
     stem15_lines.append("H15-03 · Sinónimos y antónimos e1 · " + observe_sy_e1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Cohesión y coherencia m1 · " + observe_ch_m1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Cohesión y coherencia e1 · " + observe_ch_e1(Path(".")) + " · trazabilidad.")
+    stem15_lines.append("H15-03 · Homonimia y polisemia E1 · " + observe_hp_e1(Path(".")))
     stem15_lines.append("H15-03 · Homonimia y polisemia m1 · " + observe_hp_m1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Morfosintaxis m1 · " + observe_mf_m1(Path(".")) + " · trazabilidad.")
     stem15_lines.append("H15-03 · Morfosintaxis m1r · " + observe_mf_m1r(Path(".")) + " · trazabilidad.")

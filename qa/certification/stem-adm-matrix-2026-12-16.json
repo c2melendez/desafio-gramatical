@@ -29249,5 +29249,166 @@
         "cohort": "01033d5ab69f3dc9488a45a022e971c701c097c8802371ee6c696d6e6d412a21"
       }
     }
+  },
+  "hp_e1": {
+    "project": "ADM",
+    "repository": "c2melendez/desafio-gramatical",
+    "branch": "adm/hp-e1-69982be3",
+    "observed_sha": "69982be3e61583b7f0f802f153b637aba8eb29bd",
+    "date": "2027-01-01",
+    "consumer": "AP",
+    "authority": "ADM y STEM v2.2",
+    "scope": "Homonimia y polisemia",
+    "planner": "REVIEW_FULL_NATIVE_SCOPE",
+    "sources": {
+      "qa/certification/rdg/continuity-v244.json": "a43f9f662fd6e0977bc5159b6cc5edc89dd373bee499792e26100476c5ea0914",
+      "qa/certification/rdg/contracts/ESPANOL-02-Homonymy-R1.json": "a537379e3488841a3c1d810214422e4c1c7b0bcb3b9fe8411f4466709b31c2cf",
+      "qa/certification/rdg/evidence/ESPANOL-02-Homonymy-450-pass.json": "a67a952838da279ab9859dd488184d9ffb840eed64904d5fce60b2c7b6820299",
+      "qa/certification/rdg/evidence/ESPANOL-02-Homonymy-R1-pages.json": "d3e6ef91739e174bd333afe3b250c1a949322e59348ea3238f5cf2d72bbdd9b4",
+      "qa/certification/rdg/incremental-index.mjs": "efc96d3fc248db1da4c4fd72303ce3da5ebe128389475e86209f54bf75597991",
+      "qa/certification/rdg/hp-admission.mjs": "0dba00768f073ea22d95f338099ba377d7e0dfd3a0da0b1debc8ff3ab126934d",
+      "qa/certification/rdg/selections/ESPANOL-02-Homonymy-450.json": "68c30f0c4011281d2738740a648e9e8541f8eb334c21f97aef9d10b4d3745518",
+      "qa/certification/rdg/vocabulary-r242.mjs": "75690b8df0c94fe7e779313e5d833f10352a80979354371eb1c7736ec50c5bd9",
+      "src/test/homonymy-c09.test.ts": "04867ada151748fa198ca6615df751a6765ea4d5cbf92f5f9bbdc85a6b77cd3e",
+      "qa/certification/rdg/validate.mjs": "6c1d73bade05e887e61f532dd7dc0e370ab03f4605497ca678fbc518821a0330",
+      "qa/certification/rdg/architecture.json": "eb1aa817e7ea491d7014f9666947315b84111c14d3843170977cd052eb37912e",
+      "src/lib/phuma-catalog.ts": "35e32f3f0335297365432965a1e84ace22395c76dd54376d3ae6bd506e49a777",
+      "qa/certification/rdg/hp-games.mjs": "00525f35fd47c2c892d1d06cab638fe1d87c36c13367eac82a09a561d38ef705",
+      "qa/certification/rdg/plans/ESPANOL-02-Homonymy.json": "046e814e141646185feb783fe72c068b9a05f04c220364c2d0fc2773f9ee08a2",
+      "src/lib/rdg/homonymy-candidate.ts": "a74b47255455d0a9cfa7a31438cb6823a706c8ce2f96c7251efb1e1013cb407e"
+    },
+    "dependencies": {
+      "qa/certification/rdg/continuity-v244.json": [
+        "2eba5ef8b7fe070bca7e0b2c2eb17c717475a757c466451c7b476ae1f061803a",
+        "a43f9f662fd6e0977bc5159b6cc5edc89dd373bee499792e26100476c5ea0914"
+      ],
+      "qa/certification/rdg/incremental-index.mjs": [
+        "75f537fc6e94a04521213434a3e559969cd5097519d02bf8d2e612c0d300108b",
+        "efc96d3fc248db1da4c4fd72303ce3da5ebe128389475e86209f54bf75597991"
+      ],
+      "qa/certification/rdg/vocabulary-r242.mjs": [
+        "3b04919c783485065b3d1eb1cbdc62f6bc28f3b1be44c59cf9a9164d7e52a18b",
+        "75690b8df0c94fe7e779313e5d833f10352a80979354371eb1c7736ec50c5bd9"
+      ]
+    },
+    "measurement": {
+      "line": "ADM",
+      "scope": "Homonimia y polisemia",
+      "repository": "c2melendez/desafio-gramatical",
+      "criterion": "Juegos A-H 7.11",
+      "cohort_sha256": "01033d5ab69f3dc9488a45a022e971c701c097c8802371ee6c696d6e6d412a21",
+      "denominator": 450,
+      "before_sha": "9427c16b0603c8d8991efe274a8afeb369be0cde",
+      "after_sha": "69982be3e61583b7f0f802f153b637aba8eb29bd",
+      "start": "2027-01-02T01:03:12.421723+00:00",
+      "end": "2027-01-02T02:05:24.940635+00:00",
+      "evidence_ref": "qa/certification/rdg/evidence/ESPANOL-02-Homonymy-450-pass.json",
+      "added": 0,
+      "revoked": 0,
+      "net": 0,
+      "coverage": 0.0,
+      "wall_hours": 1.036810808888889,
+      "rate_wall": 0.0,
+      "rate_active": null,
+      "baseline": null,
+      "rate_basis": "rate_wall",
+      "signals": [],
+      "decision": "MEASURE",
+      "comparable_windows": 1,
+      "history_boundary": "START_OF_HISTORY",
+      "accepted_count": 0,
+      "remaining_in_cohort": 450
+    },
+    "sac": {
+      "line": "ADM",
+      "repository": "c2melendez/desafio-gramatical",
+      "scope": "Homonimia y polisemia",
+      "criterion": "Juegos A-H 7.11",
+      "cohort_sha256": "01033d5ab69f3dc9488a45a022e971c701c097c8802371ee6c696d6e6d412a21",
+      "before_sha": "9427c16b0603c8d8991efe274a8afeb369be0cde",
+      "after_sha": "69982be3e61583b7f0f802f153b637aba8eb29bd",
+      "start": "2027-01-02T01:03:12.421723+00:00",
+      "end": "2027-01-02T02:05:24.940635+00:00",
+      "evidence_ref": "qa/certification/rdg/evidence/ESPANOL-02-Homonymy-450-pass.json",
+      "signals": [],
+      "action": "MEASURE_AND_CONTINUE",
+      "continue_independent": null,
+      "authority": "DIAGNOSTIC_ONLY_NO_PASS_NO_REUSE_NO_DISPATCH"
+    },
+    "cohort": "01033d5ab69f3dc9488a45a022e971c701c097c8802371ee6c696d6e6d412a21",
+    "new_pass": 450,
+    "coordinator": {
+      "run": 53172907796,
+      "artifact": 18415068132,
+      "flow": {
+        "coverage_status": "COMPLETE_SAMPLE",
+        "observed_runs": 5,
+        "unobserved_runs": 0,
+        "distinct_heads": 5,
+        "failed_runs": 1,
+        "run_outcomes": {
+          "success": 4,
+          "failure": 1
+        },
+        "job_runner_seconds_by_outcome": {
+          "success": 5822.0,
+          "failure": 359.0
+        },
+        "runner_seconds": 6181.0,
+        "failed_job_seconds": 359.0,
+        "non_success_run_runner_seconds": 1185.0,
+        "active_academic_hours": null
+      },
+      "heads": {
+        "LITE": "b0ddeeca7f81eba774d55f477bb60aee7ddafd7d",
+        "PLUS": "8072230ac2ee02d4fd493f865681db8eb2c9dc3f",
+        "AP": "cd15c0acd980d4c34896739afff1150c3d3c598e",
+        "PLAY": "79c180c01172420f385cb9229cf7d3a6ad61ef35",
+        "SIM": "a8e05f67bb6ec2d070eb50ddc90f8beb2fb85ac6",
+        "UNI": "ed43668a84b3883aaf052da4954b891ba2a7415f"
+      },
+      "policy_signals": 94,
+      "vigence": {
+        "STEM-01": "REVALIDACIÓN PENDIENTE",
+        "STEM-02": "PARCIAL",
+        "STEM-03": "PARCIAL",
+        "STEM-04": "REVALIDACIÓN PENDIENTE",
+        "STEM-05": "PARCIAL",
+        "STEM-06": "PARCIAL",
+        "STEM-07": "PARCIAL",
+        "STEM-08": "PARCIAL",
+        "STEM-09": "PARCIAL",
+        "STEM-10": "PARCIAL",
+        "STEM-11": "PARCIAL",
+        "STEM-12": "PARCIAL",
+        "STEM-13": "PARCIAL",
+        "STEM-14": "PARCIAL",
+        "STEM-15": "PARCIAL"
+      }
+    },
+    "finding": "H11-10 · 450 decisiones por ID, 3920 recorridos web, 150 prácticas y 18 reservas. H14-03 · Contrato local reconstruido con la misma revisión, plan, índice bilateral y pruebas M4. Se conserva la huella declarada por PAA en provider_contract_sha256. Invalidar ante cambio material. H15-03 · Cola 53228653047/18438040472, 13500 previos. SAC MEASURE_AND_CONTINUE, sin tasa activa. Verificar 13950 tras integración, marcador Pages y proyección. Corte transversal 53172907796 anterior a ambos consumidores. Sin prueba física ni aval docente.",
+    "projection": "PENDING",
+    "source_blobs": {
+      "qa/certification/rdg/continuity-v244.json": "473159a4ad611a6aff2a49c4128e4b26d9349fa2",
+      "qa/certification/rdg/contracts/ESPANOL-02-Homonymy-R1.json": "978706304e8fbe027d869ee362b5e3e15dc27dbb",
+      "qa/certification/rdg/evidence/ESPANOL-02-Homonymy-450-pass.json": "b6bd0e68456b8915890e860430bc9ae96d5efd85",
+      "qa/certification/rdg/evidence/ESPANOL-02-Homonymy-R1-pages.json": "09ac83bf1249a32c2589330a6b4578a68a668333",
+      "qa/certification/rdg/incremental-index.mjs": "16cf9fa9607d43d06857137ed5fe790c9f2468c5",
+      "qa/certification/rdg/hp-admission.mjs": "eeefb339955a6a87a852adbb5cd8d0b9a9a11054",
+      "qa/certification/rdg/selections/ESPANOL-02-Homonymy-450.json": "18d41dcfcaf22ccd67e4fc76641208b7d0b5191a",
+      "qa/certification/rdg/vocabulary-r242.mjs": "5fe532f712fc6b976c062190bba283a9ecedb32d",
+      "src/test/homonymy-c09.test.ts": "06a257d307ed43c94608afeb9044eb9edf987245",
+      "qa/certification/rdg/validate.mjs": "edb17ed102ca22d2b93520e669c9918f0f14fd6d",
+      "qa/certification/rdg/architecture.json": "d18e8ee378c5f22274d83a216917339cea9caad6",
+      "src/lib/phuma-catalog.ts": "059cc139787d59d6342f4a5bd3a9214fc8b338ac",
+      "qa/certification/rdg/hp-games.mjs": "aff63ad850b80013fd3fe85eb1c0aeb2cfb59f9b",
+      "qa/certification/rdg/plans/ESPANOL-02-Homonymy.json": "b5dd8a1301f9b860fb71336975b9ad17ec22616a",
+      "src/lib/rdg/homonymy-candidate.ts": "4f819a24b50f0ee88eb5dea419a56688a2f85ebf"
+    },
+    "receipt": "qa/certification/evidence/ADM-ESPANOL-02-hp-c09-pages-e1.json",
+    "sha256": "eb64fa3eb6835b717fac1e64c013906261aea1fc6bb933ce86445c6518139128",
+    "ci": 53228653047,
+    "pages": 53230367535,
+    "pair_sha256": "5b4d323a67dee7dbafd579b1a10688374f1a896917593d8284c87de4c7e4ba8e"
   }
 }

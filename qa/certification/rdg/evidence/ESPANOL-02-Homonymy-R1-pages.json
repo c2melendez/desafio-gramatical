@@ -1,0 +1,132 @@
+{
+  "authority": "ISOLATED_SHARED_REVIEW_BROWSER_NO_RDG_READY",
+  "checkout": "69982be3e61583b7f0f802f153b637aba8eb29bd",
+  "publication": {
+    "run": 53230367535,
+    "build_job": 164841790761,
+    "deploy_job": 164842773872,
+    "marker": "69982be3e61583b7f0f802f153b637aba8eb29bd",
+    "pages_artifact": 18438460663,
+    "pages_artifact_sha256": "4e51f3569ef2982603ed1c32413f3f0ae50903fbae151c4a58cfbdbb5a063111"
+  },
+  "M4": {
+    "run": 53228653047,
+    "job": 164836387681,
+    "artifact": 18438162505,
+    "artifact_sha256": "7940856e5334ea0f89bcbec59153a1d75b4a33326c737fbae30e7ac58eec8bec",
+    "report_path": "m4-rdg-shared-candidate-evidence/report.json",
+    "report_sha256": "1cde44a956e0cfad7bcbba32fc45359265c8b5c5445c8a2197c9b576d93d6136",
+    "records": [
+      {
+        "scope": "homonymy",
+        "engine": "chromium",
+        "profile": "desktop",
+        "guided": 3,
+        "transfer": 3,
+        "retries": 1,
+        "optional": 2,
+        "resume": true,
+        "answerPersistence": false,
+        "new_pass": 0
+      },
+      {
+        "scope": "homonymy",
+        "engine": "chromium",
+        "profile": "mobile",
+        "guided": 3,
+        "transfer": 3,
+        "retries": 1,
+        "optional": 2,
+        "resume": true,
+        "answerPersistence": false,
+        "new_pass": 0
+      },
+      {
+        "scope": "homonymy",
+        "engine": "firefox",
+        "profile": "desktop",
+        "guided": 3,
+        "transfer": 3,
+        "retries": 1,
+        "optional": 2,
+        "resume": true,
+        "answerPersistence": false,
+        "new_pass": 0
+      },
+      {
+        "scope": "homonymy",
+        "engine": "firefox",
+        "profile": "mobile",
+        "guided": 3,
+        "transfer": 3,
+        "retries": 1,
+        "optional": 2,
+        "resume": true,
+        "answerPersistence": false,
+        "new_pass": 0
+      }
+    ]
+  },
+  "G": {
+    "method": "450 estímulos distintos por contexto y 618 identidades exclusivas. Índice bilateral y control STEM-03 de PAA.",
+    "pair_index": "b74ad104626d603a44962e95f29213231be774fae9d0bf2ff0de109e77169833",
+    "run": 53232374834
+  },
+  "new_pass": 0,
+  "native_pages": {
+    "marker": "69982be3e61583b7f0f802f153b637aba8eb29bd",
+    "digest": "4e51f3569ef2982603ed1c32413f3f0ae50903fbae151c4a58cfbdbb5a063111",
+    "run": 53230367535,
+    "deploy_job": 164842773872
+  },
+  "records": [
+    {
+      "scope": "homonymy",
+      "engine": "chromium",
+      "profile": "desktop",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "homonymy",
+      "engine": "chromium",
+      "profile": "mobile",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "homonymy",
+      "engine": "firefox",
+      "profile": "desktop",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    },
+    {
+      "scope": "homonymy",
+      "engine": "firefox",
+      "profile": "mobile",
+      "guided": 3,
+      "transfer": 3,
+      "retries": 1,
+      "optional": 2,
+      "resume": true,
+      "answerPersistence": false,
+      "new_pass": 0
+    }
+  ]
+}
